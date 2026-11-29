@@ -51,6 +51,8 @@ def main():
     current=t[t.season_label==season].groupby('team_id')[['allowed_'+c for c in cols]].mean()
     scales=current.std().replace(0,np.nan)
     q=pd.read_csv(z.projections,dtype={'game_id':str})
+    p['player_id']=pd.to_numeric(p.player_id,errors='raise').astype('int64')
+    q['player_id']=pd.to_numeric(q.player_id,errors='raise').astype('int64')
     out=[]
     for row in q.to_dict('records'):
         h=p[(p.player_id==row['player_id'])&(p.season_label==season)].sort_values('game_date')
@@ -66,7 +68,7 @@ def main():
             direct=h[h.opp_team_id==oid]
             similar=h.iloc[:0]
             if oid in current.index:
-                d=((h['prior_def_rating']-current.loc[oid,'allowed_def_rating'])/scales['allowed_def_rating'])**2+((h['prior_'+metric]-current.loc[oid,'allowed_'+metric])/scales['allowed_'+metric'])**2
+                d=((h['prior_def_rating']-current.loc[oid,'allowed_def_rating'])/scales['allowed_def_rating'])**2+((h['prior_'+metric]-current.loc[oid,'allowed_'+metric])/scales['allowed_'+metric])**2
                 similar=h[(d<=1.0)&(h.opp_team_id!=oid)]
             base=row[s+'_projection']
             # Conservative challenger only; cap effect to 10% of baseline.
