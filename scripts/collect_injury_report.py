@@ -29,12 +29,13 @@ TEAMS = {"Atlanta Hawks": 1610612737, "Boston Celtics": 1610612738, "Cleveland C
          "Toronto Raptors": 1610612761, "Utah Jazz": 1610612762, "Memphis Grizzlies": 1610612763, "Washington Wizards": 1610612764,
          "Detroit Pistons": 1610612765, "Charlotte Hornets": 1610612766}
 ROW = re.compile(r"(?P<player>[^\d,|]+?,\s*[^\d,|]+?)\s+(?P<status>" + "|".join(STATUS) + r")\b\s*(?P<reason>.*)$")
+TEAM_KEYS = sorted(((re.sub(r"\s+", "", k), k) for k in TEAMS), key=lambda x: -len(x[0]))
 HEAD = re.compile(r"^(?:(?P<date>\d{2}/\d{2}/\d{4})\s+)?(?:(?P<time>\d{2}:\d{2})\s*\(ET\)\s+)?(?:(?P<matchup>[A-Z]{2,3}@[A-Z]{2,3})\s+)?(?P<rest>.*)$")
 
 
 def norm(name):
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z ]", "", s.replace("-", " ")).strip()
+    return re.sub(r"[^a-z]", "", s)          # sem espaços: o PDF às vezes cola as palavras
 
 
 def candidates(now_et, back_hours=30, step=15):
@@ -61,7 +62,7 @@ def parse(pdf_bytes):
     import pdfplumber
     rows, cur = [], dict(game_date=None, game_time_et=None, matchup=None, team=None)
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        lines = [ln for page in pdf.pages for ln in (page.extract_text() or "").splitlines()]
+        lines = [ln for page in pdf.pages for ln in (page.extract_text(x_tolerance=1) or "").splitlines()]
     for ln in lines:
         ln = ln.strip()
         if not ln or ln.startswith(("Injury Report:", "Page ", "Game Date")):
@@ -74,11 +75,12 @@ def parse(pdf_bytes):
         if m.group("matchup"):
             cur["matchup"] = m.group("matchup")
         rest = m.group("rest").strip()
-        for team in TEAMS:
-            if rest.startswith(team):
-                cur["team"], rest = team, rest[len(team):].strip()
+        for compact, team in TEAM_KEYS:
+            m2 = re.match(r"\s*".join(map(re.escape, compact)), rest)      # aceita o nome com ou sem espaços
+            if m2:
+                cur["team"], rest = team, rest[m2.end():].strip()
                 break
-        if rest == "NOT YET SUBMITTED":
+        if re.sub(r"\s+", "", rest) == "NOTYETSUBMITTED":
             rows.append(dict(cur, player=None, status="NOT_YET_SUBMITTED", reason=None))
             continue
         r = ROW.match(rest)
@@ -136,8 +138,13 @@ def main():
                 lineups="não coletadas: a base e esta rotina não têm fonte oficial de escalações validada")
     (out / (stem + ".json")).write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     print(json.dumps(meta, indent=1, ensure_ascii=False))
-    for r in rows[:12]:
-        print(r)
+    ids = {}
+    import csv as _c
+    for row in _c.DictReader(open(out / (stem + ".csv"), encoding="utf-8")):
+        ids[row["id_match"]] = ids.get(row["id_match"], 0) + 1
+    print("casamento de IDs:", ids)
+    for row in list(_c.DictReader(open(out / (stem + ".csv"), encoding="utf-8")))[:14]:
+        print({k: row[k] for k in ("game_time_et", "matchup", "team", "player", "player_id", "id_match", "status", "reason")})
 
 
 if __name__ == "__main__":
