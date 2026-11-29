@@ -57,6 +57,8 @@ jobs:
           PY
           python models/bdh_motor_v3.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --date "$(cat target_date.txt)" --fixtures fixtures.csv --out runs/prospective
           python models/bdh_contexto_v4.py --players data/processed/players_regular.csv.gz --date "$(cat target_date.txt)" --projections runs/prospective/projections.csv --out runs/context
+      - name: Experimental multiseason contextual challenger
+        run: python models/bdh_context_multiseason.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --projections runs/prospective/projections.csv --date "$(cat target_date.txt)" --out runs/challenger
       - name: Verify forecast timestamp precedes all included games
         run: |
           python - <<'PY'
