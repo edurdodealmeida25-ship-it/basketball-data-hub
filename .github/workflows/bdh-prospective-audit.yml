@@ -1,0 +1,33 @@
+name: BDH prospective audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/v7-challengers]
+    paths: ['prospective/**', 'scripts/audit_round.py', '.github/workflows/bdh-prospective-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_cloud.py
+      - name: Auditar cada rodada registrada (participação + livro de confirmação)
+        run: |
+          for d in prospective/20*/; do
+            echo "== $d"
+            python scripts/audit_round.py --projections "$d/shadow_projections.csv" --players data/processed/players_regular.parquet --ledger runs/ledger/ledger.csv
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-ledger
+          path: |
+            runs/ledger/
+            data/processed/normalization.json
+          retention-days: 90
+          if-no-files-found: warn
