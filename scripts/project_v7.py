@@ -90,6 +90,7 @@ def main():
     res = av.apply_status(res, status) if status is not None else res.assign(status="unverified", valid_projection=True, conditional=True)
     res = res.merge(fx[["game_id", "start_utc", "started_at_run"]], on="game_id", how="left")
     res["spec_version"] = cd.SPEC_VERSION
+    res["generated_at_utc"] = pd.Timestamp.now(tz="UTC").isoformat()
     res["target_date"] = z.date
     res["adjustment_applied_to_baseline"] = False
     res["record_type"] = np.where(res.started_at_run, "generated_after_tipoff_not_pregame_record", "prospective_shadow_candidate_not_promoted")
