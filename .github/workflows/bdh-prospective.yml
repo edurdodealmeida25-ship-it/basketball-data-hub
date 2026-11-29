@@ -73,6 +73,8 @@ jobs:
           assert datetime.now(timezone.utc)<pd.to_datetime(f.start_utc,utc=True).min()
           print('Availability remains unverified; projections are experimental baselines.')
           PY
+      - name: Historical teammate absence comparisons
+        run: python models/bdh_absence.py --players data/processed/players_regular.parquet --projections runs/prospective/projections.csv --date "$(cat target_date.txt)" --out runs/absence
       - name: Generate daily HTML report
         run: python scripts/report_daily.py --players data/processed/players_regular.parquet --fixtures fixtures.csv
       - uses: actions/upload-artifact@v4
