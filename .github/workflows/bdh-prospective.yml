@@ -1,0 +1,65 @@
+name: BDH prospective pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_cloud.py
+      - name: Verify today's fixtures and exclude started games
+        run: |
+          python - <<'PY'
+          import requests,pandas as pd,json
+          from datetime import datetime,timezone
+          from zoneinfo import ZoneInfo
+          now=datetime.now(timezone.utc)
+          day=now.astimezone(ZoneInfo('America/Sao_Paulo')).date()
+          r=requests.get('https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json',timeout=45)
+          r.raise_for_status()
+          fixtures=[]
+          for block in r.json()['leagueSchedule']['gameDates']:
+              for g in block['games']:
+                  if not str(g['gameId']).startswith('002'): continue
+                  dt=pd.to_datetime(g['gameDateTimeUTC'],utc=True)
+                  if dt.tz_convert('America/Sao_Paulo').date()!=day or dt<=now or int(g['gameStatus'])!=1: continue
+                  fixtures.append(dict(game_id=g['gameId'],home_team_id=g['homeTeam']['teamId'],away_team_id=g['awayTeam']['teamId'],start_utc=dt.isoformat()))
+          if not fixtures: raise SystemExit('No verified future regular season games')
+          pd.DataFrame(fixtures).to_csv('fixtures.csv',index=False)
+          open('target_date.txt','w').write(str(day))
+          print(json.dumps(fixtures,indent=2))
+          PY
+      - name: Generate baseline and context
+        run: |
+          python models/bdh_motor_v3.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --date "$(cat target_date.txt)" --fixtures fixtures.csv --out runs/prospective
+          python models/bdh_contexto_v4.py --players data/processed/players_regular.csv.gz --date "$(cat target_date.txt)" --projections runs/prospective/projections.csv --out runs/context
+      - name: Verify forecast timestamp precedes all included games
+        run: |
+          python - <<'PY'
+          import pandas as pd,json
+          from datetime import datetime,timezone
+          from pathlib import Path
+          f=pd.read_csv('fixtures.csv')
+          m=json.loads(Path('runs/prospective/manifest.json').read_text())
+          assert m['mode']=='prospective_fixture_unverified'
+          assert m['history_max_date']<m['target_date']
+          assert m['projections']>0
+          assert datetime.now(timezone.utc)<pd.to_datetime(f.start_utc,utc=True).min()
+          print('Availability remains unverified; projections are experimental baselines.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-baseline
+          path: |
+            runs/
+            fixtures.csv
+            data/processed/normalization.json
+          retention-days: 30
+          if-no-files-found: error
