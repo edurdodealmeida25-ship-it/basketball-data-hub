@@ -1,0 +1,26 @@
+name: BDH V7 challengers backtest
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_cloud.py
+      - name: Backtest retrospectivo com ablação (V3 preservado; nada é promovido)
+        run: python scripts/backtest_v7.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out runs/v7_backtest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-backtest
+          path: |
+            runs/v7_backtest/
+            data/processed/normalization.json
+          retention-days: 30
+          if-no-files-found: error
