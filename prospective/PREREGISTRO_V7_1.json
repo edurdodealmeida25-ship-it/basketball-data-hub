@@ -1,0 +1,25 @@
+{
+  "versao": "V7.1-candidatas-2026-11-29",
+  "registrado_em_utc": "2026-11-29T20:58:00Z",
+  "situacao": "experimental; nada promovido; V3 segue como baseline",
+  "candidatas_congeladas": {
+    "media": "V3 + decomposição minutos × volume por minuto × eficiência regularizada (minutos do V3), por métrica",
+    "mediana": {"pts": "mediana empírica por faixa de projeção", "reb": "mediana da binomial negativa", "ast": "mediana da binomial negativa", "fg3m": "mediana da binomial negativa"},
+    "codigo": "challengers/candidate.py"
+  },
+  "fora_das_candidatas": ["concessão defensiva por métrica (ganho < 0,5% do erro)", "concessão por função", "contexto da partida", "similaridade de adversários", "confronto direto", "modelo de minutos", "redistribuição automática por ausências anteriores (desativada)"],
+  "hipoteses": [
+    "H1 (média): RMSE da candidata < RMSE do V3 em pontos, rebotes, assistências e cestas de três",
+    "H2 (mediana): MAE da candidata < MAE do V3 nas quatro métricas"
+  ],
+  "amostra_de_confirmacao": "somente rodadas novas, com projeção gerada e registrada antes do início de cada jogo; o holdout 2026-27 até 28/11 não é mais usado para escolher nem validar",
+  "regra_de_decisao": {
+    "tamanho_minimo": 3000,
+    "unidade": "jogador-jogo elegível (regra do V3) que entrou em quadra, projeção pré-jogo válida",
+    "avaliacao": "uma única vez ao atingir o mínimo; sem decisões intermediárias",
+    "confirmada_se": "intervalo de 95% (reamostragem por data) da diferença inteiramente abaixo de zero E ganho relativo >= 0,5% do erro do V3",
+    "relevancia_pratica": "significância sem ganho relativo mínimo não confirma"
+  },
+  "estimativa_de_poder_pela_validacao": {"n_para_ic_excluir_zero_rmse_media": {"pts": 1042, "reb": 2632, "ast": 1796, "fg3m": 1088}},
+  "primeira_rodada": "2026-11-29 (linhas com started_at_run = true não contam)"
+}
