@@ -26,6 +26,7 @@ jobs:
           r=requests.get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',params={'dates':day.strftime('%Y%m%d'),'limit':100},timeout=45)
           r.raise_for_status()
           t=pd.read_parquet('data/processed/teams_regular.parquet')
+          known=set(pd.to_numeric(t.team_id,errors='raise').astype('int64'))
           # NBA IDs are stable; ESPN abbreviations can differ.
           ids=dict(ATL=1610612737,BOS=1610612738,BKN=1610612751,CHA=1610612766,CHI=1610612741,CLE=1610612739,DAL=1610612742,DEN=1610612743,DET=1610612765,GS=1610612744,GSW=1610612744,HOU=1610612745,IND=1610612754,LAC=1610612746,LAL=1610612747,MEM=1610612763,MIA=1610612748,MIL=1610612749,MIN=1610612750,NO=1610612740,NOP=1610612740,NY=1610612752,NYK=1610612752,OKC=1610612760,ORL=1610612753,PHI=1610612755,PHX=1610612756,POR=1610612757,SAC=1610612758,SA=1610612759,SAS=1610612759,TOR=1610612761,UTAH=1610612762,UTA=1610612762,WSH=1610612764,WAS=1610612764)
           fixtures=[]
@@ -35,7 +36,7 @@ jobs:
               if dt.tz_convert('America/Sao_Paulo').date()!=day or dt<=now or c['status']['type']['state']!='pre': continue
               if int(g.get('season',{}).get('type',0))!=2: continue
               pair={x['homeAway']:ids[x['team']['abbreviation']] for x in c['competitors']}
-              if not set(pair.values()).issubset(set(t.team_id)): raise ValueError('Unknown team')
+              if not set(pair.values()).issubset(known): raise ValueError(f'Unknown team: {pair}; known={sorted(known)}')
               fixtures.append(dict(game_id='espn:'+str(g['id']),home_team_id=pair['home'],away_team_id=pair['away'],start_utc=dt.isoformat(),fixture_source='ESPN',audit_key='date+home+away'))
           if not fixtures: raise SystemExit('No verified future regular season games')
           pd.DataFrame(fixtures).to_csv('fixtures.csv',index=False)
@@ -44,6 +45,16 @@ jobs:
           PY
       - name: Generate baseline and context
         run: |
+          python - <<'PY'
+          import pandas as pd
+          for name in ('players','teams'):
+              path=f'data/processed/{name}_regular.parquet'
+              d=pd.read_parquet(path)
+              for c in ('team_id','opp_team_id'):
+                  d[c]=pd.to_numeric(d[c],errors='raise').astype('int64')
+              d.to_parquet(path,index=False)
+              d.to_csv(f'data/processed/{name}_regular.csv.gz',index=False)
+          PY
           python models/bdh_motor_v3.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --date "$(cat target_date.txt)" --fixtures fixtures.csv --out runs/prospective
           python models/bdh_contexto_v4.py --players data/processed/players_regular.csv.gz --date "$(cat target_date.txt)" --projections runs/prospective/projections.csv --out runs/context
       - name: Verify forecast timestamp precedes all included games
