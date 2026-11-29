@@ -22,15 +22,21 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.now(timezone.utc)
           day=now.astimezone(ZoneInfo('America/Sao_Paulo')).date()
-          r=requests.get('https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json',timeout=45)
+          # Alternate public schedule provider; never fabricate NBA game IDs.
+          r=requests.get('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',params={'dates':day.strftime('%Y%m%d'),'limit':100},timeout=45)
           r.raise_for_status()
+          t=pd.read_parquet('data/processed/teams_regular.parquet')
+          # NBA IDs are stable; ESPN abbreviations can differ.
+          ids=dict(ATL=1610612737,BOS=1610612738,BKN=1610612751,CHA=1610612766,CHI=1610612741,CLE=1610612739,DAL=1610612742,DEN=1610612743,DET=1610612765,GS=1610612744,GSW=1610612744,HOU=1610612745,IND=1610612754,LAC=1610612746,LAL=1610612747,MEM=1610612763,MIA=1610612748,MIL=1610612749,MIN=1610612750,NO=1610612740,NOP=1610612740,NY=1610612752,NYK=1610612752,OKC=1610612760,ORL=1610612753,PHI=1610612755,PHX=1610612756,POR=1610612757,SAC=1610612758,SA=1610612759,SAS=1610612759,TOR=1610612761,UTAH=1610612762,UTA=1610612762,WSH=1610612764,WAS=1610612764)
           fixtures=[]
-          for block in r.json()['leagueSchedule']['gameDates']:
-              for g in block['games']:
-                  if not str(g['gameId']).startswith('002'): continue
-                  dt=pd.to_datetime(g['gameDateTimeUTC'],utc=True)
-                  if dt.tz_convert('America/Sao_Paulo').date()!=day or dt<=now or int(g['gameStatus'])!=1: continue
-                  fixtures.append(dict(game_id=g['gameId'],home_team_id=g['homeTeam']['teamId'],away_team_id=g['awayTeam']['teamId'],start_utc=dt.isoformat()))
+          for g in r.json()['events']:
+              c=g['competitions'][0]
+              dt=pd.to_datetime(c['date'],utc=True)
+              if dt.tz_convert('America/Sao_Paulo').date()!=day or dt<=now or c['status']['type']['state']!='pre': continue
+              if int(g.get('season',{}).get('type',0))!=2: continue
+              pair={x['homeAway']:ids[x['team']['abbreviation']] for x in c['competitors']}
+              if not set(pair.values()).issubset(set(t.team_id)): raise ValueError('Unknown team')
+              fixtures.append(dict(game_id='espn:'+str(g['id']),home_team_id=pair['home'],away_team_id=pair['away'],start_utc=dt.isoformat(),fixture_source='ESPN',audit_key='date+home+away'))
           if not fixtures: raise SystemExit('No verified future regular season games')
           pd.DataFrame(fixtures).to_csv('fixtures.csv',index=False)
           open('target_date.txt','w').write(str(day))
