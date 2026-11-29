@@ -1,0 +1,45 @@
+name: BDH integrated replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bdh-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_cloud.py
+      - name: Run original mathematical model (historical replay only)
+        run: python models/bdh_motor_v3.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --date 2026-11-27 --replay --out runs/replay
+      - name: Run contextual model
+        run: python models/bdh_contexto_v4.py --players data/processed/players_regular.csv.gz --date 2026-11-27 --projections runs/replay/projections.csv --out runs/context
+      - name: Verify replay outputs
+        run: |
+          python - <<'PY'
+          import json
+          import pandas as pd
+          from pathlib import Path
+          m=json.loads(Path('runs/replay/manifest.json').read_text())
+          assert m['mode']=='historical_replay_not_pregame_record'
+          assert m['history_max_date'] < m['target_date']
+          assert m['projections'] > 0 and m['matched_played'] > 0
+          print(json.dumps(m,indent=2))
+          a=pd.read_csv('runs/replay/audit.csv')
+          assert len(a)==m['projections']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bdh-replay-results
+          path: |
+            runs/
+            data/processed/normalization.json
+          retention-days: 7
+          if-no-files-found: error
