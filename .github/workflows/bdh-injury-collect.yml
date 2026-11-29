@@ -1,0 +1,31 @@
+name: BDH injury report collection
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 15,18,21,0 * * *'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pdfplumber
+      - run: python scripts/collect_injury_report.py --out data/injury_reports
+      - name: Enviar ao Drive (só se as credenciais existirem)
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          if [ -n "$GDRIVE_REFRESH_TOKEN" ] && [ -n "$GDRIVE_CLIENT_ID" ] && [ -n "$GDRIVE_CLIENT_SECRET" ]; then python scripts/sync_drive.py --folder dados --run-id "$GITHUB_RUN_ID" data/injury_reports/*/*; else echo "Sem credenciais do Drive: boletim guardado só como artefato"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: injury-report
+          path: data/injury_reports/
+          retention-days: 90
+          if-no-files-found: error
