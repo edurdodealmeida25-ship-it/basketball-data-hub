@@ -2,7 +2,10 @@ name: BDH daily operation
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 17,22 * * *'   # 14h37 e 19h37 de Brasília
+    # 10h37, 14h37, 17h37, 19h37 e 22h37 de Brasília. A primeira roda antes de qualquer jogo do dia,
+    # inclusive partidas antecipadas; as seguintes só acrescentam registros de jogos ainda não iniciados.
+    - cron: '37 13,17,20,22 * * *'
+    - cron: '37 1 * * *'
 permissions:
   contents: write        # só para gravar na branch de registros (bdh/prospective-records); nunca na principal
 concurrency: bdh-daily
@@ -13,7 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: claude/v7-challengers
+          # Motor V7.1 congelado, fixado por SHA (tag v7.1-engine-2026-11-29). Trocar o motor exige alterar esta linha em PR.
+          ref: c75efdd48414a22fd63c6e7685ee2c2e0086739a
       - uses: actions/checkout@v4
         with:
           ref: bdh/prospective-records
