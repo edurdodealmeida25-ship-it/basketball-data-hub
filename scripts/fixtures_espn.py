@@ -1,4 +1,4 @@
-"""BDH — calendário do dia (Brasília) pela ESPN, só jogos de temporada regular ainda não iniciados.
+"""BDH — calendário do dia (data de Nova York) pela ESPN, só jogos de temporada regular ainda não iniciados.
 Mesma lógica do workflow bdh-prospective.yml, isolada em script. Nunca fabrica IDs de jogo."""
 import argparse
 import json
@@ -19,22 +19,25 @@ def main():
     ap.add_argument("--out", required=True); ap.add_argument("--meta")
     z = ap.parse_args()
     now = datetime.now(timezone.utc)
-    day = now.astimezone(ZoneInfo("America/Sao_Paulo")).date()
+    # dia da rodada = data de Nova York (a mesma convenção de game_date na base). Com a data de
+    # Brasília, jogos que começam depois da meia-noite de Brasília ficariam sem registro.
+    day = now.astimezone(ZoneInfo("America/New_York")).date()
     r = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", params={"dates": day.strftime("%Y%m%d"), "limit": 100}, timeout=45)
     r.raise_for_status()
-    fx, skipped = [], 0
+    fx, skipped, started = [], 0, []
     for g in r.json()["events"]:
         c = g["competitions"][0]
         dt = pd.to_datetime(c["date"], utc=True)
-        if int(g.get("season", {}).get("type", 0)) != 2 or dt.tz_convert("America/Sao_Paulo").date() != day:
+        if int(g.get("season", {}).get("type", 0)) != 2 or dt.tz_convert("America/New_York").date() != day:
             continue
         if dt <= now or c["status"]["type"]["state"] != "pre":
             skipped += 1
+            started.append("espn:" + str(g["id"]))
             continue
         pair = {x["homeAway"]: IDS[x["team"]["abbreviation"]] for x in c["competitors"]}
         fx.append(dict(game_id="espn:" + str(g["id"]), home_team_id=pair["home"], away_team_id=pair["away"], start_utc=dt.isoformat(), fixture_source="ESPN"))
     pd.DataFrame(fx, columns=["game_id", "home_team_id", "away_team_id", "start_utc", "fixture_source"]).to_csv(z.out, index=False)
-    meta = dict(target_date=str(day), games=len(fx), already_started_skipped=skipped, ny_date=str(now.astimezone(ZoneInfo("America/New_York")).date()), generated_at_utc=now.isoformat())
+    meta = dict(target_date=str(day), games=len(fx), already_started_skipped=skipped, ny_date=str(day), started_game_ids=started, first_tip_utc=min((f["start_utc"] for f in fx), default=None), generated_at_utc=now.isoformat())
     if z.meta:
         open(z.meta, "w").write(json.dumps(meta))
     print(json.dumps(meta))

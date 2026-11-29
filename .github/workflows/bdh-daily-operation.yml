@@ -12,9 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: claude/v7-challengers
+      - uses: actions/checkout@v4      # nesta branch de teste: o próprio commit que disparou a execução
       - uses: actions/checkout@v4
         with:
           ref: bdh/prospective-records

@@ -24,7 +24,8 @@ MIN_N = 3000
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--projections", required=True, nargs="+", help="um ou mais registros da mesma data")
-    ap.add_argument("--players", required=True); ap.add_argument("--ledger", required=True); ap.add_argument("--summary")
+    ap.add_argument("--players", required=True); ap.add_argument("--ledger", required=True, help="pasta do livro: um arquivo por rodada, gravado uma única vez")
+    ap.add_argument("--summary")
     z = ap.parse_args()
     q = pd.concat([pd.read_csv(f, dtype={"game_id": str}).assign(record_file=f) for f in z.projections], ignore_index=True)
     if "generated_at_utc" not in q.columns:
@@ -49,13 +50,13 @@ def main():
     j["played"] = j.real_min.notna()
     j["counts_for_confirmation"] = j.record_type.eq("prospective_shadow_candidate_not_promoted") & j.played & j.valid_projection
     led = Path(z.ledger)
-    old = pd.read_csv(led, dtype={"game_id": str}) if led.exists() else pd.DataFrame()
-    if len(old) and (old.target_date == str(date.date())).any():
-        old = old[old.target_date != str(date.date())]            # reprocessar a mesma rodada não duplica
+    mine = led / f"{date.date()}.csv"
+    if mine.exists() or (z.summary and Path(z.summary).exists()):
+        raise SystemExit(f"Rodada {date.date()} já auditada: registros anteriores não são sobrescritos")
     j["target_date"] = str(date.date())
-    allr = pd.concat([old, j], ignore_index=True)
-    led.parent.mkdir(parents=True, exist_ok=True)
-    allr.to_csv(led, index=False)
+    led.mkdir(parents=True, exist_ok=True)
+    j.to_csv(mine, index=False)
+    allr = pd.concat([pd.read_csv(f, dtype={"game_id": str}) for f in sorted(led.glob("20*.csv"))], ignore_index=True)
     dnp = j[~j.played]
     summ = dict(status="ok", target_date=str(date.date()), projetados=int(len(j)), nao_jogaram=int(len(dnp)), taxa_dnp=float(1 - j.played.mean()),
                 minutos_fantasma_v3=float(dnp.v3_min.sum()), dnp_por_status=dnp.status.value_counts().to_dict(),
