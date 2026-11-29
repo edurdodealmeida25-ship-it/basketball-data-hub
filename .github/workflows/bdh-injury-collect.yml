@@ -2,7 +2,8 @@ name: BDH injury report collection
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 15,18,21,0 * * *'
+    - cron: '7 15,18,21,0 * * *'   # 12h07, 15h07, 18h07 e 21h07 de Brasília
+    - cron: '37 2 * * *'           # 23h37 de Brasília: jogos da costa oeste ainda mudam de status
 permissions:
   contents: read
 jobs:
