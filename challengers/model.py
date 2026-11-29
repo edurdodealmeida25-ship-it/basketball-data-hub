@@ -60,7 +60,8 @@ def decomp(F, mn):
 
 
 def stat_matrix(F, s, mn, groups, func_k=40):
-    d = decomp(F, mn)[s]
+    # sem "decomp" nos grupos, os ajustes são escalados pelo próprio V3 (variante independente)
+    d = decomp(F, mn)[s] if "decomp" in groups else F["v3_" + s]
     cols = {"v3": F["v3_" + s]}
     if "decomp" in groups:
         cols["decomp"] = d
@@ -114,3 +115,47 @@ class Uncertainty:
     def prob_over(self, pred, thr):
         b = self._bin(pred)
         return np.array([1.0 - np.searchsorted(self.res[i], t - p, side="right") / len(self.res[i]) for i, p, t in zip(b, pred, thr)])
+
+
+def _gammaln(x):
+    try:
+        from scipy.special import gammaln
+        return gammaln(x)
+    except Exception:
+        import math
+        return np.vectorize(math.lgamma, otypes=[float])(x)
+
+
+class CountNB:
+    """Distribuição de contagem (binomial negativa) com média = projeção e dispersão estimada
+    por faixa de projeção em resíduos fora da amostra. Indicada para métricas de contagem baixa."""
+
+    def __init__(self, nbins=10, kmax=90):
+        self.nbins, self.kmax = nbins, kmax
+
+    def fit(self, pred, actual):
+        pred = np.clip(pred, 0.05, None)
+        self.edges = np.unique(np.quantile(pred, np.linspace(0, 1, self.nbins + 1)[1:-1]))
+        b = np.searchsorted(self.edges, pred)
+        self.r = []
+        for i in range(len(self.edges) + 1):
+            mu, var = pred[b == i].mean(), ((actual - pred)[b == i] ** 2).mean()
+            self.r.append(mu ** 2 / (var - mu) if var > mu * 1.02 else 1e6)
+        self.r = np.array(self.r)
+        return self
+
+    def cdf(self, pred):
+        mu = np.clip(pred, 0.05, None)[:, None]
+        r = self.r[np.searchsorted(self.edges, pred)][:, None]
+        k = np.arange(self.kmax + 1)[None, :]
+        logp = _gammaln(k + r) - _gammaln(r) - _gammaln(k + 1.0) + r * np.log(r / (r + mu)) + k * np.log(mu / (r + mu))
+        return np.cumsum(np.exp(logp), axis=1)
+
+    def quantile(self, pred, q, cdf=None):
+        c = self.cdf(pred) if cdf is None else cdf
+        return (c < q).sum(1).astype(float)
+
+    def prob_over(self, pred, thr, cdf=None):
+        c = self.cdf(pred) if cdf is None else cdf
+        k = np.clip(np.floor(thr).astype(int), 0, self.kmax)
+        return 1.0 - c[np.arange(len(k)), k]

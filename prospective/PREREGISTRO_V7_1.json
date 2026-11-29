@@ -1,6 +1,6 @@
 {
   "versao": "V7.1-candidatas-2026-11-29",
-  "registrado_em_utc": "2026-11-29T20:58:00Z",
+  "registrado_em_utc": "2026-11-29T20:56:42Z",
   "situacao": "experimental; nada promovido; V3 segue como baseline",
   "candidatas_congeladas": {
     "media": "V3 + decomposição minutos × volume por minuto × eficiência regularizada (minutos do V3), por métrica",

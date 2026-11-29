@@ -106,9 +106,15 @@ def redistribution(R, pplay, oracle=False, p_override=None):
     """Variação esperada do 'bolo' de minutos/volume disponível para os demais, relativa à
     composição recente do time. P = chance de jogar (proxy por jogos perdidos) ou, no modo
     oracle, quem de fato jogou (só como teto de referência — usa informação posterior)."""
-    P = R.played.astype(float) if oracle else R.c_miss.clip(upper=4).map(pplay)
-    if p_override is not None:      # status pré-jogo verificado (ex.: fora = 0) prevalece sobre o proxy
-        P = p_override.reindex(R.index).fillna(P)
+    if oracle:
+        P = Pu = R.played.astype(float)
+    elif pplay is not None:
+        P = Pu = R.c_miss.clip(upper=4).map(pplay)
+    else:                            # sem proxy: quem não tem status declarado mantém a presença recente (efeito zero)
+        P, Pu = R.pres5.astype(float), R.pres10.astype(float)
+    if p_override is not None:      # status declarado (fora = 0, joga = 1) prevalece
+        o = p_override.reindex(R.index)
+        P, Pu = o.fillna(P), o.fillna(Pu)
     key = [R.game_id, R.team_id]
     out = pd.DataFrame(index=R.index)
     s1 = (R.m_e3 * (R.pres5 - P)).groupby(key).transform("sum") - R.m_e3 * (R.pres5 - P)
@@ -116,8 +122,8 @@ def redistribution(R, pplay, oracle=False, p_override=None):
     out["redis_min"] = s1 * R.m_e3 / s2
     for c in ("tsa", "ast", "reb"):
         u = R[c + "_pg"]
-        a = (u * (R.pres10 - P)).groupby(key).transform("sum") - u * (R.pres10 - P)
-        b = (P * u).groupby(key).transform("sum") - P * u + u
+        a = (u * (R.pres10 - Pu)).groupby(key).transform("sum") - u * (R.pres10 - Pu)
+        b = (Pu * u).groupby(key).transform("sum") - Pu * u + u
         out["rel_" + c] = a / b.replace(0, np.nan)
     return out
 
@@ -233,10 +239,9 @@ def _functional(p, roles):
             for k in FUNC_K:
                 w = 1.0 if k == 0 else (j.cn / (j.cn + k)).fillna(0).to_numpy()
                 num[(k, s)] += np.where(has, dev * w, 0)
-    for (k, s), v in num.items():
-        p[f"func{k}_{s}"] = np.where(cnt > 0, v / np.maximum(cnt, 1), 0.0)
-    p["func_obs"] = np.where(cnt > 0, nobs / np.maximum(cnt, 1), 0.0)
-    return p
+    extra = {f"func{k}_{s}": np.where(cnt > 0, v / np.maximum(cnt, 1), 0.0) for (k, s), v in num.items()}
+    extra["func_obs"] = np.where(cnt > 0, nobs / np.maximum(cnt, 1), 0.0)
+    return pd.concat([p, pd.DataFrame(extra, index=p.index)], axis=1)
 
 
 def _pairs(p, t):
@@ -260,7 +265,7 @@ def _pairs(p, t):
             recent[(gid, tid)] = s
     n = len(p)
     out = {k: np.zeros((n, 4)) for k in ("sim", "h2h", "h2hn")}
-    out_n = np.zeros(n); out_w = np.zeros(n)
+    out_n = np.zeros(n); out_w = np.zeros(n); out_sw = np.zeros(n)
     days = (p.game_date - pd.Timestamp("2000-01-01")).dt.days.to_numpy()
     seas = p.season_label.map({s: i for i, s in enumerate(sorted(p.season_label.unique()))}).to_numpy()
     opp, team, gid = p.opp_team_id.to_numpy(), p.team_id.to_numpy(), p.game_id.to_numpy()
@@ -297,6 +302,8 @@ def _pairs(p, t):
             r0 = np.nan_to_num(r)
             w = np.where(past & ~same & near & valid[None, :] & ~np.isnan(d2), np.exp(-np.nan_to_num(d2) / (2 * SIM_H ** 2)) * rec, 0.0)
             out["sim"][sl, j] = (w * r0[None, :]).sum(1) / (w.sum(1) + K_SIM)
+            if j == 0:
+                out_sw[sl] = w.sum(1)
             wh = np.where(hp & valid[None, :], rec * ctx * ov * np.exp(-np.nan_to_num(d2) / 2.0), 0.0)
             out["h2h"][sl, j] = (wh * r0[None, :]).sum(1) / (wh.sum(1) + K_H2H)
             wn = (hp & valid[None, :]).astype(float)
@@ -304,5 +311,5 @@ def _pairs(p, t):
             if j == 0:
                 out_w[sl] = wh.sum(1)
     extra = {f"{k}_{s}": v[:, j] for k, v in out.items() for j, s in enumerate(M)}
-    extra.update(h2h_n=out_n, h2h_w=out_w)
+    extra.update(h2h_n=out_n, h2h_w=out_w, sim_w=out_sw)
     return pd.concat([p, pd.DataFrame(extra, index=p.index)], axis=1)

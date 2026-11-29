@@ -1,0 +1,67 @@
+"""BDH V7.1 — auditoria de uma rodada prospectiva e livro de confirmação.
+
+Compara projeções SOMBRA registradas antes dos jogos com o que aconteceu:
+1) participação: quem foi projetado e não entrou em quadra (com o status declarado, se havia);
+2) erro do V3 e das candidatas congeladas, na mesma amostra (quem jogou).
+Só linhas geradas antes do início do jogo contam para a confirmação. A decisão sobre as candidatas
+é tomada UMA vez, quando o livro atingir o tamanho mínimo pré-registrado — sem espiar antes.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from challengers import bdh_io   # noqa: E402
+
+M = ["pts", "reb", "ast", "fg3m"]
+MIN_N = 3000
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k in ("projections", "players", "ledger"):
+        ap.add_argument("--" + k, required=True)
+    z = ap.parse_args()
+    q = pd.read_csv(z.projections, dtype={"game_id": str})
+    date = pd.Timestamp(q.target_date.iloc[0])
+    p = bdh_io.standardize(bdh_io.read_any(z.players), "players")
+    act = p[p.game_date == date]
+    teams_done = set(act.team_id)
+    if not teams_done:
+        print(json.dumps(dict(status="resultados_indisponiveis", target_date=str(date.date()), base_max_date=str(p.game_date.max().date()))))
+        return
+    q = q[q.team_id.isin(teams_done)].copy()
+    a = act[act.minutes_numeric > 0][["player_id", "team_id", "minutes_numeric"] + M].rename(columns={c: "real_" + c for c in M} | {"minutes_numeric": "real_min"})
+    j = q.merge(a, on=["player_id", "team_id"], how="left")
+    j["played"] = j.real_min.notna()
+    j["counts_for_confirmation"] = j.record_type.eq("prospective_shadow_candidate_not_promoted") & j.played & j.valid_projection
+    led = Path(z.ledger)
+    old = pd.read_csv(led, dtype={"game_id": str}) if led.exists() else pd.DataFrame()
+    if len(old) and (old.target_date == str(date.date())).any():
+        old = old[old.target_date != str(date.date())]            # reprocessar a mesma rodada não duplica
+    j["target_date"] = str(date.date())
+    allr = pd.concat([old, j], ignore_index=True)
+    led.parent.mkdir(parents=True, exist_ok=True)
+    allr.to_csv(led, index=False)
+    dnp = j[~j.played]
+    summ = dict(status="ok", target_date=str(date.date()), projetados=int(len(j)), nao_jogaram=int(len(dnp)), taxa_dnp=float(1 - j.played.mean()),
+                minutos_fantasma_v3=float(dnp.v3_min.sum()), dnp_por_status=dnp.status.value_counts().to_dict(),
+                dnp_marcados_fora=int((dnp.status == "out").sum()), dnp_sem_aviso=int((dnp.status != "out").sum()))
+    c = allr[allr.counts_for_confirmation.astype(bool)]
+    summ["livro"] = dict(rodadas=int(c.target_date.nunique()), n=int(len(c)), minimo_para_decidir=MIN_N, pode_decidir=bool(len(c) >= MIN_N))
+    if len(c) >= MIN_N:                                               # só mostra erros acumulados quando a decisão é permitida
+        r = {}
+        for s in M:
+            y = c["real_" + s]
+            r[s] = {name: dict(mae=float((c[col + s] - y).abs().mean()), rmse=float(np.sqrt(((c[col + s] - y) ** 2).mean())))
+                    for name, col in (("V3", "v3_"), ("DEC_media", "dec_mean_"), ("DEC_mediana", "dec_med_"))}
+        summ["confirmacao"] = r
+    print(json.dumps(summ, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

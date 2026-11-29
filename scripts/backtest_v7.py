@@ -125,7 +125,7 @@ def main():
                 for s in M + ["pra"]:
                     keep[f"{name}_{s}"] = P[name][s][tm]
             keep["min_v3"], keep["min_full"] = mins["v3"][tm], mins["full"][tm]
-            keep.to_csv(out / "holdout_predictions.csv.gz", index=False)
+            keep.to_csv(out / "holdout_predictions.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
             # correlação entre variáveis de ajuste (diagnóstico de dupla contagem)
             X = md.stat_matrix(E[tm], "pts", pd.Series(mins["full"][tm], index=E.index[tm]), ["decomp"] + ADJ)
             X.corr().round(3).to_csv(out / "feature_corr_pts.csv")

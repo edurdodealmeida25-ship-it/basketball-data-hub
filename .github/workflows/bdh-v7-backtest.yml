@@ -1,26 +1,35 @@
 name: BDH V7 challengers backtest
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/v7-challengers]
+    paths: ['challengers/**', 'scripts/backtest_v7.py', 'scripts/stage2_v7.py', '.github/workflows/bdh-v7-backtest.yml']
 permissions:
   contents: read
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - run: pip freeze | grep -i -E "pandas|numpy|pyarrow"
       - run: python scripts/normalize_cloud.py
       - name: Backtest retrospectivo com ablação (V3 preservado; nada é promovido)
         run: python scripts/backtest_v7.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out runs/v7_backtest
+      - name: Etapa 2 — variantes por métrica, segmentos, calibração, participação
+        run: python scripts/stage2_v7.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out runs/v7_stage2
+      - name: Hashes das saídas (reprodutibilidade)
+        run: sha256sum runs/v7_backtest/*.csv* runs/v7_stage2/*.csv runs/v7_stage2/choice.json
       - uses: actions/upload-artifact@v4
         with:
           name: v7-backtest
           path: |
             runs/v7_backtest/
+            runs/v7_stage2/
             data/processed/normalization.json
           retention-days: 30
           if-no-files-found: error
