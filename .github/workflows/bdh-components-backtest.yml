@@ -1,0 +1,24 @@
+name: BDH components backtest
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile scripts/backtest_components.py
+      - run: python scripts/normalize_cloud.py
+      - run: python scripts/backtest_components.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out runs/components --cutoff 2026-11-20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: components-backtest
+          path: runs/components/
+          retention-days: 30
+          if-no-files-found: error
