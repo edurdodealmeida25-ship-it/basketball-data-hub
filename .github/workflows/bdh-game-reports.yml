@@ -83,6 +83,13 @@ jobs:
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode T60 --ledger records/ops/odds_usage.csv
+      - name: Odds das casas na vista de decisão (só informação; não entra no motor)
+        if: always() && github.event.inputs.mode == 'T60'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/matchup_decision.py --fill-odds --out "records/reports/$TARGET" --max-age-min 30
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |

@@ -1,0 +1,354 @@
+"""BDH — vista de decisão do relatório do confronto (pedido do Eduardo, 30/11 20h26 Brasília).
+
+A página abre, por jogo, com o essencial para decidir: contexto do jogo (campanha, posição na conferência, sequência,
+odds do jogo, desfalques e 2–3 frases) e um cartão por jogador selecionado (linha, odd teórica e da casa, projeção,
+sequência das últimas 10 atuações, como a defesa cede para a posição dele e o porquê em 2–3 frases). Toda a análise
+A–I e a matemática ficam em "ver detalhes".
+
+Odds de casas (SportsGameOdds) são só informação: nunca entram no motor nem mudam linha, classe ou probabilidade.
+A página sai com marcadores <!--BDH:GODDS {...}--> / <!--BDH:BOOK {...}--> que este módulo preenche depois da busca
+de odds (`python ops/matchup_decision.py --fill-odds --out <pasta do dia>`), usando o último *_ODDS_RAW_*.json do dia.
+"""
+import argparse
+import html
+import json
+import re
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+SP = ZoneInfo("America/Sao_Paulo")
+EAST = {"ATL", "BOS", "BKN", "CHA", "CHI", "CLE", "DET", "IND", "MIA", "MIL", "NYK", "ORL", "PHI", "TOR", "WAS"}
+ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
+ALIAS = dict(GSW="GS", NOP="NO", NYK="NY", SAS="SA", UTA="UTAH", WAS="WSH", PHX="PHO")
+BOOK = dict(fanduel="FanDuel", draftkings="DraftKings", betmgm="BetMGM", caesars="Caesars", espnbet="ESPN BET", bovada="Bovada",
+            unibet="Unibet", pointsbet="PointsBet", williamhill="William Hill")
+
+
+def e(x):
+    return html.escape(str(x))
+
+
+def n1(x, d=1):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return "—"
+    if not np.isfinite(x):
+        return "—"
+    return f"{x:.{d}f}".replace(".", ",")
+
+
+def sg(x, d=1):
+    s = n1(x, d)
+    return s if s == "—" or s.startswith("-") else "+" + s
+
+
+def dec(o):
+    return f"{o:.2f}".replace(".", ",")
+
+
+CSS = """
+.dg{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}
+.dg .tw2{overflow-x:auto}.dg table{width:100%;border-collapse:collapse;font-size:14px}.dg td,.dg th{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:left}
+.vd i{font-style:normal;display:inline-block;width:20px;text-align:center;border-radius:4px;margin-right:2px;font-size:12px;font-weight:600}.vd .w{background:rgba(26,127,55,.18)}.vd .l{background:rgba(198,40,40,.16)}
+.dg .ctx{margin:8px 0 0;padding-left:18px}.dg .ctx li{margin:3px 0}
+.pick{border:1px solid var(--ln);border-left:4px solid var(--ok);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}
+.pick.under{border-left-color:var(--bad)}
+.pick .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pick .top>div:first-child{flex:1 1 180px}.pick .ln{font-size:20px;font-weight:700}.pick .od{font-size:14px;margin-top:2px}
+.pick .pj{text-align:right;min-width:90px}.pick .pj b{font-size:26px;display:block;line-height:1.1}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.seq span{min-width:38px;text-align:center;border-radius:6px;padding:3px 4px;font-size:13px;line-height:1.2}
+.seq .h{background:rgba(22,163,74,.16)}.seq .m{background:rgba(220,38,38,.14)}.seq small{display:block;font-size:10px;opacity:.75}
+.pick .why{margin:6px 0 0;padding-left:18px}.pick .why li{margin:3px 0}
+details.full>summary{font-weight:600;margin:14px 0 6px}
+"""
+
+
+# ------------------------------------------------------------------ jogo
+def team_snapshot(col, tid, abbr):
+    """Campanha, posição na conferência (por % de vitórias na temporada), últimos 5 e sequência atual."""
+    cur = col.cur
+    rec = {}
+    for t, v in cur.groupby("team_id"):
+        w = int((v.margin > 0).sum())
+        rec[t] = (w, len(v) - w)
+    w, l_ = rec.get(tid, (0, 0))
+    ab = abbr[tid]
+    conf = "Leste" if ab in EAST else "Oeste"
+    same = [t for t in rec if (abbr.get(t) in EAST) == (ab in EAST)]
+    pct = {t: rec[t][0] / max(1, sum(rec[t])) for t in same}
+    pos = 1 + sum(1 for t in same if pct[t] > pct.get(tid, 0))
+    v = cur[cur.team_id == tid].sort_values("game_date")
+    res = ["V" if m > 0 else "D" for m in v.margin]
+    last5 = " ".join(res[-5:])
+    streak = ""
+    if res:
+        k = 1
+        while k < len(res) and res[-k - 1] == res[-1]:
+            k += 1
+        streak = f"{k} {'vitória' if res[-1] == 'V' else 'derrota'}{'s' if k > 1 else ''} seguida{'s' if k > 1 else ''}"
+    return dict(rec=f"{w}–{l_}", conf=conf, pos=pos, last5=last5, streak=streak)
+
+
+def absences_line(mx, status, tid, ab, season, min_mpg=15):
+    """Desfalques e dúvidas relevantes (≥ 15 min/jogo) em uma linha, com o que sai em produção por jogo."""
+    if status is None or not len(status):
+        return f"<b>{e(ab)}</b>: boletim indisponível nesta execução."
+    s = status[status.team_id == tid]
+    outs, dbt, lost = [], [], dict(pts=0.0, reb=0.0, ast=0.0)
+    for x in s.itertuples():
+        st = str(x.status).lower()
+        if st not in ("out", "doubtful", "questionable"):
+            continue
+        v = mx.q[(mx.q.player_id == x.player_id) & (mx.q.season_label == season) & (mx.q.team_id == tid)]
+        if v.empty or v.mins.mean() < min_mpg:
+            continue
+        txt = f"{mx.nm(int(x.player_id))} ({n1(v.mins.mean())} min, {n1(v.pts.mean())} pts)"
+        if st == "out":
+            outs.append(txt)
+            for k in lost:
+                lost[k] += float(v[k].mean())
+        else:
+            dbt.append(txt)
+    parts = []
+    if outs:
+        parts.append("fora: " + ", ".join(outs) + f" — saem {n1(lost['pts'])} pts, {n1(lost['reb'])} reb e {n1(lost['ast'])} ast por jogo")
+    if dbt:
+        parts.append("em dúvida: " + ", ".join(dbt))
+    return f"<b>{e(ab)}</b> " + e("; ".join(parts) if parts else "nenhum desfalque relevante no boletim") + "."
+
+
+def odds_marker(gid, A, H, start_utc):
+    meta = json.dumps(dict(gid=str(gid), A=A, H=H, start=pd.Timestamp(start_utc).isoformat()))
+    return f"<!--BDH:GODDS {meta}--><span class='mu'>Odds do jogo: ainda não coletadas hoje (a coleta acontece no T-60 de cada jogo).</span><!--/BDH:GODDS-->"
+
+
+def game_header(col, mx, status, home, away, A, H, tip, gid, start_utc, abbr, pace_est, lg_pace, ctx, envl, badge):
+    sa, sh = team_snapshot(col, away, abbr), team_snapshot(col, home, abbr)
+    chip = lambda r: "".join(f"<i class='{'w' if x == 'V' else 'l'}'>{x}</i>" for x in r.split())
+    rows = "".join(f"<tr><td>{badge(ab)}<br><span class='mu'>{'fora' if t == away else 'casa'}</span></td><td><b>{s['rec']}</b><br><span class='mu'>{s['pos']}º {s['conf']}</span></td>"
+                   f"<td><span class='vd'>{chip(s['last5'])}</span><br><span class='mu'>{e(s['streak'])}</span></td></tr>"
+                   for t, ab, s in ((away, A, sa), (home, H, sh)))
+    tab = f"<table><thead><tr><th>Time</th><th>Campanha</th><th>Últimos 5 (mais recente à direita)</th></tr></thead><tbody>{rows}</tbody></table>"
+    ctx_l = []
+    gap = ctx[home]["net"] - ctx[away]["net"]
+    if np.isfinite(gap):
+        fav = H if gap > 0 else A
+        ctx_l.append(f"No saldo por 100 posses da temporada, {fav} leva vantagem de {n1(abs(gap))} pontos"
+                     + (" — diferença grande, com risco de placar elástico e minutos menores no fim." if abs(gap) >= 8 else "."))
+    if np.isfinite(pace_est):
+        rel = "acima" if pace_est > lg_pace + 1 else "abaixo" if pace_est < lg_pace - 1 else "perto"
+        ctx_l.append(f"Ritmo esperado de cerca de {n1(pace_est, 0)} posses, {rel} da média da liga ({n1(lg_pace, 0)}): "
+                     + ("mais posses tendem a inflar números." if rel == "acima" else "menos posses tendem a segurar números." if rel == "abaixo" else "sem efeito claro."))
+    b2b = [ab for t, ab in ((away, A), (home, H)) if ctx[t]["b2b"]]
+    if b2b:
+        ctx_l.append(f"{' e '.join(b2b)} joga{'m' if len(b2b) > 1 else ''} pela segunda noite seguida (back-to-back).")
+    if envl.get("pos"):
+        ctx_l.append("Ponto do confronto: " + envl["pos"][0] + ".")
+    des = [absences_line(mx, status, away, A, mx.season), absences_line(mx, status, home, H, mx.season)]
+    return (f"<div class='dg'><div class='tw2'>{tab}</div><p style='margin:8px 0 0'>💰 {odds_marker(gid, A, H, start_utc)}</p>"
+            f"<p style='margin:8px 0 0'><b>🩺 Desfalques</b><br>{'<br>'.join(des)}</p>"
+            f"<ul class='ctx'>{''.join(f'<li>{e(x)}</li>' for x in ctx_l[:3])}</ul></div>")
+
+
+# ------------------------------------------------------------------ jogador
+def pos_label(lab):
+    return {"vs G": "armadores/alas-armadores (G)", "vs F": "alas (F)", "vs C": "pivôs (C)", "vs função": "jogadores da mesma função"}.get(lab, lab)
+
+
+def why_sentences(P, m, cl, line, side, oab, hits, n):
+    S, L5 = P["W"][0][1], P["W"][1][1]
+    out = []
+    if L5 and S:
+        o = P["origin"][m]
+        up = L5[m] >= S[m]
+        drv = ({"minutos": "porque ganhou minutos", "volume": "porque está participando mais das jogadas", "eficiência": "puxado por aproveitamento acima do normal"} if up else
+               {"minutos": "porque perdeu minutos", "volume": "porque está participando menos das jogadas", "eficiência": "puxado por aproveitamento abaixo do normal"}).get(o["kind"], "")
+        out.append(f"Nas últimas 5 atuações faz {n1(L5[m])} {ML[m]} por jogo, contra {n1(S[m])} na temporada"
+                   + (f", em {n1(L5['mins'], 0)} min (temporada {n1(S['mins'], 0)})" if abs(L5["mins"] - S["mins"]) >= 2 else "")
+                   + (f" — {drv}" if drv else "") + ".")
+    oc = P["oc"][m]
+    if oc:
+        ratio, rk, npg, lab = oc
+        if side == "Over":
+            out.append(f"{oab} é o {rk}º time que mais cede {ML[m]} a {pos_label(lab)}: {round(100 * ratio)}% do esperado ({npg} atuações).")
+        else:
+            out.append(f"{oab} é o {31 - rk}º time que menos cede {ML[m]} a {pos_label(lab)}: {round(100 * ratio)}% do esperado ({npg} atuações).")
+    v3 = float(getattr(P["pr"], "v3_" + m))
+    rel = "abaixo" if line < v3 else "acima"
+    out.append(f"A linha {n1(line)} fica {rel} da projeção ({n1(v3)}), e ele {'passou' if side == 'Over' else 'ficou abaixo'} dela em {hits} das últimas {n} atuações.")
+    return out
+
+
+def seq_html(mx, P, m, line, side, abbr):
+    import matchup_detail as D_
+    app = D_.appearances(mx, P["pid"], mx.season, P["tid"]).tail(10)
+    cells = []
+    for x in app.itertuples():
+        v = float(getattr(x, m))
+        hit = v > line if side == "Over" else v < line
+        cells.append(f"<span class='{'h' if hit else 'm'}'><b>{int(v)}</b><small>{e(abbr.get(int(x.opp_team_id), '?'))}</small></span>")
+    return "<div class='seq'>" + "".join(cells) + "</div>"
+
+
+def book_marker(gid, P, m, side, line, start_utc):
+    meta = json.dumps(dict(gid=str(gid), player=P["name"], metric=m, side=side, line=float(line), start=pd.Timestamp(start_utc).isoformat()))
+    return f"<!--BDH:BOOK {meta}--><span class='mu'>casa: sem cotação coletada</span><!--/BDH:BOOK-->"
+
+
+def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge):
+    best = sl["rungs"][0]
+    side, line = sl["side"], best["line"]
+    pr = P["pr"]
+    alts = [x for x in sl["rungs"][1:]]
+    alt_txt = ("<div class='mu' style='font-size:13px'>Outras linhas: " + " · ".join(f"{n1(x['line'])} ({round(100 * x['chance'])}%, odd {dec(x['odd'])})" for x in alts) + "</div>") if alts else ""
+    why = why_sentences(P, m, cl, line, side, oab, best["hits"], best["n"])
+    risk = (f"<div class='warn' style='margin-top:6px'>⚠️ {e(cl['risks'][0][0])}: {e(cl['risks'][0][1])}</div>" if cl["risks"] else "")
+    star = "⭐ " if cl["klass"] == "Convergência forte" else ""
+    return (f"<div class='pick{' under' if side == 'Under' else ''}'><div class='top'><div>"
+            f"<div><b>{star}{e(P['name'])}</b> {badge(P['team'])} <span class='mu'>vs {e(oab)}{' · ' + e(P['pos']) if P.get('pos') else ''}</span></div>"
+            f"<div class='ln'>{'Mais de' if side == 'Over' else 'Menos de'} {n1(line)} {ML[m]}</div>"
+            f"<div class='od'>Odd teórica <b>{dec(best['odd'])}</b> <span class='mu'>(probabilidade experimental {round(100 * best['chance'])}%)</span> · "
+            f"{book_marker(gid, P, m, side, line, start_utc)}</div>{alt_txt}</div>"
+            f"<div class='pj'><span class='mu'>Projeção</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span></div></div>"
+            f"<div class='mu' style='margin-top:6px;font-size:13px'>Últimas 10 atuações (mais antiga → mais recente; verde = bateu a linha)</div>"
+            f"{seq_html(mx, P, m, line, side, abbr)}"
+            f"<ul class='why'>{''.join(f'<li>{e(x)}</li>' for x in why)}</ul>{risk}"
+            f"<details><summary>Ver detalhes</summary>{details_html}</details></div>")
+
+
+# ------------------------------------------------------------------ odds (preenchidas depois da busca)
+def _amer(s):
+    try:
+        a = float(str(s).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+    return None if a == 0 else round(1 + (a / 100 if a > 0 else 100 / -a), 2)
+
+
+def _match_event(events, A, H, start):
+    for ev in events:
+        st = (ev.get("status") or {}).get("startsAt")
+        if st and abs((pd.Timestamp(st) - pd.Timestamp(start)).total_seconds()) > 45 * 60:
+            continue
+        t = ev.get("teams") or {}
+        hs, as_ = ((t.get("home") or {}).get("names") or {}).get("short"), ((t.get("away") or {}).get("names") or {}).get("short")
+        if hs in (H, ALIAS.get(H)) and as_ in (A, ALIAS.get(A)):
+            return ev
+    return None
+
+
+def game_odds_html(ev, A, H, fetched_at):
+    o = ev.get("odds") or {}
+    g = lambda k: o.get(k) or {}
+    mla, mlh = _amer(g("points-away-game-ml-away").get("bookOdds")), _amer(g("points-home-game-ml-home").get("bookOdds"))
+    sph = g("points-home-game-sp-home")
+    tot = g("points-all-game-ou-over")
+    when = pd.Timestamp(fetched_at).tz_convert(SP)
+    parts = []
+    if mla and mlh:
+        parts.append(f"Vencedor: {A} {dec(mla)} · {H} {dec(mlh)}")
+    if sph.get("bookSpread"):
+        parts.append(f"Handicap: {H} {str(sph['bookSpread']).replace('.', ',')}")
+    if tot.get("bookOverUnder"):
+        parts.append(f"Total de pontos: {str(tot['bookOverUnder']).replace('.', ',')}")
+    if not parts:
+        return None
+    return (f"<b>Odds do jogo</b> (consenso das casas, SportsGameOdds, {when:%Hh%M}): " + " · ".join(e(x) for x in parts)
+            + " <span class='mu'>— só informação; não entra no modelo.</span>")
+
+
+def book_html(events, meta, fetched_at):
+    import odds_compare as OC
+    ev, sgo_pid = OC.find_player(events, meta["start"], meta["player"])
+    if ev is None:
+        return None
+    od = (ev.get("odds") or {}).get(f"{OC.STAT[meta['metric']]}-{sgo_pid}-game-ou-{meta['side'].lower()}")
+    if not od:
+        return None
+    same, other = [], []
+    for bk, b in (od.get("byBookmaker") or {}).items():
+        if b.get("available") is False:
+            continue
+        try:
+            L = float(b.get("overUnder"))
+        except (TypeError, ValueError):
+            continue
+        d = _amer(b.get("odds"))
+        if d is None:
+            continue
+        (same if abs(L - meta["line"]) < 1e-9 else other).append((d, BOOK.get(bk, bk), L))
+    when = pd.Timestamp(fetched_at).tz_convert(SP)
+    if same:
+        d, bk, _ = max(same)
+        return f"casa: <b>{dec(d)}</b> ({e(bk)}, mesma linha, {when:%Hh%M})"
+    if other:
+        L = od.get("bookOverUnder")
+        d = _amer(od.get("bookOdds"))
+        if L and d:
+            return f"casa: linha {e(str(L).replace('.', ','))} a {dec(d)} (consenso, {when:%Hh%M})"
+    return None
+
+
+def fill_odds(page, raw):
+    events = raw.get("data") or []
+    fetched_at = raw.get("fetched_at_utc")
+
+    def rep_g(mt):
+        meta = json.loads(mt.group(1))
+        ev = _match_event(events, meta["A"], meta["H"], meta["start"])
+        h = game_odds_html(ev, meta["A"], meta["H"], fetched_at) if ev else None
+        return f"<!--BDH:GODDS {mt.group(1)}-->{h if h else mt.group(2)}<!--/BDH:GODDS-->"
+
+    def rep_b(mt):
+        meta = json.loads(mt.group(1))
+        h = book_html(events, meta, fetched_at)
+        return f"<!--BDH:BOOK {mt.group(1)}-->{h if h else mt.group(2)}<!--/BDH:BOOK-->"
+
+    page = re.sub(r"<!--BDH:GODDS (\{.*?\})-->(.*?)<!--/BDH:GODDS-->", rep_g, page, flags=re.S)
+    return re.sub(r"<!--BDH:BOOK (\{.*?\})-->(.*?)<!--/BDH:BOOK-->", rep_b, page, flags=re.S)
+
+
+def latest_raw(out, date):
+    raws = sorted(Path(out).glob(f"BDH_{date}_*_ODDS_RAW_*.json"), key=lambda p: p.stem.rsplit("_", 1)[-1])
+    for p in reversed(raws):
+        try:
+            d = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if d.get("data"):
+            return d
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fill-odds", action="store_true")
+    ap.add_argument("--out", required=True, help="pasta dos relatórios do dia")
+    ap.add_argument("--max-age-min", type=float, default=30, help="só mexe na página gerada nesta execução (nunca em relatório antigo)")
+    z = ap.parse_args()
+    out = Path(z.out)
+    pages = sorted(out.glob("BDH_*_CONFRONTO_*.html"), key=lambda p: p.stem.rsplit("_", 1)[-1])
+    if not pages:
+        print(json.dumps(dict(odds_fill="sem página")))
+        return
+    page = pages[-1]
+    stamp = pd.Timestamp(page.stem.rsplit("_", 1)[-1])
+    stamp = stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp
+    if pd.Timestamp.now(tz="UTC") - stamp > pd.Timedelta(minutes=z.max_age_min):
+        print(json.dumps(dict(odds_fill="página mais recente não é desta execução; nada alterado", page=page.name)))
+        return
+    date = page.name.split("_")[1]
+    raw = latest_raw(out, date)
+    if raw is None:
+        print(json.dumps(dict(odds_fill="sem odds coletadas hoje", page=page.name)))
+        return
+    page.write_text(fill_odds(page.read_text(encoding="utf-8"), raw), encoding="utf-8")
+    print(json.dumps(dict(odds_fill="ok", page=page.name, fetched_at=raw.get("fetched_at_utc"))))
+
+
+if __name__ == "__main__":
+    main()
