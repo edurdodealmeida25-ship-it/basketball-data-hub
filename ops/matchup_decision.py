@@ -156,7 +156,7 @@ def game_header(col, mx, status, home, away, A, H, tip, gid, start_utc, abbr, pa
 
 # ------------------------------------------------------------------ jogador
 def pos_label(lab):
-    return {"vs G": "armadores/alas-armadores (G)", "vs F": "alas (F)", "vs C": "pivôs (C)", "vs função": "jogadores da mesma função"}.get(lab, lab)
+    return {"vs G": "armadores/alas-armadores (G)", "vs F": "alas e alas-pivôs (F)", "vs C": "pivôs (C)", "vs função": "jogadores da mesma função"}.get(lab, lab)
 
 
 def why_sentences(P, m, cl, line, side, oab, hits, n):
