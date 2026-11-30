@@ -353,14 +353,15 @@ def render_game(G, ctx):
                  + f"Descanso: {A} {rest[away] if rest[away] is not None else '?'} dia(s), {H} {rest[home] if rest[home] is not None else '?'} dia(s)"
                  + "".join(f"; <span class='warn'>{ABBR[t]} em back-to-back</span>" for t in (away, home) if b2b[t]) + ".</p>")
     tops = []
+    is_out = lambda r_: str(r_.status).lower() == "out"
     for pid, tid, r, ps, s5, s10, evs, _ in all_ev:
-        if ps and ps["min"] >= 20:
+        if ps and ps["min"] >= 20 and not is_out(r):
             for m in STATS:
                 v, pos, neg = verdict(evs[m])
                 if v.startswith("convergência"):
                     tops.append((names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m], v, pos))
     parts.append("<p><b>Principais convergências (jogadores com 20+ min):</b> " + (", ".join(f"{h(n)} ({t}) — {l}: {v}" for n, t, l, v, _ in tops[:8]) or "nenhuma com 3+ dimensões alinhadas e sem conflito.") + "</p>")
-    confl = [(names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m]) for pid, tid, r, ps, s5, s10, evs, _ in all_ev if ps and ps["min"] >= 24 for m in STATS if verdict(evs[m])[0] == "sinais em conflito"]
+    confl = [(names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m]) for pid, tid, r, ps, s5, s10, evs, _ in all_ev if ps and ps["min"] >= 24 and not is_out(r) for m in STATS if verdict(evs[m])[0] == "sinais em conflito"]
     parts.append("<p><b>Conflitos relevantes (24+ min):</b> " + (", ".join(f"{h(n)} ({t}) {l}" for n, t, l in confl[:8]) or "nenhum.") + "</p>")
     parts.append("<p><b>Desfalques (boletim oficial):</b> " + (", ".join(f"{h(x.player)} ({ABBR.get(int(x.team_id), '?')}, {STATUS_PT.get(str(x.status).lower(), x.status)})" for x in pd.concat([outs, doubts]).itertuples() if isinstance(x.player, str)) or "nenhum listado.")
                  + (f" <span class='warn'>Boletim ainda não enviado por: {h(', '.join(not_sub))}.</span>" if not_sub else "")
@@ -451,6 +452,9 @@ def render_game(G, ctx):
                  "usando o perfil da temporada atual completo até ontem — leitura descritiva, sem efeito na projeção. Confronto direto inclui temporadas anteriores, com a equipe em que o jogador atuava.</p>")
     for pid, tid, r, ps, s5, s10, evs, g_all in all_ev:
         if not ps or ps["min"] < 20:
+            continue
+        if is_out(r):
+            parts.append(f"<p class='card dn'>{h(names.get(pid, f'ID {pid}'))} ({ABBR[tid]}) — FORA pelo boletim oficial: sem leitura operacional; projeção preservada só para auditoria.</p>")
             continue
         oid = away if tid == home else home
         nm = names.get(pid, f"ID {pid}")
@@ -591,6 +595,17 @@ def main():
                          start_sp=G.start_utc.tz_convert(SP).strftime("%Y-%m-%d %H:%M"), t60_due_sp=(G.start_utc - pd.Timedelta(minutes=60)).tz_convert(SP).strftime("%H:%M"),
                          file=name, sha256=sha(out / name), players=int((proj.game_id == G.game_id).sum()), generated_at_utc=pd.Timestamp.now(tz="UTC").isoformat(),
                          minutes_before_tip=round((G.start_utc - pd.Timestamp.now(tz="UTC")).total_seconds() / 60, 1)))
+    # arquivo único da execução (todos os jogos), útil no Drive, onde links relativos não funcionam
+    if done:
+        body = []
+        for d in done:
+            t_ = (out / d["file"]).read_text(encoding="utf-8")
+            inner = t_.split("<main>", 1)[1].rsplit("</main>", 1)[0]
+            body.append(f"<details class='card'><summary>{h(d['matchup'])} · {h(d['start_sp'][11:])} Brasília</summary>{inner}</details>")
+        (out / f"BDH_{meta['target_date']}_{z.mode}_RODADA_{stamp}.html").write_text(
+            f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>BDH {meta['target_date']} {z.mode}</title><style>{CSS}</style></head><body><main>"
+            f"<h1>BDH — rodada {meta['target_date']} · {z.mode}</h1><p class='mut'>Gerado {now.tz_convert(SP):%d/%m %H:%M} Brasília · {len(done)} jogo(s). Abra cada partida abaixo.</p>"
+            + "".join(body) + "</main></body></html>", encoding="utf-8")
     # índice da execução
     idx = [f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>BDH {meta['target_date']} {z.mode}</title><style>{CSS}</style></head><body><main>",
            f"<h1>BDH — rodada {meta['target_date']} · {z.mode}</h1><p class='mut'>Gerado {now.tz_convert(SP):%d/%m %H:%M} Brasília. Jogos no calendário: {len(fx)} · não iniciados: {int((fx.start_utc > now).sum())} · relatórios nesta execução: {len(done)} · falhas: {len(fail)}</p>",
