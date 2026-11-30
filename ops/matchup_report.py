@@ -1,15 +1,20 @@
-"""BDH — página visual da rodada com as perguntas do confronto (ritmo, concessão por posição/função, forma,
-defesas parecidas, varia × sobrepõe). Leitura descritiva sobre a base anterior à rodada; não altera projeções nem registros.
+"""BDH — página da rodada no formato padrão (abas por jogo, cartões por jogador, linha de evidências, risco, notícias).
+
+Mostra as projeções JÁ REGISTRADAS do motor congelado (V3 + mediana V7.1) e a inteligência descritiva de ops/matchup.py.
+Nada aqui usa linhas ou odds de casas, nem altera projeções, registros ou o pré-registro.
+Destaques = convergências (volume do próprio jogador + adversário na mesma direção, sem risco contrário), nunca apostas.
 
 Uso: python ops/matchup_report.py --players P --teams T --rec-dir <registro prospectivo> --out <pasta> [--rosters espn.csv]
 """
 import argparse
 import ast
+import html
 import json
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,189 +23,67 @@ import matchup as M  # noqa: E402
 SP = ZoneInfo("America/Sao_Paulo")
 ABBR = dict(zip(range(1610612737, 1610612767),
                 "ATL BOS CLE NOP CHI DAL DEN GSW HOU LAC LAL MIA MIL MIN BKN NYK ORL IND PHI PHX POR SAC SAS OKC TOR UTA MEM WAS DET CHA".split()))
+COLOR = dict(ATL="#E03A3E", BOS="#007A33", BKN="#000000", CHA="#1D1160", CHI="#CE1141", CLE="#860038", DAL="#00538C", DEN="#0E2240", DET="#C8102E",
+             GSW="#1D428A", HOU="#CE1141", IND="#002D62", LAC="#C8102E", LAL="#552583", MEM="#5D76A9", MIA="#98002E", MIL="#00471B", MIN="#0C2340",
+             NOP="#0C2340", NYK="#006BB6", OKC="#007AC1", ORL="#0077C0", PHI="#006BB6", PHX="#1D1160", POR="#E03A3E", SAC="#5A2D81", SAS="#000000",
+             TOR="#CE1141", UTA="#002B5C", WAS="#002B5C")
+ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
+STATUS_PT = dict(out="fora", doubtful="duvidoso", questionable="questionável", probable="provável", available="disponível")
 
-PAGE = r"""<title>BDH __DATE__ Confronto</title><meta name='claude:viewport-fit-sides' content='cover'>
-<style>
-/* VOICE work
-   IDEA folha de scout de comissão técnica: cada jogo é uma ficha com o ritmo, o mapa de calor da defesa e os jogadores
-   PICTURE mapa de calor de concessão (% do normal) por posição/função, lado a lado para as duas defesas
-   COLOUR branco, tinta quase preta, divergente azul (segura) ↔ vermelho (cede) com cinza no 100%, verde-escuro de cabeçalho
-   TYPE system sans, números proporcionais; tabular só nas grades
-   LAYOUT ficha: título+abas, ritmo, dois mapas lado a lado (empilham <720px), jogadores em duas colunas (empilham) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--plane:light-dark(#f6f7f6,#0f1110);--ink:light-dark(#191919,#efefef);--mut:light-dark(#666666,#9c9c9c);--grid:light-dark(#e7e7e7,#303030);--axis:light-dark(#c2c2c2,#474747);--top:#00463c;--s1:light-dark(#257de0,#338ced);--b3:#1b64be;--b2:#6aabf1;--b1:#b6d5f8;--n0:light-dark(#efefef,#383838);--r1:#f6c3c0;--r2:#ef8a84;--r3:#c92f31;--warn:light-dark(#8a5a00,#f0c065)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header{background:var(--top);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:14px}
-header h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;letter-spacing:-.02em}
-header p{margin:6px 0 0;opacity:.85;font-size:13px}
-.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.jump a{color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:3px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
-main{max-width:1180px;margin:0 auto;padding-block:14px 30px}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--mut);margin:4px 0 12px}
-.sw{display:inline-flex;gap:2px;vertical-align:middle}.sw i{width:18px;height:12px;border-radius:2px;display:inline-block}
-.game{background:var(--bg);border-radius:14px;padding:14px 16px 16px;margin:0 0 16px;box-shadow:0 0 0 1px var(--grid)}
-.gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.gh h2{margin:0;font-size:1.45rem;letter-spacing:-.02em}.gh .t{color:var(--mut);font-size:14px}
-.tabs{margin-left:auto;display:flex;border:1px solid var(--axis);border-radius:9px;overflow:hidden}
-.tabs button{font:600 13px system-ui,sans-serif;border:0;background:transparent;color:var(--ink);padding:7px 11px;cursor:pointer;min-width:44px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.blk{margin-top:14px}.bh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}
-.badge{font-size:11px;font-weight:600;border-radius:99px;padding:1px 8px;border:1px solid var(--axis);color:var(--mut)}
-.badge.ok{border-color:var(--s1);color:var(--s1)}
-.pace{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px}
-.track{position:relative;height:22px}.track .ln{position:absolute;top:50%;left:0;right:0;height:1px;background:var(--grid)}
-.track .lg{position:absolute;top:2px;bottom:2px;width:2px;background:var(--axis)}
-.track .dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--bg)}
-.track .gm{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;transform:rotate(45deg);background:var(--ink)}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mut{color:var(--mut)}
-.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
-.hm table{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
-.hm th{font-weight:600;color:var(--mut);font-size:12px;padding:2px 4px;text-align:center}.hm th.rl{text-align:left}
-.hm td{text-align:center;border-radius:4px;padding:5px 2px;font-variant-numeric:tabular-nums;cursor:default}
-.hm td.rl{text-align:left;background:none;white-space:nowrap;font-weight:600;padding-left:0}
-.hm tr.func td:not(.rl){opacity:.5}.hm tr.func td.rl{color:var(--mut);font-weight:400}
-.hm tr.sep td{padding:0;height:4px}
-.hm caption{text-align:left;font-weight:700;font-size:13px;padding-bottom:2px}
-.pl-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px 18px}
-.pl{border-top:1px solid var(--grid);padding:9px 0 6px}
-.pn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.pn b{font-size:15px}.chip{font-size:11.5px;color:var(--mut);border:1px solid var(--grid);border-radius:99px;padding:0 7px;white-space:nowrap}
-.chip.d{color:var(--warn);border-color:var(--warn)}.chip.o{color:var(--ink);font-weight:600;border:0;border-radius:4px}
-.viz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:6px;align-items:end}
-.cap{font-size:11.5px;color:var(--mut);margin-bottom:2px;white-space:nowrap}
-.form .big{font-size:20px;font-weight:700;letter-spacing:-.01em}.form .ar{font-size:13px}
-.drv{font-size:11.5px;font-weight:600;border-radius:4px;padding:0 5px;background:var(--n0);white-space:nowrap}
-.drv.efic{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
-.strip,.gauge{position:relative;height:22px}.strip .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--grid)}
-.sd{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 1.5px var(--bg);opacity:.85}
-.av{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--ink)}
-.gauge .bar{position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--n0)}
-.lgm{position:absolute;top:0;width:0;height:0;margin-left:-4px;border:4px solid transparent;border-top:6px solid var(--mut)}
-.gd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--mut);box-shadow:0 0 0 2px var(--bg)}.gd.k{background:var(--ink)}
-.ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
-.form .ar{display:block}
-.tl{font-size:11.5px;font-weight:600;white-space:nowrap}
-.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:6px;max-width:260px;display:none}
-details.how{background:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:12px;box-shadow:0 0 0 1px var(--grid);font-size:13.5px}
-details.how summary{cursor:pointer;font-weight:600}details.how li{margin:3px 0}
-footer{font-size:12px;color:var(--mut);padding-bottom:24px}
-@media(max-width:560px){.viz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.viz .form{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.gh h2{font-size:1.25rem}.tabs{margin-left:0}}
-</style>
-<header class="pad"><h1>NBA __DDMM__ · Confronto</h1><p>__NG__ jogos · base até __HIST__ · gerado __GEN__ (Brasília)</p><nav class="jump">__JUMP__</nav></header>
-<main class="pad">
-<div class="key"><span><span class="sw"><i style="background:var(--b3)"></i><i style="background:var(--b2)"></i><i style="background:var(--b1)"></i><i style="background:var(--n0)"></i><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i></span> segura ← 100% → cede</span><span>números = % do normal do adversário</span><span>esmaecido = sinal fraco</span></div>
-<details class="how"><summary>Como ler · confiabilidade</summary><ul>
-<li><b>Ritmo</b>: posses por jogo. ◆ = ritmo esperado do jogo; traço cinza = média da liga.</li>
-<li><b>Defesa</b>: o que os adversários renderam contra ela, em % do que cada um costuma fazer por minuto (100 = normal). Linhas: Geral, posição listada (G/F/C, ESPN) e função estatística (proxy). <b>Estável</b>: geral (0,6–0,8 entre metades da temporada). <b>Moderado</b>: posição (0,14–0,45). <b>Fraco</b>: função (0,05–0,19), por isso esmaecida.</li>
-<li><b>Forma</b>: L5 contra a temporada; a etiqueta diz o que puxou a variação (minutos, volume ou aproveitamento; aproveitamento tende a regredir).</li>
-<li><b>Defesas parecidas</b>: cada ponto é um jogo contra adversário de perfil parecido ao de hoje na métrica (perfil medido só com dados anteriores àquele jogo); traço = média dele na temporada. Retrato: não previu o jogo seguinte nos testes.</li>
-<li><b>Varia × sobrepõe</b>: diferença do jogador entre defesas fracas e fortes, em pontos percentuais; ▼ = jogador típico. Não se repete entre metades da temporada, então quase todos ficam “padrão”.</li>
-<li>Nada aqui muda as projeções V3/V7.1. Passe o dedo/mouse nos números e pontos para ver amostra e datas.</li></ul></details>
-<div id="games"></div>
-<footer>Leitura descritiva do BDH, independente de linhas de casas. Posições: ESPN (G/F/C), casadas por nome único: __POSCOV__. Motor __ENGINE__ · registro __RUN__.</footer>
-</main><div class="tip" id="tip"></div>
-<script id="data" type="application/json">__DATA__</script>
-<script>
-{
-const D = JSON.parse(document.getElementById('data').textContent);
-const MET = [['pts','PTS'],['reb','REB'],['ast','AST'],['fg3m','3PM']];
-const ML = {pts:'pontos',reb:'rebotes',ast:'assistências',fg3m:'cestas de 3'};
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = (x, d=1) => x == null ? '—' : Number(x).toFixed(d).replace('.', ',');
-const pc = x => x == null ? '—' : Math.round(100 * x);
-function heatColor(r){
-  if (r == null) return ['transparent','var(--mut)'];
-  const v = 100 * r;
-  if (v <= 85) return ['var(--b3)','#fff'];
-  if (v <= 90) return ['var(--b2)','#0b0b0b'];
-  if (v <= 95) return ['var(--b1)','#0b0b0b'];
-  if (v < 105) return ['var(--n0)','var(--ink)'];
-  if (v < 110) return ['var(--r1)','#0b0b0b'];
-  if (v < 115) return ['var(--r2)','#0b0b0b'];
-  return ['var(--r3)','#fff'];
-}
-function paceBlock(g){
-  const P = g.pace, vals = [P.lg, P.exp, ...P.teams.map(t => t.season), ...P.teams.map(t => t.l10)].filter(v => v != null);
-  const lo = Math.floor(Math.min(...vals) - 1.5), hi = Math.ceil(Math.max(...vals) + 1.5);
-  const X = v => (100 * (v - lo) / (hi - lo)).toFixed(2) + '%';
-  const row = (lab, v, cls, tip, right) => `<span class="num"><b>${esc(lab)}</b></span><div class="track"><div class="ln"></div><div class="lg" style="left:${X(P.lg)}"></div><div class="${cls}" style="left:${X(v)}" data-tip="${esc(tip)}"></div></div><span class="num mut">${right}</span>`;
-  let h = P.teams.map(t => row(t.ab, t.season, 'dot', `${t.ab}: ${fmt(t.season)} posses/jogo na temporada (${t.rank}º de 30) · L10 ${fmt(t.l10)}`, `${fmt(t.season)} · ${t.rank}º`)).join('');
-  h += row('Jogo', P.exp, 'gm', `Ritmo esperado: ${fmt(P.exp)} posses (liga ${fmt(P.lg)})`, `${fmt(P.exp)}`);
-  const warn = P.teams.filter(t => Math.abs(t.rk_pa - t.rk_drtg) >= 8).map(t => `${t.ab}: ${t.rk_pa}º em pontos cedidos/jogo, ${t.rk_drtg}º por posse`);
-  return `<div class="blk"><div class="bh">Ritmo <span class="badge ok">estável</span><span class="mut" style="font-weight:400;font-size:12px">liga ${fmt(P.lg)} · escala ${lo}–${hi}</span></div><div class="pace">${h}</div>${warn.length ? `<div class="mut" style="font-size:12px;margin-top:4px">⚠ ritmo ≠ defesa — ${esc(warn.join(' · '))}</div>` : ''}</div>`;
-}
-function heatBlock(g){
-  const one = ab => {
-    const rows = g.conc[ab] || [];
-    let last = null, body = '';
-    for (const r of rows){
-      if (last && last !== r.kind) body += `<tr class="sep"><td colspan="5"></td></tr>`;
-      last = r.kind;
-      const lab = r.kind === 'pos' ? ({G:'Armadores (G)',F:'Alas (F)',C:'Pivôs (C)'}[r.label] || r.label) : r.label;
-      body += `<tr class="${r.kind}"><td class="rl">${esc(lab)}</td>` + MET.map(([m]) => {
-        const c = r.cells[m]; const [bg, fg] = heatColor(c[0]);
-        return `<td style="background:${bg};color:${fg}" data-tip="${esc(`Defesa ${ab} · ${lab} · ${ML[m]}: ${pc(c[0])}% do normal · ${c[1]}º de 30 que mais cede · ${c[2]} atuações`)}">${pc(c[0])}</td>`;
-      }).join('') + `</tr>`;
-    }
-    return `<div class="hm"><table><caption>Defesa ${esc(ab)} cede</caption><thead><tr><th class="rl"></th>${MET.map(([,l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
-  };
-  return `<div class="blk"><div class="bh">O que cada defesa cede <span class="badge ok">geral: estável</span><span class="badge">posição: moderado</span><span class="badge">função: fraco</span></div><div class="heat">${one(g.away)}${one(g.home)}</div></div>`;
-}
-function simStrip(p, m){
-  const s = p.m[m].sim, f = p.m[m].form;
-  if (!s || s.n < 4) return `<div class="cap">Defesas parecidas</div><div class="mut" style="font-size:12px">menos de 4 jogos</div>`;
-  const avg = f ? f.season : null, vals = s.g.map(x => x[3]);
-  const mx = Math.max(4, ...vals, (avg || 0) * 1.6);
-  const X = v => (3 + 94 * v / mx).toFixed(2) + '%';
-  const dots = s.g.map(x => `<i class="sd" style="left:${X(x[3])}" data-tip="${esc(`${x[0]} vs ${x[1]} · ${x[2]} min · ${x[3]} ${ML[m]} (esperado ${fmt(x[4])})`)}"></i>`).join('');
-  const tick = avg != null ? `<i class="av" style="left:${X(avg)}" data-tip="${esc(`Média na temporada: ${fmt(avg)}`)}"></i>` : '';
-  return `<div class="cap">Defesas parecidas · ${s.n} j · <b style="color:var(--ink)">${pc(s.ratio)}%</b></div><div class="strip"><div class="ln"></div>${tick}${dots}</div><div class="ax"><span>0</span><span>${fmt(mx,0)}</span></div>`;
-}
-function gauge(p, m){
-  const s = p.m[m].sens;
-  if (s.rs == null) return `<div class="cap">Varia × sobrepõe</div><div class="mut" style="font-size:12px">amostra curta</div>`;
-  const sp = 100 * (s.rw - s.rs), lg = 100 * (s.lg_w - s.lg_s), R = 40;
-  const X = v => (4 + 92 * (Math.max(-R, Math.min(R, v)) + R) / (2 * R)).toFixed(2) + '%';
-  const word = s.label === 'varia mais que o típico' ? 'varia' : s.label.startsWith('mantém') ? 'sobrepõe' : 'padrão';
-  return `<div class="cap">Varia × sobrepõe · <span class="tl" style="color:${word === 'padrão' ? 'var(--mut)' : 'var(--ink)'}">${word}</span></div><div class="gauge"><div class="bar"></div><i class="lgm" style="left:${X(lg)}" data-tip="${esc(`Jogador típico: ${fmt(lg,0)} p.p. entre defesas fracas e fortes`)}"></i><i class="gd ${word === 'padrão' ? '' : 'k'}" style="left:${X(sp)}" data-tip="${esc(`Vs defesas fortes ${pc(s.rs)}% do normal (${s.ns} j) · vs fracas ${pc(s.rw)}% (${s.nw} j) · diferença ${fmt(sp,0)} p.p. · típico ${fmt(lg,0)} p.p.`)}"></i></div><div class="ax"><span>sobrepõe</span><span>varia</span></div>`;
-}
-function formBox(p, m){
-  const f = p.m[m].form;
-  if (!f) return `<div class="form"><div class="cap">Forma L5</div>—</div>`;
-  const d = f.delta || 0, ar = Math.abs(d) < 0.05 ? '·' : d > 0 ? '▲' : '▼';
-  const drv = f.driver ? `<span class="drv ${f.driver}" data-tip="${esc(`Variação ${fmt(d)}: minutos ${fmt(f.parts[0])}, volume ${fmt(f.parts[1])}, aproveitamento ${fmt(f.parts[2])}`)}">${{min:'por minutos',vol:(m === 'pts' || m === 'fg3m') ? 'por volume' : 'por taxa/min',efic:'por aproveitamento'}[f.driver]}</span>` : `<span class="drv">estável</span>`;
-  return `<div class="form"><div class="cap">Forma L5 · ${ML[m]}</div><div><span class="big">${fmt(f.l5)}</span> <span class="ar mut">${ar} temp ${fmt(f.season)}</span></div><div>${drv}</div></div>`;
-}
-function oppChip(p, m, opp){
-  const o = p.m[m].opp_pos;
-  if (!o || o[1] < 20 || Math.abs(o[0] - 1) < 0.06) return '';
-  const [bg, fg] = heatColor(o[0]);
-  return `<span class="chip o" style="background:${bg};color:${fg}" data-tip="${esc(`${opp} cede ${pc(o[0])}% do normal em ${ML[m]} a ${p.pos} (${o[1]} atuações)`)}">${esc(opp)} → ${esc(p.pos)} ${pc(o[0])}%</span>`;
-}
-function players(g, m){
-  return `<div class="blk"><div class="bh">Jogadores · ${ML[m]}</div><div class="pl-wrap">` + [g.away, g.home].map(ab => {
-    const opp = ab === g.away ? g.home : g.away;
-    const ps = g.players.filter(p => p.team === ab);
-    return `<div><div class="mut" style="font-size:12px;font-weight:700">${esc(ab)}</div>` + (ps.map(p => `<div class="pl"><div class="pn"><b>${esc(p.name)}</b><span class="chip">${esc(p.role)}${p.pos ? ' · ' + esc(p.pos) : ''}</span>${p.doubt ? '<span class="chip d">em dúvida</span>' : ''}${oppChip(p, m, opp)}<span class="mut" style="font-size:11.5px">${fmt(p.min5,0)} min L5</span></div><div class="viz">${formBox(p, m)}<div>${simStrip(p, m)}</div><div>${gauge(p, m)}</div></div></div>`).join('') || '<div class="mut" style="font-size:12px">sem jogadores com 18+ min</div>') + `</div>`;
-  }).join('') + `</div></div>`;
-}
-const root = document.getElementById('games');
-root.innerHTML = D.games.map((g, i) => `<section class="game" id="g${i}"><div class="gh"><h2>${esc(g.away)} @ ${esc(g.home)}</h2><span class="t">${esc(g.tip)}</span><div class="tabs" role="group">${MET.map(([m, l], j) => `<button data-g="${i}" data-m="${m}" aria-pressed="${j === 0}">${l}</button>`).join('')}</div></div>${paceBlock(g)}${heatBlock(g)}<div class="pls">${players(g, 'pts')}</div></section>`).join('');
-root.addEventListener('click', e => {
-  const b = e.target.closest('.tabs button'); if (!b) return;
-  const sec = b.closest('.game'), g = D.games[+b.dataset.g];
-  sec.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  sec.querySelector('.pls').innerHTML = players(g, b.dataset.m);
-});
-const tip = document.getElementById('tip');
-document.addEventListener('pointerover', e => {
-  const t = e.target.closest('[data-tip]');
-  const txt = t ? t.dataset.tip : null;
-  if (!txt) { tip.style.display = 'none'; return; }
-  tip.textContent = txt; tip.style.display = 'block';
-});
-document.addEventListener('pointermove', e => { if (tip.style.display === 'block'){ const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } });
-}
-</script>"""
+
+def e(x):
+    return html.escape("" if x is None else str(x))
+
+
+def n1(x, d=1):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return "—"
+    return "—" if not np.isfinite(x) else f"{x:.{d}f}".replace(".", ",")
+
+
+def badge(ab):
+    return f"<span class='b' style='background:{COLOR.get(ab, '#444')}'>{e(ab)}</span>"
+
+
+def arrows(rank):
+    """Defesa contra o grupo do jogador: ▲▲ cede muito (1º–5º que mais cede) … ▼▼ segura muito (26º–30º)."""
+    if rank is None:
+        return "?"
+    return "▲▲" if rank <= 5 else "▲" if rank <= 10 else "●" if rank <= 20 else "▼" if rank <= 25 else "▼▼"
+
+
+CSS = """
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6673;--ln:#e2e5ea;--ac:#1f5fbf;--ok:#1a7f37;--bad:#c62828;--warn:#9a6700;--wbg:#fff4d6;--blue:#e8f0fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1e24;--tx:#e8eaed;--mu:#9aa3ae;--ln:#2c323a;--ac:#6ea8ff;--ok:#4cc26b;--bad:#ff6b6b;--warn:#e3b341;--wbg:#3a2f12;--blue:#18263b}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1a1e24;--tx:#e8eaed;--mu:#9aa3ae;--ln:#2c323a;--ac:#6ea8ff;--ok:#4cc26b;--bad:#ff6b6b;--warn:#e3b341;--wbg:#3a2f12;--blue:#18263b}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:16px;margin:18px 0 8px}h3{font-size:14px;margin:14px 0 6px}
+.mu{color:var(--mu);font-size:12.5px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--ln);-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:16px;padding:5px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tab{display:none}.tab.on{display:block}
+.band{background:var(--blue);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:700}.big{font-size:22px;font-weight:700;color:var(--ac);white-space:nowrap}
+.grey{color:var(--mu);font-size:12.5px;margin-top:4px}
+.warn{background:var(--wbg);color:var(--warn);border-radius:6px;padding:4px 8px;font-size:12.5px;margin-top:6px}
+.gh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 4px;font-weight:700}
+.b{display:inline-block;min-width:38px;text-align:center;border-radius:5px;padding:2px 5px;font-size:11.5px;font-weight:800;color:#fff}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:10px;padding:0 6px;margin-left:4px;color:var(--mu);white-space:nowrap}
+.g{color:var(--ok);font-weight:700}.r{color:var(--bad);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpi{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:8px;text-align:center}.kpi b{display:block;font-size:18px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{padding-left:18px;margin:6px 0}li{margin:3px 0}
+footer{margin-top:28px;font-size:11.5px;color:var(--mu);word-break:break-word}
+"""
 
 
 def load_names():
@@ -211,38 +94,242 @@ def load_names():
         for node in ast.parse(r.text).body:
             if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "players" for t in node.targets):
                 return {int(x[0]): f"{x[2]} {x[1]}" for x in ast.literal_eval(node.value)}
-    except Exception as e:  # noqa: BLE001
-        print("::warning::registro de nomes indisponível:", repr(e))
+    except Exception as ex:  # noqa: BLE001
+        print("::warning::registro de nomes indisponível:", repr(ex))
     return {}
 
 
-def build_page(mx, fx, proj, meta, now):
+# ------------------------------------------------------------------ contexto por jogo
+def team_context(mx, tid, date):
+    cur = mx.g[(mx.g.season_label == mx.season) & (mx.g.team_id == tid)]
+    if cur.empty:
+        return dict(net=np.nan, b2b=False)
+    net = 100 * cur.pts.sum() / cur.tposs.sum() - 100 * cur.al_pts.sum() / cur.al_tposs.sum()
+    return dict(net=net, b2b=(pd.Timestamp(date) - cur.game_date.max()).days == 1)
+
+
+def opp_cell(mx, oid, pos, role, m):
+    """(razão, ranking 1=mais cede, atuações, rótulo do grupo) do adversário contra a posição (preferida) ou função do jogador."""
+    if pos and len(mx.conc_pos):
+        v = mx.conc_pos[(mx.conc_pos.defense == oid) & (mx.conc_pos.grp == pos)]
+        if len(v) and v.iloc[0].n_pg >= 20:
+            r = v.iloc[0]
+            return float(r[f"ratio_{m}"]), int(r[f"rank_{m}"]), int(r.n_pg), f"vs {pos}"
+    if role and len(mx.conc_role):
+        v = mx.conc_role[(mx.conc_role.defense == oid) & (mx.conc_role.grp == role)]
+        if len(v) and v.iloc[0].n_pg >= 12:
+            r = v.iloc[0]
+            return float(r[f"ratio_{m}"]), int(r[f"rank_{m}"]), int(r.n_pg), "vs função"
+    return None
+
+
+def evaluate(mx, r, pr, m, oid, ctx_t, ctx_o, status):
+    """Dimensões independentes (spec §17): disponibilidade, volume, eficiência, adversário, histórico comparável, contexto.
+    Minutos/tentativas/produção contam como UMA dimensão (volume). Retorna leitura + evidências + riscos."""
+    f = M._driver(r["fs"], r["f5"], m)
+    base = r["fs"][m]
+    vol = 0
+    MIN_ABS = dict(pts=2.0, reb=1.0, ast=1.0, fg3m=0.5)
+    if f and f["delta"] is not None and base > 0:
+        rel = f["delta"] / base
+        big = abs(rel) >= 0.15 and abs(f["delta"]) >= MIN_ABS[m]
+        if f["driver"] in ("min", "vol") and big and rel > 0:
+            vol = 1
+        elif f["driver"] in ("min", "vol") and big and rel < 0:
+            vol = -1
+    eff_driven = bool(f and f["driver"] == "efic")
+    oc = opp_cell(mx, oid, r["pos"], r["role"], m)
+    adv = 0
+    if oc:
+        if oc[1] <= 8 and oc[0] >= 1.06:
+            adv = 1
+        elif oc[1] >= 23 and oc[0] <= 0.94:
+            adv = -1
+    risks = []
+    if status in ("doubtful", "questionable"):
+        risks.append(f"Status {STATUS_PT[status]} no boletim oficial: pode não jogar.")
+    if eff_driven and f["delta"] > 0:
+        risks.append("Alta recente puxada por aproveitamento, não por volume: tende a regredir.")
+    gap = (ctx_t["net"] - ctx_o["net"])
+    if np.isfinite(gap) and abs(gap) >= 8 and r["fs"]["mins"] >= 28:
+        risks.append(f"Diferença de saldo de {n1(abs(gap))}/100 entre os times: risco de placar elástico e menos minutos no fim.")
+    if ctx_t["b2b"]:
+        risks.append("Segunda noite seguida (back-to-back).")
+    v3 = float(getattr(pr, "v3_" + m))
+    if vol > 0 and adv > 0 and not eff_driven and status not in ("doubtful", "questionable"):
+        verdict = "alta"
+    elif vol < 0 and adv < 0:
+        verdict = "baixa"
+    elif vol != 0 and adv != 0 and vol != adv:
+        verdict = "conflito"
+    else:
+        verdict = None
+    return dict(m=m, verdict=verdict, vol=vol, adv=adv, form=f, oc=oc, risks=risks, v3=v3,
+                med=float(getattr(pr, "dec_med_" + m)), p10=float(getattr(pr, "p10_" + m)), p90=float(getattr(pr, "p90_" + m)))
+
+
+def evidence_line(mx, r, ev, opp_ab, sim, sens):
+    m = ev["m"]
+    cur = mx.q[(mx.q.player_id == r["pid"]) & (mx.q.season_label == mx.season)].sort_values("game_date")
+    l10 = ",".join(str(int(x)) for x in cur[m].tail(10)[::-1])
+    f = ev["form"]
+    mins = f"min {n1(r['fs']['mins'])} → {n1(r['f5']['mins'])} " + ("↑" if r["f5"]["mins"] - r["fs"]["mins"] >= 2 else "↓" if r["f5"]["mins"] - r["fs"]["mins"] <= -2 else "estável")
+    parts = [f"L10 ({l10})", f"L5 {n1(r['f5'][m])} · temp. {n1(r['fs'][m])}", mins]
+    if f and f["driver"]:
+        parts.append({"min": "variação por minutos", "vol": "variação por volume", "efic": "variação por aproveitamento"}[f["driver"]])
+    if ev["oc"]:
+        ratio, rk, npg, lab = ev["oc"]
+        parts.append(f"{opp_ab} {arrows(rk)} ({rk}º que mais cede {lab}, {round(100 * ratio)}%)")
+    if sim and sim["n"] >= 4 and np.isfinite(sim["ratio"]):
+        parts.append(f"defesas parecidas {round(100 * sim['ratio'])}% ({sim['n']} j)")
+    if sens.get("label") in ("varia mais que o típico", "mantém o nível contra defesas fortes"):
+        parts.append("varia com a defesa" if sens["label"].startswith("varia") else "sobrepõe a defesa")
+    parts.append(f"proj. V3 {n1(ev['v3'])} · V7.1 med. {n1(ev['med'], 0)} [{n1(ev['p10'], 0)}–{n1(ev['p90'], 0)}]")
+    return " · ".join(parts)
+
+
+def reading(ev, name_m):
+    f = ev["form"]
+    if ev["verdict"] == "alta":
+        return f"{name_m.capitalize()}: tendência de alta — mais {'minutos' if f['driver'] == 'min' else 'volume'} e adversário que cede"
+    if ev["verdict"] == "baixa":
+        return f"{name_m.capitalize()}: tendência de baixa — menos {'minutos' if f['driver'] == 'min' else 'volume'} e adversário que segura"
+    if ev["verdict"] == "conflito":
+        return f"{name_m.capitalize()}: sinais em conflito — {'volume sobe' if ev['vol'] > 0 else 'volume cai'}, mas o adversário {'segura' if ev['adv'] < 0 else 'cede'}"
+    return f"{name_m.capitalize()}: sem conclusão robusta"
+
+
+def card(r, ev, opp_ab, line, star=False):
+    tags = f"<span class='tag'>{e(r['team'])}</span><span class='tag'>{e(r['role'])}{' · ' + e(r['pos']) if r['pos'] else ''}</span>"
+    big = f"<span class='big'>{n1(ev['v3'])}</span><br><span class='mu'>V3</span><br><span class='mu' style='white-space:nowrap'>V7.1 {n1(ev['med'], 0)}</span>"
+    cls = "g" if ev["verdict"] == "alta" else "r" if ev["verdict"] == "baixa" else ""
+    w = "".join(f"<div class='warn'>⚠️ {e(x)}</div>" for x in ev["risks"][:2])
+    return (f"<div class='card'><div class='row'><div><span class='nm'>{'⭐ ' if star else ''}{e(r['name'])}</span> {tags}<br><span class='{cls}'>{e(reading(ev, ML[ev['m']]))}</span></div>"
+            f"<div style='text-align:right;flex:0 0 auto'>{big}</div></div><div class='grey'>{e(line)}</div>{w}</div>")
+
+
+def news(mx, status, tid_home, tid_away, scen, names):
+    """Desfalques do boletim oficial válido, com o efeito estimado pelos cenários condicionais do motor (quando existem)."""
+    out = []
+    if status is None or status.empty:
+        return ["Boletim oficial indisponível nesta execução: disponibilidade não verificada."]
+    cur = mx.q[mx.q.season_label == mx.season]
+    mpg = cur.groupby("player_id").mins.mean()
+    for tid in (tid_away, tid_home):
+        s = status[(status.team_id == tid) & status.status.str.lower().isin(["out", "doubtful", "questionable"])].copy()
+        if s.empty:
+            out.append(f"{ABBR[tid]}: nenhum desfalque relevante no boletim.")
+            continue
+        s["player_id"] = pd.to_numeric(s.player_id, errors="coerce")
+        s["mpg"] = s.player_id.map(mpg).fillna(0)
+        s = s.sort_values("mpg", ascending=False)
+        rel = s[s.mpg >= 12]
+        minor = s[s.mpg < 12]
+        txt = []
+        for x in rel.itertuples():
+            nm = (names.get(int(x.player_id)) if pd.notna(x.player_id) else None) or str(x.player)
+            eff = ""
+            if scen is not None and len(scen) and str(x.status).lower() != "out" and pd.notna(x.player_id):
+                g = scen[scen.jogador_em_duvida == int(x.player_id)]
+                j, f_ = g[g.hipotese == "joga"].set_index("player_id"), g[g.hipotese == "fora"].set_index("player_id")
+                idx = j.index.intersection(f_.index)
+                dm = (f_.loc[idx, "cond_min"] - j.loc[idx, "cond_min"]).sort_values(ascending=False)
+                dm = dm[dm >= 1.0].head(3)
+                if len(dm):
+                    eff = " → se sair, mais minutos para " + ", ".join(f"{names.get(int(i), i)} (+{n1(v)})" for i, v in dm.items())
+            txt.append(f"{nm} {STATUS_PT.get(str(x.status).lower(), x.status)} ({n1(x.mpg)} min/jogo){eff}")
+        if len(minor):
+            txt.append(f"+{len(minor)} de rotação curta fora/em dúvida")
+        out.append(f"{ABBR[tid]}: " + "; ".join(txt) + ".")
+    return out
+
+
+# ------------------------------------------------------------------ página
+def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR"):
     fx = fx.sort_values("start_utc")
-    games, fails = [], []
+    tabs, sections, summary_cards, n_alta, n_baixa, fails = [], [], [], 0, 0, []
     for g in fx.itertuples():
         home, away = int(g.home_team_id), int(g.away_team_id)
-        pr = proj[proj.game_id == g.game_id].copy()
-        pr["v3_min"] = pr.v3_min.astype(float)
-        pr = pr.sort_values("v3_min", ascending=False)
-        players = [(int(r.player_id), int(r.team_id), str(r.status).lower() if pd.notna(r.status) else "unverified") for r in pr.itertuples()]
+        A, H = ABBR[away], ABBR[home]
+        tip = f"{g.start_utc.tz_convert(SP):%H}h{g.start_utc.tz_convert(SP):%M}"
+        tid_ = f"{A.lower()}-{H.lower()}"
         try:
-            G = M.game_data(mx, home, away, players, ABBR)
-        except Exception as e:  # noqa: BLE001 — falha visível, nunca silenciosa
+            pb = M.pace_block(mx.g, mx.season, home, away)
+            ctx = {home: team_context(mx, home, meta["target_date"]), away: team_context(mx, away, meta["target_date"])}
+            pr = proj[proj.game_id == g.game_id].copy()
+            pr["v3_min"] = pr.v3_min.astype(float)
+            pr = pr.sort_values("v3_min", ascending=False)
+            gh = (f"<div class='gh'>{badge(A)}@{badge(H)} {tip} <span class='mu'>ritmo {n1(pb['exp'])} ({M.pace_word(pb['exp'], pb['lg'])}) · "
+                  f"saldo/100 {A} {ctx[away]['net']:+.1f}, {H} {ctx[home]['net']:+.1f}</span></div>")
+            hi, almost, allp = [], [], []
+            for p_ in pr.itertuples():
+                st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
+                if st == "out":
+                    continue
+                tid, oid = int(p_.team_id), (home if int(p_.team_id) == away else away)
+                r = mx.player(int(p_.player_id), tid, oid)
+                if not r or r["fs"]["mins"] < 15:
+                    continue
+                r["pid"], r["team"] = int(p_.player_id), ABBR[tid]
+                evs = {m: evaluate(mx, r, p_, m, oid, ctx[tid], ctx[oid], st) for m in M.METRICS}
+                fs = r["fs"]
+                focus = ["pts"] + (["reb"] if fs["reb"] >= 5 else []) + (["ast"] if fs["ast"] >= 4 else []) + (["fg3m"] if fs["fg3a"] >= 4 else [])
+                for m, ev in ((k, evs[k]) for k in focus):
+                    line = evidence_line(mx, r, ev, ABBR[oid], r["metrics"][m]["sim"], r["metrics"][m]["sens"])
+                    if ev["verdict"] in ("alta", "baixa") and r["fs"]["mins"] >= 20:
+                        hi.append((r, ev, ABBR[oid], line))
+                    elif ev["verdict"] == "conflito" and r["fs"]["mins"] >= 24:
+                        almost.append(f"{r['name']} — {reading(ev, ML[m])}.")
+                main = "pts"
+                allp.append(card(r, evs[main], ABBR[oid], evidence_line(mx, r, evs[main], ABBR[oid], r["metrics"][main]["sim"], r["metrics"][main]["sens"])))
+            hi.sort(key=lambda x: -x[0]["fs"]["mins"])
+            n_alta += sum(1 for x in hi if x[1]["verdict"] == "alta")
+            n_baixa += sum(1 for x in hi if x[1]["verdict"] == "baixa")
+            body = [gh, "<h3>📰 Notícias que mudam o jogo</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in news(mx, status, home, away, scen, mx.names)) + "</ul>",
+                    "<h3>Destaques (convergências)</h3>"]
+            if hi:
+                body += [card(r, ev, o, ln, star=(i == 0)) for i, (r, ev, o, ln) in enumerate(hi[:6])]
+                summary_cards.append((A, H, tip, [card(r, ev, o, ln, star=(i == 0)) for i, (r, ev, o, ln) in enumerate(hi[:2])]))
+            else:
+                body.append("<p>Nenhuma convergência robusta neste jogo: projeções perto das médias.</p>")
+            body.append("<details><summary>Quase entraram (e por quê)</summary><ul>" + ("".join(f"<li>{e(x)}</li>" for x in almost[:8]) or "<li>Nenhum conflito relevante entre titulares.</li>")
+                        + "".join(f"<li>{e(r['name'])} {e(ML[ev['m']])}: {e(ev['risks'][0])}</li>" for r, ev, o, ln in hi[6:9] if ev["risks"]) + "</ul></details>")
+            body.append(f"<details><summary>Todos os jogadores · pontos ({len(allp)})</summary>{''.join(allp)}</details>")
+            sections.append(f"<section class='tab' id='{tid_}'>{''.join(body)}</section>")
+            tabs.append(f"<button data-t='{tid_}'>{A} @ {H} {tip}</button>")
+        except Exception as ex:  # noqa: BLE001 — falha visível, nunca silenciosa
             fails.append(g.game_id)
-            print("::error::", g.game_id, repr(e))
-            continue
-        G["tip"] = f"{g.start_utc.tz_convert(SP):%H:%M}"
-        games.append(G)
-    data = json.dumps(dict(games=games), ensure_ascii=False).replace("</", "<\\/")
-    jump = "".join(f"<a href='#g{i}'>{G['away']}@{G['home']} {G['tip']}</a>" for i, G in enumerate(games))
-    rep = {"__DATE__": meta["target_date"], "__DDMM__": f"{pd.Timestamp(meta['target_date']):%d/%m}", "__NG__": str(len(games)),
-           "__HIST__": M._e(mx.hist_max), "__GEN__": f"{now.tz_convert(SP):%d/%m %H:%M}", "__JUMP__": jump,
-           "__POSCOV__": f"{mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}", "__ENGINE__": M._e(str(meta.get("git_sha"))[:7]),
-           "__RUN__": M._e(meta.get("run_id")), "__DATA__": data}
-    page = PAGE
-    for k, v in rep.items():
-        page = page.replace(k, v)
-    return page, fails
+            print("::error::", g.game_id, repr(ex))
+            sections.append(f"<section class='tab' id='{tid_}'><p class='r'>Falha ao montar este jogo: {e(repr(ex))}</p></section>")
+            tabs.append(f"<button data-t='{tid_}'>{A} @ {H} {tip}</button>")
+    lab = dict(PRELIMINAR="Preliminar", T60="T-60", T15="Revisão T-15").get(mode, mode)
+    n_out = int((status.status.str.lower() == "out").sum()) if status is not None and len(status) else 0
+    resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{n_alta}</b>em alta</div><div class='kpi'><b class='r'>{n_baixa}</b>em baixa</div></div>",
+              "<div class='band'><b>Destaques = convergências</b>: o volume do próprio jogador (minutos ou tentativas no L5) e a defesa adversária contra a posição dele apontam na mesma direção, sem risco contrário. "
+              "Número grande = projeção V3 registrada antes do jogo; abaixo, a mediana do V7.1 (candidato em teste). Não usa linhas nem odds de casas.</div>"]
+    for A, H, tip, cs in summary_cards:
+        resumo.append(f"<div class='gh'>{badge(A)}@{badge(H)} {tip}</div>" + "".join(cs))
+    if not summary_cards:
+        resumo.append("<p>Nenhuma convergência robusta na rodada.</p>")
+    resumo.append("</section>")
+    first = fx.iloc[0] if len(fx) else None
+    head = (f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'><style>{CSS}</style><div class='wrap'>"
+            f"<h1>NBA – {lab} – {pd.Timestamp(meta['target_date']):%d/%m/%Y}</h1>"
+            f"<div class='mu'>{len(fx)} jogos · gerada às {now.tz_convert(SP):%Hh%M} (Brasília) · base até {e(mx.hist_max)} · {n_out} fora no boletim"
+            + (f" · 1º jogo {ABBR[int(first.away_team_id)]} @ {ABBR[int(first.home_team_id)]} {first.start_utc.tz_convert(SP):%Hh%M}" if first is not None else "") + "</div>"
+            "<details><summary>Como ler</summary><ul>"
+            "<li><b>Leitura</b>: alta/baixa só quando volume do jogador e defesa adversária concordam (dimensões independentes; minutos, tentativas e produção contam uma vez só).</li>"
+            "<li><b>Linha cinza</b>: L10 jogo a jogo (mais recente primeiro) · L5 e temporada · minutos temporada → L5 · o que puxou a variação · defesa adversária contra a posição G/F/C (▲▲ 1º–5º que mais cede, ▲ 6º–10º, ● 11º–20º, ▼ 21º–25º, ▼▼ 26º–30º) · defesas parecidas · projeção V3 e V7.1 (mediana e intervalo 10–90%).</li>"
+            "<li><b>⚠️</b>: risco que pode derrubar a leitura (status, aproveitamento, placar elástico, back-to-back).</li>"
+            "<li>Confiabilidade testada: defesa no geral é estável; por posição, moderada; por função, fraca; 'defesas parecidas' e 'varia com a defesa' são retrato, não previram o jogo seguinte. Nada disso altera as projeções.</li></ul></details>"
+            "<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button>" + "".join(tabs) + "</nav>")
+    foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}); funções são proxies estatísticos; "
+            "sem escalações confirmadas; ausência no boletim não confirma disponibilidade.<br><b>Fontes:</b> basketball-data.billmill.org (estatísticas), ESPN (calendário, rosters), official.nba.com (boletim), "
+            f"nba_api (nomes). Motor V3 + V7.1 congelado <code>{e(str(meta.get('git_sha'))[:7])}</code> · registro {e(meta.get('run_id'))}.</footer></div>")
+    js = ("<script>(function(){var b=[].slice.call(document.querySelectorAll('#tabs button')),s=[].slice.call(document.querySelectorAll('.tab'));"
+          "function show(id){if(!document.getElementById(id))id='resumo';s.forEach(function(x){x.classList.toggle('on',x.id===id)});b.forEach(function(x){x.classList.toggle('on',x.dataset.t===id)})}"
+          "b.forEach(function(x){x.onclick=function(){show(x.dataset.t);history.replaceState(null,'','#'+x.dataset.t)}});show(location.hash.slice(1)||'resumo');})();</script>")
+    return head + "".join(resumo) + "".join(sections) + foot + js, fails
 
 
 def main():
@@ -257,6 +344,8 @@ def main():
     rec = Path(z.rec_dir)
     meta = json.loads((rec / "manifest.json").read_text())
     proj = pd.read_csv(rec / "shadow_projections.csv", dtype={"game_id": str})
+    scen = pd.read_csv(rec / "shadow_scenarios.csv", dtype={"game_id": str}) if (rec / "shadow_scenarios.csv").exists() else None
+    status = pd.read_csv(rec / "status_pre_jogo.csv") if (rec / "status_pre_jogo.csv").exists() else None
     fx = pd.read_csv(rec / "fixtures.csv", dtype={"game_id": str})
     fx["start_utc"] = pd.to_datetime(fx.start_utc, utc=True)
     now = pd.Timestamp.now(tz="UTC")
@@ -277,7 +366,7 @@ def main():
     mx = M.Matchup(pd.read_parquet(z.players), pd.read_parquet(z.teams), meta["target_date"], names, ros)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"BDH_{meta['target_date']}_{z.mode}_CONFRONTO_{now:%Y%m%dT%H%M%SZ}.html"
-    page, fails = build_page(mx, fx, proj, meta, now)
+    page, fails = build_page(mx, fx, proj, meta, now, status, scen, z.mode)
     path.write_text(page, encoding="utf-8")
     print(json.dumps(dict(file=str(path), games=len(fx), failures=fails, positions=mx.pos_cov)))
     if fails:

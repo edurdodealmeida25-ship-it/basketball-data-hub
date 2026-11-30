@@ -2,7 +2,9 @@
 
 Código: `ops/matchup.py` (cálculo e dados por jogo) e `ops/matchup_report.py` (página visual da rodada `BDH_<data>_<modo>_CONFRONTO_<stamp>.html`).
 
-Formato visual (pedido do Eduardo em 30/11: menos texto, mais gráfico): por jogo, ritmo em gráfico de pontos (◆ = jogo esperado, traço = liga); mapa de calor divergente azul (segura) ↔ vermelho (cede) com as linhas Geral / G / F / C / funções (funções esmaecidas = sinal fraco); por jogador, abas PTS/REB/AST/3PM com Forma L5 (valor + etiqueta do que puxou), faixa de pontos dos jogos contra defesas parecidas com a média dele, e medidor varia × sobrepõe com o jogador típico marcado. Detalhes (datas, amostras, rankings) aparecem ao tocar/passar o mouse.
+Formato padrão dos relatórios (definido por Eduardo em 30/11, a partir da página de referência dele): abas fixas por jogo (time @ time hora) + aba Resumo; badges com as cores dos times; 📰 Notícias que mudam o jogo (desfalques do boletim oficial com o efeito dos cenários condicionais do motor); Destaques = convergências em cartões (nome, leitura, número grande = projeção V3 registrada, mediana V7.1 abaixo); linha cinza de evidências (L10 jogo a jogo, L5 e temporada, minutos com ↑/↓, o que puxou a variação, defesa ▲▲/▲/●/▼/▼▼ com ranking contra a posição, defesas parecidas, projeção com intervalo); caixa ⚠️ de risco; 'Quase entraram' e 'Todos os jogadores' recolhidos. Sem linhas, odds ou unidades de casas.
+
+Convergência: volume do jogador no L5 (minutos ou tentativas, variação ≥ 15% e mínimo absoluto) e defesa adversária contra a posição (top-8 que mais cede com ≥ 106%, ou top-8 que menos cede com ≤ 94%) na mesma direção, sem alta puxada por aproveitamento nem status em dúvida; só métricas relevantes ao jogador.
 Roda no workflow `bdh-game-reports.yml` depois dos relatórios (PRELIMINAR e T60; não em T15), com `continue-on-error`:
 uma falha aqui nunca bloqueia o relatório T-60. **Não altera projeções V3/V7.1, registros nem o pré-registro.**
 
