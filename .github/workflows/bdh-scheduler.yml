@@ -5,6 +5,9 @@ name: BDH scheduler (T-60 / T-15)
 # 15h00–05h45 UTC a cada 15 min = 60 verificações/dia ≈ 1.800 min/mês, mais ~25 min/dia de relatórios.
 on:
   workflow_dispatch:
+  push:   # registra o workflow e valida o agendador a cada mudança (só dispara o que estiver vencido; sem duplicidade)
+    branches: [bdh/game-reports]
+    paths: ['ops/scheduler.py', '.github/workflows/bdh-scheduler.yml']
   schedule:
     - cron: '5,20,35,50 15-23 * * *'
     - cron: '5,20,35,50 0-5 * * *'
