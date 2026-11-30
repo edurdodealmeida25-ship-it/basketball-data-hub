@@ -134,58 +134,7 @@ def opp_cell(mx, oid, pos, role, m):
 
 
 # ------------------------------------------------------------------ linha a buscar (SAÍDA do modelo; nenhuma linha/odd de casa entra no motor)
-def _nb_cdf(mu, r, kmax):
-    from math import lgamma, log, exp
-    k = np.arange(kmax + 1)
-    if r is None:   # Poisson
-        lp = k * np.log(mu) - mu - np.array([lgamma(x + 1) for x in k])
-    else:
-        lp = np.array([lgamma(x + r) - lgamma(r) - lgamma(x + 1) for x in k]) + r * log(r / (r + mu)) + k * log(mu / (r + mu))
-    return np.cumsum(np.exp(lp))
-
-
-def model_cdf(mean, p10, p90):
-    """Distribuição de contagem (binomial negativa) com a média do V7.1 e dispersão ajustada para reproduzir o intervalo 10–90% registrado.
-    Só transforma a saída já registrada em probabilidades experimentais; não altera nada do motor."""
-    if not (np.isfinite(mean) and mean > 0):
-        return None
-    kmax = int(max(p90 * 3, mean * 4, 10)) + 5
-    best, cdf_best = None, None
-    for r in [None] + list(np.logspace(-0.3, 3, 50)):
-        c = _nb_cdf(mean, r, kmax)
-        mid = lambda k: (c[int(k) - 1] if k >= 1 else 0) / 2 + c[min(int(k), kmax)] / 2
-        err = abs(mid(p10) - 0.10) + abs(mid(p90) - 0.90)
-        if best is None or err < best:
-            best, cdf_best = err, c
-    return cdf_best
-
-
 MIN_ODD = 1.50   # pedido do Eduardo (30/11, 18h27): linhas cuja odd teórica de equilíbrio fica abaixo de 1.50 são descartadas (antes 1.40)
-
-
-def search_line(ev, l10, lo=0.55, hi=0.85):
-    """Linhas de referência no lado da direção (alta → Over, baixa → Under): até 3 linhas x,5 com probabilidade experimental do modelo entre 55% e 85%,
-    cada uma com a odd teórica de equilíbrio = 1 ÷ probabilidade (só ≥ MIN_ODD). Chaves 'chance'/'odd' mantidas por compatibilidade dos CSVs; nada entra no motor."""
-    c = model_cdf(ev["mean"], ev["p10"], ev["p90"])
-    if c is None or ev["verdict"] not in ("alta", "baixa"):
-        return None
-    side = "Over" if ev["verdict"] == "alta" else "Under"
-    rungs = []
-    for k in range(len(c) - 1):
-        L = k + 0.5
-        ch = 1 - c[k] if side == "Over" else c[k]
-        if lo <= ch <= hi and np.ceil(100 / ch) / 100 >= MIN_ODD:
-            hits = sum(1 for v in l10 if (v > L if side == "Over" else v < L))
-            rungs.append(dict(line=L, chance=float(ch), odd=float(np.ceil(100 / ch) / 100), hits=hits, n=len(l10)))
-    if not rungs:
-        return None
-    if len(rungs) > 3:
-        idx = np.unique(np.round(np.linspace(0, len(rungs) - 1, 3)).astype(int))
-        rungs = [rungs[i] for i in idx]
-    rungs.sort(key=lambda x: -x["chance"])
-    return dict(side=side, rungs=rungs)
-
-
 
 
 # ------------------------------------------------------------------ cartões e textos
@@ -200,11 +149,35 @@ def reading(cl, m):
     return f"{ML[m].capitalize()}: {base} · sustentação {cl['strength']}"
 
 
+def ref_lines(dist, gid, pid, m, direction, a10):
+    """§6: linhas de referência com a probabilidade do MÉTODO CONGELADO do V7.1 (empírica por faixa em pontos; binomial negativa
+    em rebotes, assistências e cestas de 3), refeito por ops/v71_probs.py e conferido contra média e mediana registradas.
+    Sem essa distribuição, não há probabilidade (nunca outro método no lugar)."""
+    d = dist.get((str(gid), int(pid), m))
+    if not d or direction not in ("alta", "baixa"):
+        return None
+    side = "Over" if direction == "alta" else "Under"
+    rungs = []
+    for L, po in zip(d["lines"], d["p_over"]):
+        ch = po if side == "Over" else 1 - po
+        if 0.55 <= ch <= 0.85 and np.ceil(100 / ch) / 100 >= MIN_ODD:
+            hits = sum(1 for v in a10 if (v > L if side == "Over" else v < L))
+            rungs.append(dict(line=L, chance=float(ch), odd=float(np.ceil(100 / ch) / 100), hits=hits, n=len(a10)))
+    if not rungs:
+        return None
+    if len(rungs) > 3:
+        idx = np.unique(np.round(np.linspace(0, len(rungs) - 1, 3)).astype(int))
+        rungs = [rungs[i] for i in idx]
+    rungs.sort(key=lambda x: -x["chance"])
+    return dict(side=side, rungs=rungs, method=d["method"])
+
+
 def evidence_line(P, m, cl, oab):
     W, oc, pr = P["W"], P["oc"][m], P["pr"]
     S, L5 = W[0][1], W[1][1]
-    l10 = ",".join(str(s[m]) if s["played"] else "–" for s in P["seq"])
-    parts = [f"L10 do time ({l10})", f"L5 {n1(L5[m] if L5 else None)} · temp. {n1(S[m] if S else None)}",
+    wl = P["wl"][m]
+    parts = [f"últimas 10 atuações ({','.join(str(int(x)) for x in wl['a10'][::-1])})", f"jogou {wl['part'][0]} dos últimos {wl['part'][1]} jogos do time",
+             f"últimas 5 atuações {n1(L5[m] if L5 else None)} · temp. {n1(S[m] if S else None)}",
              f"min {n1(S['mins'])} → {n1(L5['mins'])}" if S and L5 else "min —", f"origem: {P['origin'][m]['kind']}"]
     if oc:
         ratio, rk, npg, lab = oc
@@ -217,9 +190,10 @@ def evidence_line(P, m, cl, oab):
 def ref_lines_html(sl, m):
     if not sl:
         return ""
-    return (f"<br><b>🔎 Linhas de referência do modelo · {sl['side']} {ML[m]}:</b> "
+    meth = {"empirica_por_faixa": "distribuição empírica por faixa", "binomial_negativa": "binomial negativa"}.get(sl.get("method"), sl.get("method"))
+    return (f"<br><b>🔎 Linhas de referência do modelo · {sl['side']} {ML[m]}</b> <span class='mu'>({meth}, método congelado do V7.1)</span>: "
             + " · ".join(f"<b>{n1(x['line'])}</b> — prob. experimental {round(100 * x['chance'])}%, odd teórica de equilíbrio <b>{x['odd']:.2f}</b> "
-                         f"<span class='mu'>(L10 {x['hits']}/{x['n']})</span>" for x in sl["rungs"]))
+                         f"<span class='mu'>(últimas {x['n']} atuações {x['hits']}/{x['n']})</span>" for x in sl["rungs"]))
 
 
 def card(P, m, cl, oab, sl=None, star=False):
@@ -233,10 +207,34 @@ def card(P, m, cl, oab, sl=None, star=False):
     cls = "g" if cl["direction"] == "alta" else "r" if cl["direction"] == "baixa" else ""
     chips = (f"<div class='chips'><span class='chip'>{e(cl['klass'])}</span><span class='chip'>Direção: {e(cl['direction'])}</span>"
              f"<span class='chip'>Sustentação: {e(cl['strength'])}</span></div>")
-    why = "<div class='grey'>Por quê: " + e("; ".join(cl["why"])) + ".</div>"
+    why = "<div class='grey'>Por quê: " + e("; ".join(cl["why"])) + ".</div>" + dims_html(P, m, cl)
     w = "".join(f"<div class='warn'>{RISK_ICON.get(k, '⚠️')} <b>{e(k)}</b>: {e(t)}</div>" for k, t in cl["risks"])
     return (f"<div class='card'><div class='row'><div><span class='nm'>{'⭐ ' if star else ''}{e(r['name'])}</span> {tags}{chips}<span class='{cls}'>{e(reading(cl, m))}</span>"
             f"{ref_lines_html(sl, m)}</div><div style='text-align:right;flex:0 0 auto'>{big}</div></div><div class='grey'>{e(evidence_line(P, m, cl, oab))}</div>{why}{w}</div>")
+
+
+def dims_html(P, m, cl):
+    """§9: cada dimensão separada e quantificada. Classificação descritiva, não probabilidade."""
+    d, o = cl["dims"], P["origin"][m]
+    ii, oc = d["ii"], P["oc"][m]
+    parts = o.get("parts")
+    orig = (", ".join(f"{nm} {sg(x)}" for nm, x in zip(["minutos", "volume", "eficiência"], parts)) if parts else "—") + f" → {o['kind']}"
+    rel10 = ii.get("rel10")
+    rows = [
+        ["Magnitude individual", f"{sg(100 * o['rel'], 0) if o.get('rel') is not None and np.isfinite(o['rel']) else '—'}% no L5 ({sg(o.get('delta'))}); últimas 10 "
+                                 f"{sg(100 * rel10, 0) if rel10 is not None and np.isfinite(rel10) else '—'}%; pontuação {sg(d['si'], 2)} "
+                                 f"(magnitude {n1(ii.get('mag'), 2)} × intensidade {n1(ii.get('absf'), 2)} × persistência {n1(ii.get('pers'), 1)} × parte não-eficiência {n1(1 - ii.get('eff_share', 0), 2)})"],
+        ["Origem da mudança", orig],
+        ["Intensidade da concessão", (f"{round(100 * oc[0])}% · {oc[1]}º {oc[3]} · {oc[2]} atuações; pontuação {sg(d['sa'], 2)}" if oc else "sem amostra")],
+        ["Convergência coletiva", {1: "positiva", -1: "negativa", 0: "neutra"}.get(d["env"], "—") + " (mesma evidência da concessão: não soma)"],
+        ["Coerência matemática (V7.1)", f"{d['coh']} — média V7.1 {sg(100 * d['model_rel'], 0) if d['model_rel'] is not None and np.isfinite(d['model_rel']) else '—'}% vs temporada (confirmação, não voto)"],
+        ["Amostragem", f"{d['n_season']} atuações na temporada; jogou {d['part10'][0]} dos {d['part10'][1]} últimos jogos do time"],
+        ["Disponibilidade", STATUS_PT.get(d["status"], "não listado no boletim") + (f"; cenário de companheiro {sg(d['cond_min'])} min" if d["cond_min"] else "")],
+        ["Risco contextual", "; ".join(k for k, _ in cl["risks"]) or "nenhum identificado"],
+        ["Força combinada", f"{n1(cl['score'], 2)} = menor entre individual e adversário (forte ≥ 1,00; moderada ≥ 0,50)"],
+    ]
+    return ("<details><summary>Sinais por dimensão</summary><div class='tw'><table>" + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows)
+            + "</table></div></details>")
 
 
 def risks_for(P, m, ctx_t, ctx_o, status, cond, b2b, blow):
@@ -280,31 +278,90 @@ def write_records(out, meta, mode, now, legs, classes):
         pd.DataFrame([{**base, "record_type": "DESCRIPTIVE_CLASSIFICATION", **x} for x in classes]).to_csv(out / f"BDH_{meta['target_date']}_{mode}_CLASSES_{stamp}.csv", index=False)
 
 
-def changes_since_preliminary(out, meta, mode, classes, status):
-    """§24: no T-60, o que mudou desde a última análise preliminar gravada (classes e status)."""
+def changes_since_preliminary(out, meta, mode, classes, status, fx_batch, fx_all, now):
+    """§4 (revisão do T-60): compara SÓ jogos presentes nas duas versões, por game_id e player_id, separando
+    disponibilidade, projeção e classificação. Jogos do preliminar fora deste lote não são tratados como retirados."""
     if mode == "PRELIMINAR" or out is None:
         return None
     prev = sorted(Path(out).glob(f"BDH_{meta['target_date']}_PRELIMINAR_CLASSES_*.csv"))
     if not prev:
-        return ["Nenhuma análise preliminar com classificação gravada para hoje: sem comparação (a classificação passou a ser gravada nesta versão)."]
+        return dict(head="Nenhuma análise preliminar com classificação gravada para hoje: sem comparação.", groups={})
     p = pd.read_csv(prev[-1], dtype={"game_id": str})
     cur = pd.DataFrame(classes)
-    if cur.empty:
-        return ["Sem classificação nesta execução."]
+    batch = set(fx_batch.game_id.astype(str))
+    pre_games = set(p.game_id.astype(str))
+    starts = dict(zip(fx_all.game_id.astype(str), fx_all.start_utc)) if fx_all is not None else {}
+    G = dict(disp=[], proj=[], klass=[], scope=[], pend=[])
+    for gid in sorted(pre_games - batch):
+        lab = p[p.game_id == gid].game.iloc[0] if "game" in p.columns else gid
+        st_ = starts.get(gid)
+        if st_ is not None and st_ <= now:
+            G["scope"].append(f"{lab}: já iniciada; fora do escopo deste relatório.")
+        else:
+            G["pend"].append(f"{lab}: fora deste lote; a janela T-60 dela ainda não chegou (não é ausência nem falha).")
+    for gid in sorted(batch - pre_games):
+        G["pend"].append(f"{gid}: não estava no preliminar gravado (sem base de comparação).")
     k = ["game_id", "player_id", "metric"]
-    mg = cur.merge(p[k + ["klass", "status", "player"]], on=k, how="outer", suffixes=("", "_pre"), indicator=True)
-    out_ = []
-    for x in mg[mg["_merge"] == "both"].itertuples():
-        if x.klass != x.klass_pre and (x.klass in ("Convergência forte", "Convergência moderada") or x.klass_pre in ("Convergência forte", "Convergência moderada")):
-            out_.append(f"{x.player} · {ML.get(x.metric, x.metric)}: {x.klass_pre} → {x.klass}")
-        if str(x.status) != str(x.status_pre):
-            out_.append(f"{x.player}: status {x.status_pre} → {x.status}")
-    gone = mg[mg["_merge"] == "right_only"]
-    for x in gone.drop_duplicates("player_id").itertuples():
-        out_.append(f"{x.player_pre}: saiu da lista de projetados/disponíveis")
+    both = batch & pre_games
+    pc_ = p[p.game_id.isin(both)]
+    cc_ = cur[cur.game_id.isin(both)] if len(cur) else cur
+    mg = cc_.merge(pc_[k + ["klass", "status", "player", "v3", "v71_mean"]], on=k, how="outer", suffixes=("", "_pre"), indicator="mg") if len(cc_) else pc_.assign(mg="right_only")
+    seen_status = set()
+    cur_st = {} if status is None else dict(zip(status.player_id.astype(int), status.status.astype(str)))
+    lab_st = lambda v: STATUS_PT.get(str(v), "não listado no boletim")
+    for x in mg.itertuples():
+        name = x.player if isinstance(getattr(x, "player", None), str) else x.player_pre
+        if x.mg == "both":
+            if str(x.status) != str(x.status_pre) and x.player_id not in seen_status:
+                seen_status.add(x.player_id)
+                G["disp"].append(f"{name}: {lab_st(x.status_pre)} → {lab_st(x.status)}")
+            if abs(float(x.v3) - float(x.v3_pre)) >= 0.5 or abs(float(x.v71_mean) - float(x.v71_mean_pre)) >= 0.5:
+                G["proj"].append(f"{name} · {ML.get(x.metric, x.metric)}: V3 {n1(x.v3_pre)} → {n1(x.v3)}, média V7.1 {n1(x.v71_mean_pre)} → {n1(x.v71_mean)}")
+            if x.klass != x.klass_pre:
+                G["klass"].append(f"{name} · {ML.get(x.metric, x.metric)}: {x.klass_pre} → {x.klass}")
+        elif x.mg == "right_only" and x.player_id not in seen_status:
+            seen_status.add(x.player_id)
+            now_st = cur_st.get(int(x.player_id))
+            if now_st == "out":
+                G["disp"].append(f"{name}: {lab_st(x.status_pre)} → fora (sem leitura nesta versão)")
+            else:
+                G["disp"].append(f"{name}: sem leitura nesta versão, sem mudança de status no boletim ({lab_st(now_st)}); "
+                                 "a linha saiu pelo corte de minutos/amostra do cenário atual")
     stamp = prev[-1].stem.rsplit("_", 1)[-1]
-    head = f"Comparado com a análise preliminar gravada às {pd.Timestamp(stamp, tz='UTC').tz_convert(SP) if pd.Timestamp(stamp).tzinfo is None else pd.Timestamp(stamp).tz_convert(SP):%Hh%M} (Brasília)."
-    return [head] + (sorted(set(out_)) or ["Nenhuma mudança de classe nos destaques nem de status."])
+    t0 = pd.Timestamp(stamp)
+    t0 = t0.tz_localize("UTC") if t0.tzinfo is None else t0
+    head = (f"Comparado com a análise preliminar gravada às {t0.tz_convert(SP):%Hh%M} (Brasília), só nos {len(both)} jogo(s) presentes nas duas versões "
+            "(casamento por game_id e player_id).")
+    return dict(head=head, groups=G)
+
+
+def delivery_table(fx, fx_all, meta, now, mode, status, sla):
+    """§12: controle por jogo. Publicação e notificação são registradas pela operação (commit na bdh/prospective-records / chat)."""
+    import matchup_detail as D_
+    pub = D_.report_time(status.source.iloc[0]) if status is not None and len(status) else None
+    rows = []
+    allf = (fx_all if fx_all is not None else fx).sort_values("start_utc")
+    batch = set(fx.game_id.astype(str))
+    for g in allf.itertuples():
+        st_ = g.start_utc
+        t60 = st_ - pd.Timedelta(minutes=60)
+        lab_ = f"{ABBR[int(g.away_team_id)]} @ {ABBR[int(g.home_team_id)]}"
+        if str(g.game_id) in batch:
+            situ = ("gerado antes do início" if now < st_ else "gerado após o início — não é registro pré-jogo")
+            if mode == "T60":
+                situ += " · dentro da janela T-60" if st_ - pd.Timedelta(minutes=100) <= now <= st_ else " · fora da janela T-60"
+        else:
+            situ = "já iniciado (fora do escopo)" if st_ <= now else "fora deste lote: será gerado quando a janela chegar"
+        sl = ""
+        if sla is not None and len(sla):
+            v = sla[(sla.game_id.astype(str) == str(g.game_id)) & (sla["mode"] == mode)]
+            sl = f"{v.status.iloc[-1]} ({pd.Timestamp(v.checked_at_utc.iloc[-1]).tz_convert(SP):%Hh%M})" if len(v) else "sem linha no agendador"
+        rows.append([e(lab_), f"{st_.tz_convert(SP):%Hh%M}", f"{t60.tz_convert(SP):%Hh%M}", f"{now.tz_convert(SP):%Hh%M}" if str(g.game_id) in batch else "—",
+                     f"{pub.tz_convert(SP):%Hh%M}" if pub is not None else "indisponível", e(situ), e(sl or "registrado pelo agendador")])
+    return ("<details><summary>Controle da entrega por jogo</summary>"
+            + D_.table(["Jogo", "Início oficial", "T-60", "Geração", "Boletim usado", "Situação", "Agendador"], rows, num_from=99)
+            + "<p class='mu'>Horários em Brasília. Publicação = commit na branch de registros; notificação = mensagem no chat (registradas pela operação). "
+              "Jogos fora deste lote não são ausências nem falhas.</p></details>")
 
 
 # ------------------------------------------------------------------ tabela de todos os jogadores, todas as métricas
@@ -369,19 +426,16 @@ def all_players_html(gid, players, classes_by):
 
 # ------------------------------------------------------------------ história provável do jogo (§12)
 def game_story(col, home, away, A, H, env_lists, avail_rel, ctx, blow, players, classes):
-    S_a, S_h = col.season.get(away), col.season.get(home)
+    import matchup_detail as D_
     lg_pace = np.mean([v["pace"] for v in col.season.values()])
     out = []
-    if S_a and S_h:
-        da, dh = S_a["pace"] - lg_pace, S_h["pace"] - lg_pace
-        lead = (A, S_a["pace"], col.rank(away, "pace")) if abs(da) >= abs(dh) else (H, S_h["pace"], col.rank(home, "pace"))
-        out.append(("Quem tende a controlar o ritmo?", f"{lead[0]} tem o ritmo mais distante da média (pace {n1(lead[1])}, {lead[2]}º); "
-                    f"liga {n1(lg_pace)}. Leitura descritiva: o ritmo do jogo costuma ficar entre os dois."))
-        exp = lg_pace + da + dh
-        out.append(("Muitas ou poucas posses?", f"Ritmo esperado ≈ {n1(exp)} posses ({'acima' if exp > lg_pace + 1 else 'abaixo' if exp < lg_pace - 1 else 'perto'} da média da liga)."))
-    fav, unf, mix = env_lists
-    out.append(("Que forças ofensivas encontram fragilidades?", "; ".join(fav[:4]) + (f" (+{len(fav) - 4} na seção C)" if len(fav) > 4 else "") if fav else "Nenhuma métrica com produção e concessão no top-10 ao mesmo tempo."))
-    out.append(("Que forças ofensivas encontram resistência?", "; ".join((mix + unf)[:4]) + (f" (+{len(mix + unf) - 4} na seção C)" if len(mix + unf) > 4 else "") if (mix or unf) else "Nenhuma métrica de força contra resistência no top/bottom-10."))
+    t1, t2, est = D_.pace_story(col, home, away, A, H)
+    out.append(("Qual equipe tende a controlar o ritmo?", t1))
+    out.append(("Muitas ou poucas posses?", t2 + f" Leitura: {'acima' if est > lg_pace + 1 else 'abaixo' if est < lg_pace - 1 else 'perto'} da média."))
+    pos_, res_ = env_lists["pos"] + env_lists["comp"], env_lists["res"]
+    cut = lambda L: "; ".join(L[:4]) + (f" (+{len(L) - 4} na seção C)" if len(L) > 4 else "")
+    out.append(("Quais características ofensivas encontram fragilidades?", cut(pos_) if pos_ else "Nenhuma métrica em convergência positiva ou compensação."))
+    out.append(("Quais encontram resistência?", cut(res_) if res_ else "Nenhuma métrica em resistência defensiva (produz muito × cede pouco)."))
     if avail_rel:
         out.append(("Desfalques mudam o equilíbrio?", "; ".join(avail_rel)))
     else:
@@ -403,6 +457,42 @@ def game_story(col, home, away, A, H, env_lists, avail_rel, ctx, blow, players, 
     return "<ol class='story'>" + "".join(f"<li><b>{e(q)}</b> {e(a)}</li>" for q, a in out) + "</ol>"
 
 
+# ------------------------------------------------------------------ do coletivo ao individual (§11)
+LINK = dict(pts=("pts", "pts"), reb=("reb", "reb"), oreb=("oreb", "reb"), dreb=("dreb", "reb"), ast=("ast", "ast"), fga=("fga", "pts"), fta=("fta", "pts"),
+            fg3m=("fg3m", "fg3m"), fg3a=("fg3a", "fg3m"), tov=("tov", None), stl=("stl", None), blk=("blk", None), pf=(None, None))
+
+
+def collective_to_players(env_items, players, classes_by, home, away):
+    """Para cada convergência coletiva, quem no time faz aquela função (maiores volumes na temporada) e o que a leitura individual diz.
+    Nunca força destaque: quando ninguém converge, explica por quê."""
+    out = []
+    for kk, att, c, txt in env_items:
+        if kk not in ("pos", "neg") or LINK[c][0] is None:
+            continue
+        stat, metric = LINK[c]
+        team = [P for P in players if P["tid"] == att and P["W"][0][1] and P["W"][0][1]["mins"] >= 12]
+        team.sort(key=lambda P: -(P["W"][0][1].get(stat) or 0))
+        rows = []
+        for P in team[:3]:
+            S, L5 = P["W"][0][1], P["W"][1][1]
+            cl = classes_by.get((P["pid"], metric)) if metric else None
+            verdict = (f"{cl['klass']} ({cl['direction']}; {'; '.join(cl['why'][:2])})" if cl else
+                       "sem projeção para esta métrica" if metric is None else "métrica fora do foco dele (volume baixo) ou &lt; 15 min")
+            rows.append(f"<li>{e(P['name'])}: {e(D_TLBL(c).lower())} {n1(S.get(stat))} na temporada, {n1(L5.get(stat) if L5 else None)} nas últimas 5 atuações → {verdict}</li>")
+        conv = [P for P in team[:3] if metric and classes_by.get((P["pid"], metric), {}).get("klass") in ("Convergência forte", "Convergência moderada")]
+        concl = ("" if conv else "<li class='mu'>Nenhum deles tem convergência individual: o ambiente coletivo sozinho não basta "
+                                 "(é a mesma evidência da concessão), e falta mudança individual de minutos/volume na mesma direção.</li>")
+        out.append(f"<li><b>{e(txt)}</b><ul>{''.join(rows) or '<li>Nenhum jogador com amostra.</li>'}{concl}</ul></li>")
+    if not out:
+        return "<h4>Do coletivo ao individual</h4><p class='mu'>Nenhuma convergência coletiva (positiva ou negativa) neste jogo.</p>"
+    return "<h4>Do coletivo ao individual</h4><ul>" + "".join(out) + "</ul>"
+
+
+def D_TLBL(c):
+    import matchup_detail as D_
+    return D_.TLBL[c]
+
+
 # ------------------------------------------------------------------ página
 def player_pack(mx, col, D_, p_, tid, oid, home_today, funcs, status_map, tt):
     pid = int(p_.player_id)
@@ -419,15 +509,18 @@ def player_pack(mx, col, D_, p_, tid, oid, home_today, funcs, status_map, tt):
     st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
     return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
                 l10_html=l10_html, origin={m: D_.origin(W[0][1], W[1][1], m) for m in M.METRICS}, eff={m: D_.efficiency_flag(W, m) for m in M.METRICS},
-                status=st, status_pt=status_map.get(st, "não listado no boletim"), n=len(cur))
+                status=st, status_pt=status_map.get(st, "não listado no boletim"), n=len(cur),
+                wl={m: D_.windows_line(mx, col, pid, tid, m, seq) for m in M.METRICS})
 
 
-def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR", out_dir=None):
+def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR", out_dir=None, dist=None, fx_all=None, sla=None):
     import matchup_detail as D_
     mx.abbr = ABBR
+    dist = dist or {}
     fx = fx.sort_values("start_utc")
     col = D_.Collective(mx)
     funcs = D_.function_labels(mx.q, mx.season)
+    mx.funcs = funcs
     conc_func = D_.function_concession(mx.q, mx.season, funcs)
     tt = D_.team_totals(mx)
     status_map = {"out": "fora", "doubtful": "em dúvida", "questionable": "em dúvida", "probable": "provável", "available": "disponível", "unverified": "não listado no boletim"}
@@ -450,24 +543,27 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             b_html, avail_rel = [], []
             for tid, ab in ((away, A), (home, H)):
                 today = [int(x) for x in pr[(pr.team_id == tid) & (pr.status.astype(str).str.lower() != "out")].player_id]
+                today_out = {int(x) for x in pr[(pr.team_id == tid) & (pr.status.astype(str).str.lower() == "out")].player_id}
                 h_, rel = D_.availability_section(mx, status, tid, ab, f"{A}@{H}", mx.roles, funcs, today)
                 b_html.append(h_)
                 for pid, st, mpg in rel:
-                    imp = D_.absence_impact(mx, tid, pid, today, ab)
+                    imp = D_.absence_impact(mx, tid, pid, today, ab, today_out=today_out | ({pid} if st == "out" else set()))
                     sc = D_.scenario_lines(scen, pid, mx.names) if st != "out" else None
                     nm = mx.nm(pid)
                     avail_rel.append(f"{nm} ({ab}, {n1(mpg)} min/jogo) {status_map.get(st, st)}")
                     if imp or sc:
-                        b_html.append(f"<details><summary>Impacto: {e(nm)} ({e(status_map.get(st, st))})</summary>{imp or ''}"
-                                      + (f"<p>{e(sc)}</p>" if sc else "") + "</details>")
+                        b_html.append(f"<details{' open' if st != 'out' else ''}><summary>Cenário: {e(nm)} ({e(status_map.get(st, st))})</summary>{imp or ''}"
+                                      + (f"<p><b>Cenário do motor:</b> {e(sc)}</p>" if sc else "") + "</details>")
             # C
             secC, env = D_.collective_section(col, home, away, A, H)
-            fav, unf, mix = [], [], []
+            envl = dict(pos=[], neg=[], res=[], comp=[])
+            env_items = []
             for c in D_.TM:
                 for att, dfn, a, b in ((away, home, A, H), (home, away, H, A)):
-                    txt, s = D_.env_reading(col, att, dfn, c, a, b)
+                    txt, s, kk = D_.env_reading(col, att, dfn, c, a, b)
                     if txt:
-                        (fav if s > 0 else unf if s < 0 else mix).append(f"{D_.TLBL[c]}: {txt}")
+                        envl[kk].append(f"{D_.TLBL[c]}: {txt}")
+                        env_items.append((kk, att, c, txt))
             # E — jogadores
             players, game_classes, cards = [], [], []
             for p_ in pr.itertuples():
@@ -496,12 +592,15 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                                 cond_txt = f"se {mx.nm(int(x[0]))} (em dúvida) ficar fora, o cenário do motor dá {sg(dm)} min a ele."
                 for m in focus:
                     oc = P["oc"][m]
+                    form10 = D_.origin(P["W"][0][1], P["W"][2][1], m)
                     oc_kind = None if not oc else ("posição" if oc[3].startswith("vs ") and oc[3] != "vs função" else "função")
                     S_m = S[m]
                     model_rel = (float(getattr(p_, "dec_mean_" + m)) / S_m - 1) if S_m else np.nan
                     risks = risks_for(P, m, ctx[tid], ctx[oid], st, cond_txt, b2b, f"{ABBR[tid]} {blow[tid]}, {ABBR[oid]} {blow[oid]}")
-                    cl = D_.classify(m, P["origin"][m], oc, oc_kind, model_rel, env.get((tid, m), 0), st, cond_min, S["n"], (P["W"][1][1] or {}).get("n", 0), risks)
-                    rec = dict(game_id=g.game_id, game=f"{A}@{H}", player_id=P["pid"], player=P["name"], team=P["team"], metric=m, klass=cl["klass"],
+                    cl = D_.classify(m, P["origin"][m], form10, oc, oc_kind, model_rel, env.get((tid, m), 0), st, cond_min, S["n"],
+                                     (P["W"][1][1] or {}).get("n", 0), P["wl"][m]["part"], risks)
+                    rec = dict(game_id=g.game_id, game=f"{A}@{H}", start_utc=g.start_utc.isoformat(), score=round(cl["score"], 3), si=round(cl["dims"]["si"], 3),
+                               sa=round(cl["dims"]["sa"], 3), coherence=cl["dims"]["coh"], player_id=P["pid"], player=P["name"], team=P["team"], metric=m, klass=cl["klass"],
                                direction=cl["direction"], strength=cl["strength"], status=st, ind=cl["ind"], dfn=cl["dfn"], mod=cl["mod"], env=cl["env"],
                                v3=round(float(getattr(p_, "v3_" + m)), 2), v71_mean=round(float(getattr(p_, "dec_mean_" + m)), 2), v71_med=float(getattr(p_, "dec_med_" + m)),
                                why=" | ".join(cl["why"]), risks=" | ".join(f"{k}: {t}" for k, t in cl["risks"]))
@@ -512,9 +611,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     and x[0]["W"][0][1]["mins"] >= 20]
             conv.sort(key=lambda x: (x[2]["klass"] != "Convergência forte", -x[0]["W"][0][1]["mins"]))
             for P, m, cl, rec in conv:
-                l10 = [s[m] for s in P["seq"] if s["played"]]
-                sl = search_line(dict(mean=float(getattr(P["pr"], "dec_mean_" + m)), p10=float(getattr(P["pr"], "p10_" + m)), p90=float(getattr(P["pr"], "p90_" + m)),
-                                      verdict=cl["direction"]), l10)
+                sl = ref_lines(dist, g.game_id, P["pid"], m, cl["direction"], P["wl"][m]["a10"])
                 ch = card(P, m, cl, ABBR[home if P["tid"] == away else away], sl)
                 cards.append(ch)
                 round_cards.append((cl["klass"], P["W"][0][1]["mins"], ch, f"{A}@{H} {tip}"))
@@ -522,7 +619,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     for k, x in enumerate(sl["rungs"]):
                         legs.append(dict(game_id=g.game_id, game=f"{A}@{H}", tip=tip, start_utc=g.start_utc.isoformat(), player_id=P["pid"], player=P["name"],
                                          team=P["team"], metric=m, side=sl["side"], line=x["line"], chance=round(x["chance"], 4), odd_min=x["odd"],
-                                         l10_hits=x["hits"], l10_n=x["n"], verdict=cl["direction"], klass=cl["klass"], strength=cl["strength"],
+                                         l10_hits=x["hits"], l10_n=x["n"], verdict=cl["direction"], klass=cl["klass"], strength=cl["strength"], prob_method=sl["method"],
                                          v3=rec["v3"], v71_mean=rec["v71_mean"], v71_med=rec["v71_med"], best=(k == 0), risks=rec["risks"]))
             others, conv_keys = {}, {(x[0]["pid"], x[1]) for x in conv}
             for P, m, cl, rec in game_classes:
@@ -587,7 +684,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     else:
                         line, side = np.floor(float(getattr(P["pr"], "v3_" + m))) + 0.5, ("Under" if cl and cl["direction"] == "baixa" else "Over")
                     sim = P["r"]["metrics"][m]["sim"] if P["r"] else None
-                    body.append(D_.freq_block(mx, P["pid"], m, line, side, P["seq"], h2h, sim, v3m, mx.season))
+                    body.append(D_.freq_block(mx, P["pid"], m, line, side, P["seq"], h2h, sim, v3m, mx.season, P["tid"]))
                 secF.append(f"<details><summary>{e(P['name'])} ({e(P['team'])})</summary>{''.join(body)}</details>")
             # G — projeções
             secG = ["<h3>G. Projeções matemáticas (registradas antes do jogo)</h3>", all_players_html(tid_, players, game_classes_by)]
@@ -612,8 +709,10 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             secH = ["<h3>H. Síntese contextual</h3><ul>",
                     f"<li><b>Potencialmente beneficiados:</b> {e(', '.join(ben) or 'nenhum com sustentação moderada ou forte')}.</li>",
                     f"<li><b>Potencialmente prejudicados:</b> {e(', '.join(pre) or 'nenhum com sustentação moderada ou forte')}.</li>",
-                    f"<li><b>Evidências coletivas favoráveis:</b> {e('; '.join(fav) or 'nenhuma nos extremos da liga')}.</li>",
-                    f"<li><b>Evidências contrárias / resistência:</b> {e('; '.join(mix + unf) or 'nenhuma nos extremos da liga')}.</li>",
+                    f"<li><b>Convergências coletivas positivas:</b> {e('; '.join(envl['pos']) or 'nenhuma nos extremos da liga')}.</li>",
+                    f"<li><b>Convergências coletivas negativas:</b> {e('; '.join(envl['neg']) or 'nenhuma')}.</li>",
+                    f"<li><b>Resistência defensiva:</b> {e('; '.join(envl['res']) or 'nenhuma')}.</li>",
+                    f"<li><b>Possível compensação ou conflito:</b> {e('; '.join(envl['comp']) or 'nenhum')}.</li>",
                     f"<li><b>Conflitos:</b> {e(', '.join(confl) or 'nenhum')}.</li>",
                     f"<li><b>Situações condicionais:</b> {e(', '.join(cond) or 'nenhuma')}.</li>",
                     "<li><b>Limitações:</b> sem escalações confirmadas, sem posição oficial PG–C, sem dados de tracking (oportunidades de rebote, assistências potenciais), "
@@ -635,7 +734,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     "<p class='mu'>Não estar no boletim não confirma participação; ausência de desfalques relevantes não confirma elenco completo.</p>",
                     "<h3>C. Produção × concessão coletiva</h3>", secC,
                     "<h3>D. Características do confronto</h3>",
-                    game_story(col, home, away, A, H, (fav, unf, mix), avail_rel, ctx, blow, players, [x[3] for x in game_classes]),
+                    game_story(col, home, away, A, H, envl, avail_rel, ctx, blow, players, [x[3] for x in game_classes]),
+                    collective_to_players(env_items, players, game_classes_by, home, away),
                     D_.relative_section(col, home, away, A, H),
                     "".join(secE), "".join(secF), "".join(secG), "".join(secH), secI]
             sections.append(f"<section class='tab' id='{tid_}'>{''.join(body)}</section>")
@@ -656,15 +756,22 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{n_ident}</b>convergências identificadas</div>"
               f"<div class='kpi'><b>{len(round_cards)}</b>exibidas como cartão</div></div>",
               "<div class='band'><b>Como o resumo é montado.</b> Cada jogador (≥ 15 min/jogo) × métrica relevante recebe uma classe. "
-              "<b>Convergência forte</b>: mudança individual por minutos/volume ≥ 15%, defesa adversária entre as 8 que mais (ou menos) cedem contra a posição dele, e a média do V7.1 na mesma direção. "
-              "<b>Moderada</b>: pelo menos dois sinais independentes na mesma direção (individual, defesa, modelo, ambiente coletivo) sem sinal contrário. "
+              "Duas dimensões independentes recebem pontuação contínua: <b>individual</b> (magnitude da mudança ÷ 15% × intensidade absoluta × persistência nas últimas 10 atuações × parte que não é eficiência) "
+              "e <b>adversário</b> (concessão contra a posição ÷ 8% × ranking × amostra; função vale metade). Força combinada = a menor das duas: <b>forte ≥ 1,00</b>, <b>moderada ≥ 0,50</b>. "
+              "O ambiente coletivo e a média do V7.1 não somam pontos: o coletivo mede o mesmo que a concessão (correlação 0,85–0,92) e o V7.1 usa os mesmos minutos/volume/eficiência; "
+              "o V7.1 entra só como coerência (incoerente impede ‘forte’). "
               "Cartões: todas as fortes primeiro, depois todas as moderadas, cada grupo por minutos na temporada; só jogadores de ≥ 20 min/jogo. "
               "Não há cota por jogo: jogo sem convergência fica sem cartão. Direção, sustentação e risco são dimensões separadas e descritivas, não probabilidades.</div>",
               "<div class='tw'><table><thead><tr><th>Classe</th><th class='n'>Leituras</th></tr></thead><tbody>"
               + "".join(f"<tr><td>{e(k)}</td><td class='n'>{cnt.get(k, 0)}</td></tr>" for k in D_.CLASSES) + "</tbody></table></div>"]
-    chg = changes_since_preliminary(out_dir, meta, mode, classes, status)
+    chg = changes_since_preliminary(out_dir, meta, mode, classes, status, fx, fx_all, now)
     if chg:
-        resumo.append("<h3>Alterações desde a análise preliminar</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in chg[:40]) + "</ul>")
+        labs = dict(disp="Mudança real de disponibilidade", proj="Alteração de projeção", klass="Alteração de classificação",
+                    scope="Partida fora do escopo atual", pend="Partida ainda não processada neste lote")
+        resumo.append("<h3>Alterações desde a análise preliminar</h3><p class='mu'>" + e(chg["head"]) + "</p>"
+                      + "".join(f"<details{' open' if k in ('disp', 'klass') else ''}><summary>{e(lab_)} ({len(chg['groups'].get(k, []))})</summary><ul>"
+                                + ("".join(f"<li>{e(x)}</li>" for x in chg["groups"].get(k, [])) or "<li>Nenhuma.</li>") + "</ul></details>" for k, lab_ in labs.items()))
+    resumo.append(delivery_table(fx, fx_all, meta, now, mode, status, sla))
     hid_f = cnt.get("Convergência forte", 0) - len(forte)
     hid_m = cnt.get("Convergência moderada", 0) - len(mod)
     resumo.append(f"<h3>Destaques prioritários · convergência forte ({len(forte)})</h3>"
@@ -678,10 +785,12 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
         resumo.append(f"<details><summary>{e(k)} ({len(items)})</summary><ul>" + "".join(
             f"<li>{e(c['player'])} ({e(c['team'])}, {e(c['game'])}) · {e(ML[c['metric']])}: {e(c['why'].replace(' | ', '; '))}</li>" for c in items) + "</ul></details>")
     resumo.append("<details><summary>Probabilidade experimental do modelo e odd teórica de equilíbrio: método e limites</summary><ul>"
-                  "<li><b>Método:</b> para cada linha x,5, ajustamos uma binomial negativa com a <b>média do V7.1</b> e dispersão que reproduz o intervalo 10–90% registrado; "
-                  "a probabilidade experimental é a massa acima (Over) ou abaixo (Under) da linha. Odd teórica de equilíbrio = 1 ÷ probabilidade, arredondada para cima. "
+                  "<li><b>Método (o congelado do V7.1, por métrica):</b> pontos usam a <b>distribuição empírica do resíduo por faixa de projeção</b>; rebotes, assistências e cestas de 3 usam "
+                  "<b>binomial negativa</b> com dispersão por faixa. As duas são refeitas com o código e os dados da própria execução (ops/v71_probs.py) e conferidas contra a média e a "
+                  "mediana registradas; se não baterem, o jogador fica sem probabilidade (nunca outro método no lugar). "
+                  "A probabilidade experimental é a massa acima (Over) ou abaixo (Under) da linha. Odd teórica de equilíbrio = 1 ÷ probabilidade, arredondada para cima. "
                   "Só aparecem linhas com probabilidade entre 55% e 85% e odd teórica ≥ 1,50 (na prática, probabilidade até ~66%), e só em convergências.</li>"
-                  "<li>A probabilidade ainda está em validação prospectiva; pode haver erro de calibração.</li>"
+                  "<li>A probabilidade ainda está em validação prospectiva; pode haver erro de calibração. A calibração medida para um método (empírico ou binomial negativa) não vale para o outro.</li>"
                   "<li>É condicional à participação do jogador (não inclui o risco de ele não jogar ou sair cedo).</li>"
                   "<li>Uma odd teórica não comprova vantagem real e não é recomendação de aposta.</li>"
                   "<li>O modelo não incorpora automaticamente os riscos contextuais listados nos cartões.</li>"
@@ -726,6 +835,8 @@ def main():
     ap.add_argument("--all-games", action="store_true", help="inclui jogos já iniciados (só para revisão; nunca como registro pré-jogo)")
     ap.add_argument("--window-min", type=int, default=0, help="só jogos que começam nos próximos N minutos (0 = todos)")
     ap.add_argument("--mode", default="PRELIMINAR")
+    ap.add_argument("--dist", help="CSV de ops/v71_probs.py (distribuições congeladas do V7.1); sem ele, sem probabilidade")
+    ap.add_argument("--sla", help="records/ops/<data>/sla_scheduler.csv (opcional)")
     z = ap.parse_args()
     rec = Path(z.rec_dir)
     meta = json.loads((rec / "manifest.json").read_text())
@@ -737,6 +848,7 @@ def main():
     status = pd.read_csv(rec / "status_pre_jogo.csv") if (rec / "status_pre_jogo.csv").exists() else None
     fx = pd.read_csv(rec / "fixtures.csv", dtype={"game_id": str})
     fx["start_utc"] = pd.to_datetime(fx.start_utc, utc=True)
+    fx_all = fx.copy()
     now = pd.Timestamp.now(tz="UTC")
     if not z.all_games:
         fx = fx[fx.start_utc > now]
@@ -757,7 +869,10 @@ def main():
     mx.p_all = M.prep(praw, traw, meta["target_date"])[0][["player_id", "game_id", "mins"]]
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"BDH_{meta['target_date']}_{z.mode}_CONFRONTO_{now:%Y%m%dT%H%M%SZ}.html"
-    page, fails, legs, classes = build_page(mx, fx, proj, meta, now, status, scen, z.mode, out_dir=out)
+    sla = None
+    if z.sla and Path(z.sla).exists():
+        sla = pd.read_csv(z.sla)
+    page, fails, legs, classes = build_page(mx, fx, proj, meta, now, status, scen, z.mode, out_dir=out, dist=D_.load_dist(z.dist), fx_all=fx_all, sla=sla)
     path.write_text(page, encoding="utf-8")
     write_records(out, meta, z.mode, now, legs, classes)
     print(json.dumps(dict(file=str(path), games=len(fx), failures=fails, positions=mx.pos_cov, selections=len(legs), readings=len(classes))))

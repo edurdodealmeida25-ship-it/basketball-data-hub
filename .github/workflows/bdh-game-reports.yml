@@ -57,14 +57,22 @@ jobs:
             --ops-sha "$(git -C ops_src rev-parse HEAD)" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           # boletim bruto da execução (PDF + CSV + manifesto) arquivado junto, só se ainda não existir
           mkdir -p "records/injury_reports"; cp -rn data/injury_reports/* records/injury_reports/ 2>/dev/null || true
+      - name: Distribuições congeladas do V7.1 (só leitura; empírica em pontos, binomial negativa nas demais)
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          python ops_src/ops/v71_probs.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$D" --out v71_dist.csv
       - name: Perguntas do confronto (função, posição, ritmo, forma, defesas parecidas) — descritivo, não altera projeções
         if: always() && github.event.inputs.mode != 'T15'
         continue-on-error: true
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
+          SLA=""; [ -f "records/ops/$TARGET/sla_scheduler.csv" ] && SLA="--sla records/ops/$TARGET/sla_scheduler.csv"
           python ops_src/ops/matchup_report.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
-            --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --window-min "${{ github.event.inputs.window_min || '0' }}"
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --window-min "${{ github.event.inputs.window_min || '0' }}" $DIST $SLA
       - name: Casas × odd mínima (SportsGameOdds, só T-60) — pós-modelo, nada volta para o motor
         if: always() && github.event.inputs.mode == 'T60'
         continue-on-error: true

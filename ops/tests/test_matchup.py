@@ -102,8 +102,12 @@ def test_combos_rules():
     assert "não estimada" in html
 
 
-def test_min_odd_filter():
+def test_min_odd_filter_uses_frozen_distribution_only():
     import matchup_report as R
-    ev = dict(mean=20.0, p10=12.0, p90=28.0, verdict="alta")
-    sl = R.search_line(ev, [20] * 10)
-    assert sl and all(x["odd"] >= 1.50 and x["chance"] <= 1 / 1.50 + 1e-9 for x in sl["rungs"])
+    lines = [k + 0.5 for k in range(40)]
+    p_over = [max(0.0, 1 - (L / 40)) for L in lines]        # distribuição de teste
+    dist = {("g", 1, "pts"): dict(method="empirica_por_faixa", lines=lines, p_over=p_over)}
+    sl = R.ref_lines(dist, "g", 1, "pts", "alta", [20] * 10)
+    assert sl and sl["method"] == "empirica_por_faixa"
+    assert all(x["odd"] >= R.MIN_ODD == 1.50 and 0.55 <= x["chance"] <= 1 / 1.50 + 1e-9 for x in sl["rungs"])
+    assert R.ref_lines(dist, "g", 2, "pts", "alta", [20] * 10) is None        # sem distribuição congelada: sem probabilidade
