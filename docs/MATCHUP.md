@@ -44,7 +44,7 @@ Só nos destaques (convergências), no lado da leitura (alta → Over, baixa →
 
 ## Odd mínima ≥ 1.40 e combinados (pedido do Eduardo em 30/11)
 
-- Linhas cuja odd mínima (1 ÷ chance) fica abaixo de 1.40 são descartadas (`MIN_ODD`).
+- Linhas cuja odd teórica de equilíbrio (1 ÷ probabilidade) fica abaixo de 1.50 são descartadas (`MIN_ODD`; era 1.40 até 30/11 18h27, pedido do Eduardo).
 - Aba **Combinados**: múltiplas de jogos diferentes (melhor perna de cada jogo; chance = produto, tratando jogos como independentes; odd mínima = 1 ÷ produto) e combinados do mesmo jogo (jogadores diferentes, uma perna por jogador). No mesmo jogo, a chance conjunta fica **não estimada**: as pernas são correlacionadas e o registro não guarda simulações conjuntas do V7.1. O produto simples aparece só como referência.
 - **Registro prospectivo** (só acrescenta, separado de `prospective/` e do pré-registro V7.1): cada execução grava `reports/<data>/BDH_<data>_<modo>_SELECOES_<stamp>.csv` (`record_type=PROSPECTIVE_SELECTION`, uma linha por perna) e `..._COMBINADOS_<stamp>.csv` (`PROSPECTIVE_COMBO`, pernas em JSON), com SHA do motor, run_id da projeção e horário de geração. Na auditoria vale o último registro gerado antes do início do primeiro jogo da combinada; registros posteriores ao início não contam.
 
