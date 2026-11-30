@@ -198,7 +198,7 @@ def ref_lines_html(sl, m):
 
 def card(P, m, cl, oab, sl=None, star=False):
     r = P
-    pos = f" · {e(r['pos'])} (ESPN)" if r.get("pos") else ""
+    pos = f" · {e(r['pos'])} ({'de jogo; ESPN ' + e(r['pos_espn']) if r.get('pos_espn') and r['pos_espn'] != r['pos'] else 'ESPN'})" if r.get("pos") else ""
     tags = f"<span class='tag'>{e(r['team'])}</span>" + "".join(f"<span class='tag'>{e(f)}</span>" for f in (r["funcs"] or [r["role"]])) + (f"<span class='tag'>{pos[3:]}</span>" if pos else "")
     pr = r["pr"]
     big = (f"<span class='big'>{n1(getattr(pr, 'v3_' + m))}</span><br><span class='mu'>V3</span><br>"
@@ -502,12 +502,13 @@ def player_pack(mx, col, D_, p_, tid, oid, home_today, funcs, status_map, tt):
         return None
     W = D_.player_windows(cur)
     r = mx.player(pid, tid, oid)
-    pos = mx.pos.get(pid)
+    pos = getattr(mx, "pos_today", mx.pos).get(pid)
     role = mx.roles.get(pid, "—")
     oc = {m: opp_cell(mx, oid, pos, role, m) for m in M.METRICS}
     l10_html, seq = D_.l10_table(mx, col, pid, tid)
     st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
-    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
+    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, pos_espn=getattr(mx, "pos_espn", {}).get(pid),
+                pos_note=getattr(mx, "pos_today_note", {}).get(pid), role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
                 l10_html=l10_html, origin={m: D_.origin(W[0][1], W[1][1], m) for m in M.METRICS}, eff={m: D_.efficiency_flag(W, m) for m in M.METRICS},
                 status=st, status_pt=status_map.get(st, "não listado no boletim"), n=len(cur),
                 wl={m: D_.windows_line(mx, col, pid, tid, m, seq) for m in M.METRICS})
@@ -526,6 +527,9 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     status_map = {"out": "fora", "doubtful": "em dúvida", "questionable": "em dúvida", "probable": "provável", "available": "disponível", "unverified": "não listado no boletim"}
     tabs, sections, fails, legs, classes = [], [], [], [], []
     round_cards = []   # (classe, minutos, html, jogo)
+    round_picks = []   # (forte?, probabilidade, html, jogo) — vista de decisão
+    import matchup_decision as DV
+    lg_pace = float(np.mean([v["pace"] for v in col.season.values()])) if col.season else np.nan
     for g in fx.itertuples():
         home, away = int(g.home_team_id), int(g.away_team_id)
         A, H = ABBR[away], ABBR[home]
@@ -565,7 +569,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                         envl[kk].append(f"{D_.TLBL[c]}: {txt}")
                         env_items.append((kk, att, c, txt))
             # E — jogadores
-            players, game_classes, cards = [], [], []
+            players, game_classes, cards, picks = [], [], [], []
             for p_ in pr.itertuples():
                 st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
                 if st == "out":
@@ -612,8 +616,13 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             conv.sort(key=lambda x: (x[2]["klass"] != "Convergência forte", -x[0]["W"][0][1]["mins"]))
             for P, m, cl, rec in conv:
                 sl = ref_lines(dist, g.game_id, P["pid"], m, cl["direction"], P["wl"][m]["a10"])
-                ch = card(P, m, cl, ABBR[home if P["tid"] == away else away], sl)
+                oab_ = ABBR[home if P["tid"] == away else away]
+                ch = card(P, m, cl, oab_, sl)
                 cards.append(ch)
+                if sl:
+                    pk = DV.pick_card(mx, P, m, cl, sl, oab_, g.game_id, g.start_utc, ABBR, ch, badge)
+                    picks.append(pk)
+                    round_picks.append((cl["klass"] == "Convergência forte", sl["rungs"][0]["chance"], pk, f"{A} @ {H} · {tip}"))
                 round_cards.append((cl["klass"], P["W"][0][1]["mins"], ch, f"{A}@{H} {tip}"))
                 if sl:
                     for k, x in enumerate(sl["rungs"]):
@@ -655,7 +664,10 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                         if len(v):
                             x = v.iloc[0]
                             fl.append(f"{f}: " + ", ".join(f"{ML[m]} {round(100 * x[f'ratio_{m}'])}% ({int(x[f'rank_{m}'])}º)" for m in ms) + f" · {int(x.n_pg)} atuações")
-                pos_txt = f"Posição listada (ESPN): {P['pos']}" if P["pos"] else "Posição listada: não casada (sem nome único na ESPN)"
+                chg_ = next((c for c in mx.pos_changes if c[0] == P["pid"]), None)
+                pos_txt = ((f"Posição de jogo hoje: {P['pos']} (ESPN lista {P['pos_espn']}; {P['pos_note']})" if P.get("pos_note") else
+                            f"Posição de jogo: {P['pos']} (ESPN lista {chg_[1]}; ajustada pelo perfil: {chg_[3]})" if chg_ else f"Posição listada (ESPN): {P['pos']}")
+                           if P["pos"] else "Posição listada: não casada (sem nome único na ESPN)")
                 body.append(f"<p class='mu'>{e(pos_txt)}. PG/SG/SF/PF/C oficiais não estão disponíveis em fonte acessível — não inventamos. "
                             f"Funções (proxy estatístico, várias por jogador): {e(', '.join(P['funcs']) or '—')}.</p>"
                             + ("<p><b>Como " + e(ABBR[oid]) + " cede para essas funções</b> (real ÷ esperado, 1º = mais cede; sinal fraco na validação):</p><ul>"
@@ -728,7 +740,13 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                        f"<a href='{e(status.source.iloc[0])}'>PDF</a>.</li>" if pub is not None else "<li>Boletim oficial: indisponível nesta execução.</li>")
                     + f"<li>Hash do arquivo de projeções: <code>{e(meta.get('_proj_hash'))}</code> · status: <code>{e(meta.get('_status_hash'))}</code>.</li>"
                     f"<li>Página gerada às {now.tz_convert(SP):%d/%m %Hh%M} (Brasília) por ops/matchup_report.py.</li></ul>")
-            body = [f"<div class='gh'>{badge(A)}@{badge(H)} {tip}</div>",
+            _, _, pace_est = D_.pace_story(col, home, away, A, H)
+            head_dv = DV.game_header(col, mx, status, home, away, A, H, tip, g.game_id, g.start_utc, ABBR, pace_est, lg_pace, ctx, envl, badge)
+            body = [f"<div class='gh'>{badge(A)}@{badge(H)} {tip}</div>", head_dv,
+                    f"<h3>Jogadores selecionados ({len(picks)})</h3>",
+                    "".join(picks) or "<p>Nenhum jogador selecionado neste jogo: nenhuma convergência com linha de odd teórica ≥ 1,50. "
+                                      "Melhor não forçar; a leitura completa está nos detalhes.</p>",
+                    "<details class='full'><summary>Ver análise completa do jogo (A–I)</summary>",
                     "<h3>A. Informações gerais</h3>", secA,
                     "<h3>B. Disponibilidade</h3>", "".join(b_html),
                     "<p class='mu'>Não estar no boletim não confirma participação; ausência de desfalques relevantes não confirma elenco completo.</p>",
@@ -737,7 +755,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     game_story(col, home, away, A, H, envl, avail_rel, ctx, blow, players, [x[3] for x in game_classes]),
                     collective_to_players(env_items, players, game_classes_by, home, away),
                     D_.relative_section(col, home, away, A, H),
-                    "".join(secE), "".join(secF), "".join(secG), "".join(secH), secI]
+                    "".join(secE), "".join(secF), "".join(secG), "".join(secH), secI, "</details>"]
             sections.append(f"<section class='tab' id='{tid_}'>{''.join(body)}</section>")
             tabs.append(f"<button data-t='{tid_}'>{A} @ {H} {tip}</button>")
         except Exception as ex:  # noqa: BLE001 — falha visível, nunca silenciosa
@@ -753,8 +771,12 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     forte = [x for x in round_cards if x[0] == "Convergência forte"]
     mod = [x for x in round_cards if x[0] == "Convergência moderada"]
     n_ident = cnt.get("Convergência forte", 0) + cnt.get("Convergência moderada", 0)
-    resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{n_ident}</b>convergências identificadas</div>"
-              f"<div class='kpi'><b>{len(round_cards)}</b>exibidas como cartão</div></div>",
+    round_picks.sort(key=lambda x: (not x[0], -x[1]))
+    resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{len(round_picks)}</b>jogadores selecionados</div></div>",
+              "<p class='mu'>Cada cartão traz a linha, a odd teórica (1 ÷ probabilidade experimental do modelo) e, quando coletada, a odd da casa; a projeção; as últimas 10 atuações; "
+              "como a defesa cede para a posição dele; e o porquê. ⭐ = sinais mais fortes. Toque no jogo (abas acima) para o contexto completo.</p>",
+              "".join(f"<div class='mu' style='margin-top:12px'>{e(gm)}</div>{h}" for _, _, h, gm in round_picks) or "<p>Nenhum jogador selecionado na rodada.</p>",
+              "<details class='full'><summary>Ver detalhes da rodada (classes, alterações, entrega e método)</summary>",
               "<div class='band'><b>Como o resumo é montado.</b> Cada jogador (≥ 15 min/jogo) × métrica relevante recebe uma classe. "
               "Duas dimensões independentes recebem pontuação contínua: <b>individual</b> (magnitude da mudança ÷ 15% × intensidade absoluta × persistência nas últimas 10 atuações × parte que não é eficiência) "
               "e <b>adversário</b> (concessão contra a posição ÷ 8% × ranking × amostra; função vale metade). Força combinada = a menor das duas: <b>forte ≥ 1,00</b>, <b>moderada ≥ 0,50</b>. "
@@ -795,14 +817,16 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                   "<li>Uma odd teórica não comprova vantagem real e não é recomendação de aposta.</li>"
                   "<li>O modelo não incorpora automaticamente os riscos contextuais listados nos cartões.</li>"
                   "<li>Nenhuma linha ou odd de casa entra no cálculo; a análise estatística é independente do mercado.</li></ul></details>")
-    resumo.append("</section>")
+    resumo.append("</details></section>")
     first = fx.iloc[0] if len(fx) else None
-    head = (f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'><style>{CSS}</style><div class='wrap'>"
+    head = (f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'><style>{CSS}{DV.CSS}</style><div class='wrap'>"
             f"<h1>NBA – {lab} – {pd.Timestamp(meta['target_date']):%d/%m/%Y}</h1>"
             f"<div class='mu'>{len(fx)} jogos · gerada às {now.tz_convert(SP):%Hh%M} (Brasília) · base até {e(mx.hist_max)} · {n_out} fora no boletim"
             + (f" · 1º jogo {ABBR[int(first.away_team_id)]} @ {ABBR[int(first.home_team_id)]} {first.start_utc.tz_convert(SP):%Hh%M}" if first is not None else "") + "</div>"
             "<details><summary>Como ler</summary><ul>"
-            "<li>Cada jogo segue A → I: informações gerais, disponibilidade, produção × concessão coletiva, características do confronto, análise individual, "
+            "<li>Cada aba abre com o essencial: campanha, posição, sequência, odds do jogo, desfalques e contexto; depois os jogadores selecionados. "
+            "A análise completa (A–I) e a matemática ficam em ‘Ver detalhes’.</li>"
+            "<li>Na análise completa, cada jogo segue A → I: informações gerais, disponibilidade, produção × concessão coletiva, características do confronto, análise individual, "
             "histórico comparável, projeções, síntese e rastreabilidade.</li>"
             "<li><b>Cartão</b>: classe, direção e sustentação separadas; ‘Por quê’ mostra cada sinal; caixas coloridas são riscos contextuais (não reduzem a projeção).</li>"
             "<li><b>Linha cinza</b>: L10 do time jogo a jogo (– = não jogou) · L5 e temporada · minutos · origem da mudança · defesa adversária contra a posição G/F/C "
@@ -810,7 +834,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             "<li>Confiabilidade testada: defesa no geral é estável; por posição, moderada; por função, fraca; ‘adversários semelhantes’ e ‘varia com a defesa’ não previram o jogo seguinte. "
             "Nada disso altera as projeções.</li></ul></details>"
             "<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button>" + "".join(tabs) + "<!--BDH:TABS_END--></nav>")
-    foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}); PG/SG/SF/PF/C oficiais indisponíveis; "
+    foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}), com {mx.pos_cov.get('adjusted', 0)} grandes ajustados para a posição de jogo (F ↔ C pelo perfil da temporada); PG/SG/SF/PF/C oficiais indisponíveis; "
             "funções são proxies estatísticos; sem escalações confirmadas; sem tracking; ausência no boletim não confirma disponibilidade.<br><b>Fontes:</b> basketball-data.billmill.org (estatísticas), "
             "ESPN (calendário, rosters), official.nba.com (boletim), nba_api (nomes). "
             f"Motor V3 + V7.1 congelado <code>{e(str(meta.get('git_sha'))[:7])}</code> · registro {e(meta.get('run_id'))}.</footer></div>")
@@ -824,7 +848,11 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
           "d=th.dataset.d==='1'?-1:1;th.dataset.d=d===1?'1':'0';var r=[].slice.call(tb.rows);r.sort(function(a,b){var x=a.cells[k],y=b.cells[k],"
           "u=x.dataset.v,v=y.dataset.v;if(u!==undefined&&v!==undefined){u=u===''?-1e9:+u;v=v===''?-1e9:+v;return d*(v-u)}return d*x.textContent.localeCompare(y.textContent)});"
           "r.forEach(function(z){tb.appendChild(z)})}});})();</script>")
-    return head + "".join(resumo) + "".join(sections) + "<!--BDH:SECTIONS_END-->" + foot + js, fails, legs, classes
+    page = head + "".join(resumo) + "".join(sections) + "<!--BDH:SECTIONS_END-->" + foot + js
+    raw = DV.latest_raw(out_dir, meta["target_date"]) if out_dir is not None else None
+    if raw is not None:
+        page = DV.fill_odds(page, raw)
+    return page, fails, legs, classes
 
 
 def main():
@@ -867,6 +895,11 @@ def main():
     praw, traw = pd.read_parquet(z.players), pd.read_parquet(z.teams)
     mx = M.Matchup(praw, traw, meta["target_date"], names, ros)
     mx.p_all = M.prep(praw, traw, meta["target_date"])[0][["player_id", "game_id", "mins"]]
+    # posição de jogo HOJE: a concessão histórica usa a posição da temporada; o jogador de hoje usa a do jogo, com os desfalques do boletim
+    outs = set(status[status.status.astype(str).str.lower() == "out"].player_id.astype(int)) if status is not None and len(status) else set()
+    mx.pos_today, ch_today = M.play_positions(mx.q, mx.season, mx.pos_espn, out_today=outs)
+    mx.pos_today_note = {c[0]: "pivô interior do time está fora hoje" for c in mx.pos_changes if c[0] not in {x[0] for x in ch_today}}
+    mx.pos_cov["today_reverted"] = len(mx.pos_today_note)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"BDH_{meta['target_date']}_{z.mode}_CONFRONTO_{now:%Y%m%dT%H%M%SZ}.html"
     sla = None

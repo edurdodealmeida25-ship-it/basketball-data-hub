@@ -141,7 +141,8 @@ def test_page_has_no_combos_nor_betting_instruction_and_keeps_anchors():
         assert h in page
     assert "Probabilidade experimental do modelo" in page and "boletim oficial indisponível" in page.lower()
     # resumo: contagens batem com a classificação gravada
-    n_ident = sum(1 for c in classes if c["klass"] in ("Convergência forte", "Convergência moderada"))
-    assert f"<b class='g'>{n_ident}</b>convergências identificadas" in page
+    # vista de decisão: sem distribuição congelada não há jogador selecionado; a análise completa fica em "ver detalhes"
+    assert "<b class='g'>0</b>jogadores selecionados" in page and "Ver análise completa do jogo (A–I)" in page
+    assert "Ver detalhes da rodada" in page and "Odds do jogo: ainda não coletadas" in page
     for k in D.CLASSES:
         assert f"<td>{k}</td><td class='n'>{sum(1 for c in classes if c['klass'] == k)}</td>" in page

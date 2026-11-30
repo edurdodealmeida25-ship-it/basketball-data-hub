@@ -77,3 +77,15 @@ Motores V3 e V7.1 intocados; pré-registro intocado; nenhuma versão matemática
 - **Ritmo (item 7).** Sem supor que o time mais extremo dita o ritmo: histórico de cada time contra adversários lentos e rápidos; o pace esperado é estimativa descritiva.
 - **Coletivo (itens 8 e 11).** Quatro situações: convergência positiva 🟢, convergência negativa 🔴, resistência defensiva 🟠, possível compensação/conflito 🟡. Cada sinal coletivo é ligado aos jogadores que o carregam, ou diz que não há conclusão individual robusta.
 - **Controle de entrega (item 12).** Tabela por jogo: horário oficial, T-60 previsto, geração, publicação, notificação (quando registrada), boletim usado, última revisão e situação. Jogo futuro fora do lote não é ausência nem falha.
+
+## Vista de decisão (pedido do Eduardo, 30/11 20h26)
+
+A página abre com o essencial para decidir; a análise A–I e a matemática ficam em "Ver detalhes".
+- **Resumo:** só os jogadores selecionados da rodada (⭐ fortes primeiro, depois por probabilidade).
+- **Topo de cada jogo** (`ops/matchup_decision.py`): campanha, posição na conferência (por % de vitórias), últimos 5 (V/D) e sequência; odds do jogo (vencedor, handicap e total, consenso SportsGameOdds); desfalques e dúvidas de ≥ 15 min/jogo com o que sai por jogo; 2–3 frases (saldo, ritmo esperado, back-to-back, principal ponto do confronto).
+- **Cartão por jogador selecionado** (convergência com linha de odd teórica ≥ 1,50): linha, odd teórica com probabilidade experimental, odd da casa (melhor casa na mesma linha, ou linha/odd de consenso), projeção V3 e mediana V7.1, últimas 10 atuações com adversário (verde = bateu a linha), 2–3 frases de porquê (forma, defesa contra a posição com ranking, linha × projeção) e o principal risco.
+- **Odds de casas** são só informação e nunca entram no motor. A página sai com marcadores `<!--BDH:GODDS …-->` / `<!--BDH:BOOK …-->`; no T-60, depois da coleta, o passo `matchup_decision.py --fill-odds` preenche a página **desta execução** com o último `*_ODDS_RAW_*.json` do dia (nunca altera relatório antigo). Páginas geradas depois de uma coleta já saem preenchidas com o horário da cotação.
+
+## Posição de jogo (pedido do Eduardo, 30/11 20h36)
+
+A ESPN só traz G/F/C de elenco e errava o papel de alguns grandes (Diabaté listado F, joga de pivô; Naz Reid listado C, joga de ala-pivô aberto ao lado dele). `matchup.play_positions` ajusta só F ↔ C pelo perfil da temporada (por 36 min): **F → C** com menos de 2,5 tentativas de 3 e ≥ 10,5 rebotes; **C → F** com ≥ 5 tentativas de 3 e < 11 rebotes, e só se o time tem um pivô interior de ≥ 20 min/jogo. G não muda. Em 30/11: 9 ajustes (ex.: Diabaté, Sabonis, Giannis → C; Naz Reid, Jay Huff → F). A concessão histórica usa a posição da temporada; o jogador de hoje usa a posição do jogo, que considera o boletim (se o pivô interior do time está fora, o ala-pivô aberto volta a ser C naquele jogo). Recalculado em toda execução, para todos os jogadores; a página mostra "de jogo; ESPN X" quando houve ajuste.
