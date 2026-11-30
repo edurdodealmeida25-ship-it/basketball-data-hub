@@ -585,6 +585,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;b
 td small{display:block;color:var(--mut);font-size:12px}.st-out td{opacity:.55;text-decoration:line-through}.st-d{color:var(--amber);font-weight:600}
 details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:6px}
 footer{color:var(--mut);font-size:13px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.jump a{color:#fff;text-decoration:none;border:1px solid rgba(230,245,200,.5);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}.jump a span{color:var(--lime);font-weight:400}
+.howto{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 16px;background:var(--tint)}.howto summary{font-weight:600;color:var(--ink);font-size:15px;margin:0}.howto ul{margin:8px 0 2px;padding-left:18px;font-size:14px}
+ul.sum{margin:0 0 6px;padding-left:18px;font-size:15.5px}ul.sum li{margin:4px 0}
+td b{font-size:14px}td i{font-style:normal;font-size:11px;margin-right:3px}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}details.more>summary{font-weight:600;color:var(--top);font-size:14px}
+:root:not([data-theme=light]) details.more>summary{color:#6fd6a0}
 """
 
 
@@ -592,62 +598,103 @@ def fmt(x, d=1):
     return f1(x, d)
 
 
+METRIC_PLAIN = {"Pontos": "pontos", "Rebotes": "rebotes", "Assistências": "assistências", "Cestas de 3": "cestas de 3"}
+
+
+def plain_summary(g):
+    """2–3 frases simples: contexto, desfalques-chave, sinais."""
+    A, H = g["away"], g["home"]
+    gap = g["net"][H] - g["net"][A]
+    fav = H if gap > 0 else A
+    if abs(gap) < 3:
+        ctx = "Jogo equilibrado pelo saldo da temporada"
+    elif abs(gap) < 8:
+        ctx = f"{fav} leva vantagem pelo saldo da temporada ({abs(gap):.1f} pontos/100 posses)"
+    else:
+        ctx = f"{fav} é bem superior no saldo ({abs(gap):.1f} pontos/100): risco de placar elástico e menos minutos para titulares"
+    pace = "ritmo rápido" if g["pace"] > g["lg_pace"] + 1.5 else "ritmo lento" if g["pace"] < g["lg_pace"] - 1.5 else "ritmo médio"
+    ctx += f"; {pace}"
+    if g["b2b"]:
+        ctx += f"; {', '.join(g['b2b'])} joga a 2ª noite seguida"
+    lines = [ctx + "."]
+    rel = {p["name"]: p for p in g["players"]}
+    outs = [p for p in g["players"] if p["status"] == "out" and float(p["min"] or 0) >= 15]
+    outs.sort(key=lambda p: -float(p["min"] or 0))
+    dbt = [(n, t, s) for n, t, s in g["inj"] if s in ("doubtful", "questionable")]
+    parts = []
+    if outs:
+        parts.append("fora: " + ", ".join(f"{p['name']} ({p['team']})" for p in outs[:4]))
+    if dbt:
+        parts.append("em dúvida: " + ", ".join(f"{n.split(',')[1].strip() + ' ' + n.split(',')[0] if ',' in n else n} ({t})" for n, t, s in dbt[:3]))
+    if g["not_sub"]:
+        parts.append("boletim ainda não enviado por " + ", ".join(g["not_sub"]))
+    lines.append(("Desfalques importantes: " + "; ".join(parts) + ".") if parts else "Sem desfalques relevantes no boletim até agora.")
+    sig = [x for x in g["tops"] if float(rel.get(x["name"], {}).get("min") or 0) >= 22][:3]
+    if sig:
+        lines.append("Sinais mais fortes: " + "; ".join(f"{x['name']} {'em alta' if 'alta' in x['verdict'] else 'em baixa'} em {METRIC_PLAIN.get(x['metric'], x['metric'])}" for x in sig) + ".")
+    else:
+        lines.append("Nenhum sinal forte entre os titulares: projeções perto das médias.")
+    return lines
+
+
 def write_painel(summ, meta, mode, out, stamp, now, run_url, files):
     S_ = sorted(summ, key=lambda g: g["tip_sp"] if g["tip_sp"] >= "12:00" else "z" + g["tip_sp"])
     n_out = sum(1 for g in S_ for i in g["inj"] if i[2] == "out")
     n_dbt = sum(1 for g in S_ for i in g["inj"] if i[2] in ("doubtful", "questionable"))
-    n_pl = sum(len(g["players"]) for g in S_)
     lab = dict(PRELIMINAR="Preliminar", T60="T-60", T15="Revisão T-15")[mode]
     o = [f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'>",
          "<link rel='preconnect' href='https://fonts.googleapis.com'><link href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap' rel='stylesheet'>",
          f"<style>{PAINEL_CSS}</style>",
          f"<header class='band'><div class='wrap'><h1>NBA {pd.Timestamp(meta['target_date']):%d/%m} · {lab}</h1>"
-         f"<p>Basketball Data Hub · gerado {now.tz_convert(SP):%d/%m %H:%M} (Brasília) · boletim oficial {h(S_[0]['rep_time'] if S_ else '—')} ET · base até {h(meta.get('history_max_date'))}</p>"
-         f"<div class='kpis'><div class='kpi'><b>{len(S_)}</b><span>jogos nesta edição</span></div><div class='kpi'><b>{n_pl}</b><span>jogadores projetados</span></div>"
-         f"<div class='kpi'><b>{n_out}</b><span>fora (boletim)</span></div><div class='kpi'><b>{n_dbt}</b><span>em dúvida</span></div></div></div></header>",
-         "<main class='band'><div class='wrap'>"]
+         f"<p>{len(S_)} jogos · {n_out} fora e {n_dbt} em dúvida no boletim oficial ({h(S_[0]['rep_time'] if S_ else '—')} ET) · gerado {now.tz_convert(SP):%d/%m %H:%M} Brasília</p>"
+         "<nav class='jump'>" + "".join(f"<a href='#{h(g['away'])}-{h(g['home'])}'>{h(g['away'])}@{h(g['home'])} <span>{g['tip_sp']}</span></a>" for g in S_) + "</nav></div></header>",
+         "<main class='band'><div class='wrap'>",
+         "<details class='howto'><summary>Como ler</summary><ul>"
+         "<li><b>Em resumo</b>: as 3 frases mais importantes do jogo.</li>"
+         "<li><b>Tabela</b>: projeção para hoje. Número grande = modelo oficial (V3). Número pequeno = mediana do modelo em teste (V7.1), o valor mais provável.</li>"
+         "<li><b>Em alta / em baixa</b>: só aparece quando várias evidências independentes concordam (mais minutos ou volume, adversário que cede, histórico parecido). Não é garantia.</li>"
+         "<li>Jogadores <b>fora</b> não entram na tabela. <b>Em dúvida</b> aparece marcado em amarelo.</li>"
+         "<li><b>Ver detalhes</b>: números da temporada, conflitos e todos os jogadores com intervalo de 80%.</li></ul></details>"]
     for g in S_:
         A, H = g["away"], g["home"]
-        mx = max(abs(g["net"][A]), abs(g["net"][H]), 1)
-        o.append(f"<section class='game' id='{h(A)}-{h(H)}'><div class='ghead'><h2>{h(A)} @ {h(H)}</h2><span class='t'>{g['tip_sp']} Brasília</span><span class='m'>T-60 às {g['t60']} · {h(g['game_id'])}</span></div><div class='gbody'>")
-        o.append("<div class='mut' style='font-size:13px'>Net Rating na temporada (pontos por 100 posses)</div>")
-        for t in (A, H):
-            v = g["net"][t]
-            w = 50 * abs(v) / mx
-            neg, pos = (f"<div class='bar bl' style='width:{w:.0f}%'></div>", "") if v < 0 else ("", f"<div class='bar br' style='width:{w:.0f}%'></div>")
-            o.append(f"<div class='duel'><span class='l'><b>{h(t)}</b></span><div style='display:grid'>{neg}</div><div>{pos}</div><span>{v:+.1f}</span></div>")
-        gap = g["net"][H] - g["net"][A]
-        o.append("<div class='facts'>"
-                 f"<div><b>Ritmo esperado:</b> {fmt(g['pace'])} posses ({'acima' if g['pace'] > g['lg_pace'] + 1.5 else 'abaixo' if g['pace'] < g['lg_pace'] - 1.5 else 'na'} média da liga, {fmt(g['lg_pace'])})</div>"
-                 f"<div><b>Campanha:</b> {A} {g['rec'][A][0]}-{g['rec'][A][1]-g['rec'][A][0]} · {H} {g['rec'][H][0]}-{g['rec'][H][1]-g['rec'][H][0]}</div>"
-                 f"<div><b>Ataque (ORtg):</b> {A} {fmt(g['ortg'][A][0])} ({g['ortg'][A][1]}º) · {H} {fmt(g['ortg'][H][0])} ({g['ortg'][H][1]}º)</div>"
-                 f"<div><b>Defesa (DRtg):</b> {A} {fmt(g['drtg'][A][0])} ({g['drtg'][A][1]}º) · {H} {fmt(g['drtg'][H][0])} ({g['drtg'][H][1]}º)</div>"
-                 f"<div><b>Últimos 10 (Net):</b> {A} {fmt(g['l10net'][A])} · {H} {fmt(g['l10net'][H])}</div>"
-                 f"<div><b>Descanso:</b> {A} {g['rest'][A]} d · {H} {g['rest'][H]} d" + (f" · <span class='dn'>back-to-back: {', '.join(g['b2b'])}</span>" if g['b2b'] else "") + "</div></div>")
-        if abs(gap) >= 8:
-            o.append(f"<p class='dn' style='margin:4px 0'>Diferença de {abs(gap):.1f} pontos/100 a favor de {H if gap > 0 else A}: risco de placar elástico e menos minutos para titulares.</p>")
-        o.append("<h3>Desfalques e dúvidas</h3><div>" + ("".join(f"<span class='chip {'out' if s_ == 'out' else 'dbt'}'>{h(n)} · {t} · {STATUS_PT.get(s_, s_)}</span>" for n, t, s_ in g["inj"]) or "<span class='mut'>Nenhum jogador listado no boletim usado.</span>")
-                 + (f"<div class='dn' style='font-size:13px;margin-top:4px'>Boletim ainda não enviado por: {h(', '.join(g['not_sub']))}</div>" if g["not_sub"] else "") + "</div>")
-        o.append("<h3>Sinais</h3><ul class='sig'>" + ("".join(f"<li><span class='{'up' if 'alta' in x['verdict'] else 'dn'}'>{'▲' if 'alta' in x['verdict'] else '▼'} {h(x['name'])}</span> ({x['team']}) · {x['metric']}: {x['verdict']} <span class='mut'>({', '.join(x['dims'])})</span></li>" for x in g["tops"][:6])
-                 or "<li class='mut'>Nenhuma convergência robusta (exige 3+ dimensões alinhadas, incluindo o volume do próprio jogador).</li>")
-                 + (f"<li class='mut'>Conflitos: {h(', '.join(f'{a} {c}' for a, b, c in g['conflicts'][:6]))}</li>" if g["conflicts"] else "") + "</ul>")
+        o.append(f"<section class='game' id='{h(A)}-{h(H)}'><div class='ghead'><h2>{h(A)} @ {h(H)}</h2><span class='t'>{g['tip_sp']}</span><span class='m'>T-60 às {g['t60']}</span></div><div class='gbody'>")
+        o.append("<ul class='sum'>" + "".join(f"<li>{h(x)}</li>" for x in plain_summary(g)) + "</ul>")
         o.append("<div class='teams'>")
+        trend = {(x["name"], x["metric"]): ("up" if "alta" in x["verdict"] else "dn") for x in g["tops"]}
+        def cell(p, m):
+            k = trend.get((p["name"], LBL[m]))
+            mark = "<i class='up'>▲</i>" if k == "up" else "<i class='dn'>▼</i>" if k == "dn" else ""
+            return f"<td>{mark}<b>{fmt(p['v3_' + m])}</b><small>{fmt(p['med_' + m], 0)}</small></td>"
         for t in (A, H):
-            P = [p for p in g["players"] if p["team"] == t]
+            P = [p for p in g["players"] if p["team"] == t and p["status"] != "out"]
             P.sort(key=lambda p: -float(p["min"] or 0))
-            def row(p):
-                cls = "st-out" if p["status"] == "out" else ""
-                stt = f"<small class='{'st-d' if p['status'] in ('doubtful', 'questionable') else ''}'>{STATUS_PT.get(p['status'], p['status'])} · {h(p['role'])}</small>"
-                cells = "".join(f"<td>{fmt(p['v3_' + m])}<small>{fmt(p['med_' + m], 0)} · {fmt(p['p10_' + m], 0)}–{fmt(p['p90_' + m], 0)}</small></td>" for m in STATS)
-                return f"<tr class='{cls}'><td><b>{h(p['name'])}</b>{stt}</td><td>{fmt(p['min'])}</td>{cells}<td>{fmt(p['v3_pra'])}</td></tr>"
-            head = "<tr><th>Jogador</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>PRA</th></tr>"
-            o.append(f"<div><h3>{h(t)}</h3><div class='scroll'><table><thead>{head}</thead><tbody>{''.join(row(p) for p in P[:8])}</tbody></table></div>")
-            if len(P) > 8:
-                o.append(f"<details><summary>Mais {len(P) - 8} jogadores</summary><div class='scroll'><table><tbody>{''.join(row(p) for p in P[8:])}</tbody></table></div></details>")
-            o.append("</div>")
-        o.append("</div><p class='mut' style='font-size:12px;margin:8px 0 0'>Número grande = projeção V3 (baseline). Linha de baixo = mediana V7.1 · intervalo 10–90% V7.1 (candidato congelado, não promovido). Riscado = fora pelo boletim, mantido só para auditoria.</p></div></section>")
-    o.append(f"<footer><p>Sem linhas de casas de apostas como entrada. Funções são proxies estatísticos, não posições oficiais. Ausência no boletim não confirma disponibilidade. "
-             f"Motor <code>{h(str(meta.get('git_sha'))[:7])}</code> · registro <code>{h(meta.get('run_id'))}</code> · <a href='{h(run_url)}'>execução</a>. Relatório completo (8 blocos) por jogo no Drive: {len(files)} arquivo(s).</p></footer></div></main>")
+            rows = "".join(f"<tr><td><b>{h(p['name'])}</b>{'<small class=st-d>em dúvida</small>' if p['status'] in ('doubtful', 'questionable') else ''}</td><td>{fmt(p['min'], 0)}</td>{''.join(cell(p, m) for m in STATS)}</tr>" for p in P[:6])
+            o.append(f"<div><h3>{h(t)}</h3><div class='scroll'><table><thead><tr><th>Jogador</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th></tr></thead><tbody>{rows}</tbody></table></div></div>")
+        o.append("</div>")
+        # detalhes recolhidos
+        d = ["<details class='more'><summary>Ver detalhes</summary>",
+             "<div class='facts'>"
+             f"<div><b>Campanha:</b> {A} {g['rec'][A][0]}-{g['rec'][A][1]-g['rec'][A][0]} · {H} {g['rec'][H][0]}-{g['rec'][H][1]-g['rec'][H][0]}</div>"
+             f"<div><b>Saldo/100 (Net):</b> {A} {g['net'][A]:+.1f} · {H} {g['net'][H]:+.1f}; últimos 10: {A} {fmt(g['l10net'][A])} · {H} {fmt(g['l10net'][H])}</div>"
+             f"<div><b>Ataque (ORtg):</b> {A} {fmt(g['ortg'][A][0])} ({g['ortg'][A][1]}º) · {H} {fmt(g['ortg'][H][0])} ({g['ortg'][H][1]}º)</div>"
+             f"<div><b>Defesa (DRtg):</b> {A} {fmt(g['drtg'][A][0])} ({g['drtg'][A][1]}º) · {H} {fmt(g['drtg'][H][0])} ({g['drtg'][H][1]}º)</div>"
+             f"<div><b>Ritmo esperado:</b> {fmt(g['pace'])} posses (liga {fmt(g['lg_pace'])})</div>"
+             f"<div><b>Descanso:</b> {A} {g['rest'][A]} d · {H} {g['rest'][H]} d</div></div>"]
+        if g["inj"]:
+            d.append("<p><b>Boletim completo:</b> " + "".join(f"<span class='chip {'out' if s_ == 'out' else 'dbt'}'>{h(n)} · {t} · {STATUS_PT.get(s_, s_)}</span>" for n, t, s_ in g["inj"]) + "</p>")
+        if g["tops"]:
+            d.append("<p><b>Todos os sinais:</b> " + "; ".join(f"{h(x['name'])} ({x['team']}) {x['metric']}: {x['verdict']} — {', '.join(x['dims'])}" for x in g["tops"]) + "</p>")
+        if g["conflicts"]:
+            d.append("<p><b>Sinais em conflito</b> (o volume aponta para um lado e outra evidência para o outro): " + h(", ".join(f"{a} {c}" for a, b, c in g["conflicts"])) + "</p>")
+        for t in (A, H):
+            P = sorted([p for p in g["players"] if p["team"] == t], key=lambda p: -float(p["min"] or 0))
+            rr = "".join(f"<tr class='{'st-out' if p['status'] == 'out' else ''}'><td>{h(p['name'])}<small>{STATUS_PT.get(p['status'], p['status'])} · {h(p['role'])}</small></td><td>{fmt(p['min'])}</td>"
+                         + "".join(f"<td>{fmt(p['v3_' + m])}<small>{fmt(p['mean_' + m])} · {fmt(p['p10_' + m], 0)}–{fmt(p['p90_' + m], 0)}</small></td>" for m in STATS) + f"<td>{fmt(p['v3_pra'])}</td></tr>" for p in P)
+            d.append(f"<h3>{h(t)} — todos</h3><div class='scroll'><table><thead><tr><th>Jogador</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>PRA</th></tr></thead><tbody>{rr}</tbody></table></div>")
+        d.append("<p class='mut' style='font-size:12px'>Linha de baixo: média V7.1 · intervalo 10–90% V7.1. Riscado = fora (mantido só para auditoria).</p></details>")
+        o.append("".join(d) + "</div></section>")
+    o.append(f"<footer><p>Análise independente de linhas de casas de apostas. V7.1 é candidato em teste, não promovido. Relatório completo de cada jogo no Drive. "
+             f"Motor <code>{h(str(meta.get('git_sha'))[:7])}</code> · registro <code>{h(meta.get('run_id'))}</code> · <a href='{h(run_url)}'>execução</a>.</p></footer></div></main>")
     path = out / f"BDH_{meta['target_date']}_{mode}_PAINEL_{stamp}.html"
     path.write_text("".join(o), encoding="utf-8")
     return path
