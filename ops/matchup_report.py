@@ -165,7 +165,58 @@ def evaluate(mx, r, pr, m, oid, ctx_t, ctx_o, status):
     else:
         verdict = None
     return dict(m=m, verdict=verdict, vol=vol, adv=adv, form=f, oc=oc, risks=risks, v3=v3,
-                med=float(getattr(pr, "dec_med_" + m)), p10=float(getattr(pr, "p10_" + m)), p90=float(getattr(pr, "p90_" + m)))
+                med=float(getattr(pr, "dec_med_" + m)), p10=float(getattr(pr, "p10_" + m)), p90=float(getattr(pr, "p90_" + m)),
+                mean=float(getattr(pr, "dec_mean_" + m)))
+
+
+# ------------------------------------------------------------------ linha a buscar (SAÍDA do modelo; nenhuma linha/odd de casa entra no motor)
+def _nb_cdf(mu, r, kmax):
+    from math import lgamma, log, exp
+    k = np.arange(kmax + 1)
+    if r is None:   # Poisson
+        lp = k * np.log(mu) - mu - np.array([lgamma(x + 1) for x in k])
+    else:
+        lp = np.array([lgamma(x + r) - lgamma(r) - lgamma(x + 1) for x in k]) + r * log(r / (r + mu)) + k * log(mu / (r + mu))
+    return np.cumsum(np.exp(lp))
+
+
+def model_cdf(mean, p10, p90):
+    """Distribuição de contagem (binomial negativa) com a média do V7.1 e dispersão ajustada para reproduzir o intervalo 10–90% registrado.
+    Só transforma a saída já registrada em chances; não altera nada do motor."""
+    if not (np.isfinite(mean) and mean > 0):
+        return None
+    kmax = int(max(p90 * 3, mean * 4, 10)) + 5
+    best, cdf_best = None, None
+    for r in [None] + list(np.logspace(-0.3, 3, 50)):
+        c = _nb_cdf(mean, r, kmax)
+        mid = lambda k: (c[int(k) - 1] if k >= 1 else 0) / 2 + c[min(int(k), kmax)] / 2
+        err = abs(mid(p10) - 0.10) + abs(mid(p90) - 0.90)
+        if best is None or err < best:
+            best, cdf_best = err, c
+    return cdf_best
+
+
+def search_line(ev, l10, lo=0.55, hi=0.85):
+    """Escada de linhas a buscar no lado da leitura (alta → Over, baixa → Under): até 3 linhas x,5 com chance do modelo entre 55% e 85%,
+    cada uma com a odd mínima = 1 ÷ chance. Serve para comparar com a linha que a casa oferecer; nada disso entra no motor."""
+    c = model_cdf(ev["mean"], ev["p10"], ev["p90"])
+    if c is None or ev["verdict"] not in ("alta", "baixa"):
+        return None
+    side = "Over" if ev["verdict"] == "alta" else "Under"
+    rungs = []
+    for k in range(len(c) - 1):
+        L = k + 0.5
+        ch = 1 - c[k] if side == "Over" else c[k]
+        if lo <= ch <= hi:
+            hits = sum(1 for v in l10 if (v > L if side == "Over" else v < L))
+            rungs.append(dict(line=L, chance=float(ch), odd=float(np.ceil(100 / ch) / 100), hits=hits, n=len(l10)))
+    if not rungs:
+        return None
+    if len(rungs) > 3:
+        idx = np.unique(np.round(np.linspace(0, len(rungs) - 1, 3)).astype(int))
+        rungs = [rungs[i] for i in idx]
+    rungs.sort(key=lambda x: -x["chance"])
+    return dict(side=side, rungs=rungs)
 
 
 def evidence_line(mx, r, ev, opp_ab, sim, sens):
@@ -199,12 +250,16 @@ def reading(ev, name_m):
     return f"{name_m.capitalize()}: sem conclusão robusta"
 
 
-def card(r, ev, opp_ab, line, star=False):
+def card(r, ev, opp_ab, line, star=False, sl=None):
     tags = f"<span class='tag'>{e(r['team'])}</span><span class='tag'>{e(r['role'])}{' · ' + e(r['pos']) if r['pos'] else ''}</span>"
     big = f"<span class='big'>{n1(ev['v3'])}</span><br><span class='mu'>V3</span><br><span class='mu' style='white-space:nowrap'>V7.1 {n1(ev['med'], 0)}</span>"
     cls = "g" if ev["verdict"] == "alta" else "r" if ev["verdict"] == "baixa" else ""
     w = "".join(f"<div class='warn'>⚠️ {e(x)}</div>" for x in ev["risks"][:2])
-    return (f"<div class='card'><div class='row'><div><span class='nm'>{'⭐ ' if star else ''}{e(r['name'])}</span> {tags}<br><span class='{cls}'>{e(reading(ev, ML[ev['m']]))}</span></div>"
+    buy = ""
+    if sl:
+        buy = (f"<br><b>🔎 Buscar {sl['side']} {ML[ev['m']]}:</b> "
+               + " · ".join(f"<b>{n1(x['line'])}</b> a partir de <b>{x['odd']:.2f}</b> <span class='mu'>({round(100 * x['chance'])}%, L10 {x['hits']}/{x['n']})</span>" for x in sl["rungs"]))
+    return (f"<div class='card'><div class='row'><div><span class='nm'>{'⭐ ' if star else ''}{e(r['name'])}</span> {tags}<br><span class='{cls}'>{e(reading(ev, ML[ev['m']]))}</span>{buy}</div>"
             f"<div style='text-align:right;flex:0 0 auto'>{big}</div></div><div class='grey'>{e(line)}</div>{w}</div>")
 
 
@@ -277,6 +332,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                 for m, ev in ((k, evs[k]) for k in focus):
                     line = evidence_line(mx, r, ev, ABBR[oid], r["metrics"][m]["sim"], r["metrics"][m]["sens"])
                     if ev["verdict"] in ("alta", "baixa") and r["fs"]["mins"] >= 20:
+                        l10 = mx.q[(mx.q.player_id == r["pid"]) & (mx.q.season_label == mx.season)].sort_values("game_date")[m].tail(10).tolist()
+                        ev["sl"] = search_line(ev, l10)
                         hi.append((r, ev, ABBR[oid], line))
                     elif ev["verdict"] == "conflito" and r["fs"]["mins"] >= 24:
                         almost.append(f"{r['name']} — {reading(ev, ML[m])}.")
@@ -288,8 +345,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             body = [gh, "<h3>📰 Notícias que mudam o jogo</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in news(mx, status, home, away, scen, mx.names)) + "</ul>",
                     "<h3>Destaques (convergências)</h3>"]
             if hi:
-                body += [card(r, ev, o, ln, star=(i == 0)) for i, (r, ev, o, ln) in enumerate(hi[:6])]
-                summary_cards.append((A, H, tip, [card(r, ev, o, ln, star=(i == 0)) for i, (r, ev, o, ln) in enumerate(hi[:2])]))
+                body += [card(r, ev, o, ln, star=(i == 0), sl=ev.get("sl")) for i, (r, ev, o, ln) in enumerate(hi[:6])]
+                summary_cards.append((A, H, tip, [card(r, ev, o, ln, star=(i == 0), sl=ev.get("sl")) for i, (r, ev, o, ln) in enumerate(hi[:2])]))
             else:
                 body.append("<p>Nenhuma convergência robusta neste jogo: projeções perto das médias.</p>")
             body.append("<details><summary>Quase entraram (e por quê)</summary><ul>" + ("".join(f"<li>{e(x)}</li>" for x in almost[:8]) or "<li>Nenhum conflito relevante entre titulares.</li>")
@@ -306,7 +363,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     n_out = int((status.status.str.lower() == "out").sum()) if status is not None and len(status) else 0
     resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{n_alta}</b>em alta</div><div class='kpi'><b class='r'>{n_baixa}</b>em baixa</div></div>",
               "<div class='band'><b>Destaques = convergências</b>: o volume do próprio jogador (minutos ou tentativas no L5) e a defesa adversária contra a posição dele apontam na mesma direção, sem risco contrário. "
-              "Número grande = projeção V3 registrada antes do jogo; abaixo, a mediana do V7.1 (candidato em teste). Não usa linhas nem odds de casas.</div>"]
+              "Número grande = projeção V3 registrada antes do jogo; abaixo, a mediana do V7.1 (candidato em teste). <b>🔎 Buscar</b>: linhas e odd mínima de cada uma (1 ÷ chance) calculadas só pelo nosso modelo, pela distribuição do V7.1; nenhuma linha ou odd de casa entra no motor. Aposte só se a casa pagar a odd mínima ou mais. A calibração dessas chances ainda está em auditoria prospectiva.</div>"]
     for A, H, tip, cs in summary_cards:
         resumo.append(f"<div class='gh'>{badge(A)}@{badge(H)} {tip}</div>" + "".join(cs))
     if not summary_cards:

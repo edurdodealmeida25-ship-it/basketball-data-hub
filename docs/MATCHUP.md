@@ -37,3 +37,7 @@ Conclusão: nenhuma destas leituras justifica ajuste automático nas projeções
 - Sem dados de rastreamento (quem marcou quem); concessão é do time inteiro em quadra.
 - Amostras: concessão só aparece em frases com 12+ atuações (função) ou 20+ (posição); defesas parecidas exigem 4+ jogos; sensibilidade, 5+ jogos em cada terço.
 - Perfil defensivo usa a temporada até a véspera; com menos de 8 jogos, a temporada anterior completa.
+
+## 🔎 Linha a buscar (pedido do Eduardo em 30/11)
+
+Só nos destaques (convergências), no lado da leitura (alta → Over, baixa → Under). As chances vêm da distribuição registrada do V7.1: binomial negativa com a média do V7.1 e a dispersão ajustada ao intervalo 10–90%. A página mostra até 3 linhas x,5 com chance entre 55% e 85%, cada uma com a **odd mínima = 1 ÷ chance** e o acerto no L10. Isso é **saída** do modelo: nenhuma linha ou odd de casa entra no motor (documento mestre, princípio 14). A calibração dessas chances ainda não foi auditada (a cobertura dos intervalos do V7.1 está na validação prospectiva pré-registrada).
