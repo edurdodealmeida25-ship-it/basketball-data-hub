@@ -359,7 +359,7 @@ def render_game(G, ctx):
             for m in STATS:
                 v, pos, neg = verdict(evs[m])
                 if v.startswith("convergência"):
-                    tops.append((names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m], v, pos))
+                    tops.append((names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m], v, pos if "alta" in v else neg))
     parts.append("<p><b>Principais convergências (jogadores com 20+ min):</b> " + (", ".join(f"{h(n)} ({t}) — {l}: {v}" for n, t, l, v, _ in tops[:8]) or "nenhuma com 3+ dimensões alinhadas e sem conflito.") + "</p>")
     confl = [(names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m]) for pid, tid, r, ps, s5, s10, evs, _ in all_ev if ps and ps["min"] >= 24 and not is_out(r) for m in STATS if verdict(evs[m])[0] == "sinais em conflito"]
     parts.append("<p><b>Conflitos relevantes (24+ min):</b> " + (", ".join(f"{h(n)} ({t}) {l}" for n, t, l in confl[:8]) or "nenhum.") + "</p>")
@@ -523,7 +523,134 @@ def render_game(G, ctx):
     parts.append(f"<li>Fontes: basketball-data.billmill.org (estatísticas), ESPN scoreboard (calendário e horário), official.nba.com (boletim); nomes: {h(ctx['name_src'])}. Execução: {h(ctx['run_url'])}</li>")
     parts.append("<li>Status da entrega: ver manifesto do dia (SLA).</li></ul></div>")
     parts.append("<p class='mut'>Análise estatística independente de linhas de casas de apostas. Médias ≠ medianas. Sinais correlacionados (minutos, tentativas, pontos, PRA) contam como uma única dimensão.</p></main></body></html>")
+    # resumo para o painel (visualização rápida)
+    pl = []
+    for pid, tid, r, ps, s5, s10, evs, _ in all_ev:
+        st = str(r.status) if pd.notna(r.status) else "unverified"
+        pl.append(dict(name=names.get(pid, f"ID {pid}"), team=ABBR[tid], status=st, role=", ".join(roles(ps)), min=r.v3_min,
+                       l5min=s5["min"] if s5 else None,
+                       **{f"v3_{m}": getattr(r, "v3_" + m) for m in STATS + ["pra"]},
+                       **{f"mean_{m}": getattr(r, "dec_mean_" + m) for m in STATS},
+                       **{f"med_{m}": getattr(r, "dec_med_" + m) for m in STATS},
+                       **{f"p10_{m}": getattr(r, "p10_" + m) for m in STATS},
+                       **{f"p90_{m}": getattr(r, "p90_" + m) for m in STATS},
+                       verdicts={m: verdict(evs[m])[0] for m in STATS}))
+    inj_list = [(str(x.player), ABBR.get(int(x.team_id), "?"), str(x.status).lower()) for x in pd.concat([outs, doubts]).itertuples() if isinstance(x.player, str)] if len(inj_g) else []
+    ctx.setdefault("summ", []).append(dict(
+        game_id=gid, away=A, home=H, tip_sp=tip_sp.strftime("%H:%M"), t60=(tip_sp - pd.Timedelta(minutes=60)).strftime("%H:%M"),
+        pace=pace_exp, lg_pace=lg.pace.mean(), net={A: S[away]["season"]["net"], H: S[home]["season"]["net"]},
+        ortg={A: (S[away]["season"]["ortg"], int(rk.loc[away, "ortg"])), H: (S[home]["season"]["ortg"], int(rk.loc[home, "ortg"]))},
+        drtg={A: (S[away]["season"]["drtg"], int(rk.loc[away, "drtg"])), H: (S[home]["season"]["drtg"], int(rk.loc[home, "drtg"]))},
+        rec={A: (S[away]["season"]["wins"], S[away]["season"]["n"]), H: (S[home]["season"]["wins"], S[home]["season"]["n"])},
+        l10net={A: S[away]["l10"]["net"] if S[away]["l10"] else None, H: S[home]["l10"]["net"] if S[home]["l10"] else None},
+        rest={A: rest[away], H: rest[home]}, b2b=[ABBR[t] for t in (away, home) if b2b[t]], inj=inj_list, not_sub=not_sub,
+        tops=[dict(name=n, team=t, metric=l, verdict=v, dims=p) for n, t, l, v, p in tops], conflicts=confl, players=pl, rep_time=rep_time))
     return "".join(parts)
+
+
+PAINEL_CSS = """
+/* VOICE work: painel de rodada para leitura rápida no celular
+   IDEA quadro de partidas de um placar oficial: cada jogo é uma ficha com horário, equilíbrio e desfalques
+   PICTURE barra de Net Rating frente a frente em cada ficha + tabela compacta de projeções
+   COLOUR verde profundo #00463c no topo, branco, lima-claro #e6f5c8, coral #ff6f59 para desfalques
+   TYPE Inter Tight 700 + Inter
+   LAYOUT topo com números da rodada; fichas empilhadas, duas colunas de times a partir de 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#0d1a17,#e8efe9);--mut:light-dark(#4d5e59,#9fb1aa);--line:light-dark(#dfe6e3,#25332f);--card:light-dark(#ffffff,#152019);--top:#00463c;--lime:#e6f5c8;--coral:#d9472f;--amber:light-dark(#8a5a00,#f0c065);--up:light-dark(#0b7a4b,#6fd6a0);--dn:light-dark(#b23a22,#ff8f7a);--tint:light-dark(#f3f7f5,#1a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:auto}
+header.band{background:var(--top);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+h1{font:700 clamp(28px,5vw,44px)/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+header p{margin:0;color:var(--lime)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:18px}
+.kpi{border-top:1px solid rgba(230,245,200,.45);padding-top:8px}.kpi b{display:block;font:700 26px/1.1 'Inter Tight',sans-serif;color:#fff}.kpi span{font-size:13px;color:var(--lime)}
+.game{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 18px;overflow:hidden}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:14px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+.ghead h2{font:700 24px/1.1 'Inter Tight',sans-serif;margin:0;letter-spacing:-.01em}.ghead .t{font-weight:600}.ghead .m{color:var(--mut);font-size:13px}
+.gbody{padding:14px 16px}
+.duel{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) 3.2em;gap:6px;align-items:center;font-size:13px;margin:4px 0}
+.duel .l{text-align:right}.bar{height:12px;border-radius:3px}.bl{justify-self:end;background:var(--top)}.br{background:#5a8f84}
+:root:not([data-theme=light]) .bl{background:#6fd6a0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 18px;margin:10px 0;font-size:14px}
+.chip{display:inline-block;border-radius:99px;padding:1px 9px;margin:2px 3px 2px 0;font-size:13px;border:1px solid var(--line)}
+.out{background:color-mix(in srgb,var(--coral) 14%,transparent);border-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.dbt{background:color-mix(in srgb,#f0c065 20%,transparent);border-color:color-mix(in srgb,#f0c065 60%,transparent)}
+h3{font:700 15px/1.3 'Inter Tight',sans-serif;margin:14px 0 6px}
+ul.sig{margin:0;padding-left:18px}ul.sig li{margin:2px 0}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}.mut{color:var(--mut)}
+.teams{display:grid;gap:14px}@media(min-width:900px){.teams{grid-template-columns:1fr 1fr}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:600}td:first-child,th:first-child{text-align:left;white-space:normal;min-width:9.5em}
+td small{display:block;color:var(--mut);font-size:12px}.st-out td{opacity:.55;text-decoration:line-through}.st-d{color:var(--amber);font-weight:600}
+details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:6px}
+footer{color:var(--mut);font-size:13px}
+"""
+
+
+def fmt(x, d=1):
+    return f1(x, d)
+
+
+def write_painel(summ, meta, mode, out, stamp, now, run_url, files):
+    S_ = sorted(summ, key=lambda g: g["tip_sp"] if g["tip_sp"] >= "12:00" else "z" + g["tip_sp"])
+    n_out = sum(1 for g in S_ for i in g["inj"] if i[2] == "out")
+    n_dbt = sum(1 for g in S_ for i in g["inj"] if i[2] in ("doubtful", "questionable"))
+    n_pl = sum(len(g["players"]) for g in S_)
+    lab = dict(PRELIMINAR="Preliminar", T60="T-60", T15="Revisão T-15")[mode]
+    o = [f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'>",
+         "<link rel='preconnect' href='https://fonts.googleapis.com'><link href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap' rel='stylesheet'>",
+         f"<style>{PAINEL_CSS}</style>",
+         f"<header class='band'><div class='wrap'><h1>NBA {pd.Timestamp(meta['target_date']):%d/%m} · {lab}</h1>"
+         f"<p>Basketball Data Hub · gerado {now.tz_convert(SP):%d/%m %H:%M} (Brasília) · boletim oficial {h(S_[0]['rep_time'] if S_ else '—')} ET · base até {h(meta.get('history_max_date'))}</p>"
+         f"<div class='kpis'><div class='kpi'><b>{len(S_)}</b><span>jogos nesta edição</span></div><div class='kpi'><b>{n_pl}</b><span>jogadores projetados</span></div>"
+         f"<div class='kpi'><b>{n_out}</b><span>fora (boletim)</span></div><div class='kpi'><b>{n_dbt}</b><span>em dúvida</span></div></div></div></header>",
+         "<main class='band'><div class='wrap'>"]
+    for g in S_:
+        A, H = g["away"], g["home"]
+        mx = max(abs(g["net"][A]), abs(g["net"][H]), 1)
+        o.append(f"<section class='game' id='{h(A)}-{h(H)}'><div class='ghead'><h2>{h(A)} @ {h(H)}</h2><span class='t'>{g['tip_sp']} Brasília</span><span class='m'>T-60 às {g['t60']} · {h(g['game_id'])}</span></div><div class='gbody'>")
+        o.append("<div class='mut' style='font-size:13px'>Net Rating na temporada (pontos por 100 posses)</div>")
+        for t in (A, H):
+            v = g["net"][t]
+            w = 50 * abs(v) / mx
+            neg, pos = (f"<div class='bar bl' style='width:{w:.0f}%'></div>", "") if v < 0 else ("", f"<div class='bar br' style='width:{w:.0f}%'></div>")
+            o.append(f"<div class='duel'><span class='l'><b>{h(t)}</b></span><div style='display:grid'>{neg}</div><div>{pos}</div><span>{v:+.1f}</span></div>")
+        gap = g["net"][H] - g["net"][A]
+        o.append("<div class='facts'>"
+                 f"<div><b>Ritmo esperado:</b> {fmt(g['pace'])} posses ({'acima' if g['pace'] > g['lg_pace'] + 1.5 else 'abaixo' if g['pace'] < g['lg_pace'] - 1.5 else 'na'} média da liga, {fmt(g['lg_pace'])})</div>"
+                 f"<div><b>Campanha:</b> {A} {g['rec'][A][0]}-{g['rec'][A][1]-g['rec'][A][0]} · {H} {g['rec'][H][0]}-{g['rec'][H][1]-g['rec'][H][0]}</div>"
+                 f"<div><b>Ataque (ORtg):</b> {A} {fmt(g['ortg'][A][0])} ({g['ortg'][A][1]}º) · {H} {fmt(g['ortg'][H][0])} ({g['ortg'][H][1]}º)</div>"
+                 f"<div><b>Defesa (DRtg):</b> {A} {fmt(g['drtg'][A][0])} ({g['drtg'][A][1]}º) · {H} {fmt(g['drtg'][H][0])} ({g['drtg'][H][1]}º)</div>"
+                 f"<div><b>Últimos 10 (Net):</b> {A} {fmt(g['l10net'][A])} · {H} {fmt(g['l10net'][H])}</div>"
+                 f"<div><b>Descanso:</b> {A} {g['rest'][A]} d · {H} {g['rest'][H]} d" + (f" · <span class='dn'>back-to-back: {', '.join(g['b2b'])}</span>" if g['b2b'] else "") + "</div></div>")
+        if abs(gap) >= 8:
+            o.append(f"<p class='dn' style='margin:4px 0'>Diferença de {abs(gap):.1f} pontos/100 a favor de {H if gap > 0 else A}: risco de placar elástico e menos minutos para titulares.</p>")
+        o.append("<h3>Desfalques e dúvidas</h3><div>" + ("".join(f"<span class='chip {'out' if s_ == 'out' else 'dbt'}'>{h(n)} · {t} · {STATUS_PT.get(s_, s_)}</span>" for n, t, s_ in g["inj"]) or "<span class='mut'>Nenhum jogador listado no boletim usado.</span>")
+                 + (f"<div class='dn' style='font-size:13px;margin-top:4px'>Boletim ainda não enviado por: {h(', '.join(g['not_sub']))}</div>" if g["not_sub"] else "") + "</div>")
+        o.append("<h3>Sinais</h3><ul class='sig'>" + ("".join(f"<li><span class='{'up' if 'alta' in x['verdict'] else 'dn'}'>{'▲' if 'alta' in x['verdict'] else '▼'} {h(x['name'])}</span> ({x['team']}) · {x['metric']}: {x['verdict']} <span class='mut'>({', '.join(x['dims'])})</span></li>" for x in g["tops"][:6])
+                 or "<li class='mut'>Nenhuma convergência robusta (exige 3+ dimensões alinhadas, incluindo o volume do próprio jogador).</li>")
+                 + (f"<li class='mut'>Conflitos: {h(', '.join(f'{a} {c}' for a, b, c in g['conflicts'][:6]))}</li>" if g["conflicts"] else "") + "</ul>")
+        o.append("<div class='teams'>")
+        for t in (A, H):
+            P = [p for p in g["players"] if p["team"] == t]
+            P.sort(key=lambda p: -float(p["min"] or 0))
+            def row(p):
+                cls = "st-out" if p["status"] == "out" else ""
+                stt = f"<small class='{'st-d' if p['status'] in ('doubtful', 'questionable') else ''}'>{STATUS_PT.get(p['status'], p['status'])} · {h(p['role'])}</small>"
+                cells = "".join(f"<td>{fmt(p['v3_' + m])}<small>{fmt(p['med_' + m], 0)} · {fmt(p['p10_' + m], 0)}–{fmt(p['p90_' + m], 0)}</small></td>" for m in STATS)
+                return f"<tr class='{cls}'><td><b>{h(p['name'])}</b>{stt}</td><td>{fmt(p['min'])}</td>{cells}<td>{fmt(p['v3_pra'])}</td></tr>"
+            head = "<tr><th>Jogador</th><th>Min</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>PRA</th></tr>"
+            o.append(f"<div><h3>{h(t)}</h3><div class='scroll'><table><thead>{head}</thead><tbody>{''.join(row(p) for p in P[:8])}</tbody></table></div>")
+            if len(P) > 8:
+                o.append(f"<details><summary>Mais {len(P) - 8} jogadores</summary><div class='scroll'><table><tbody>{''.join(row(p) for p in P[8:])}</tbody></table></div></details>")
+            o.append("</div>")
+        o.append("</div><p class='mut' style='font-size:12px;margin:8px 0 0'>Número grande = projeção V3 (baseline). Linha de baixo = mediana V7.1 · intervalo 10–90% V7.1 (candidato congelado, não promovido). Riscado = fora pelo boletim, mantido só para auditoria.</p></div></section>")
+    o.append(f"<footer><p>Sem linhas de casas de apostas como entrada. Funções são proxies estatísticos, não posições oficiais. Ausência no boletim não confirma disponibilidade. "
+             f"Motor <code>{h(str(meta.get('git_sha'))[:7])}</code> · registro <code>{h(meta.get('run_id'))}</code> · <a href='{h(run_url)}'>execução</a>. Relatório completo (8 blocos) por jogo no Drive: {len(files)} arquivo(s).</p></footer></div></main>")
+    path = out / f"BDH_{meta['target_date']}_{mode}_PAINEL_{stamp}.html"
+    path.write_text("".join(o), encoding="utf-8")
+    return path
 
 
 def main():
@@ -595,6 +722,8 @@ def main():
                          start_sp=G.start_utc.tz_convert(SP).strftime("%Y-%m-%d %H:%M"), t60_due_sp=(G.start_utc - pd.Timedelta(minutes=60)).tz_convert(SP).strftime("%H:%M"),
                          file=name, sha256=sha(out / name), players=int((proj.game_id == G.game_id).sum()), generated_at_utc=pd.Timestamp.now(tz="UTC").isoformat(),
                          minutes_before_tip=round((G.start_utc - pd.Timestamp.now(tz="UTC")).total_seconds() / 60, 1)))
+    if ctx.get("summ"):
+        write_painel(ctx["summ"], meta, z.mode, out, stamp, now, z.run_url, done)
     # arquivo único da execução (todos os jogos), útil no Drive, onde links relativos não funcionam
     if done:
         body = []
