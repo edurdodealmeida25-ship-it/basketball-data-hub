@@ -1,0 +1,100 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-11-30",
+ "generated_at_utc": "2026-11-30T18:34:15.132523+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "cb1d2d714bb16d0fcb1b75042ba43f2efcfa017f",
+ "projection_run_id": "20261130T183414Z_d09ccc43",
+ "rec_dir": "records/prospective/2026-11-30/20261130T183300Z",
+ "games_in_calendar": 7,
+ "games_selected": 7,
+ "reports": [
+  {
+   "game_id": "espn:401910061",
+   "matchup": "WAS@CHA",
+   "start_utc": "2026-12-01T00:00:00+00:00",
+   "start_sp": "2026-11-30 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-11-30_WAS-CHA_espn401910061_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "7829b08028c4ee970f37e741d2ec27e4e6c43f71f21a07ac870f9db76ef2205a",
+   "players": 23,
+   "generated_at_utc": "2026-11-30T18:34:15.579867+00:00",
+   "minutes_before_tip": 325.7
+  },
+  {
+   "game_id": "espn:401910062",
+   "matchup": "DEN@DET",
+   "start_utc": "2026-12-01T00:00:00+00:00",
+   "start_sp": "2026-11-30 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-11-30_DEN-DET_espn401910062_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "999d4729d2dedb0cc9d3f64b4bd730ed2ed3e219259127c0f453c0f03e0d0591",
+   "players": 20,
+   "generated_at_utc": "2026-11-30T18:34:15.989303+00:00",
+   "minutes_before_tip": 325.7
+  },
+  {
+   "game_id": "espn:401910063",
+   "matchup": "OKC@BKN",
+   "start_utc": "2026-12-01T00:30:00+00:00",
+   "start_sp": "2026-11-30 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-11-30_OKC-BKN_espn401910063_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "684de4e143c04e1cd7c507360f6649d356e46d29841c13f97a5a9ff07a2db365",
+   "players": 25,
+   "generated_at_utc": "2026-11-30T18:34:16.451852+00:00",
+   "minutes_before_tip": 355.7
+  },
+  {
+   "game_id": "espn:401910064",
+   "matchup": "LAL@HOU",
+   "start_utc": "2026-12-01T00:30:00+00:00",
+   "start_sp": "2026-11-30 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-11-30_LAL-HOU_espn401910064_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "2771a63334b5d219dba39d7ed4bfadd19387ee61929738a7153f2adaa8840045",
+   "players": 23,
+   "generated_at_utc": "2026-11-30T18:34:16.906464+00:00",
+   "minutes_before_tip": 355.7
+  },
+  {
+   "game_id": "espn:401910065",
+   "matchup": "BOS@DAL",
+   "start_utc": "2026-12-01T01:00:00+00:00",
+   "start_sp": "2026-11-30 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-11-30_BOS-DAL_espn401910065_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "e6c7be2d640e61e52a3d8c016484b8028b0960dc58028689754eb42c2cc84bfe",
+   "players": 26,
+   "generated_at_utc": "2026-11-30T18:34:17.393010+00:00",
+   "minutes_before_tip": 385.7
+  },
+  {
+   "game_id": "espn:401910066",
+   "matchup": "SAS@MIL",
+   "start_utc": "2026-12-01T01:00:00+00:00",
+   "start_sp": "2026-11-30 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-11-30_SAS-MIL_espn401910066_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "1c9ccca876c7dc9e4cb9f2b3d23dd08cdf39606a1b0fb57006be186b300bb13b",
+   "players": 25,
+   "generated_at_utc": "2026-11-30T18:34:17.870211+00:00",
+   "minutes_before_tip": 385.7
+  },
+  {
+   "game_id": "espn:401910067",
+   "matchup": "NOP@SAC",
+   "start_utc": "2026-12-01T03:00:00+00:00",
+   "start_sp": "2026-12-01 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-11-30_NOP-SAC_espn401910067_PRELIMINAR_20261130T183415Z.html",
+   "sha256": "3b9f21abaccd4106224b01d60c23b26348b46dae9706f5a1c9be03a8d32ff6f3",
+   "players": 21,
+   "generated_at_utc": "2026-11-30T18:34:18.283718+00:00",
+   "minutes_before_tip": 505.7
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-11-30 13:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46485406384"
+}
