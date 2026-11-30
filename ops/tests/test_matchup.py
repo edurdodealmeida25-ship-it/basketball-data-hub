@@ -88,7 +88,7 @@ def test_positions_require_unique_name_match():
 
 
 def test_combos_rules():
-    import matchup_report as R
+    import matchup_combos as R   # preservado fora do relatório operacional
     leg = lambda gid, pid, ch, m="pts": dict(game_id=gid, game=gid, tip="21h00", start_utc="2026-12-01T00:00:00+00:00", player_id=pid, player=str(pid), team="X",
                                            metric=m, side="Over", line=9.5, chance=ch, odd_min=float(np.ceil(100 / ch) / 100), l10_hits=7, l10_n=10,
                                            verdict="alta", v3=10.0, v71_med=10.0, best=True, risks="")

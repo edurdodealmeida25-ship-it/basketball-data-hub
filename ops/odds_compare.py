@@ -169,15 +169,15 @@ def section(cmp, fetched_at, note=None):
     when = pd.Timestamp(fetched_at).tz_convert(SP)
     out = ["<section class='tab' id='casas'><div class='band'><b>Casas × nosso modelo</b> (SportsGameOdds, plano gratuito; odds atualizadas a cada ~10 min pela fonte). "
            f"Buscadas às <b>{when:%Hh%M}</b> (Brasília). Comparação feita <b>depois</b> do modelo: nenhuma odd de casa entra no motor. "
-           "<b>✅ vale</b> = a casa paga a nossa odd mínima ou mais; <b>❌</b> = paga menos. Linha da casa mais fácil que a nossa usa a mínima da nossa linha (conservador). "
-           "Confira a odd na casa antes de apostar: ela pode ter mudado.</div>"]
+           "<b>▲</b> = casa acima da odd teórica de equilíbrio do modelo; <b>▼</b> = casa abaixo. Linha da casa mais fácil que a nossa: compara com a odd teórica da nossa linha (comparação conservadora). "
+           "As odds da casa podem ter mudado depois da busca. Odd teórica não comprova vantagem real.</div>"]
     if note:
         out.append(f"<p class='mu'>{e(note)}</p>")
     if cmp is None or cmp.empty:
         out.append("<p>Sem comparação nesta execução.</p></section>")
         return "".join(out), dict(vale=0, nao_vale=0)
     cnt = dict(vale=int((cmp.status == "vale").sum()), nao_vale=int((cmp.status == "nao_vale").sum()))
-    out.append(f"<div class='kpis'><div class='kpi'><b class='g'>{cnt['vale']}</b>casa paga</div><div class='kpi'><b class='r'>{cnt['nao_vale']}</b>abaixo da mínima</div></div>")
+    out.append(f"<div class='kpis'><div class='kpi'><b class='g'>{cnt['vale']}</b>casa acima</div><div class='kpi'><b class='r'>{cnt['nao_vale']}</b>casa abaixo</div></div>")
     order = dict(vale=0, nao_vale=1, fora_da_faixa=2, sem_mercado=3, sem_jogador=4)
     keys = cmp.groupby(["game", "tip", "player", "team", "metric", "side", "our_lines"], sort=False)
     blocks = []
@@ -185,20 +185,20 @@ def section(cmp, fetched_at, note=None):
         g = g.assign(_o=g.status.map(order)).sort_values(["_o", "book_odds"], ascending=[True, False])
         rank = g._o.min()
         head = (f"<div class='card'><div class='nm'>{e(player)} ({e(team)}) · {e(side)} {e(ML.get(metric, metric))} <span class='mu'>{e(game)} {e(tip)}</span></div>"
-                f"<div class='mu'>Nossas linhas @ odd mínima: {e(ours)}</div>")
+                f"<div class='mu'>Nossas linhas @ odd teórica de equilíbrio: {e(ours)}</div>")
         if g.status.iloc[0] in ("sem_jogador", "sem_mercado") and len(g) == 1:
             blocks.append((rank, head + f"<p class='mu'>{e(g.note.iloc[0])}.</p></div>"))
             continue
         trs = []
         for x in g.itertuples():
-            mark = dict(vale="✅ vale", nao_vale="❌ não vale", fora_da_faixa="— fora da faixa").get(x.status, x.status)
+            mark = dict(vale="▲ casa acima da odd teórica", nao_vale="▼ casa abaixo da odd teórica", fora_da_faixa="— fora da faixa").get(x.status, x.status)
             mn = f"{x.odd_min:.2f} (linha {x.our_line:g})" if pd.notna(getattr(x, "odd_min", None)) else "—"
             trs.append(f"<tr><td>{e(BOOK.get(x.bookmaker, x.bookmaker))}</td><td>{x.book_line:g}</td><td><b>{x.book_odds:.2f}</b> <span class='mu'>({e(x.book_odds_american)})</span></td>"
                        f"<td>{mn}</td><td>{mark}</td></tr>")
         cons = g.iloc[0]
         foot = (f"<div class='mu'>Consenso das casas: linha {e(cons.consensus_line)} a {cons.consensus_odds:.2f}" if pd.notna(cons.get("consensus_odds")) else "<div class='mu'>")
         foot += (f" · odd justa sem margem {cons.fair_odds:.2f}" if pd.notna(cons.get("fair_odds")) else "") + "</div>"
-        blocks.append((rank, head + "<table style='width:100%;font-size:13px;border-collapse:collapse'><tr class='mu'><td>Casa</td><td>Linha</td><td>Odd</td><td>Nossa mínima</td><td></td></tr>"
+        blocks.append((rank, head + "<table style='width:100%;font-size:13px;border-collapse:collapse'><tr class='mu'><td>Casa</td><td>Linha</td><td>Odd</td><td>Nossa odd teórica</td><td></td></tr>"
                        + "".join(trs) + "</table>" + foot + "</div>"))
     out += [b for _, b in sorted(blocks, key=lambda x: x[0])]
     out.append("</section>")
@@ -206,13 +206,20 @@ def section(cmp, fetched_at, note=None):
 
 
 def inject(page_path, sec):
-    """Acrescenta a aba 'Casas' à página de confronto desta mesma execução (antes de ser gravada na branch de registros)."""
+    """Acrescenta a aba 'Casas' à página de confronto desta mesma execução (antes de ser gravada na branch de registros).
+    Âncoras estáveis da página: <!--BDH:TABS_END--> e <!--BDH:SECTIONS_END-->; marcadores antigos da aba Combinados como reserva."""
     page = page_path.read_text(encoding="utf-8")
-    btn = "<button data-t='combinados'>Combinados</button>"
-    anchor = "<section class='tab' id='combinados'>"
-    if btn not in page or anchor not in page or "id='casas'" in page:
+    if "id='casas'" in page:
         return False
-    page = page.replace(btn, btn + "<button data-t='casas'>Casas</button>", 1).replace(anchor, sec + anchor, 1)
+    tabs, secs = "<!--BDH:TABS_END-->", "<!--BDH:SECTIONS_END-->"
+    if tabs in page and secs in page:
+        page = page.replace(tabs, "<button data-t='casas'>Casas</button>" + tabs, 1).replace(secs, sec + secs, 1)
+    else:
+        btn = "<button data-t='combinados'>Combinados</button>"
+        anchor = "<section class='tab' id='combinados'>"
+        if btn not in page or anchor not in page:
+            return False
+        page = page.replace(btn, btn + "<button data-t='casas'>Casas</button>", 1).replace(anchor, sec + anchor, 1)
     page_path.write_text(page, encoding="utf-8")
     return True
 
