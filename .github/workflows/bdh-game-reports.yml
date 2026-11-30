@@ -1,0 +1,76 @@
+name: BDH game reports
+# Relatórios HTML por partida (PRELIMINAR / T60 / T15). O motor (V3 + V7.1 congelado) roda sempre no SHA fixado abaixo;
+# este branch só acrescenta a camada de relatório (ops/). Registros e relatórios são gravados, só por acréscimo,
+# na branch bdh/prospective-records. Nunca grava na branch principal.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: PRELIMINAR, T60 ou T15
+        default: PRELIMINAR
+      window_min:
+        description: só jogos que começam nos próximos N minutos (0 = todos os não iniciados)
+        default: '0'
+  push:
+    branches: [bdh/game-reports]
+    paths: ['ops/**', '.github/workflows/bdh-game-reports.yml']
+permissions:
+  contents: write
+concurrency: bdh-reports
+env:
+  ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a   # motor V7.1 congelado (tag v7.1-engine-2026-11-29). Trocar exige PR.
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ENGINE_SHA }}
+      - uses: actions/checkout@v4
+        with:
+          path: ops_src
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pdfplumber
+      - name: Base + boletim + calendário + projeção prospectiva (motor congelado)
+        run: |
+          test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
+          scripts/run_daily.sh records | tee daily.log
+      - name: Relatórios HTML
+        id: rep
+        run: |
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"; WIN="${{ github.event.inputs.window_min || '0' }}"
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          if [ -z "$D" ]; then echo "::error::nenhum registro prospectivo nesta execução (sem jogos futuros?)"; exit 1; fi
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          OUT="records/reports/$TARGET"; mkdir -p "$OUT"
+          python ops_src/ops/report_game.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --injury-dir data/injury_reports --mode "$MODE" --window-min "$WIN" --out "$OUT" \
+            --ops-sha "$(git -C ops_src rev-parse HEAD)" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # boletim bruto da execução (PDF + CSV + manifesto) arquivado junto, só se ainda não existir
+          mkdir -p "records/injury_reports"; cp -rn data/injury_reports/* records/injury_reports/ 2>/dev/null || true
+      - name: Gravar registros e relatórios (só acrescenta arquivos)
+        if: always()
+        run: |
+          cd records
+          git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nada a registrar"; exit 0; fi
+          git commit -q -m "Relatórios ${{ github.event.inputs.mode || 'PRELIMINAR' }} $(date -u +%Y-%m-%dT%H:%MZ) run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; git pull -q --rebase origin bdh/prospective-records; sleep 3; done
+          git log -1 --format='PUBLICADO %H %cI'
+      - name: Enviar ao Drive (só se as credenciais existirem)
+        if: always()
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$GDRIVE_REFRESH_TOKEN" ]; then echo "DRIVE: sem credenciais — relatórios ficam na branch bdh/prospective-records"; exit 0; fi
+          F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
