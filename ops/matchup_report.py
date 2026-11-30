@@ -160,12 +160,12 @@ def model_cdf(mean, p10, p90):
     return cdf_best
 
 
-MIN_ODD = 1.40   # pedido do Eduardo (30/11): linhas cuja odd teórica de equilíbrio fica abaixo de 1.40 são descartadas
+MIN_ODD = 1.50   # pedido do Eduardo (30/11, 18h27): linhas cuja odd teórica de equilíbrio fica abaixo de 1.50 são descartadas (antes 1.40)
 
 
 def search_line(ev, l10, lo=0.55, hi=0.85):
     """Linhas de referência no lado da direção (alta → Over, baixa → Under): até 3 linhas x,5 com probabilidade experimental do modelo entre 55% e 85%,
-    cada uma com a odd teórica de equilíbrio = 1 ÷ probabilidade (só ≥ 1.40). Chaves 'chance'/'odd' mantidas por compatibilidade dos CSVs; nada entra no motor."""
+    cada uma com a odd teórica de equilíbrio = 1 ÷ probabilidade (só ≥ MIN_ODD). Chaves 'chance'/'odd' mantidas por compatibilidade dos CSVs; nada entra no motor."""
     c = model_cdf(ev["mean"], ev["p10"], ev["p90"])
     if c is None or ev["verdict"] not in ("alta", "baixa"):
         return None
@@ -680,7 +680,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     resumo.append("<details><summary>Probabilidade experimental do modelo e odd teórica de equilíbrio: método e limites</summary><ul>"
                   "<li><b>Método:</b> para cada linha x,5, ajustamos uma binomial negativa com a <b>média do V7.1</b> e dispersão que reproduz o intervalo 10–90% registrado; "
                   "a probabilidade experimental é a massa acima (Over) ou abaixo (Under) da linha. Odd teórica de equilíbrio = 1 ÷ probabilidade, arredondada para cima. "
-                  "Só aparecem linhas com probabilidade entre 55% e 85% e odd teórica ≥ 1,40, e só em convergências.</li>"
+                  "Só aparecem linhas com probabilidade entre 55% e 85% e odd teórica ≥ 1,50 (na prática, probabilidade até ~66%), e só em convergências.</li>"
                   "<li>A probabilidade ainda está em validação prospectiva; pode haver erro de calibração.</li>"
                   "<li>É condicional à participação do jogador (não inclui o risco de ele não jogar ou sair cedo).</li>"
                   "<li>Uma odd teórica não comprova vantagem real e não é recomendação de aposta.</li>"

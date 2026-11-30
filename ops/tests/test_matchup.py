@@ -106,4 +106,4 @@ def test_min_odd_filter():
     import matchup_report as R
     ev = dict(mean=20.0, p10=12.0, p90=28.0, verdict="alta")
     sl = R.search_line(ev, [20] * 10)
-    assert sl and all(x["odd"] >= 1.40 for x in sl["rungs"])
+    assert sl and all(x["odd"] >= 1.50 and x["chance"] <= 1 / 1.50 + 1e-9 for x in sl["rungs"])
