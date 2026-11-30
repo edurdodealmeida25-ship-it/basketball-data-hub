@@ -1,0 +1,52 @@
+name: BDH scheduler (T-60 / T-15)
+# Fila operacional por partida. ATENÇÃO: o GitHub só executa `schedule` a partir da branch principal (main).
+# Enquanto este arquivo não estiver na main, ele só roda por workflow_dispatch (manual ou via API).
+# Custo: cada verificação leva ~20 s, mas o GitHub cobra 1 min por job em repositório privado.
+# 15h00–05h45 UTC a cada 15 min = 60 verificações/dia ≈ 1.800 min/mês, mais ~25 min/dia de relatórios.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5,20,35,50 15-23 * * *'
+    - cron: '5,20,35,50 0-5 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency: bdh-scheduler
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/game-reports
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q pandas requests
+      - name: Planejar e disparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python ops/scheduler.py --records records --jobs-out jobs.json
+          python - <<'PY' > dispatch.txt
+          import json
+          for j in json.load(open("jobs.json")):
+              print(j["mode"], j["window_min"])
+          PY
+          while read -r MODE WIN; do
+            [ -z "$MODE" ] && continue
+            gh workflow run bdh-game-reports.yml --ref bdh/game-reports -f mode="$MODE" -f window_min="$WIN" && echo "DISPARADO $MODE janela=$WIN"
+          done < dispatch.txt
+      - name: Gravar SLA do agendador
+        run: |
+          cd records
+          git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -A ops/ 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "SLA agendador $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; git pull -q --rebase origin bdh/prospective-records; sleep 3; done

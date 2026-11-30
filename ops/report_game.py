@@ -48,6 +48,23 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+# ---------------------------------------------------------------- nomes (somente por ID exato)
+def load_registry():
+    """Registro estático do nba_api: ID -> nome. Nunca casa por nome aproximado."""
+    import ast
+    import requests
+    try:
+        r = requests.get("https://raw.githubusercontent.com/swar/nba_api/master/src/nba_api/stats/library/data.py", timeout=30)
+        r.raise_for_status()
+        for node in ast.parse(r.text).body:
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "players" for t in node.targets):
+                rows = ast.literal_eval(node.value)
+                return {int(x[0]): f"{x[2]} {x[1]}" for x in rows if len(x) >= 3}, "registro nba_api (ID exato)"
+    except Exception as e:
+        print("::warning::registro de nomes indisponível:", repr(e))
+    return {}, "indisponível"
+
+
 # ---------------------------------------------------------------- base
 def load_base(players, teams, date):
     p = pd.read_parquet(players)
@@ -226,13 +243,16 @@ def evidence(ps, s5, s10, metric, opp_rank_conc, sim_mean, status, b2b):
 
 
 def verdict(ev):
+    """Convergência exige 3+ dimensões alinhadas, sem oposição, e que uma delas seja o VOLUME do próprio
+    jogador (sinais só de equipe/adversário/calendário não bastam). Conflito: volume contra outra dimensão."""
     pos = [k for k, (s, _) in ev.items() if s > 0]
     neg = [k for k, (s, _) in ev.items() if s < 0]
-    if len(pos) >= 3 and not neg:
+    vol = ev.get("Volume", (0, ""))[0]
+    if len(pos) >= 3 and not neg and vol > 0:
         return "convergência de alta", pos, neg
-    if len(neg) >= 3 and not pos:
+    if len(neg) >= 3 and not pos and vol < 0:
         return "convergência de baixa", pos, neg
-    if pos and neg:
+    if (vol > 0 and neg) or (vol < 0 and pos):
         return "sinais em conflito", pos, neg
     return "sem conclusão robusta", pos, neg
 
@@ -341,10 +361,20 @@ def render_game(G, ctx):
                     tops.append((names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m], v, pos))
     parts.append("<p><b>Principais convergências (jogadores com 20+ min):</b> " + (", ".join(f"{h(n)} ({t}) — {l}: {v}" for n, t, l, v, _ in tops[:8]) or "nenhuma com 3+ dimensões alinhadas e sem conflito.") + "</p>")
     confl = [(names.get(pid, f"ID {pid}"), ABBR[tid], LBL[m]) for pid, tid, r, ps, s5, s10, evs, _ in all_ev if ps and ps["min"] >= 24 for m in STATS if verdict(evs[m])[0] == "sinais em conflito"]
-    parts.append("<p><b>Conflitos relevantes (24+ min):</b> " + (", ".join(f"{h(n)} ({t}) {l}" for n, t, l in confl[:10]) or "nenhum.") + "</p>")
+    parts.append("<p><b>Conflitos relevantes (24+ min):</b> " + (", ".join(f"{h(n)} ({t}) {l}" for n, t, l in confl[:8]) or "nenhum.") + "</p>")
     parts.append("<p><b>Desfalques (boletim oficial):</b> " + (", ".join(f"{h(x.player)} ({ABBR.get(int(x.team_id), '?')}, {STATUS_PT.get(str(x.status).lower(), x.status)})" for x in pd.concat([outs, doubts]).itertuples() if isinstance(x.player, str)) or "nenhum listado.")
                  + (f" <span class='warn'>Boletim ainda não enviado por: {h(', '.join(not_sub))}.</span>" if not_sub else "")
                  + f" <span class='mut'>Boletim usado: {h(rep_time) if rep_time else 'indisponível'} ET.</span></p>")
+    # mudanças de status desde o registro anterior da mesma rodada (essencial na revisão T-15)
+    ps_, cs_ = ctx.get("prev_status"), ctx.get("cur_status")
+    if cs_ is not None:
+        cur_m = {(int(a), int(b)): (c, n) for a, b, c, n in zip(cs_.player_id, cs_.team_id, cs_.status, cs_.player) if int(b) in (home, away)}
+        if ps_ is not None:
+            prv_m = {(int(a), int(b)): c for a, b, c in zip(ps_.player_id, ps_.team_id, ps_.status) if int(b) in (home, away)}
+            ch = [(n, prv_m.get(k, "não listado"), c) for k, (c, n) in cur_m.items() if prv_m.get(k) != c]
+            ch += [(names.get(k[0], f"ID {k[0]}"), c, "não listado") for k, c in prv_m.items() if k not in cur_m]
+            parts.append(f"<p><b>Mudanças de status desde o registro anterior ({h(ps_.prev_dir.iloc[0])}):</b> "
+                         + ("; ".join(f"{h(n)}: {STATUS_PT.get(str(a).lower(), a)} → <b>{STATUS_PT.get(str(b).lower(), b)}</b>" for n, a, b in ch) if ch else "nenhuma mudança material (conferência registrada).") + "</p>")
     parts.append("<p class='mut'><b>Limitações.</b> Projeções são do registro prospectivo; V7.1 é candidato congelado em validação (não promovido). Sem escalações confirmadas nem posições oficiais. "
                  "Histórico comparável e funções são descritivos. Ausência no boletim não confirma disponibilidade.</p></div>")
 
@@ -486,7 +516,7 @@ def render_game(G, ctx):
     parts.append(f"<li>Motor (V3 + V7.1 congelado): <code>{h(meta.get('git_sha'))}</code> · spec {h(meta.get('spec_version'))} · relatório: <code>{h(ctx['ops_sha'])}</code></li>")
     parts.append(f"<li>Base: histórico até {h(meta.get('history_max_date'))} · sha256 jogadores <code>{h(meta.get('inputs', {}).get('players', '')[:16])}</code> · equipes <code>{h(meta.get('inputs', {}).get('teams', '')[:16])}</code></li>")
     parts.append(f"<li>Boletim oficial: {h(ctx['inj_meta'].get('source') if ctx.get('inj_meta') else 'indisponível')} · publicado {h(rep_time)} ET · coletado {h(ctx['inj_meta'].get('fetched_at_utc') if ctx.get('inj_meta') else '—')} UTC</li>")
-    parts.append(f"<li>Fontes: basketball-data.billmill.org (estatísticas), ESPN scoreboard (calendário e horário), official.nba.com (boletim). Execução: {h(ctx['run_url'])}</li>")
+    parts.append(f"<li>Fontes: basketball-data.billmill.org (estatísticas), ESPN scoreboard (calendário e horário), official.nba.com (boletim); nomes: {h(ctx['name_src'])}. Execução: {h(ctx['run_url'])}</li>")
     parts.append("<li>Status da entrega: ver manifesto do dia (SLA).</li></ul></div>")
     parts.append("<p class='mut'>Análise estatística independente de linhas de casas de apostas. Médias ≠ medianas. Sinais correlacionados (minutos, tentativas, pontos, PRA) contam como uma única dimensão.</p></main></body></html>")
     return "".join(parts)
@@ -510,9 +540,12 @@ def main():
     target = pd.Timestamp(meta["target_date"])
     season = f"{target.year if target.month >= 10 else target.year - 1}-{(target.year + 1 if target.month >= 10 else target.year) % 100:02d}"
     p, t = load_base(z.players, z.teams, target)
-    names = {}
+    names, name_src = {}, "indisponível"
     if "player_name" in p.columns:
         names = p.sort_values("game_date").drop_duplicates("player_id", keep="last").set_index("player_id").player_name.astype(str).to_dict()
+        name_src = "base (player_name)"
+    if not names:
+        names, name_src = load_registry()
     cur, cols = team_table(t, season)
     lg, rk = league_ranks(cur, cols)
     q = player_frame(p, t)
@@ -524,13 +557,23 @@ def main():
         csvs = sorted(glob.glob(f"{z.injury_dir}/**/injury_report_*.csv", recursive=True))
         if csvs:
             inj = pd.read_csv(csvs[-1], dtype={"player_id": "Int64", "team_id": "Int64"})
+    if inj is not None and len(inj):
+        for r in inj.dropna(subset=["player_id", "player"]).itertuples():
+            if int(r.player_id) not in names and "," in str(r.player):
+                a, b = str(r.player).split(",", 1)
+                names[int(r.player_id)] = f"{b.strip()} {a.strip()}"
+    prev_status = None
+    prevs = sorted(d for d in glob.glob(str(rec.parent / "*")) if Path(d).name < rec.name and (Path(d) / "status_pre_jogo.csv").exists())
+    if prevs:
+        prev_status = pd.read_csv(Path(prevs[-1]) / "status_pre_jogo.csv").assign(prev_dir=Path(prevs[-1]).name)
+    cur_status = pd.read_csv(rec / "status_pre_jogo.csv") if (rec / "status_pre_jogo.csv").exists() else None
     now = pd.Timestamp.now(tz="UTC")
     sel = fx[fx.start_utc > now]
     if z.window_min:
         sel = sel[sel.start_utc <= now + pd.Timedelta(minutes=z.window_min)]
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     ctx = dict(p=p, cur=cur, cols=cols, lg=lg, rk=rk, q=q, proj=proj, scen=scen, inj=inj, inj_meta=inj_meta, names=names, meta=meta,
-               mode=z.mode, season=season, rec_dir=str(rec), ops_sha=z.ops_sha, run_url=z.run_url)
+               mode=z.mode, season=season, name_src=name_src, prev_status=prev_status, cur_status=cur_status, rec_dir=str(rec), ops_sha=z.ops_sha, run_url=z.run_url)
     done, fail = [], []
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
     for G in sel.itertuples():

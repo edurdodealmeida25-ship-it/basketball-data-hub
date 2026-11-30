@@ -16,7 +16,7 @@ on:
     paths: ['ops/**', '.github/workflows/bdh-game-reports.yml']
 permissions:
   contents: write
-concurrency: bdh-reports
+concurrency: bdh-reports-${{ github.event.inputs.mode || 'PRELIMINAR' }}
 env:
   ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a   # motor V7.1 congelado (tag v7.1-engine-2026-11-29). Trocar exige PR.
 jobs:
@@ -37,7 +37,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt pdfplumber
+      - run: pip install -r requirements.txt pdfplumber pytest
+      - name: Testes da camada operacional
+        run: python -m pytest ops_src/ops/tests -q
       - name: Base + boletim + calendário + projeção prospectiva (motor congelado)
         run: |
           test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
