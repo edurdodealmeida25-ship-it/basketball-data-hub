@@ -69,8 +69,20 @@ def test_cli_injects_tab_and_archives(tmp_path):
                         "--raw-json", str(raw)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     html = page.read_text(encoding="utf-8")
-    assert "<button data-t='casas'>Casas</button>" in html and "id='casas'" in html and "✅ vale" in html
+    assert "<button data-t='casas'>Casas</button>" in html and "id='casas'" in html and "▲ casa acima da odd teórica" in html
     assert (tmp_path / f"BDH_2026-11-30_T60_ODDS_COMPARA_{stamp}.csv").exists()
+
+
+def test_inject_uses_stable_anchors_and_falls_back(tmp_path):
+    p = tmp_path / "a.html"
+    p.write_text("<nav id='tabs'><button data-t='resumo'>Resumo</button><!--BDH:TABS_END--></nav><section class='tab' id='resumo'></section><!--BDH:SECTIONS_END-->", encoding="utf-8")
+    assert O.inject(p, "<section class='tab' id='casas'>x</section>")
+    h = p.read_text(encoding="utf-8")
+    assert h.index("data-t='casas'") < h.index("<!--BDH:TABS_END-->") and h.index("id='casas'") < h.index("<!--BDH:SECTIONS_END-->")
+    assert not O.inject(p, "<section class='tab' id='casas'>y</section>")      # não duplica
+    q = tmp_path / "b.html"
+    q.write_text("<nav id='tabs'><button data-t='resumo'>Resumo</button></nav><section class='tab' id='resumo'></section>", encoding="utf-8")
+    assert not O.inject(q, "<section class='tab' id='casas'>x</section>")       # sem âncoras: HTML separado
 
 
 def test_no_key_is_silent_skip(tmp_path, monkeypatch):
