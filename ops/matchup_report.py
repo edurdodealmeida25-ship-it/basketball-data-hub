@@ -196,9 +196,12 @@ def model_cdf(mean, p10, p90):
     return cdf_best
 
 
+MIN_ODD = 1.40   # pedido do Eduardo (30/11): linhas cuja odd mínima fica abaixo de 1.40 são descartadas
+
+
 def search_line(ev, l10, lo=0.55, hi=0.85):
     """Escada de linhas a buscar no lado da leitura (alta → Over, baixa → Under): até 3 linhas x,5 com chance do modelo entre 55% e 85%,
-    cada uma com a odd mínima = 1 ÷ chance. Serve para comparar com a linha que a casa oferecer; nada disso entra no motor."""
+    cada uma com a odd mínima = 1 ÷ chance (só odds mínimas ≥ 1.40). Serve para comparar com a linha que a casa oferecer; nada disso entra no motor."""
     c = model_cdf(ev["mean"], ev["p10"], ev["p90"])
     if c is None or ev["verdict"] not in ("alta", "baixa"):
         return None
@@ -207,7 +210,7 @@ def search_line(ev, l10, lo=0.55, hi=0.85):
     for k in range(len(c) - 1):
         L = k + 0.5
         ch = 1 - c[k] if side == "Over" else c[k]
-        if lo <= ch <= hi:
+        if lo <= ch <= hi and np.ceil(100 / ch) / 100 >= MIN_ODD:
             hits = sum(1 for v in l10 if (v > L if side == "Over" else v < L))
             rungs.append(dict(line=L, chance=float(ch), odd=float(np.ceil(100 / ch) / 100), hits=hits, n=len(l10)))
     if not rungs:
@@ -299,10 +302,83 @@ def news(mx, status, tid_home, tid_away, scen, names):
     return out
 
 
+# ------------------------------------------------------------------ combinados
+def _leg_txt(x):
+    return f"{x['player']} ({x['team']}) {x['side']} {n1(x['line'])} {ML[x['metric']]}"
+
+
+def build_combos(legs):
+    """Múltiplas de jogos DIFERENTES: chance = produto (jogos tratados como independentes), odd mínima = 1 ÷ produto.
+    Mesmo jogo: só jogadores diferentes e uma perna por jogador; resultados correlacionados e o registro não guarda
+    simulações conjuntas do V7.1, então a chance conjunta fica 'não estimada' (sem odd mínima)."""
+    best = [x for x in legs if x["best"]]
+    # melhor perna por jogo (maior chance), um jogador por perna
+    per_game = {}
+    for x in sorted(best, key=lambda x: -x["chance"]):
+        per_game.setdefault(x["game_id"], x)
+    pool = sorted(per_game.values(), key=lambda x: -x["chance"])
+    combos = []
+    for size, nome in ((2, "Dupla"), (3, "Tripla")):
+        if len(pool) >= size:
+            L = pool[:size]
+            ch = float(np.prod([x["chance"] for x in L]))
+            combos.append(dict(kind="multi", name=f"{nome} de jogos diferentes", legs=L, chance=ch, odd_min=float(np.ceil(100 / ch) / 100), joint="produto (jogos independentes)"))
+    if len(pool) >= 4:
+        L = pool[2:4]
+        ch = float(np.prod([x["chance"] for x in L]))
+        combos.append(dict(kind="multi", name="Dupla alternativa", legs=L, chance=ch, odd_min=float(np.ceil(100 / ch) / 100), joint="produto (jogos independentes)"))
+    for gid in sorted({x["game_id"] for x in best}):
+        gl, seen = [], set()
+        for x in sorted([y for y in best if y["game_id"] == gid], key=lambda y: -y["chance"]):
+            if x["player_id"] not in seen:
+                gl.append(x); seen.add(x["player_id"])
+        if len(gl) >= 2:
+            combos.append(dict(kind="same_game", name=f"Mesmo jogo · {gl[0]['game']} {gl[0]['tip']}", legs=gl[:2], chance=None, odd_min=None,
+                               joint="não estimada (mesmo jogo: pernas correlacionadas; o registro não tem simulações conjuntas do V7.1)",
+                               naive=float(np.prod([y["chance"] for y in gl[:2]]))))
+    for i, c in enumerate(combos, 1):
+        c["id"] = f"C{i}"
+    out = ["<section class='tab' id='combinados'><div class='band'><b>Combinados para acompanhar</b>: montados só com as pernas 🔎 Buscar dos destaques (odd mínima ≥ 1.40), "
+           "um jogador por perna. Múltipla de jogos diferentes: chance = produto das chances, odd mínima = 1 ÷ produto; só vale se a casa pagar isso ou mais. "
+           "Cada erro de estimativa se multiplica na combinada: trate como acompanhamento, não como certeza. Todos ficam registrados antes do jogo para auditoria.</div>"]
+    if not combos:
+        out.append("<p>Pernas insuficientes hoje para montar combinados.</p>")
+    for c in combos:
+        right = (f"<span class='big'>{c['odd_min']:.2f}</span><br><span class='mu'>odd mínima</span><br><span class='mu'>chance {round(100 * c['chance'])}%</span>"
+                 if c["chance"] is not None else "<span class='mu'>chance conjunta<br>não estimada</span>")
+        warn = ("" if c["kind"] == "multi" else
+                f"<div class='warn'>⚠️ Mesmo jogo: as pernas se influenciam (ritmo, placar, minutos). O produto simples ({round(100 * c['naive'])}%) é só referência, não a chance real.</div>")
+        risk = "".join(f"<div class='warn'>⚠️ {e(x['player'])}: {e(x['risks'].split(' | ')[0])}</div>" for x in c["legs"] if x["risks"])
+        out.append(f"<div class='card'><div class='row'><div><span class='nm'>{e(c['id'])} · {e(c['name'])}</span><ul>"
+                   + "".join(f"<li>{e(_leg_txt(x))} — {x['game']} {x['tip']} · {round(100 * x['chance'])}% · mín. {x['odd_min']:.2f} · L10 {x['l10_hits']}/{x['l10_n']}</li>" for x in c["legs"])
+                   + f"</ul></div><div style='text-align:right;flex:0 0 auto'>{right}</div></div>{warn}{risk}</div>")
+    out.append("</section>")
+    return combos, "".join(out)
+
+
+def write_records(out, meta, mode, now, legs, combos):
+    """Registro prospectivo das seleções e combinados (só acrescenta; separado das projeções do pré-registro V7.1).
+    Auditoria posterior: comparar cada perna com o resultado real do jogo."""
+    stamp = f"{now:%Y%m%dT%H%M%SZ}"
+    base = dict(record_type="PROSPECTIVE_SELECTION", mode=mode, target_date=meta["target_date"], generated_at_utc=now.isoformat(),
+                engine_sha=meta.get("git_sha"), projection_run_id=meta.get("run_id"), source="ops/matchup_report.py (saída do modelo; sem linhas/odds de casas)")
+    if legs:
+        pd.DataFrame([{**base, **x} for x in legs]).to_csv(out / f"BDH_{meta['target_date']}_{mode}_SELECOES_{stamp}.csv", index=False)
+    if combos:
+        rows = []
+        for c in combos:
+            rows.append({**base, "record_type": "PROSPECTIVE_COMBO", "combo_id": c["id"], "kind": c["kind"], "name": c["name"],
+                         "chance": None if c["chance"] is None else round(c["chance"], 4), "odd_min": c["odd_min"], "joint": c["joint"],
+                         "first_start_utc": min(x["start_utc"] for x in c["legs"]),
+                         "legs": json.dumps([{k: x[k] for k in ("game_id", "player_id", "player", "metric", "side", "line", "chance", "odd_min")} for x in c["legs"]], ensure_ascii=False)})
+        pd.DataFrame(rows).to_csv(out / f"BDH_{meta['target_date']}_{mode}_COMBINADOS_{stamp}.csv", index=False)
+
+
 # ------------------------------------------------------------------ página
 def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR"):
     fx = fx.sort_values("start_utc")
     tabs, sections, summary_cards, n_alta, n_baixa, fails = [], [], [], 0, 0, []
+    legs = []   # seleções (pernas) para combinados e para o registro prospectivo
     for g in fx.itertuples():
         home, away = int(g.home_team_id), int(g.away_team_id)
         A, H = ABBR[away], ABBR[home]
@@ -340,6 +416,13 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                 main = "pts"
                 allp.append(card(r, evs[main], ABBR[oid], evidence_line(mx, r, evs[main], ABBR[oid], r["metrics"][main]["sim"], r["metrics"][main]["sens"])))
             hi.sort(key=lambda x: -x[0]["fs"]["mins"])
+            for r, ev, o, ln in hi:
+                if ev.get("sl"):
+                    for k, x in enumerate(ev["sl"]["rungs"]):
+                        legs.append(dict(game_id=g.game_id, game=f"{A}@{H}", tip=tip, start_utc=g.start_utc.isoformat(), player_id=r["pid"], player=r["name"],
+                                         team=r["team"], metric=ev["m"], side=ev["sl"]["side"], line=x["line"], chance=round(x["chance"], 4), odd_min=x["odd"],
+                                         l10_hits=x["hits"], l10_n=x["n"], verdict=ev["verdict"], v3=round(ev["v3"], 2), v71_med=ev["med"], best=(k == 0),
+                                         risks=" | ".join(ev["risks"])))
             n_alta += sum(1 for x in hi if x[1]["verdict"] == "alta")
             n_baixa += sum(1 for x in hi if x[1]["verdict"] == "baixa")
             body = [gh, "<h3>📰 Notícias que mudam o jogo</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in news(mx, status, home, away, scen, mx.names)) + "</ul>",
@@ -386,7 +469,9 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     js = ("<script>(function(){var b=[].slice.call(document.querySelectorAll('#tabs button')),s=[].slice.call(document.querySelectorAll('.tab'));"
           "function show(id){if(!document.getElementById(id))id='resumo';s.forEach(function(x){x.classList.toggle('on',x.id===id)});b.forEach(function(x){x.classList.toggle('on',x.dataset.t===id)})}"
           "b.forEach(function(x){x.onclick=function(){show(x.dataset.t);history.replaceState(null,'','#'+x.dataset.t)}});show(location.hash.slice(1)||'resumo');})();</script>")
-    return head + "".join(resumo) + "".join(sections) + foot + js, fails
+    combos, comb_html = build_combos(legs)
+    head = head.replace("<button data-t='resumo'>Resumo</button>", "<button data-t='resumo'>Resumo</button><button data-t='combinados'>Combinados</button>")
+    return head + "".join(resumo) + comb_html + "".join(sections) + foot + js, fails, legs, combos
 
 
 def main():
@@ -423,8 +508,9 @@ def main():
     mx = M.Matchup(pd.read_parquet(z.players), pd.read_parquet(z.teams), meta["target_date"], names, ros)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"BDH_{meta['target_date']}_{z.mode}_CONFRONTO_{now:%Y%m%dT%H%M%SZ}.html"
-    page, fails = build_page(mx, fx, proj, meta, now, status, scen, z.mode)
+    page, fails, legs, combos = build_page(mx, fx, proj, meta, now, status, scen, z.mode)
     path.write_text(page, encoding="utf-8")
+    write_records(out, meta, z.mode, now, legs, combos)
     print(json.dumps(dict(file=str(path), games=len(fx), failures=fails, positions=mx.pos_cov)))
     if fails:
         raise SystemExit(1)
