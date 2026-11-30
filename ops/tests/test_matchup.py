@@ -72,9 +72,11 @@ def test_concession_ratio_and_sensitivity_run():
         assert set(mx.league[m]) == {"forte", "fraca"}
     r = mx.player(1610612737 * 100, 1610612737, 1610612738)
     assert r is not None and set(r["metrics"]) == set(M.METRICS)
-    html = M.render_game_matchup(mx, 1610612737, 1610612738, [(1610612737 * 100 + k, 1610612737, "available") for k in range(8)],
-                                 {tid: str(tid)[-3:] for tid in range(1610612737, 1610612767)})
-    assert "Ritmo" in html and "posições listadas indisponíveis" in html
+    import json
+    G = M.game_data(mx, 1610612737, 1610612738, [(1610612737 * 100 + k, 1610612737, "available") for k in range(8)],
+                    {tid: str(tid)[-3:] for tid in range(1610612737, 1610612767)})
+    json.dumps(G)  # serializável
+    assert G["conc"]["737"][0]["label"] == "Geral" and len(G["players"]) <= 5
 
 
 def test_positions_require_unique_name_match():

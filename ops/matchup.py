@@ -401,9 +401,9 @@ def player_sensitivity(sens, league, pid, m, rng):
     # Validação (docs/MATCHUP.md): a diferença forte×fraca individual NÃO se repete entre metades da amostra
     # (correlação ≈ 0 em pontos, rebotes e 3; 0,18 em assistências). Por isso o padrão é "dentro do padrão da liga"
     # e só casos extremos recebem outro rótulo, sempre como sinal fraco.
-    if lo > 0 and spread > 2 * lg_spread:
+    if lo > lg_spread and spread > 2 * lg_spread:
         label = "varia mais que o típico"
-    elif rs >= 1.0 and spread <= 0 and len(s) >= 10:
+    elif rs >= 1.0 and hi < 0 and len(s) >= 10:
         label = "mantém o nível contra defesas fortes"
     else:
         label = "dentro do padrão da liga"
@@ -470,178 +470,83 @@ class Matchup:
         return res
 
 
-# ------------------------------------------------------------------ frases curtas (painel)
-def player_sentences(r, ABBR, opp_abbr):
-    """Até 3 linhas por jogador: forma, adversário/defesas parecidas, sensibilidade. Só métricas relevantes para a função."""
-    fs = r["fs"]
-    focus = ["pts"]
-    if fs["reb"] >= 6:
-        focus.append("reb")
-    if fs["ast"] >= 4:
-        focus.append("ast")
-    if fs["fg3a"] >= 4:
-        focus.append("fg3m")
-    L = []
-    form = [f"{MLBL[m]} {r['metrics'][m]['tag5']}" for m in focus if r["metrics"][m]["tag5"] and r["metrics"][m]["tag5"] != "estável"]
-    L.append(("Forma", ("; ".join(form) if form else "estável nas métricas principais") + f" · {n1(r['f5']['mins'], 0)} min L5 vs {n1(fs['mins'], 0)} na temporada"))
-    opp = []
-    for m in focus:
-        x = r["metrics"][m]
-        s = x["sim"]
-        if s and s["n"] >= 4:
-            opp.append(f"{MLBL[m]} {pct(s['ratio'])} do normal ({s['n']} jogos)")
-    L.append((f"Contra defesas como {opp_abbr} (retrato)", "; ".join(opp) if opp else "menos de 4 jogos comparáveis — sem leitura"))
-    sen, ok = [], 0
-    for m in focus:
-        s = r["metrics"][m]["sens"]
-        if s["label"] == "amostra insuficiente":
-            continue
-        ok += 1
-        if s["label"] != "dentro do padrão da liga":
-            sen.append(f"{MLBL[m]} {s['label']} ({pct(s['rs'])} vs fortes, {pct(s['rw'])} vs fracas)")
-    s0 = r["metrics"]["pts"]["sens"]
-    if sen:
-        txt = "; ".join(sen) + " — sinal fraco"
-    elif ok:
-        txt = f"dentro do padrão da liga: todo jogador rende ~{pct(s0['lg_s'])} do normal em pontos contra defesas fortes e ~{pct(s0['lg_w'])} contra fracas"
-    else:
-        txt = "amostra insuficiente"
-    L.append(("Varia com a defesa?", txt))
-    oc = []
-    for m in focus:
-        op = r["metrics"][m]["opp_pos"]
-        if op and op["n_pg"] >= 20 and abs(op[f"shr_{m}"] - 1) >= 0.06:
-            oc.insert(0, f"{opp_abbr} cede {pct(op[f'ratio_{m}'])} do normal em {MLBL[m]} a {POS_LBL.get(r['pos'], r['pos'])}")
-        o = r["metrics"][m]["opp_role"]
-        if o and o["n_pg"] >= 12 and abs(o[f"shr_{m}"] - 1) >= 0.10:
-            oc.append(f"{opp_abbr} cede {pct(o[f'ratio_{m}'])} do normal em {MLBL[m]} a {r['role'].lower()} (função, sinal fraco)")
-    if oc:
-        L.append(("Adversário hoje", "; ".join(oc[:2])))
-    return L
+# ------------------------------------------------------------------ dados para a página visual
+def _f(x, d=3):
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return round(x, d) if np.isfinite(x) else None
 
 
-# ------------------------------------------------------------------ HTML
-def _e(x):
-    import html as _h
-    return _h.escape("" if x is None else str(x))
+def _conc_cells(row):
+    return {m: [_f(row[f"ratio_{m}"]), int(row[f"rank_{m}"]), int(row["n_pg"])] for m in METRICS}
 
 
-MU_CSS = """
-.mu{--mu-line:light-dark(#dfe6e3,#25332f);--mu-mut:light-dark(#4d5e59,#9fb1aa);--mu-tint:light-dark(#f3f7f5,#1a2622);--mu-up:light-dark(#0b7a4b,#6fd6a0);--mu-dn:light-dark(#b23a22,#ff8f7a)}
-.mu h3{font-size:1rem;margin:14px 0 6px}.mu h4{font-size:.95rem;margin:10px 0 4px}
-.mu ul.l{list-style:none;padding:0;margin:4px 0}.mu ul.l li{padding:3px 0;border-bottom:1px dashed var(--mu-line)}
-.mu ul.l li b.k{display:block;color:var(--mu-mut);font-weight:600;font-size:.8em;text-transform:uppercase;letter-spacing:.03em}
-.mu .pl{background:var(--mu-tint);border-radius:10px;padding:8px 10px;margin:8px 0}
-.mu .pl .nm{font-weight:700}.mu .pl .tg{color:var(--mu-mut);font-size:.85em}
-.mu details{margin:6px 0}.mu summary{cursor:pointer;font-weight:600}
-.mu .tw{overflow-x:auto}.mu table{border-collapse:collapse;font-size:12.5px;width:100%;margin:4px 0}
-.mu th,.mu td{padding:3px 6px;border-bottom:1px solid var(--mu-line);text-align:right;white-space:nowrap}.mu th:first-child,.mu td:first-child{text-align:left}
-.mu .note{color:var(--mu-mut);font-size:12px}
-"""
+def _driver(fs, f5, m):
+    d = decompose(fs, f5, m)
+    if not d:
+        return None
+    out = dict(season=_f(d["base"], 2), l5=_f(d["recent"], 2), delta=_f(d["delta"], 2), driver=None)
+    if d["parts"] and abs(d["delta"]) >= max(0.12 * d["base"], 0.6 if m in ("pts", "reb", "ast") else 0.4):
+        k = int(np.argmax(np.abs(d["parts"])))
+        out["driver"] = ["min", "vol", "efic"][k]
+        out["parts"] = [_f(x, 2) for x in d["parts"]]
+    return out
 
 
-def _tbl(head, rows):
-    return ("<div class='tw'><table><thead><tr>" + "".join(f"<th>{_e(x)}</th>" for x in head) + "</tr></thead><tbody>"
-            + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows) + "</tbody></table></div>")
-
-
-def pace_lines(pb, home, away, ABBR):
-    A, H = ABBR[away], ABBR[home]
-    a, h_ = pb[away], pb[home]
-    L = [f"Ritmo esperado {pace_word(pb['exp'], pb['lg'])}: ~{n1(pb['exp'])} posses (liga {n1(pb['lg'])}). "
-         f"{A} {n1(a['season'])} ({a['rank']}º, L10 {n1(a['l10'])}); {H} {n1(h_['season'])} ({h_['rank']}º, L10 {n1(h_['l10'])})."]
-    for tid in (away, home):
-        x = pb[tid]
-        if x["rk_pa"] - x["rk_drtg"] >= 8:
-            L.append(f"{ABBR[tid]} cede muitos pontos por jogo ({x['rk_pa']}º que menos cede) por causa do ritmo, mas por posse é {x['rk_drtg']}º — defesa melhor do que parece.")
-        elif x["rk_drtg"] - x["rk_pa"] >= 8:
-            L.append(f"{ABBR[tid]} cede poucos pontos por jogo ({x['rk_pa']}º) só porque joga lento; por posse é {x['rk_drtg']}º — defesa pior do que parece.")
-    return L
-
-
-def conc_table(df, kind):
-    if df is None or not len(df):
-        return f"<p class='note'>Sem dados de {kind}.</p>"
-    rows = []
-    order = ROLE_ORDER if kind == "função" else ["G", "F", "C"]
-    for g in order:
-        v = df[df.grp == g]
-        if v.empty:
-            continue
-        r = v.iloc[0]
-        rows.append([_e(g if kind == "função" else POS_LBL.get(g, g)), int(r.n_pg)] +
-                    [f"{pct(r[f'ratio_{m}'])} <span class='note'>({int(r[f'rank_{m}'])}º)</span>" for m in METRICS])
-    return _tbl([kind.capitalize(), "Atuações", "Pontos", "Rebotes", "Assist.", "Cestas de 3"], rows)
-
-
-def player_detail(r, ABBR):
-    fs, f10, f5 = r["fs"], r["f10"], r["f5"]
-    def row(lab, s):
-        return [lab, s["n"], n1(s["mins"]), n1(s["pts"]), n1(s["reb"]), n1(s["ast"]), n1(s["fg3m"]), n1(s["tsa"]), pct(s["ts"])]
-    out = ["<h4>Desempenho</h4>", _tbl(["Janela", "J", "Min", "Pts", "Reb", "Ast", "3PM", "Arremessos*", "TS%"], [row("Temporada", fs), row("L10", f10), row("L5", f5)]),
-           "<p class='note'>*Arremessos = FGA + 0,44·FTA (volume de finalização). Decomposição: " +
-           " · ".join(_e(r["metrics"][m]["form5"]) for m in METRICS if r["metrics"][m]["form5"]) + "</p>"]
-    srows = []
-    for m in METRICS:
-        s = r["metrics"][m]["sens"]
-        if "rs" in s:
-            srows.append([MLBL[m], f"{pct(s['rs'])} ({s['n_s']} j)", f"{pct(s['rw'])} ({s['n_w']} j)", f"{pct(s['lg_s'])} / {pct(s['lg_w'])}", _e(s["label"])])
-        else:
-            srows.append([MLBL[m], f"{s['n_s']} j", f"{s['n_w']} j", f"{pct(s['lg_s'])} / {pct(s['lg_w'])}", "amostra insuficiente"])
-    out += ["<h4>Defesa forte × fraca (% do próprio normal)</h4>", _tbl(["Métrica", "Vs 1/3 mais fortes", "Vs 1/3 mais fracas", "Jogador típico", "Leitura"], srows),
-            "<p class='note'>Força da defesa medida na métrica, com o perfil do adversário ANTES de cada jogo. 'Varia' = diferença forte×fraca maior que a do jogador típico e consistente (intervalo de 80% acima de zero). "
-            "'Sobrepõe' = rende o normal mesmo contra as defesas fortes e oscila menos que a metade do típico (8+ jogos). Inclui a temporada anterior.</p>"]
-    for m in METRICS:
-        s = r["metrics"][m]["sim"]
-        if not s:
-            continue
-        rows = [[f"{x.game_date:%d/%m/%y}", ABBR.get(int(x.opp_team_id), "?"), ABBR.get(int(x.team_id), "?"), n1(x.mins, 0), int(x[m]), n1(x["exp_pre_" + m]), n1(x.dist, 2)]
-                for _, x in s["rows"].iterrows()]
-        out += [f"<h4>Defesas parecidas — {MLBL[m]} ({s['n']} jogos)</h4>",
-                _tbl(["Data", "Adv.", "Pelo", "Min", MLBL[m].capitalize(), "Esperado", "Distância"], rows),
-                f"<p class='note'>Média {n1(s['mean'])} · mediana {n1(s['med'])} · desvio {n1(s['sd'])} · {n1(s['mins'], 0)} min · {pct(s['ratio'])} do esperado. "
-                f"Critério: {', '.join(FEAT_LBL[f] for f in FEATS[m])}, perfil do adversário calculado só com jogos anteriores àquela data; distância ≤ 1,0 (z médio).</p>"]
-    return "".join(out)
-
-
-def render_game_matchup(mx, home, away, players, ABBR, detail=True):
-    """players: lista de (player_id, team_id, status) em ordem de minutos projetados. Retorna HTML (div.mu)."""
-    A, H = ABBR[away], ABBR[home]
+def game_data(mx, home, away, players, ABBR, max_players=5):
+    """Tudo o que a página visual precisa para um jogo, em JSON simples (sem texto analítico)."""
     pb = pace_block(mx.g, mx.season, home, away)
-    o = ["<div class='mu'>", "<h3>Ritmo</h3><ul class='l'>" + "".join(f"<li>{_e(x)}</li>" for x in pace_lines(pb, home, away, ABBR)) + "</ul>"]
-    for tid, oid in ((away, home), (home, away)):
-        T = mx.team(tid, oid, home)
-        o.append(f"<h3>Defesa de {ABBR[tid]} — o que cede</h3><ul class='l'>")
-        o += [f"<li><b class='k'>No geral (% do normal do adversário · 1º = cede mais)</b>{_e(x)}</li>" for x in T["conc_all"]]
-        o += [f"<li><b class='k'>Por posição (G/F/C)</b>{_e(x)}</li>" for x in T["conc_pos"]] or ["<li><b class='k'>Por posição</b>posições listadas indisponíveis nesta execução.</li>"]
-        o += [f"<li><b class='k'>Por função · sinal fraco</b>{_e(x)}</li>" for x in T["conc_role"]] or ["<li>Sem amostra por função.</li>"]
-        o.append("</ul>")
-        if detail:
-            o.append(f"<details><summary>Tabela completa de {ABBR[tid]}</summary>{conc_table(T['role_tbl'], 'função')}{conc_table(T['pos_tbl'], 'posição')}"
-                     "<p class='note'>% do esperado = produção dos adversários contra esta defesa ÷ a própria média por minuto deles × minutos jogados (temporada atual). "
-                     "Ranking: 1º = quem mais cede acima do esperado (com ajuste para amostra pequena).</p></details>")
+    G = dict(away=ABBR[away], home=ABBR[home],
+             pace=dict(lg=_f(pb["lg"], 1), exp=_f(pb["exp"], 1),
+                       teams=[dict(ab=ABBR[t], season=_f(pb[t]["season"], 1), l10=_f(pb[t]["l10"], 1), rank=pb[t]["rank"],
+                                   rk_pa=pb[t]["rk_pa"], rk_drtg=pb[t]["rk_drtg"]) for t in (away, home)]),
+             conc={}, players=[])
+    for tid in (away, home):
+        rows = []
+        a = mx.conc_all[mx.conc_all.defense == tid]
+        if len(a):
+            rows.append(dict(label="Geral", kind="geral", cells=_conc_cells(a.iloc[0])))
+        if len(mx.conc_pos):
+            for gname in ("G", "F", "C"):
+                v = mx.conc_pos[(mx.conc_pos.defense == tid) & (mx.conc_pos.grp == gname)]
+                if len(v):
+                    rows.append(dict(label=gname, kind="pos", cells=_conc_cells(v.iloc[0])))
+        for gname in ROLE_ORDER:
+            v = mx.conc_role[(mx.conc_role.defense == tid) & (mx.conc_role.grp == gname)] if len(mx.conc_role) else []
+            if len(v):
+                rows.append(dict(label=gname, kind="func", cells=_conc_cells(v.iloc[0])))
+        G["conc"][ABBR[tid]] = rows
     for tid in (away, home):
         oid = home if tid == away else away
-        ps = [(pid, st) for pid, t_, st in players if t_ == tid and st != "out"]
-        o.append(f"<h3>Jogadores de {ABBR[tid]}</h3>")
         shown = 0
-        for pid, st in ps:
+        for pid, t_, st in players:
+            if t_ != tid or st == "out" or shown >= max_players:
+                continue
             r = mx.player(pid, tid, oid)
             if not r or r["fs"]["mins"] < 18:
                 continue
             shown += 1
-            if shown > 6:
-                break
-            tag = r["role"] + (f" · {r['pos']}" if r["pos"] else "") + (" · em dúvida" if st in ("doubtful", "questionable") else "")
-            o.append(f"<div class='pl'><span class='nm'>{_e(r['name'])}</span> <span class='tg'>{_e(tag)} · {r['n']} jogos</span><ul class='l'>"
-                     + "".join(f"<li><b class='k'>{_e(k)}</b>{_e(v)}</li>" for k, v in player_sentences(r, ABBR, ABBR[oid])) + "</ul>"
-                     + (f"<details><summary>Números</summary>{player_detail(r, ABBR)}</details>" if detail else "") + "</div>")
-        if not shown:
-            o.append("<p class='note'>Nenhum jogador com 18+ min na temporada e 3+ jogos pelo time.</p>")
-    o.append("<p class='note'><b>Confiabilidade (testada na base, ver docs/MATCHUP.md):</b> o quanto a defesa cede no geral se repete bem entre metades da temporada (0,6–0,8); "
-             "por posição, a parte própria da posição se repete moderadamente (pontos 0,45, 3 0,37, assistências 0,28, rebotes 0,14); por função, pouco (0,05–0,19). "
-             "No jogador, 'contra defesas parecidas' e 'varia com a defesa' NÃO previram o jogo seguinte (correlação ≈ 0): são retrato do passado, não sinal. "
-             "Leitura descritiva — não altera as projeções V3/V7.1. Funções são proxies estatísticos (não posições oficiais); "
-             f"posições G/F/C são as listadas pela ESPN, casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)} jogadores); "
-             "a posição atual é aplicada aos jogos passados. Base até " + _e(mx.hist_max) + ".</p></div>")
-    return "".join(o)
+            P = dict(name=r["name"], team=ABBR[tid], role=r["role"], pos=r["pos"], doubt=st in ("doubtful", "questionable"), n=r["n"],
+                     min=_f(r["fs"]["mins"], 1), min5=_f(r["f5"]["mins"], 1), m={})
+            for m in METRICS:
+                x = r["metrics"][m]
+                sim = x["sim"]
+                sen = x["sens"]
+                P["m"][m] = dict(
+                    form=_driver(r["fs"], r["f5"], m),
+                    sim=None if not sim else dict(n=sim["n"], ratio=_f(sim["ratio"]),
+                                                  g=[[f"{z.game_date:%d/%m/%y}", ABBR.get(int(z.opp_team_id), "?"), int(round(z.mins)), int(z[m]), _f(z["exp_pre_" + m], 1)]
+                                                     for _, z in sim["rows"].iterrows()]),
+                    sens=dict(label=sen["label"], rs=_f(sen.get("rs")), rw=_f(sen.get("rw")), ns=sen["n_s"], nw=sen["n_w"],
+                              lg_s=_f(sen["lg_s"]), lg_w=_f(sen["lg_w"])),
+                    opp_pos=None if not x["opp_pos"] else [_f(x["opp_pos"][f"ratio_{m}"]), int(x["opp_pos"]["n_pg"])],
+                    opp_role=None if not x["opp_role"] else [_f(x["opp_role"][f"ratio_{m}"]), int(x["opp_role"]["n_pg"])])
+            G["players"].append(P)
+    return G
+
+
+def _e(x):
+    import html as _h
+    return _h.escape("" if x is None else str(x))

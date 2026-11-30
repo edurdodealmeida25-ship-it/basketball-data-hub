@@ -1,6 +1,8 @@
 # BDH — Perguntas do confronto (módulo descritivo)
 
-Código: `ops/matchup.py` (cálculo) e `ops/matchup_report.py` (página da rodada `BDH_<data>_<modo>_CONFRONTO_<stamp>.html`).
+Código: `ops/matchup.py` (cálculo e dados por jogo) e `ops/matchup_report.py` (página visual da rodada `BDH_<data>_<modo>_CONFRONTO_<stamp>.html`).
+
+Formato visual (pedido do Eduardo em 30/11: menos texto, mais gráfico): por jogo, ritmo em gráfico de pontos (◆ = jogo esperado, traço = liga); mapa de calor divergente azul (segura) ↔ vermelho (cede) com as linhas Geral / G / F / C / funções (funções esmaecidas = sinal fraco); por jogador, abas PTS/REB/AST/3PM com Forma L5 (valor + etiqueta do que puxou), faixa de pontos dos jogos contra defesas parecidas com a média dele, e medidor varia × sobrepõe com o jogador típico marcado. Detalhes (datas, amostras, rankings) aparecem ao tocar/passar o mouse.
 Roda no workflow `bdh-game-reports.yml` depois dos relatórios (PRELIMINAR e T60; não em T15), com `continue-on-error`:
 uma falha aqui nunca bloqueia o relatório T-60. **Não altera projeções V3/V7.1, registros nem o pré-registro.**
 
@@ -22,7 +24,7 @@ Feita antes de exibir, para saber o que é sinal e o que é ruído:
 - **Defesa no geral** (razão de todos os adversários): correlação entre metades da temporada 2025-26 = pontos 0,84 · rebotes 0,84 · assistências 0,76 · 3 0,61. Traço estável.
 - **Parte própria da posição** (razão da posição ÷ razão geral da defesa): pontos 0,45 · 3 0,37 · assistências 0,28 · rebotes 0,14. Sinal moderado.
 - **Parte própria da função**: 0,05–0,19. Sinal fraco — exibido com o rótulo "sinal fraco".
-- **Sensibilidade individual** (diferença fraca − forte do jogador, metade A × B): pontos −0,05 · rebotes −0,04 · 3 −0,05 · assistências 0,18. **Não é traço estável**: por padrão a leitura é "dentro do padrão da liga" (todo jogador rende ~98% do normal em pontos contra defesas fortes e ~106% contra fracas); só casos extremos recebem outro rótulo, como sinal fraco.
+- **Sensibilidade individual** (diferença fraca − forte do jogador, metade A × B): pontos −0,05 · rebotes −0,04 · 3 −0,05 · assistências 0,18. **Não é traço estável**: por padrão a leitura é "dentro do padrão da liga" (todo jogador rende ~98% do normal em pontos contra defesas fortes e ~106% contra fracas); só casos extremos recebem outro rótulo: 'varia' exige o intervalo de 80% acima da diferença do jogador típico; 'sobrepõe' exige render 100%+ contra defesas fortes e intervalo inteiro abaixo de zero.
 - **Defesas parecidas → jogo seguinte**: correlação entre a razão nos jogos parecidos e real/esperado no jogo (1.200 jogador-jogos amostrados de 2026-27, tudo pré-jogo): pontos −0,01 · rebotes 0,05 · assistências −0,03 · 3 0,06. **Sem poder preditivo** — exibido como "retrato", coerente com o teste do V7.1.
 
 Conclusão: nenhuma destas leituras justifica ajuste automático nas projeções. A mais útil para contexto é a concessão geral e por posição.
