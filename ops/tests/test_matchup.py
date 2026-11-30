@@ -85,3 +85,25 @@ def test_positions_require_unique_name_match():
     ros = pd.DataFrame(dict(team=["ATL", "ATL"], name=["John Smith", "Luka Doncic"], pos=["G", "G"]))
     pos, cov = M.map_positions(ros, names, q, "2026-27")
     assert pos.to_dict() == {3: "G"} and cov["ambiguous"] == 1
+
+
+def test_combos_rules():
+    import matchup_report as R
+    leg = lambda gid, pid, ch, m="pts": dict(game_id=gid, game=gid, tip="21h00", start_utc="2026-12-01T00:00:00+00:00", player_id=pid, player=str(pid), team="X",
+                                           metric=m, side="Over", line=9.5, chance=ch, odd_min=float(np.ceil(100 / ch) / 100), l10_hits=7, l10_n=10,
+                                           verdict="alta", v3=10.0, v71_med=10.0, best=True, risks="")
+    legs = [leg("g1", 1, 0.70), leg("g1", 1, 0.65, "reb"), leg("g1", 2, 0.66), leg("g2", 3, 0.68), leg("g3", 4, 0.60)]
+    combos, html = R.build_combos(legs)
+    multi = [c for c in combos if c["kind"] == "multi"]
+    assert all(len({x["game_id"] for x in c["legs"]}) == len(c["legs"]) for c in multi)   # jogos diferentes
+    assert np.isclose(multi[0]["chance"], 0.70 * 0.68) and multi[0]["odd_min"] >= 1 / (0.70 * 0.68)
+    same = [c for c in combos if c["kind"] == "same_game"]
+    assert len(same) == 1 and same[0]["chance"] is None and len({x["player_id"] for x in same[0]["legs"]}) == 2   # nunca 2 mercados do mesmo jogador
+    assert "não estimada" in html
+
+
+def test_min_odd_filter():
+    import matchup_report as R
+    ev = dict(mean=20.0, p10=12.0, p90=28.0, verdict="alta")
+    sl = R.search_line(ev, [20] * 10)
+    assert sl and all(x["odd"] >= 1.40 for x in sl["rungs"])
