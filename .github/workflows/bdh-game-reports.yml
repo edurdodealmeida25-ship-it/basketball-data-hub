@@ -83,4 +83,4 @@ jobs:
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: |
           if [ -z "$GDRIVE_REFRESH_TOKEN" ]; then echo "DRIVE: sem credenciais — relatórios ficam na branch bdh/prospective-records"; exit 0; fi
-          F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
+          F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' -o -name '*.csv' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
