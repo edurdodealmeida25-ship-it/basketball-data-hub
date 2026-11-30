@@ -89,3 +89,10 @@ A página abre com o essencial para decidir; a análise A–I e a matemática fi
 ## Posição de jogo (pedido do Eduardo, 30/11 20h36)
 
 A ESPN só traz G/F/C de elenco e errava o papel de alguns grandes (Diabaté listado F, joga de pivô; Naz Reid listado C, joga de ala-pivô aberto ao lado dele). `matchup.play_positions` ajusta só F ↔ C pelo perfil da temporada (por 36 min): **F → C** com menos de 2,5 tentativas de 3 e ≥ 10,5 rebotes; **C → F** com ≥ 5 tentativas de 3 e < 11 rebotes, e só se o time tem um pivô interior de ≥ 20 min/jogo. G não muda. Em 30/11: 9 ajustes (ex.: Diabaté, Sabonis, Giannis → C; Naz Reid, Jay Huff → F). A concessão histórica usa a posição da temporada; o jogador de hoje usa a posição do jogo, que considera o boletim (se o pivô interior do time está fora, o ala-pivô aberto volta a ser C naquele jogo). Recalculado em toda execução, para todos os jogadores; a página mostra "de jogo; ESPN X" quando houve ajuste.
+
+## Referências externas (pedido do Eduardo, 30/11 20h48)
+
+Dicas de terceiros (ex.: M.C. Analytics no X) são gravadas **antes do primeiro jogo** em `external_picks/<data>_<FONTE>.csv` (game-reports) ou `external_picks/` em bdh/prospective-records, com os prints em `external_picks/screenshots/<data>/`. **Nunca entram no modelo.** No PRELIMINAR do dia seguinte, `ops/external_audit.py` confere a véspera:
+- as dicas não trazem linha: "observar" acerta se o jogador ficou na própria média da temporada (antes do jogo) ou acima; "evitar" acerta se ficou abaixo; métrica vazia = pontos; "props de rebote do time X" = todos do elenco atual com ≥ 20 min/jogo; quem não jogou sai da conta;
+- nossas seleções: melhor linha do último registro gerado antes do início; acerta se bateu a linha;
+- saída em `reports/<véspera>/BDH_<véspera>_EXTERNAL_AUDIT_<FONTE>.csv/.html`. As duas medidas não são equivalentes; o que conta é o acumulado de várias rodadas.

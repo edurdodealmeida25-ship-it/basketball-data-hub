@@ -90,6 +90,15 @@ jobs:
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/matchup_decision.py --fill-odds --out "records/reports/$TARGET" --max-age-min 30
+      - name: Conferência das referências externas da véspera (só auditoria; nada entra no motor)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          python ops_src/ops/external_audit.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --date "$PREV" --picks-dir ops_src/external_picks records/external_picks --reports "records/reports/$PREV" --out "records/reports/$PREV"
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
