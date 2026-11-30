@@ -149,12 +149,32 @@ def game_header(col, mx, status, home, away, A, H, tip, gid, start_utc, abbr, pa
     if envl.get("pos"):
         ctx_l.append("Ponto do confronto: " + envl["pos"][0] + ".")
     des = [absences_line(mx, status, away, A, mx.season), absences_line(mx, status, home, H, mx.season)]
+    h2h = h2h_games(col, home, away, abbr)
+    h2h_html = ("<p style='margin:8px 0 0'><b>🆚 Últimos confrontos diretos</b><br>" + ("<br>".join(e(x) for x in h2h) if h2h else "nenhum na base (desde 2025-26)") + "</p>")
     return (f"<div class='dg'><div class='tw2'>{tab}</div><p style='margin:8px 0 0'>💰 {odds_marker(gid, A, H, start_utc)}</p>"
-            f"<p style='margin:8px 0 0'><b>🩺 Desfalques</b><br>{'<br>'.join(des)}</p>"
+            f"{h2h_html}<p style='margin:8px 0 0'><b>🩺 Desfalques</b><br>{'<br>'.join(des)}</p>"
             f"<ul class='ctx'>{''.join(f'<li>{e(x)}</li>' for x in ctx_l[:3])}</ul></div>")
 
 
+def h2h_games(col, home, away, abbr, n=3):
+    """Últimos n confrontos diretos (todas as temporadas da base, mais recentes primeiro), do ponto de vista do visitante de hoje."""
+    g = col.g
+    v = g[(g.team_id == away) & (g.opp_team_id == home)].sort_values("game_date").tail(n).iloc[::-1]
+    out = []
+    for x in v.itertuples():
+        hm, aw = (abbr[away], abbr[home]) if bool(x.home) else (abbr[home], abbr[away])
+        sa, sh = (x.pts, x.al_pts) if bool(x.home) else (x.al_pts, x.pts)
+        win = abbr[away] if x.margin > 0 else abbr[home]
+        cur = " · esta temporada" if x.season_label == col.mx.season else ""
+        out.append(f"{pd.Timestamp(x.game_date):%d/%m/%y}: {aw} {int(sh)} × {int(sa)} {hm} em {hm} — venceu {win}{cur}")
+    return out
+
+
 # ------------------------------------------------------------------ jogador
+def AB2ID(abbr, ab):
+    return next(k for k, v in abbr.items() if v == ab)
+
+
 def pos_label(lab):
     return {"vs G": "armadores/alas-armadores (G)", "vs F": "alas e alas-pivôs (F)", "vs C": "pivôs (C)", "vs função": "jogadores da mesma função"}.get(lab, lab)
 
@@ -194,6 +214,21 @@ def seq_html(mx, P, m, line, side, abbr):
     return "<div class='seq'>" + "".join(cells) + "</div>"
 
 
+def h2h_player_html(mx, P, m, line, side, oab, oid, n=3):
+    """Últimas n atuações do jogador contra o adversário de hoje (todas as temporadas da base)."""
+    v = mx.q[(mx.q.player_id == P["pid"]) & (mx.q.opp_team_id == oid) & (mx.q.mins > 0)].sort_values("game_date").tail(n)
+    if v.empty:
+        return f"<div class='mu' style='font-size:13px'>Contra {e(oab)}: nenhum jogo na base (desde 2025-26).</div>"
+    cells = []
+    for x in v.itertuples():
+        val = float(getattr(x, m))
+        hit = val > line if side == "Over" else val < line
+        tag = pd.Timestamp(x.game_date).strftime("%m/%y") + ("*" if x.season_label == mx.season else "")
+        cells.append(f"<span class='{'h' if hit else 'm'}'><b>{int(val)}</b><small>{tag}</small></span>")
+    return (f"<div class='mu' style='font-size:13px'>Contra {e(oab)} — últimos {len(v)} jogos (* = esta temporada)</div>"
+            "<div class='seq'>" + "".join(cells) + "</div>")
+
+
 def book_marker(gid, P, m, side, line, start_utc):
     meta = json.dumps(dict(gid=str(gid), player=P["name"], metric=m, side=side, line=float(line), start=pd.Timestamp(start_utc).isoformat()))
     return f"<!--BDH:BOOK {meta}--><span class='mu'>casa: sem cotação coletada</span><!--/BDH:BOOK-->"
@@ -215,7 +250,7 @@ def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge):
             f"{book_marker(gid, P, m, side, line, start_utc)}</div>{alt_txt}</div>"
             f"<div class='pj'><span class='mu'>Projeção</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span></div></div>"
             f"<div class='mu' style='margin-top:6px;font-size:13px'>Últimas 10 atuações (mais antiga → mais recente; verde = bateu a linha)</div>"
-            f"{seq_html(mx, P, m, line, side, abbr)}"
+            f"{seq_html(mx, P, m, line, side, abbr)}{h2h_player_html(mx, P, m, line, side, oab, AB2ID(abbr, oab))}"
             f"<ul class='why'>{''.join(f'<li>{e(x)}</li>' for x in why)}</ul>{risk}"
             f"<details><summary>Ver detalhes</summary>{details_html}</details></div>")
 
