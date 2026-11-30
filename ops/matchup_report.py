@@ -198,7 +198,7 @@ def ref_lines_html(sl, m):
 
 def card(P, m, cl, oab, sl=None, star=False):
     r = P
-    pos = f" · {e(r['pos'])} (ESPN)" if r.get("pos") else ""
+    pos = f" · {e(r['pos'])} ({'de jogo; ESPN ' + e(r['pos_espn']) if r.get('pos_espn') and r['pos_espn'] != r['pos'] else 'ESPN'})" if r.get("pos") else ""
     tags = f"<span class='tag'>{e(r['team'])}</span>" + "".join(f"<span class='tag'>{e(f)}</span>" for f in (r["funcs"] or [r["role"]])) + (f"<span class='tag'>{pos[3:]}</span>" if pos else "")
     pr = r["pr"]
     big = (f"<span class='big'>{n1(getattr(pr, 'v3_' + m))}</span><br><span class='mu'>V3</span><br>"
@@ -507,7 +507,7 @@ def player_pack(mx, col, D_, p_, tid, oid, home_today, funcs, status_map, tt):
     oc = {m: opp_cell(mx, oid, pos, role, m) for m in M.METRICS}
     l10_html, seq = D_.l10_table(mx, col, pid, tid)
     st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
-    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
+    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, pos_espn=getattr(mx, "pos_espn", {}).get(pid), role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
                 l10_html=l10_html, origin={m: D_.origin(W[0][1], W[1][1], m) for m in M.METRICS}, eff={m: D_.efficiency_flag(W, m) for m in M.METRICS},
                 status=st, status_pt=status_map.get(st, "não listado no boletim"), n=len(cur),
                 wl={m: D_.windows_line(mx, col, pid, tid, m, seq) for m in M.METRICS})
@@ -663,7 +663,9 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                         if len(v):
                             x = v.iloc[0]
                             fl.append(f"{f}: " + ", ".join(f"{ML[m]} {round(100 * x[f'ratio_{m}'])}% ({int(x[f'rank_{m}'])}º)" for m in ms) + f" · {int(x.n_pg)} atuações")
-                pos_txt = f"Posição listada (ESPN): {P['pos']}" if P["pos"] else "Posição listada: não casada (sem nome único na ESPN)"
+                chg_ = next((c for c in mx.pos_changes if c[0] == P["pid"]), None)
+                pos_txt = ((f"Posição de jogo: {P['pos']} (ESPN lista {chg_[1]}; ajustada pelo perfil: {chg_[3]})" if chg_ else f"Posição listada (ESPN): {P['pos']}")
+                           if P["pos"] else "Posição listada: não casada (sem nome único na ESPN)")
                 body.append(f"<p class='mu'>{e(pos_txt)}. PG/SG/SF/PF/C oficiais não estão disponíveis em fonte acessível — não inventamos. "
                             f"Funções (proxy estatístico, várias por jogador): {e(', '.join(P['funcs']) or '—')}.</p>"
                             + ("<p><b>Como " + e(ABBR[oid]) + " cede para essas funções</b> (real ÷ esperado, 1º = mais cede; sinal fraco na validação):</p><ul>"
@@ -830,7 +832,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             "<li>Confiabilidade testada: defesa no geral é estável; por posição, moderada; por função, fraca; ‘adversários semelhantes’ e ‘varia com a defesa’ não previram o jogo seguinte. "
             "Nada disso altera as projeções.</li></ul></details>"
             "<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button>" + "".join(tabs) + "<!--BDH:TABS_END--></nav>")
-    foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}); PG/SG/SF/PF/C oficiais indisponíveis; "
+    foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}), com {mx.pos_cov.get('adjusted', 0)} grandes ajustados para a posição de jogo (F ↔ C pelo perfil da temporada); PG/SG/SF/PF/C oficiais indisponíveis; "
             "funções são proxies estatísticos; sem escalações confirmadas; sem tracking; ausência no boletim não confirma disponibilidade.<br><b>Fontes:</b> basketball-data.billmill.org (estatísticas), "
             "ESPN (calendário, rosters), official.nba.com (boletim), nba_api (nomes). "
             f"Motor V3 + V7.1 congelado <code>{e(str(meta.get('git_sha'))[:7])}</code> · registro {e(meta.get('run_id'))}.</footer></div>")

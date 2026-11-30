@@ -206,6 +206,34 @@ def map_positions(rosters, names, q, season):
     return pd.Series(pos, dtype=object), dict(matched=len(pos), roster=int(len(rosters)), ambiguous=amb)
 
 
+def play_positions(q, season, espn, min_games=5, min_mpg=12):
+    """Posição DE JOGO entre F e C (pedido do Eduardo, 30/11): a ESPN dá só G/F/C de elenco e erra o papel de alguns grandes
+    (ex.: Diabaté listado F, joga de pivô; Naz Reid listado C, joga de ala-pivô aberto ao lado dele). Regras, por 36 min na temporada:
+      F → C: jogo interior puro (menos de 2,5 tentativas de 3 e ≥ 10,5 rebotes);
+      C → F: grande que abre a quadra (≥ 5 tentativas de 3 e < 11 rebotes) E que divide o time com um pivô interior de ≥ 20 min/jogo.
+    G não muda. Retorna (Series posição, lista de mudanças (player_id, ESPN, jogo, motivo))."""
+    if espn is None or not len(espn):
+        return espn, []
+    c = q[q.season_label == season]
+    s = c.groupby("player_id").agg(n=("game_id", "count"), mins=("mins", "sum"), reb=("reb", "sum"), fg3a=("fg3a", "sum"), tid=("team_id", "last"))
+    per = s[["reb", "fg3a"]].div(s.mins.replace(0, np.nan), axis=0) * 36
+    per["mpg"], per["n"], per["tid"] = s.mins / s.n, s.n, s.tid
+    per = per[(per.n >= min_games) & (per.mpg >= min_mpg)]
+    inter = (per.fg3a < 2.5) & (per.reb >= 10.5)
+    out, ch = espn.copy(), []
+    for pid, r in per.iterrows():
+        e_ = espn.get(int(pid))
+        if e_ == "F" and inter[pid]:
+            out[int(pid)] = "C"
+            ch.append((int(pid), "F", "C", f"{r.fg3a:.1f} tentativas de 3 e {r.reb:.1f} rebotes por 36 min"))
+        elif e_ == "C" and r.fg3a >= 5 and r.reb < 11:
+            mates = per[(per.tid == r.tid) & (per.index != pid) & inter & (per.mpg >= 20)]
+            if len(mates):
+                out[int(pid)] = "F"
+                ch.append((int(pid), "C", "F", f"{r.fg3a:.1f} tentativas de 3 e {r.reb:.1f} rebotes por 36 min, ao lado de um pivô interior"))
+    return out, ch
+
+
 # ------------------------------------------------------------------ 1/2. concessão por grupo (função ou posição)
 def concession(q, season, group):
     """Por defesa × grupo × métrica: produção real ÷ esperada (própria taxa leave-one-out × minutos) dos adversários."""
@@ -426,7 +454,9 @@ class Matchup:
         self.roles = season_role_table(self.q, self.season)
         self.conc_role = concession(self.q, self.season, self.roles[self.roles != "Rotação curta"])
         self.conc_all = concession(self.q, self.season, pd.Series("todos", index=self.q.player_id.unique()))
-        self.pos, self.pos_cov = map_positions(rosters, self.names, self.q, self.season)
+        self.pos_espn, self.pos_cov = map_positions(rosters, self.names, self.q, self.season)
+        self.pos, self.pos_changes = play_positions(self.q, self.season, self.pos_espn)
+        self.pos_cov = dict(self.pos_cov, adjusted=len(self.pos_changes))
         self.conc_pos = concession(self.q, self.season, self.pos) if len(self.pos) else pd.DataFrame()
         self.terc = tercile_labels(self.pre)
         self.sens, self.league = sensitivity_table(self.q, self.terc)

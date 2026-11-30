@@ -37,3 +37,20 @@ def test_fill_never_touches_old_pages(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["x", "--fill-odds", "--out", str(tmp_path)])
     DV.main()
     assert "ainda não coletadas" in (tmp_path / "BDH_2026-11-30_T60_CONFRONTO_20261130T010000Z.html").read_text()
+
+
+def test_play_positions_fix_bigs_from_profile():
+    import numpy as np
+    import pandas as pd
+    import matchup as M
+    rows = []
+    prof = {1: (0.0, 13.0, 30, 10), 2: (8.0, 9.0, 32, 10), 3: (6.0, 8.0, 30, 20), 4: (0.5, 6.0, 30, 10)}   # 3PA, REB por 36, min, time
+    for pid, (a3, rb, mn, t) in prof.items():
+        for g in range(8):
+            rows.append(dict(season_label="S", game_id=f"{t}{g}", player_id=pid, team_id=t, mins=mn, fg3a=a3 * mn / 36, reb=rb * mn / 36))
+    q = pd.DataFrame(rows)
+    espn = pd.Series({1: "F", 2: "C", 3: "C", 4: "G"}, dtype=object)
+    pos, ch = M.play_positions(q, "S", espn)
+    assert pos[1] == "C" and pos[2] == "F"       # Diabaté-like → pivô; Reid-like ao lado dele → ala-pivô
+    assert pos[3] == "C"                          # grande que arremessa, mas sem pivô interior no time: mantém a ESPN
+    assert pos[4] == "G" and {c[0] for c in ch} == {1, 2}
