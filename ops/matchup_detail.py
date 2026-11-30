@@ -169,24 +169,24 @@ def env_reading(col, att, dfn, c, A, B):
     """Leitura do ambiente de uma métrica: produção de 'att' × concessão de 'dfn' (rankings por 100 posses, que descontam o ritmo)."""
     ra, rd = col.rank(att, c + "100"), col.rank(dfn, "al_" + c + "100")
     if ra is None or rd is None:
-        return None, 0
+        return None, 0, None
     if ra <= 10 and rd <= 10:
-        txt, s = f"{A} produz muito ({ra}º/100) e {B} cede muito ({rd}º)", 1
+        txt, s, k = f"convergência positiva: {A} produz muito ({ra}º/100) e {B} cede muito ({rd}º)", 1, "pos"
     elif ra >= 21 and rd >= 21:
-        txt, s = f"{A} produz pouco ({ra}º/100) e {B} cede pouco ({rd}º)", -1
+        txt, s, k = f"convergência negativa: {A} produz pouco ({ra}º/100) e {B} cede pouco ({rd}º)", -1, "neg"
     elif ra <= 10 and rd >= 21:
-        txt, s = f"{A} produz muito ({ra}º/100), mas {B} é restritivo ({rd}º)", 0
+        txt, s, k = f"resistência defensiva: {A} produz muito ({ra}º/100), mas {B} cede pouco ({rd}º)", 0, "res"
     elif ra >= 21 and rd <= 10:
-        txt, s = f"{A} produz pouco ({ra}º/100), mas {B} é permissivo ({rd}º)", 0
+        txt, s, k = f"possível compensação ou conflito: {A} produz pouco ({ra}º/100), mas {B} cede muito ({rd}º)", 0, "comp"
     else:
-        return None, 0
+        return None, 0, None
     # divergência por jogo × por posse
     rpg, rdpg = col.rank(att, c), col.rank(dfn, "al_" + c)
     if rpg and abs(rpg - ra) >= 8:
         txt += f"; por jogo {A} é {rpg}º (ritmo muda a leitura)"
     if rdpg and abs(rdpg - rd) >= 8:
         txt += f"; por jogo {B} é {rdpg}º em concessão"
-    return txt, s
+    return txt, s, k
 
 
 def recent_change(col, tid, c, ab, side):
@@ -218,23 +218,23 @@ def collective_section(col, home, away, A, H):
                          if S else "—")
         rows.append([f"<b>{lab}</b>", cells[0], "", cells[1], ""])
     tbl = table(["Métrica", f"{A} produz", f"{H} concede", f"{H} produz", f"{A} concede"], rows, num_from=99, cls="coll")
-    env, fav, unf, mix, chg = {}, [], [], [], []
+    env, chg = {}, []
+    groups = dict(pos=[], neg=[], res=[], comp=[])
     for c in TM:
         for att, dfn, a, b in ((away, home, A, H), (home, away, H, A)):
-            txt, s = env_reading(col, att, dfn, c, a, b)
+            txt, s, k = env_reading(col, att, dfn, c, a, b)
             env[(att, c)] = s
             if txt:
-                (fav if s > 0 else unf if s < 0 else mix).append(f"{TLBL[c]}: {txt}.")
+                groups[k].append(f"{TLBL[c]}: {txt}.")
         for tid, ab in ((away, A), (home, H)):
             for side in ("p", "c"):
                 x = recent_change(col, tid, c, ab, side)
                 if x:
                     chg.append(x)
     interp = ["<h4>Leitura do ambiente</h4><ul>"]
-    interp += [f"<li>🟢 {e(x)}</li>" for x in fav] or []
-    interp += [f"<li>🔴 {e(x)}</li>" for x in unf]
-    interp += [f"<li>🟡 {e(x)}</li>" for x in mix]
-    if not (fav or unf or mix):
+    for k, icon in (("pos", "🟢"), ("neg", "🔴"), ("res", "🟠"), ("comp", "🟡")):
+        interp += [f"<li>{icon} {e(x)}</li>" for x in groups[k]]
+    if not any(groups.values()):
         interp.append("<li>Nenhuma métrica com produção e concessão nos extremos da liga (top-10 ou bottom-10 por 100 posses) neste jogo.</li>")
     interp.append("</ul>")
     if chg:
@@ -242,7 +242,7 @@ def collective_section(col, home, away, A, H):
                       "<p class='mu'>Mudança recente não é mudança estrutural: confira a qualidade dos adversários abaixo.</p></details>")
     note = ("<p class='mu'>Cada célula: temporada por jogo (ranking da liga, 1º = maior valor) · L5 · L10 · por 100 posses (ranking) · mesmo mando de hoje. "
             "Na concessão, 1º = quem mais cede. Defensive Rating: 1º = melhor defesa. Posses estimadas por FGA − OREB + TOV + 0,44·FTA. "
-            "Leitura do ambiente usa os rankings por 100 posses (desconta o ritmo): 🟢 produz muito × cede muito, 🔴 produz pouco × cede pouco, 🟡 forças opostas.</p>")
+            "Leitura do ambiente usa os rankings por 100 posses (desconta o ritmo): 🟢 convergência positiva (produz muito × cede muito), 🔴 convergência negativa (pouco × pouco), 🟠 resistência defensiva (produz muito × cede pouco), 🟡 possível compensação ou conflito (produz pouco × cede muito).</p>")
     return tbl + note + "".join(interp), env
 
 
@@ -524,21 +524,37 @@ def freq(values, line, side):
     return k, len(vals)
 
 
-def freq_block(mx, pid, m, line, side, seq, h2h, sim, v3_min, season):
-    cur = mx.q[(mx.q.player_id == pid) & (mx.q.season_label == season)].sort_values("game_date")
-    played = [s for s in seq if s["played"]]
-    comp = cur[(cur.mins - v3_min).abs() <= 4] if np.isfinite(v3_min) else cur.iloc[0:0]
-    items = [("Temporada", cur[m].tolist()), ("L5 (jogos com minutos)", cur[m].tail(5).tolist()),
-             ("L10 do time (sequência mostrada)", [s[m] for s in played]),
-             ("Contra o mesmo adversário", h2h[m].tolist() if len(h2h) else []),
-             ("Contra adversários semelhantes", sim["rows"][m].tolist() if sim and sim.get("n") else []),
+def appearances(mx, pid, season, tid=None):
+    v = mx.q[(mx.q.player_id == pid) & (mx.q.season_label == season)]
+    if tid is not None:
+        v = v[v.team_id == tid]
+    return v.sort_values("game_date")
+
+
+def windows_line(mx, col, pid, tid, m, seq):
+    """§5: janelas separadas — últimos 10 jogos do TIME (participação), últimas 10 e 5 ATUAÇÕES do jogador."""
+    app = appearances(mx, pid, mx.season, tid)
+    a10, a5 = app[m].tail(10).tolist(), app[m].tail(5).tolist()
+    played = sum(1 for s_ in seq if s_["played"])
+    return dict(a10=a10, a5=a5, part=(played, len(seq)), team_seq=[s_[m] if s_["played"] else None for s_ in seq])
+
+
+def freq_block(mx, pid, m, line, side, seq, h2h, sim, v3_min, season, tid=None):
+    app = appearances(mx, pid, season, tid)
+    comp = app[(app.mins - v3_min).abs() <= 4] if np.isfinite(v3_min) else app.iloc[0:0]
+    played = sum(1 for s_ in seq if s_["played"])
+    items = [("Temporada (atuações)", app[m].tolist()), ("Últimas 10 atuações", app[m].tail(10).tolist()), ("Últimas 5 atuações", app[m].tail(5).tolist()),
+             ("Contra o mesmo adversário (atuações)", h2h[m].tolist() if len(h2h) else []),
+             ("Contra adversários semelhantes (atuações)", sim["rows"][m].tolist() if sim and sim.get("n") else []),
              (f"Com minutos comparáveis (±4 de {n1(v3_min)})", comp[m].tolist())]
     cells = []
     for lab, vals in items:
         k, n = freq(vals, line, side)
         cells.append([lab, f"{k}/{n}" if n else "sem jogos", pc(k / n) if n else "—"])
-    return (f"<p><b>Frequência observada · {side} {n1(line)} {e(M.MLBL[m])}</b></p>" + table(["Recorte", "Acertos/jogos", "%"], cells)
-            + "<p class='mu'>Frequência histórica não é probabilidade futura. Jogos sem minutos ficam fora do denominador e aparecem na tabela do L10.</p>")
+    return (f"<p><b>Frequência observada · {side} {n1(line)} {e(M.MLBL[m])}</b> · participação: jogou {played} dos últimos {len(seq)} jogos do time</p>"
+            + table(["Recorte (denominador = atuações com minutos)", "Acertos/atuações", "%"], cells)
+            + "<p class='mu'>Toda frequência é condicionada à participação: jogos sem minutos não entram no denominador e aparecem como “–” na tabela dos 10 jogos do time. "
+              "Zero com minutos conta como zero. Frequência histórica não é probabilidade futura.</p>")
 
 
 def model_divergence(pr, m, W):
@@ -573,68 +589,77 @@ def b2b_profile(mx, col, pid, tid):
 
 
 # =================================================================== CLASSIFICAÇÃO
-def classify(m, form, oc, oc_kind, model_rel, env_s, own_status, cond_min, n_season, n5, risks):
-    """§13/§14: direção × sustentação × classe, com o porquê de cada decisão.
-    form: origin(); oc: (razão, rank, n, rótulo) do adversário; oc_kind: 'posição' | 'função' | None;
-    model_rel: média V7.1 ÷ temporada − 1; env_s: ambiente coletivo (+1/−1/0); cond_min: Δ minutos no cenário de um companheiro em dúvida."""
-    why = []
-    # sinal individual
-    ind, ind_strong = 0, False
-    rel = form.get("rel")
-    if rel is not None and np.isfinite(rel) and form["kind"] not in ("estável", "sem dados"):
-        big = abs(rel) >= 0.15 and abs(form["delta"]) >= MIN_ABS[m]
-        mid = abs(rel) >= 0.10 and abs(form["delta"]) >= 0.75 * MIN_ABS[m]
-        if big or mid:
-            ind = int(np.sign(rel))
-            ind_strong = big and not form["kind"].startswith("eficiência")
-        why.append(f"individual: {sg(100 * rel, 0)}% no L5, origem {form['kind']}" + ("" if big else " (abaixo do corte forte de 15%)" if mid else ""))
+# Dependência medida (temporada 2026-27, 30 defesas): concessão por posição × concessão geral r = 0,69–0,89 (exceto G em ast/3);
+# concessão coletiva por 100 posses × concessão geral r = 0,85–0,92. Por isso posição e ambiente coletivo contam como UMA dimensão
+# (adversário), e a média do V7.1 — que já usa minutos × volume × eficiência — é só coerência matemática, nunca voto extra.
+DEPENDENCE_NOTE = ("A concessão por posição e a concessão coletiva medem quase a mesma coisa (correlação 0,7–0,9 com a concessão geral do time): "
+                   "contam como uma só dimensão. A média do V7.1 usa os mesmos minutos, volume e eficiência do jogador: serve de coerência, não de evidência extra.")
+STRONG, MODERATE = 1.0, 0.5
+
+
+def ind_score(m, form, form10):
+    """Pontuação contínua da mudança individual: magnitude (÷ 15%), intensidade absoluta (÷ mínimo da métrica),
+    persistência (L10 na mesma direção) e parcela de volume/minutos (a parte de eficiência não conta)."""
+    rel, delta = form.get("rel"), form.get("delta")
+    if rel is None or not np.isfinite(rel) or form.get("kind") in ("sem dados",) or delta is None:
+        return 0.0, dict(mag=0, absf=0, pers=None, eff_share=0, rel10=None)
+    mag = min(abs(rel) / 0.15, 1.5)
+    absf = min(abs(delta) / MIN_ABS[m], 1.0)
+    rel10 = form10.get("rel") if form10 else None
+    if rel10 is not None and np.isfinite(rel10) and np.sign(rel10) == np.sign(rel):
+        pers = 1.0 if abs(rel10) >= 0.5 * abs(rel) else 0.6
     else:
-        why.append("individual: sem mudança relevante no L5")
-    eff_only = form.get("kind") == "eficiência"
-    # sinal defensivo
-    dfn, dfn_strong = 0, False
-    if oc:
-        ratio, rk, npg, lab = oc
-        if rk <= 8 and ratio >= 1.06:
-            dfn, dfn_strong = 1, True
-        elif rk >= 23 and ratio <= 0.94:
-            dfn, dfn_strong = -1, True
-        elif rk <= 12 and ratio >= 1.04:
-            dfn = 1
-        elif rk >= 19 and ratio <= 0.96:
-            dfn = -1
-        if oc_kind == "função":
-            dfn_strong = False
-        why.append(f"defesa: {round(100 * ratio)}% ({rk}º {lab}, {npg} atuações)" + ("" if dfn else " — fora das faixas (top-12 com ≥104% ou bottom-12 com ≤96%)"))
+        pers = 0.3
+    eff_share = 0.0
+    parts = form.get("parts")
+    if parts and len(parts) == 3:
+        tot = sum(abs(x) for x in parts)
+        if tot > 0 and np.sign(parts[2]) == np.sign(delta):
+            eff_share = abs(parts[2]) / tot
+    score = float(np.sign(rel) * mag * absf * pers * (1 - eff_share))
+    return score, dict(mag=mag, absf=absf, pers=pers, eff_share=eff_share, rel10=rel10)
+
+
+def adv_score(oc, oc_kind):
+    """Intensidade da concessão do adversário contra o grupo do jogador: (razão − 1) ÷ 8%, ponderada pelo ranking
+    (top/bottom-10 = 1; meio da tabela = 0,5), pela amostra de atuações e pela confiabilidade do grupo (função = metade)."""
+    if not oc:
+        return 0.0, dict(rankf=None, samplef=None)
+    ratio, rk, npg, lab = oc
+    mag = float(np.clip((ratio - 1) / 0.08, -1.5, 1.5))
+    rankf = 1.0 if (rk <= 10 or rk >= 21) else 0.5
+    samplef = 1.0 if npg >= 40 else 0.8 if npg >= 20 else 0.6
+    relf = 0.5 if oc_kind == "função" else 1.0
+    return mag * rankf * samplef * relf, dict(rankf=rankf, samplef=samplef, relf=relf)
+
+
+def classify(m, form, form10, oc, oc_kind, model_rel, env_s, own_status, cond_min, n_season, n5_app, part10, risks):
+    """Direção × sustentação × classe com pontuação por dimensão (revisão do T-60 de 30/11).
+    Força combinada = menor das pontuações individual e do adversário (as duas precisam existir); forte ≥ 1,0, moderada ≥ 0,5.
+    Sem cortes binários: a pontuação e cada componente aparecem no cartão. Nada disso é probabilidade."""
+    si, ii = ind_score(m, form, form10)
+    sa, ia = adv_score(oc, oc_kind)
+    coh = "neutra"
+    if model_rel is not None and np.isfinite(model_rel) and abs(model_rel) >= 0.03:
+        ref = np.sign(si) if abs(si) >= abs(sa) and si else np.sign(sa)
+        coh = "coerente" if ref and np.sign(model_rel) == ref else "incoerente" if ref else "neutra"
+    insufficient = n_season < 8 or n5_app < 5
+    if abs(si) >= MODERATE and abs(sa) >= MODERATE and np.sign(si) != np.sign(sa):
+        direction, comb = "conflito", 0.0
     else:
-        why.append("defesa: sem amostra suficiente contra a posição/função")
-    mod = int(np.sign(model_rel)) if model_rel is not None and np.isfinite(model_rel) and abs(model_rel) >= 0.05 else 0
-    why.append(f"modelo: média V7.1 {sg(100 * model_rel, 0) if model_rel is not None and np.isfinite(model_rel) else '—'}% vs temporada")
-    if env_s:
-        why.append("ambiente coletivo " + ("favorável" if env_s > 0 else "desfavorável"))
-    sig = [s for s in (ind, dfn, mod, env_s) if s]
-    # conflito = o próprio jogador aponta para um lado e o adversário (defesa ou ambiente coletivo) para o outro
-    if ind and ((dfn and ind != dfn) or (env_s and ind != env_s)):
-        direction = "conflito"
-    elif sig:
-        tot = sum(sig)
-        direction = "alta" if tot > 0 else "baixa" if tot < 0 else "conflito"
-    else:
-        direction = "estabilidade"
-    d = 1 if direction == "alta" else -1 if direction == "baixa" else 0
-    agree = sum(1 for s in (ind, dfn, mod, env_s) if s == d and d)
-    against = sum(1 for s in (ind, dfn, mod, env_s) if s == -d and d)
-    insufficient = n_season < 8 or n5 < 5
+        d = np.sign(si) if abs(si) >= abs(sa) else np.sign(sa)
+        direction = "alta" if d > 0 and max(abs(si), abs(sa)) >= MODERATE else "baixa" if d < 0 and max(abs(si), abs(sa)) >= MODERATE else "estabilidade"
+        comb = min(abs(si), abs(sa)) if np.sign(si) == np.sign(sa) else 0.0
     if insufficient:
         strength = "insuficiente"
-    elif d and ind == d and ind_strong and dfn == d and dfn_strong and mod == d and not against:
+    elif direction in ("alta", "baixa") and comb >= STRONG and coh != "incoerente":
         strength = "forte"
-    elif d and ind == d and not eff_only and (dfn == d or env_s == d) and not against:
-        strength = "moderada"     # exige sinal individual de minutos/volume + adversário na mesma direção
-    elif d and agree >= 1:
+    elif direction in ("alta", "baixa") and comb >= MODERATE:
+        strength = "moderada"
+    elif direction != "estabilidade":
         strength = "fraca"
     else:
-        strength = "fraca" if direction == "conflito" else "—"
+        strength = "—"
     if own_status in ("doubtful", "questionable") or (cond_min is not None and abs(cond_min) >= 3):
         klass = "Cenário condicionado à disponibilidade"
     elif insufficient:
@@ -645,13 +670,21 @@ def classify(m, form, oc, oc_kind, model_rel, env_s, own_status, cond_min, n_sea
         klass = "Convergência forte"
     elif strength == "moderada":
         klass = "Convergência moderada"
-    elif ind and ind == d:
+    elif abs(si) >= MODERATE:
         klass = "Sinal individual isolado"
-    elif (dfn and dfn == d) or (env_s and env_s == d):
+    elif abs(sa) >= MODERATE:
         klass = "Sinal defensivo isolado"
     else:
         klass = "Estabilidade"
-    return dict(direction=direction, strength=strength, klass=klass, why=why, ind=ind, dfn=dfn, mod=mod, env=env_s, risks=risks)
+    rel = form.get("rel")
+    why = [f"individual {sg(si, 2)} ({form.get('kind')}" + (f", {sg(100 * rel, 0)}% no L5" if rel is not None and np.isfinite(rel) else "") + ")",
+           f"adversário {sg(sa, 2)}" + (f" ({round(100 * oc[0])}%, {oc[1]}º {oc[3]}, {oc[2]} atuações)" if oc else " (sem amostra)"),
+           f"força combinada {n1(comb, 2)} (forte ≥ 1,00; moderada ≥ 0,50)",
+           f"V7.1 {coh}" + (f" ({sg(100 * model_rel, 0)}% vs temporada)" if model_rel is not None and np.isfinite(model_rel) else "")]
+    dims = dict(si=si, sa=sa, comb=comb, coh=coh, ii=ii, ia=ia, env=env_s, model_rel=model_rel, n_season=n_season, n5_app=n5_app, part10=part10,
+                status=own_status, cond_min=cond_min)
+    return dict(direction=direction, strength=strength, klass=klass, why=why, ind=int(np.sign(si)) if abs(si) >= MODERATE else 0,
+                dfn=int(np.sign(sa)) if abs(sa) >= MODERATE else 0, mod=coh, env=env_s, risks=risks, dims=dims, score=comb)
 
 
 # =================================================================== DISPONIBILIDADE
@@ -694,43 +727,68 @@ def availability_section(mx, status, tid, ab, game_label, roles, funcs, proj_pid
     return (f"<p><b>{e(ab)}</b></p>" + table(["Jogador", "Status", "Min/jogo temp.", "Min L5", "Função (proxy)", "Boletim (Brasília)"], rows, num_from=2)), rel
 
 
-def absence_impact(mx, tid, pid_out, today_pids, ab, max_mates=5):
-    """§11: companheiros com × sem o jogador ausente nesta temporada (descritivo; outras ausências simultâneas não controladas)."""
+def absence_impact(mx, tid, pid_out, today_pids, ab, max_mates=3, today_out=()):
+    """§3/§10: cenário de ausência — quem absorve minutos, tentativas, criação e rebotes, composição defensiva e amostra.
+    Jogos sem ele com outro titular (≥ 20 min/jogo) também fora = efeito misturado; só os demais são 'isolados'."""
     cur = mx.q[(mx.q.season_label == mx.season) & (mx.q.team_id == tid)]
-    tg = mx.g[(mx.g.season_label == mx.season) & (mx.g.team_id == tid)].game_id
-    played = set(cur[cur.player_id == pid_out].game_id)
+    tg = list(mx.g[(mx.g.season_label == mx.season) & (mx.g.team_id == tid)].game_id)
+    games_of = cur.groupby("player_id").game_id.apply(set).to_dict()
+    played = games_of.get(pid_out, set())
     if not played:
         return None
-    without = set(tg) - played
+    without = [g for g in tg if g not in played]
     nm = mx.names.get(pid_out, f"ID {pid_out}")
     me = pstats(cur[cur.player_id == pid_out])
-    prof = (f"{e(nm)}: {n1(me['mins'])} min, {n1(me['fga'])} FGA, USG {pc(me['usg'])}, AST% {pc(me['ast_pct'])}, REB% {pc(me['reb_pct'])}, "
-            f"{n1(me['pts'])} pts / {n1(me['reb'])} reb / {n1(me['ast'])} ast por jogo ({me['n']} jogos).")
+    pos = mx.pos.get(pid_out)
+    funcs = getattr(mx, "funcs", {}).get(pid_out, [])
+    prof = (f"<b>{e(nm)}</b> ({e(pos or 'posição não casada')}; {e(', '.join(funcs) or mx.roles.get(pid_out, '—'))}): {n1(me['mins'])} min, {n1(me['fga'])} FGA, "
+            f"USG {pc(me['usg'])}, AST% {pc(me['ast_pct'])}, REB% {pc(me['reb_pct'])}, {n1(me['pts'])} pts / {n1(me['reb'])} reb / {n1(me['ast'])} ast ({me['n']} jogos).")
     if len(without) < 2:
-        return f"<p>{prof} Só {len(without)} jogo(s) do {e(ab)} sem ele nesta temporada — amostra insuficiente para com × sem.</p>"
-    # outras ausências relevantes nos jogos sem ele (não controladas)
-    regulars = cur.groupby("player_id").mins.mean()
-    regulars = [p for p in regulars[regulars >= 25].index if p != pid_out]
-    other = sum(1 for gid in without if any(gid not in set(cur[cur.player_id == p].game_id) for p in regulars))
-    rows = []
+        return (f"<p>{prof} Só {len(without)} jogo(s) do {e(ab)} sem ele nesta temporada: amostra insuficiente para qualquer hipótese de absorção.</p>")
+    mpg = cur.groupby("player_id").mins.mean()
+    regulars = [p for p in mpg[mpg >= 20].index if p != pid_out]
+    others = {g: [p for p in regulars if g not in games_of.get(p, set())] for g in without}
+    isolated = [g for g in without if not others[g]]
+    mixed = len(without) - len(isolated)
+    verdict = ("efeito isolável em parte" if len(isolated) >= 3 else "impacto misturado: não dá para isolar o efeito dele")
+    dims = [("mins", "Minutos"), ("fga", "Tentativas (FGA)"), ("ast", "Criação (AST)"), ("reb", "Rebotes")]
     mates = []
     for p in today_pids:
-        if p == pid_out:
+        if p == pid_out or p in today_out:
             continue
         v = cur[cur.player_id == p]
         w, wo = v[v.game_id.isin(played)], v[v.game_id.isin(without)]
+        wi = v[v.game_id.isin(isolated)]
         if len(wo) < 2 or len(w) < 3:
             continue
-        a, b = pstats(w), pstats(wo)
-        mates.append((b["mins"] - a["mins"], p, a, b, len(w), len(wo)))
-    mates.sort(key=lambda x: -abs(x[0]))
-    for dm, p, a, b, nw, nwo in mates[:max_mates]:
-        rows.append([e(mx.names.get(p, p)), f"{n1(a['mins'])} → {n1(b['mins'])}", f"{n1(a['fga'])} → {n1(b['fga'])}", f"{pc(a['usg'])} → {pc(b['usg'])}",
-                     f"{n1(a['pts'])} → {n1(b['pts'])}", f"{n1(a['reb'])} → {n1(b['reb'])}", f"{n1(a['ast'])} → {n1(b['ast'])}", f"{nw} × {nwo}"])
+        a_, b_ = pstats(w), pstats(wo)
+        c_ = pstats(wi) if len(wi) >= 2 else None
+        mates.append(dict(p=p, a=a_, b=b_, c=c_, nw=len(w), nwo=len(wo), nwi=len(wi)))
+    absorb = []
+    for k, lab in dims:
+        top = sorted(mates, key=lambda x: -(x["b"][k] - x["a"][k]))[:max_mates]
+        top = [x for x in top if x["b"][k] - x["a"][k] > (1.0 if k == "mins" else 0.3)]
+        txt = ", ".join(f"{mx.names.get(x['p'], x['p'])} {sg(x['b'][k] - x['a'][k])}"
+                        + (f" (isolado {sg(x['c'][k] - x['a'][k])}, {x['nwi']} j)" if x["c"] else "") for x in top)
+        absorb.append(f"<li><b>{lab}:</b> {e(txt) if txt else 'ninguém com aumento claro'}</li>")
+    # composição defensiva
+    gain = sorted(mates, key=lambda x: -(x["b"]["mins"] - x["a"]["mins"]))[:3]
+    comp = [f"{mx.names.get(x['p'], x['p'])} ({mx.pos.get(x['p']) or '?'}; {', '.join(getattr(mx, 'funcs', {}).get(x['p'], [])[:2]) or '—'})" for x in gain if x["b"]["mins"] - x["a"]["mins"] > 1]
+    rim = [f for f in funcs if f in ("Protetor de aro", "Reboteiro")]
+    defense = (f"Sai um jogador {pos or 'de posição não casada'}" + (f" com função de {', '.join(rim).lower()}" if rim else "")
+               + (". Quem mais ganhou minutos sem ele: " + "; ".join(comp) if comp else ". Nenhum companheiro com ganho claro de minutos") + ".")
+    rows = []
+    for x in sorted(mates, key=lambda x: -abs(x["b"]["mins"] - x["a"]["mins"]))[:6]:
+        a_, b_ = x["a"], x["b"]
+        rows.append([e(mx.names.get(x["p"], x["p"])), f"{n1(a_['mins'])} → {n1(b_['mins'])}", f"{n1(a_['fga'])} → {n1(b_['fga'])}", f"{pc(a_['usg'])} → {pc(b_['usg'])}",
+                     f"{n1(a_['pts'])} → {n1(b_['pts'])}", f"{n1(a_['reb'])} → {n1(b_['reb'])}", f"{n1(a_['ast'])} → {n1(b_['ast'])}", f"{x['nw']} × {x['nwo']} ({x['nwi']} isolados)"])
     body = table(["Companheiro", "Min", "FGA", "USG", "PTS", "REB", "AST", "Jogos com × sem"], rows, num_from=1) if rows else "<p class='mu'>Nenhum companheiro com amostra suficiente.</p>"
-    return (f"<p>{prof} {len(without)} jogo(s) do {e(ab)} sem ele nesta temporada"
-            + (f"; em {other} deles outro jogador de ≥ 25 min também faltou (efeito misturado)" if other else "") + ".</p>" + body
-            + "<p class='mu'>Com → sem. Descritivo: não atribui toda a diferença ao desfalque, não controla adversários nem outras mudanças e não altera projeções.</p>")
+    return (f"<p>{prof}</p><p>{len(without)} jogo(s) do {e(ab)} sem ele nesta temporada; em {mixed} deles outro jogador de ≥ 20 min também faltou. "
+            f"<b>{e(verdict.capitalize())}</b> ({len(isolated)} jogo(s) sem outro desfalque relevante).</p>"
+            f"<p><b>Hipóteses de absorção</b> (com → sem, diferença média; entre parênteses, só jogos isolados):</p><ul>{''.join(absorb)}</ul>"
+            f"<p><b>Composição defensiva:</b> {e(defense)}</p>" + body
+            + "<p class='mu'>Descritivo: comparação com × sem não é causalidade, não controla adversário nem outras mudanças e não altera projeções. "
+              "Com desfalques simultâneos, a diferença é atribuída ao conjunto (impacto misturado).</p>")
 
 
 def scenario_lines(scen, pid_doubt, names):
@@ -753,3 +811,54 @@ def file_hash(path):
         return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12]
     except OSError:
         return None
+
+
+# =================================================================== RITMO (§7)
+def pace_profile(col, tid):
+    """Pace do time contra adversários lentos e rápidos (classificados pelo pace PRÉ-JOGO do adversário, terços da liga)."""
+    allv = col.cur.opp_pre_pace.dropna()
+    lo, hi = allv.quantile(1 / 3), allv.quantile(2 / 3)
+    v = col.cur[col.cur.team_id == tid]
+    slow, fast = v[v.opp_pre_pace <= lo], v[v.opp_pre_pace >= hi]
+    return dict(slow=(slow.pace.mean(), len(slow)), fast=(fast.pace.mean(), len(fast)), all=(v.pace.mean(), len(v)), lo=lo, hi=hi)
+
+
+def pace_category(col, tid):
+    vals = pd.Series({t: s_["pace"] for t, s_ in col.season.items()})
+    lo, hi = vals.quantile(1 / 3), vals.quantile(2 / 3)
+    x = vals.get(tid, np.nan)
+    return "lento" if x <= lo else "rápido" if x >= hi else "médio"
+
+
+def pace_story(col, home, away, A, H):
+    """Ritmo esperado como estimativa DESCRITIVA: como cada time jogou contra adversários do perfil do de hoje."""
+    lg = np.mean([v["pace"] for v in col.season.values()])
+    ca, ch = pace_category(col, away), pace_category(col, home)
+    pa, ph = pace_profile(col, away), pace_profile(col, home)
+    def vs(pp, cat):
+        k = {"lento": "slow", "rápido": "fast"}.get(cat)
+        return pp[k] if k else pp["all"]
+    xa, xh = vs(pa, ch), vs(ph, ca)
+    est = np.nanmean([xa[0], xh[0]])
+    t1 = (f"{A} é de ritmo {ca} ({n1(pa['all'][0])}); contra lentos jogou a {n1(pa['slow'][0])} ({pa['slow'][1]} j) e contra rápidos a {n1(pa['fast'][0])} ({pa['fast'][1]} j). "
+          f"{H} é de ritmo {ch} ({n1(ph['all'][0])}); contra lentos {n1(ph['slow'][0])} ({ph['slow'][1]} j), contra rápidos {n1(ph['fast'][0])} ({ph['fast'][1]} j). "
+          "Não presumimos quem controla o ritmo: a tabela mostra como cada um se comportou contra perfis parecidos com o de hoje.")
+    t2 = (f"Estimativa descritiva ≈ {n1(est)} posses (média de {A} contra times {ch}s [{xa[1]} j] e de {H} contra times {ca}s [{xh[1]} j]; liga {n1(lg)}). "
+          "Limitações: amostra da temporada, adversários classificados pelo pace antes de cada jogo, sem ajuste por desfalques ou placar.")
+    return t1, t2, est
+
+
+# =================================================================== probabilidade pelo método congelado (§6)
+def load_dist(path):
+    import json as _j
+    if not path:
+        return {}
+    try:
+        d = pd.read_csv(path, dtype={"game_id": str})
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for r in d.itertuples():
+        if r.matches_record and isinstance(r.p_over, str) and r.p_over:
+            out[(str(r.game_id), int(r.player_id), r.metric)] = dict(method=r.method, lines=_j.loads(r.lines), p_over=_j.loads(r.p_over))
+    return out

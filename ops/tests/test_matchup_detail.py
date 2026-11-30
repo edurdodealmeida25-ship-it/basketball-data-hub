@@ -36,11 +36,15 @@ def test_l10_sequence_and_frequency_block_agree():
     pid = A_ * 100
     html, seq = D.l10_table(mx, col, pid, A_)
     assert len(seq) == min(10, len(col.last_games(A_, 10)))
-    played = [s["pts"] for s in seq if s["played"]]
-    blk = D.freq_block(mx, pid, "pts", 9.5, "Over", seq, pd.DataFrame(columns=["pts"]), None, 25.0, mx.season)
-    k, n = D.freq(played, 9.5, "Over")
-    m = re.search(r"L10 do time \(sequência mostrada\)</td><td class=n>(\d+)/(\d+)", blk)
+    app = D.appearances(mx, pid, mx.season, A_)
+    blk = D.freq_block(mx, pid, "pts", 9.5, "Over", seq, pd.DataFrame(columns=["pts"]), None, 25.0, mx.season, A_)
+    k, n = D.freq(app.pts.tail(10).tolist(), 9.5, "Over")
+    m = re.search(r"Últimas 10 atuações</td><td class=n>(\d+)/(\d+)", blk)
     assert m and (int(m.group(1)), int(m.group(2))) == (k, n)
+    wl = D.windows_line(mx, col, pid, A_, "pts", seq)
+    assert wl["a10"] == app.pts.tail(10).tolist() and wl["part"] == (sum(s_["played"] for s_ in seq), len(seq))
+    # o que o cartão exibe é exatamente a sequência usada na frequência
+    assert D.freq(wl["a10"], 9.5, "Over") == (k, n)
     # a sequência exibida é a do time, mais recente primeiro
     gids = col.last_games(A_, 10).game_id.tolist()[::-1]
     assert [s["game_id"] for s in seq] == gids
@@ -59,27 +63,50 @@ def test_collective_prereferences_use_only_previous_games():
 
 
 def test_classification_rules():
-    form_up = dict(kind="minutos", rel=0.20, delta=4.0)
-    oc_strong = (1.10, 3, 40, "vs G")
-    c = D.classify("pts", form_up, oc_strong, "posição", 0.08, 0, "unverified", None, 20, 5, [])
-    assert c["klass"] == "Convergência forte" and c["direction"] == "alta"
-    # risco contextual não muda direção nem classe
-    c2 = D.classify("pts", form_up, oc_strong, "posição", 0.08, 0, "unverified", None, 20, 5, [("Desgaste", "b2b")])
-    assert (c2["klass"], c2["direction"]) == (c["klass"], c["direction"]) and c2["risks"]
-    # efeito só de eficiência nunca vira convergência
-    c3 = D.classify("pts", dict(kind="eficiência", rel=0.20, delta=4.0), oc_strong, "posição", 0.08, 0, "unverified", None, 20, 5, [])
-    assert c3["klass"] not in ("Convergência forte", "Convergência moderada")
-    # individual sobe, defesa segura = conflito
-    c4 = D.classify("pts", form_up, (0.90, 28, 40, "vs G"), "posição", 0.0, 0, "unverified", None, 20, 5, [])
-    assert c4["klass"] == "Sinais em conflito"
-    # status em dúvida = condicionado à disponibilidade
-    assert D.classify("pts", form_up, oc_strong, "posição", 0.08, 0, "questionable", None, 20, 5, [])["klass"] == "Cenário condicionado à disponibilidade"
-    # pouca amostra
-    assert D.classify("pts", form_up, oc_strong, "posição", 0.08, 0, "unverified", None, 5, 5, [])["klass"] == "Dados insuficientes"
-    # concessão por função nunca sustenta convergência forte (sinal fraco na validação)
-    assert D.classify("pts", form_up, oc_strong, "função", 0.08, 0, "unverified", None, 20, 5, [])["klass"] == "Convergência moderada"
-    # cada classe explica todos os sinais
-    assert len(c["why"]) >= 3
+    up = dict(kind="minutos", rel=0.20, delta=4.0, parts=[4.0, 0.0, 0.0])
+    up10 = dict(kind="minutos", rel=0.18, delta=3.6)
+    strong = (1.10, 3, 40, "vs G")
+    C = lambda **k: D.classify(k.get("m", "pts"), k.get("form", up), k.get("form10", up10), k.get("oc", strong), k.get("kind", "posição"), k.get("mod", 0.08),
+                               k.get("env", 0), k.get("st", "unverified"), None, k.get("n", 20), k.get("n5", 5), (10, 10), k.get("risks", []))
+    c = C()
+    assert c["klass"] == "Convergência forte" and c["direction"] == "alta" and c["score"] >= 1.0
+    # risco contextual não muda direção, classe nem pontuação
+    c2 = C(risks=[("Desgaste", "b2b")])
+    assert (c2["klass"], c2["direction"], c2["score"]) == (c["klass"], c["direction"], c["score"]) and c2["risks"]
+    # o V7.1 é só coerência: não cria convergência sozinho e, incoerente, impede 'forte'
+    assert C(mod=0.30)["score"] == c["score"]
+    assert C(mod=-0.10)["klass"] == "Convergência moderada"
+    # o ambiente coletivo não soma pontos (mesma evidência da concessão)
+    assert C(env=1)["score"] == c["score"]
+    # efeito só de eficiência não sustenta convergência
+    eff = dict(kind="eficiência", rel=0.20, delta=4.0, parts=[0.0, 0.0, 4.0])
+    assert C(form=eff)["klass"] not in ("Convergência forte", "Convergência moderada")
+    # sem corte binário: 14% e 16% dão pontuações vizinhas
+    s14 = C(form=dict(kind="minutos", rel=0.14, delta=2.6, parts=[2.6, 0, 0]))["dims"]["si"]
+    s16 = C(form=dict(kind="minutos", rel=0.16, delta=2.9, parts=[2.9, 0, 0]))["dims"]["si"]
+    assert 0 < s16 - s14 < 0.2
+    # individual sobe, adversário segura = conflito
+    assert C(oc=(0.90, 28, 40, "vs G"), mod=0.0)["klass"] == "Sinais em conflito"
+    assert C(st="questionable")["klass"] == "Cenário condicionado à disponibilidade"
+    assert C(n=5)["klass"] == "Dados insuficientes"
+    # concessão por função vale metade
+    assert C(kind="função")["dims"]["sa"] < c["dims"]["sa"]
+
+
+def test_comparison_only_matches_common_games(tmp_path):
+    import matchup_report as R
+    now = pd.Timestamp("2026-11-30T23:00Z")
+    pre = pd.DataFrame([dict(game_id="g1", game="A@B", player_id=1, player="P1", metric="pts", klass="Estabilidade", status="unverified", v3=10, v71_mean=10),
+                        dict(game_id="g2", game="C@D", player_id=2, player="P2", metric="pts", klass="Convergência forte", status="unverified", v3=10, v71_mean=10),
+                        dict(game_id="g3", game="E@F", player_id=3, player="P3", metric="pts", klass="Estabilidade", status="unverified", v3=10, v71_mean=10)])
+    pre.to_csv(tmp_path / "BDH_2026-11-30_PRELIMINAR_CLASSES_20261130T170000Z.csv", index=False)
+    cur = [dict(game_id="g1", game="A@B", player_id=1, player="P1", metric="pts", klass="Convergência moderada", status="questionable", v3=11, v71_mean=10)]
+    fx_all = pd.DataFrame(dict(game_id=["g1", "g2", "g3"], start_utc=[now + pd.Timedelta("1h"), now + pd.Timedelta("3h"), now - pd.Timedelta("1h")]))
+    ch = R.changes_since_preliminary(tmp_path, dict(target_date="2026-11-30"), "T60", cur, None, fx_all.iloc[:1], fx_all, now)
+    G = ch["groups"]
+    assert len(G["klass"]) == 1 and len(G["disp"]) == 1 and len(G["proj"]) == 1
+    assert any("C@D" in x and "não chegou" in x for x in G["pend"]) and any("E@F" in x and "iniciada" in x for x in G["scope"])
+    assert not any("P2" in x for x in G["disp"] + G["klass"])          # jogo fora do lote não vira 'retirado'
 
 
 def test_origin_volume_vs_efficiency():
@@ -108,7 +135,7 @@ def test_page_has_no_combos_nor_betting_instruction_and_keeps_anchors():
     assert not fails, fails
     assert "Combinados" not in page and "data-t='combinados'" not in page
     assert not re.search(r"\b[Aa]poste\b", page) and "odd mínima" not in page
-    assert "<!--BDH:TABS_END-->" in page and "<!--BDH:SECTIONS_END-->" in page
+    assert "<!--BDH:TABS_END-->" in page and not legs          # sem distribuição congelada: nenhuma probabilidade and "<!--BDH:SECTIONS_END-->" in page
     for h in ("A. Informações gerais", "B. Disponibilidade", "C. Produção × concessão coletiva", "D. Características do confronto",
               "E. Análise individual", "F. Histórico comparável", "G. Projeções matemáticas", "H. Síntese contextual", "I. Rastreabilidade"):
         assert h in page
