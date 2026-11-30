@@ -1,0 +1,35 @@
+# BDH — Perguntas do confronto (módulo descritivo)
+
+Código: `ops/matchup.py` (cálculo) e `ops/matchup_report.py` (página da rodada `BDH_<data>_<modo>_CONFRONTO_<stamp>.html`).
+Roda no workflow `bdh-game-reports.yml` depois dos relatórios (PRELIMINAR e T60; não em T15), com `continue-on-error`:
+uma falha aqui nunca bloqueia o relatório T-60. **Não altera projeções V3/V7.1, registros nem o pré-registro.**
+
+## O que responde
+
+| Pergunta | Como é medido |
+|---|---|
+| Como o time cede para cada **função**? | Adversários agrupados por função estatística (proxy, não posição): Criador primário (ast/36 ≥ 7), Pivô/reboteiro (reb/36 ≥ 10 ou tocos/36 ≥ 1,8), Pontuador de volume (FGA/36 ≥ 15 ou pts/36 ≥ 20), Arremessador (3PA/36 ≥ 7), Coadjuvante. Razão = produção real contra a defesa ÷ (taxa por minuto do próprio jogador na temporada, sem aquele jogo × minutos jogados). |
+| Como cede para cada **posição**? | Mesma razão, por posição **listada pela ESPN (G/F/C)**, casada por nome único entre os jogadores que atuaram pelo time. Nome ambíguo → sem posição. PG/SG/SF/PF não existem em fonte gratuita confiável acessível. A posição atual é aplicada aos jogos passados. |
+| Como é o **pace**? | Posses por jogo (média das duas equipes; FGA − OREB + TOV + 0,44·FTA): temporada, L10, ranking, ritmo esperado do jogo (aditivo sobre a média da liga). Alerta quando pontos cedidos por jogo e por posse divergem 8+ posições (ritmo ≠ defesa). |
+| Como o **jogador** está rendendo? | Temporada × L5 × L10; variação de pontos decomposta em minutos × volume (FGA + 0,44·FTA por minuto) × aproveitamento (decomposição log-média, soma exata). Alta puxada por aproveitamento é marcada como "tende a regredir". |
+| Como rende contra **defesas parecidas**? | Por métrica, os até 8 jogos do jogador (temporada atual e anterior, 10+ min) cujo adversário tinha — **com dados só anteriores àquele jogo** — o perfil mais próximo do adversário de hoje (distância z média ≤ 1,0). Pontos: DRtg, TS% cedido, FGA cedidos/100. Rebotes: rebotes cedidos/jogo, arremessos errados/jogo, % dos rebotes do jogo. Assistências: ast cedidas/100, % de cestas assistidas, TS% cedido. 3: 3PA e 3PM cedidas/100, 3P% cedido. Mostra datas, adversário, minutos, valor, esperado, média, mediana e desvio. |
+| **Varia com a defesa ou sobrepõe?** | Razão real/esperado contra o terço de defesas mais fortes e mais fracas naquela métrica (perfil pré-jogo), comparada ao jogador típico da liga. |
+
+## Validação (base 2025-26 + 2026-27 até 29/11/2026)
+
+Feita antes de exibir, para saber o que é sinal e o que é ruído:
+
+- **Defesa no geral** (razão de todos os adversários): correlação entre metades da temporada 2025-26 = pontos 0,84 · rebotes 0,84 · assistências 0,76 · 3 0,61. Traço estável.
+- **Parte própria da posição** (razão da posição ÷ razão geral da defesa): pontos 0,45 · 3 0,37 · assistências 0,28 · rebotes 0,14. Sinal moderado.
+- **Parte própria da função**: 0,05–0,19. Sinal fraco — exibido com o rótulo "sinal fraco".
+- **Sensibilidade individual** (diferença fraca − forte do jogador, metade A × B): pontos −0,05 · rebotes −0,04 · 3 −0,05 · assistências 0,18. **Não é traço estável**: por padrão a leitura é "dentro do padrão da liga" (todo jogador rende ~98% do normal em pontos contra defesas fortes e ~106% contra fracas); só casos extremos recebem outro rótulo, como sinal fraco.
+- **Defesas parecidas → jogo seguinte**: correlação entre a razão nos jogos parecidos e real/esperado no jogo (1.200 jogador-jogos amostrados de 2026-27, tudo pré-jogo): pontos −0,01 · rebotes 0,05 · assistências −0,03 · 3 0,06. **Sem poder preditivo** — exibido como "retrato", coerente com o teste do V7.1.
+
+Conclusão: nenhuma destas leituras justifica ajuste automático nas projeções. A mais útil para contexto é a concessão geral e por posição.
+
+## Limitações
+
+- Funções são proxies estatísticos. Posições são G/F/C listadas hoje, aplicadas ao passado.
+- Sem dados de rastreamento (quem marcou quem); concessão é do time inteiro em quadra.
+- Amostras: concessão só aparece em frases com 12+ atuações (função) ou 20+ (posição); defesas parecidas exigem 4+ jogos; sensibilidade, 5+ jogos em cada terço.
+- Perfil defensivo usa a temporada até a véspera; com menos de 8 jogos, a temporada anterior completa.
