@@ -54,3 +54,5 @@ def test_play_positions_fix_bigs_from_profile():
     assert pos[1] == "C" and pos[2] == "F"       # Diabaté-like → pivô; Reid-like ao lado dele → ala-pivô
     assert pos[3] == "C"                          # grande que arremessa, mas sem pivô interior no time: mantém a ESPN
     assert pos[4] == "G" and {c[0] for c in ch} == {1, 2}
+    pos2, ch2 = M.play_positions(q, "S", espn, out_today={1})
+    assert pos2[2] == "C" and 2 not in {c[0] for c in ch2}   # pivô interior fora hoje: o ala-pivô aberto volta a ser C

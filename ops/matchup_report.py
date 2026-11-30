@@ -502,12 +502,13 @@ def player_pack(mx, col, D_, p_, tid, oid, home_today, funcs, status_map, tt):
         return None
     W = D_.player_windows(cur)
     r = mx.player(pid, tid, oid)
-    pos = mx.pos.get(pid)
+    pos = getattr(mx, "pos_today", mx.pos).get(pid)
     role = mx.roles.get(pid, "—")
     oc = {m: opp_cell(mx, oid, pos, role, m) for m in M.METRICS}
     l10_html, seq = D_.l10_table(mx, col, pid, tid)
     st = str(p_.status).lower() if pd.notna(p_.status) else "unverified"
-    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, pos_espn=getattr(mx, "pos_espn", {}).get(pid), role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
+    return dict(pid=pid, name=mx.nm(pid), team=ABBR[tid], tid=tid, pos=pos, pos_espn=getattr(mx, "pos_espn", {}).get(pid),
+                pos_note=getattr(mx, "pos_today_note", {}).get(pid), role=role, funcs=funcs.get(pid, []), W=W, r=r, pr=p_, oc=oc, seq=seq,
                 l10_html=l10_html, origin={m: D_.origin(W[0][1], W[1][1], m) for m in M.METRICS}, eff={m: D_.efficiency_flag(W, m) for m in M.METRICS},
                 status=st, status_pt=status_map.get(st, "não listado no boletim"), n=len(cur),
                 wl={m: D_.windows_line(mx, col, pid, tid, m, seq) for m in M.METRICS})
@@ -664,7 +665,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                             x = v.iloc[0]
                             fl.append(f"{f}: " + ", ".join(f"{ML[m]} {round(100 * x[f'ratio_{m}'])}% ({int(x[f'rank_{m}'])}º)" for m in ms) + f" · {int(x.n_pg)} atuações")
                 chg_ = next((c for c in mx.pos_changes if c[0] == P["pid"]), None)
-                pos_txt = ((f"Posição de jogo: {P['pos']} (ESPN lista {chg_[1]}; ajustada pelo perfil: {chg_[3]})" if chg_ else f"Posição listada (ESPN): {P['pos']}")
+                pos_txt = ((f"Posição de jogo hoje: {P['pos']} (ESPN lista {P['pos_espn']}; {P['pos_note']})" if P.get("pos_note") else
+                            f"Posição de jogo: {P['pos']} (ESPN lista {chg_[1]}; ajustada pelo perfil: {chg_[3]})" if chg_ else f"Posição listada (ESPN): {P['pos']}")
                            if P["pos"] else "Posição listada: não casada (sem nome único na ESPN)")
                 body.append(f"<p class='mu'>{e(pos_txt)}. PG/SG/SF/PF/C oficiais não estão disponíveis em fonte acessível — não inventamos. "
                             f"Funções (proxy estatístico, várias por jogador): {e(', '.join(P['funcs']) or '—')}.</p>"
@@ -893,6 +895,11 @@ def main():
     praw, traw = pd.read_parquet(z.players), pd.read_parquet(z.teams)
     mx = M.Matchup(praw, traw, meta["target_date"], names, ros)
     mx.p_all = M.prep(praw, traw, meta["target_date"])[0][["player_id", "game_id", "mins"]]
+    # posição de jogo HOJE: a concessão histórica usa a posição da temporada; o jogador de hoje usa a do jogo, com os desfalques do boletim
+    outs = set(status[status.status.astype(str).str.lower() == "out"].player_id.astype(int)) if status is not None and len(status) else set()
+    mx.pos_today, ch_today = M.play_positions(mx.q, mx.season, mx.pos_espn, out_today=outs)
+    mx.pos_today_note = {c[0]: "pivô interior do time está fora hoje" for c in mx.pos_changes if c[0] not in {x[0] for x in ch_today}}
+    mx.pos_cov["today_reverted"] = len(mx.pos_today_note)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"BDH_{meta['target_date']}_{z.mode}_CONFRONTO_{now:%Y%m%dT%H%M%SZ}.html"
     sla = None
