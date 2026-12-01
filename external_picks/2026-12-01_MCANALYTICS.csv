@@ -1,0 +1,63 @@
+target_date,source,captured_at_utc,game,player,team,stance,metric,note,line,proj,book_american
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Pascal Siakam,IND,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Ivica Zubac,IND,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Donovan Mitchell,CLE,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Meleek Thomas,CLE,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Peyton Watson,CLE,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Tyrese Haliburton,IND,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,James Harden,CLE,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,IND@CLE,Jarrett Allen,CLE,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Klay Thompson,MIA,watch,,(!!),,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Tim Hardaway Jr.,MIA,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Nickeil Alexander-Walker,ATL,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Jalen Johnson,ATL,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Onyeka Okongwu,ATL,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,Davion Mitchell,MIA,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,*,MIA,avoid,reb,props de rebote do Heat,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,ATL@MIA,CJ McCollum,,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,Matas Buzelis,CHI,watch,,(!!),,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,*,NYK,watch,reb,rebotes dos Knicks,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,OG Anunoby,NYK,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,Buddy Hield,CHI,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,Jalen Smith,CHI,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,*,NYK,avoid,fg3m,3P dos Knicks,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,Nic Claxton,CHI,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,NYK@CHI,Karl-Anthony Towns,NYK,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Ace Bailey,UTA,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Al Horford,GSW,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Yaxel Lendeborg,UTA,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Draymond Green,GSW,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Keyonte George,UTA,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,UTA@GSW,Jusuf Nurkić,UTA,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Ayo Dosunmu,,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Jaden McDaniels,MIN,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Jonathan Kuminga,,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Deni Avdija,POR,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Jrue Holiday,POR,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Toumani Camara,POR,watch,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Scoot Henderson,POR,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Ja Morant,,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,MIN@POR,Trey Lyles,,avoid,,,,,
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Joel Embiid,PHI,under,pts,Projections vs Odds (pontos),24.5,19.68,-121
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Brook Lopez,LAC,over,pts,Projections vs Odds (pontos),9.5,14.05,-200
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Charles Bassey,GSW,over,pts,Projections vs Odds (pontos),9.5,13.79,-210
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Aaron Wiggins,ATL,over,pts,Projections vs Odds (pontos),9.5,13.76,-184
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Ace Bailey,UTA,under,pts,Projections vs Odds (pontos),14.5,10.74,-114
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Bones Hyland,MIN,over,pts,Projections vs Odds (pontos),13.5,17.09,100
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Kelly Oubre Jr.,IND,over,pts,Projections vs Odds (pontos),9.5,13.04,-164
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Tari Eason,HOU,under,pts,Projections vs Odds (pontos),11.5,7.99,-123
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Tre Jones,CHI,over,pts,Projections vs Odds (pontos),9.5,12.89,-118
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Buddy Hield,CHI,over,pts,Projections vs Odds (pontos),12.5,15.88,-135
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Jusuf Nurkić,UTA,over,pts,Projections vs Odds (pontos),8.5,11.75,-110
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Reed Sheppard,HOU,under,pts,Projections vs Odds (pontos),11.5,8.34,-120
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Josh Giddey,CHI,under,pts,Projections vs Odds (pontos),12.5,9.63,-119
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Jaxson Hayes,UTA,over,pts,Projections vs Odds (pontos),4.5,7.33,-235
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Obi Toppin,IND,over,pts,Projections vs Odds (pontos),9.5,12.31,-160
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Brandon Ingram,LAC,under,pts,Projections vs Odds (pontos),18.5,15.72,-119
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Josh Hart,NYK,under,pts,Projections vs Odds (pontos),9.5,6.81,-123
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Amen Thompson,HOU,over,pts,Projections vs Odds (pontos),14.5,17.13,-188
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Donovan Mitchell,CLE,over,pts,Projections vs Odds (pontos),24.5,27.11,-150
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Davion Mitchell,MIA,over,pts,Projections vs Odds (pontos),13.5,16.0,-125
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Meleek Thomas,CLE,over,pts,Projections vs Odds (pontos),9.5,11.94,-110
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Jaylon Tyson,CLE,under,pts,Projections vs Odds (pontos),10.5,8.07,-114
+2026-12-01,M.C. Analytics (@MCAnalyticsHQ),2026-12-01T21:57:00Z,,Toumani Camara,POR,over,pts,Projections vs Odds (pontos),9.5,11.85,-200
