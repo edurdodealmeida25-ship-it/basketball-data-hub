@@ -17,7 +17,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .legacy_parse import parse_audit, parse_report
+from .legacy_parse import num, parse_audit, parse_report
 
 HERE = Path(__file__).parent
 
@@ -40,6 +40,72 @@ ICONS = {
 }
 
 
+MODE_LBL = dict(PRELIMINAR="Manhã · prévia", T60="T-60 · análise completa", T30="T-30 · atualização complementar", T15="T-15 · conferência final")
+
+
+def attach_evidence(rep: dict, evidence: dict | None, selections: str | None) -> dict:
+    """Item 7: uma fonte estruturada para V3 / média V7.1 / mediana V7.1 / intervalo / linha / probabilidade.
+    A evidência (ops/evidence.py) traz as referências do arquivo de projeções registrado; o SELECOES.csv é o registro
+    prospectivo da seleção. Os textos do relatório são conferidos contra essa fonte; nada conhecido é apagado."""
+    import csv
+    sel = {}
+    if selections and Path(selections).exists():
+        with open(selections, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("best", "").lower() == "true":
+                    sel[(r["game"], r["player"], r["metric"])] = r
+    ev = {(x["game"], x["player"], x["metric"]): x for x in (evidence or {}).get("items", [])}
+    checked, issues = 0, []
+
+    def cmp(lbl, shown, ref, tol):
+        nonlocal checked
+        if shown is None or ref is None:
+            return
+        checked += 1
+        if abs(float(shown) - float(ref)) > tol:
+            issues.append(f"{lbl}: exibido {shown} × fonte {round(float(ref), 2)}")
+    for g in rep["games"]:
+        lab = f"{g['away']}@{g['home']}"
+        for pk in g["picks"]:
+            k = (lab, pk["name"], pk["metric"])
+            x, sr = ev.get(k), sel.get(k)
+            who = f"{pk['name']} {pk['metric']}"
+            if sr:
+                cmp(f"{who} linha", pk["line"], float(sr["line"]), 1e-6)
+                cmp(f"{who} probabilidade", pk["prob"], round(100 * float(sr["chance"])), 0.5)
+                for kk, col in (("v3", "v3"), ("v71_mean", "v71_mean")):
+                    cmp(f"{who} {kk}", pk["stats"].get(kk), float(sr[col]), 0.051)
+            if x:
+                R = x["refs"]
+                cmp(f"{who} V3 (projeção do cartão)", pk.get("proj_v3"), R["v3"], 0.051)
+                cmp(f"{who} média V7.1", pk["stats"].get("v71_mean"), R["v71_mean"], 0.051)
+                cmp(f"{who} mediana V7.1", pk.get("v71_med_round"), R["v71_med"], 0.51)
+                for kk in ("p10", "p90"):
+                    cmp(f"{who} {kk}", pk["stats"].get(kk), R[kk], 0.51)
+                # tabela "Todos os jogadores" (seção G) e cartão devem mostrar o mesmo número da fonte
+                tb = g.get("proj", {}).get(pk["metric"])
+                if tb:
+                    for row in tb["rows"]:
+                        o = dict(zip(tb["hd"], row))
+                        if o.get("Jogador", {}).get("t") == pk["name"]:
+                            for col, kk, tol in (("V3", "v3", 0.051), ("V7.1 média", "v71_mean", 0.051), ("V7.1 mediana", "v71_med", 0.51)):
+                                c = o.get(col)
+                                if c:
+                                    cmp(f"{who} {col} (tabela G)", c.get("v", num(c.get("t"))), R[kk], tol)
+                pk["ev"] = x
+                # completa o que faltou na extração do texto (nunca troca um valor conhecido por vazio)
+                for kk in ("v3", "v71_mean", "v71_med", "p10", "p90"):
+                    if pk["stats"].get(kk) is None and R.get(kk) is not None:
+                        pk["stats"][kk] = round(R[kk], 1)
+            elif sr:
+                for kk, col in (("v3", "v3"), ("v71_mean", "v71_mean"), ("v71_med", "v71_med")):
+                    if pk["stats"].get(kk) is None and sr.get(col):
+                        pk["stats"][kk] = round(float(sr[col]), 1)
+    return {"checked": checked, "issues": issues, "with_evidence": sum(1 for g in rep["games"] for pk in g["picks"] if pk.get("ev")),
+            "picks": sum(len(g["picks"]) for g in rep["games"]), "selections": Path(selections).name if selections else "",
+            "evidence": (evidence or {}).get("_file", "")}
+
+
 def meta_from(rep: dict, src: str) -> dict:
     m = rep["meta"]
     date = re.search(r"(\d{2})/(\d{2})/(\d{4})", rep["h1"])
@@ -48,6 +114,10 @@ def meta_from(rep: dict, src: str) -> dict:
     base = re.search(r"base até (\d{4})-(\d{2})-(\d{2})", m)
     out = re.search(r"(\d+) fora no boletim", m)
     kind = "Prévia de validação" if "Prévia" in rep["h1"] or "validação" in rep["h1"] else rep["h1"].split("–")[1].strip() if "–" in rep["h1"] else "Relatório"
+    mode = re.search(r"_(PRELIMINAR|T60|T30|T15)_", src)
+    mode = mode.group(1) if mode else ""
+    if mode:   # item 12: rótulos padronizados das edições (T-60 = análise completa; T-30 e T-15 = complementares)
+        kind = MODE_LBL[mode]
     blob = json.dumps(rep["games"][0]["sections"].get("I. Rastreabilidade", []) if rep["games"] else [], ensure_ascii=False)
     bul = re.search(r"Boletim oficial publicado às (\d{2}h\d{2})", blob)
     reg = re.search(r"registro (\w+)", blob)
@@ -62,9 +132,9 @@ def meta_from(rep: dict, src: str) -> dict:
     band = rep["band"]
     # próxima etapa conforme a edição: manhã/prévia → T-60; T-60 → T-30; T-30 → T-15
     step, mins = ("T-60", 60)
-    if "T-60" in kind or "T60" in kind:
+    if mode == "T60" or (not mode and ("T-60" in kind or "T60" in kind)):
         step, mins = ("T-30", 30)
-    elif "T-30" in kind or "T30" in kind:
+    elif mode in ("T30", "T15") or (not mode and ("T-30" in kind or "T30" in kind)):
         step, mins = ("T-15", 15)
     nxt = ""
     if slots:
@@ -74,6 +144,7 @@ def meta_from(rep: dict, src: str) -> dict:
     return {
         "date_br": date_br,
         "kind": kind,
+        "mode": mode,
         "generated": f"{date_br[:5]} {gen.group(1)}" if gen else "",
         "generated_time": gen.group(1) if gen else "",
         "base_br": f"{base.group(3)}/{base.group(2)}/{base.group(1)}" if base else "",
@@ -89,11 +160,17 @@ def meta_from(rep: dict, src: str) -> dict:
     }
 
 
-def build(report: str, audit: str | None, out: str, cmp: dict | None = None) -> dict:
+def build(report: str, audit: str | None, out: str, cmp: dict | None = None, evidence: str | None = None, selections: str | None = None) -> dict:
     rep = parse_report(Path(report).read_text(encoding="utf-8"))
     if audit:
         rep["audit"] = parse_audit(Path(audit).read_text(encoding="utf-8"))
-    rep["meta"] = meta_from(rep, Path(report).name) | {"cmp": cmp or {}}
+    evd = None
+    if evidence and Path(evidence).exists():
+        evd = json.loads(Path(evidence).read_text(encoding="utf-8"))
+        evd["_file"] = Path(evidence).name
+    cons = attach_evidence(rep, evd, selections)
+    rep["meta"] = meta_from(rep, Path(report).name) | {"cmp": cmp or {}, "consistency": cons,
+                                                       "bulletin_src": ((evd or {}).get("bulletin") or {}).get("source", "")}
     # o meta original (string) fica preservado
     raw = json.dumps(rep, ensure_ascii=False, separators=(",", ":")).encode()
     b64 = base64.b64encode(gzip.compress(raw, 9)).decode()
@@ -116,7 +193,7 @@ def build(report: str, audit: str | None, out: str, cmp: dict | None = None) -> 
 <script type="application/json" id="bdh-data" data-enc="gzip">{b64}</script>
 <script>{js}</script></body></html>"""
     Path(out).write_text(html, encoding="utf-8")
-    return {"bytes": len(html.encode()), "json_raw": len(raw), "json_gz_b64": len(b64)}
+    return {"bytes": len(html.encode()), "json_raw": len(raw), "json_gz_b64": len(b64), "consistency": rep["meta"]["consistency"]}
 
 
 if __name__ == "__main__":
@@ -125,5 +202,8 @@ if __name__ == "__main__":
     ap.add_argument("--audit")
     ap.add_argument("--out", required=True)
     ap.add_argument("--cmp")
+    ap.add_argument("--evidence", help="BDH_<dia>_<modo>_EVIDENCIA_<stamp>.json (ops/evidence.py)")
+    ap.add_argument("--selections", help="BDH_<dia>_<modo>_SELECOES_<stamp>.csv da mesma execução")
     a = ap.parse_args()
-    print(build(a.report, a.audit, a.out, json.loads(Path(a.cmp).read_text()) if a.cmp else None))
+    res = build(a.report, a.audit, a.out, json.loads(Path(a.cmp).read_text()) if a.cmp else None, a.evidence, a.selections)
+    print(res)

@@ -147,6 +147,7 @@ function placeRefs(root=document){$$('.l10-wrap',root).forEach(w=>{const plot=$(
 
 function parseScore(x,key){const m=(x||'').match(new RegExp(key+' ([+\\-−]?\\d+,\\d+) \\(([^)]*\\))?\\)?'));return m?{v:pn(m[1]),d:(m[2]||'').replace(/\)$/,'')}:null}
 function evidence(p,m){
+  const E=evOf(p,m);if(E)return evFull(E.ev,p);
   const r=readFor(p,m);if(!r)return `<p class="mu sm">Sem leitura classificada para ${esc(ML[m].toLowerCase())}.</p>`;
   const x=r.x||'';const dir=r.dir;const ds=dir==='alta'?1:dir==='baixa'?-1:0;
   const fav=[],con=[],risk=[],conc=[];
@@ -165,10 +166,48 @@ function evidence(p,m){
   const col=(c,t,arr,none)=>`<div class="${c}"><h5>${t}</h5>${arr.length?`<ul>${arr.map(a=>`<li>${a}</li>`).join('')}</ul>`:`<div class="none">${none}</div>`}</div>`;
   return `<div class="read">${head}</div><div class="ev">${col('fav','Evidências favoráveis',fav,'Nenhuma no sentido da leitura.')}${col('con','Evidências contrárias',con,'Nenhuma registrada.')}${col('risk','Riscos contextuais',risk,'Nenhum identificado.')}${col('conc','Conclusão analítica',conc,'')}</div>`;
 }
+/* ---------- evidência estruturada do destaque (ops/evidence.py; uma fonte para cartão, tabela e análise) ---------- */
+const AXL=[['convergence','Convergência estatística'],['structural','Sustentação estrutural'],['coherence','Coerência matemática'],['data','Qualidade e completude dos dados'],['risk','Risco contextual'],['uncertainty','Incerteza da projeção']];
+const TIER={preditivo:'<span class="chip b" title="ganho preditivo demonstrado na validação cronológica">preditivo</span>',contextual:'<span class="chip" title="sem ganho preditivo sobre referências simples">contextual</span>','sem teste':'<span class="chip n">não testado</span>',referência:'<span class="chip n">referência</span>'};
+function evOf(p,m){const pk=p.picks.find(x=>x.metric===m);return pk&&pk.ev?{pk,ev:pk.ev}:null}
+function refsLine(ev){const r=ev.refs;return `V3 <b>${f1(r.v3)}</b> · média V7.1 <b>${f1(r.v71_mean)}</b> · mediana V7.1 <b>${f1(r.v71_med)}</b> · intervalo V7.1 10–90% <b>${f1(r.p10,0)}–${f1(r.p90,0)}</b>`}
+function funcLayer(p){const bl=(p.ficha&&p.ficha.blocks)||[];for(let i=0;i<bl.length;i++){const b=bl[i];if(b.t==='p'&&/cede para essas funções/.test(b.h)){const u=bl[i+1];if(u&&u.t==='ul')return u.i.map(x=>x.replace(/<[^>]+>/g,'')).join(' · ')}}return ''}
+function evDefense(ev,p){const d=ev.defense;if(!d)return '<p class="mu sm">Sem dados de defesa.</p>';const pr=p.proj[ev.metric]||{};const pos=defRank(pr['Adv. cede']?pr['Adv. cede'].t:'');const fl=funcLayer(p);
+  const rows=d.layers.map(l=>[esc(l.lab),esc(l.val),esc(l.rank||''),esc(l.note||'')]);
+  rows.splice(3,0,[ 'Concessão por posição',pos?`${pos.pct}% do esperado a ${esc(p.pos||'—')}`:'—',pos?esc(pos.txt):'—','real ÷ esperado na posição (critério da classificação)']);
+  rows.splice(4,0,['Concessão por função',fl?esc(fl):'indisponível para este jogador','','funções = proxy estatístico; sinal fraco na validação']);
+  return table({hd:[['Camada','Valor','Posição na liga','Leitura']],rows,num:[0,0,0,0]},{filter:false,sort:false})+`<p class="mu sm">${esc(d.family)}</p>`}
+function evPot(ev){const P=ev.potential;return table({hd:[['Indicador','Esperado','Liga','Diferença','Faixa 80%','Previsibilidade']],rows:P.rows.map(r=>[esc(r.lab),esc(r.val),esc(r.league),esc(r.rel),esc(r.rng||'—'),TIER[r.tier]||esc(r.tier)]),num:[0,1,1,1,1,0]},{filter:false,sort:false})
+  +`<p class="sm"><b>Participação dele:</b> ${esc(P.participation)}.</p>${P.chain!=null?`<p class="sm"><b>Referência da cadeia:</b> ${f1(P.chain)} ${esc(ML[ev.metric].toLowerCase())} = ${esc(P.chain_txt)}. <span class="mu">Contextual: não é projeção, não entra no V3/V7.1.</span></p>`:''}<p class="mu sm">${esc(P.note)}</p>`}
+function evSustain(ev){const S=ev.sustain;const d=S.l5;
+  let h=table({hd:[S.hdr],rows:S.rows.map(r=>r.map(esc)),num:[0,1,1,1]},{filter:false,sort:false});
+  if(d&&d.parts)h+=`<p class="sm"><b>De onde vem a mudança (L5 × temporada):</b> ${d.parts.map(x=>`${esc(x.lab)} <b>${sg(x.part)}</b>`).join(' · ')} → fator principal: <b>${esc(d.kind)}</b>.</p>`;
+  h+=`<p class="sm"><b>Sustentação estrutural:</b> ${esc(S.structural.label)}. <span class="mu">${esc(S.structural.txt)}</span></p>`;return h}
+function evSimilar(ev){const s=ev.similar;if(!s)return '<p class="mu sm">Sem dados.</p>';return `<p class="mu sm"><b>Critério:</b> ${esc(s.criterion)}</p>`+(s.rows.length?table({hd:[['Data','Adversário','Produção','Minutos','Adv. cedia /100 antes','Contexto']],rows:s.rows.map(r=>[esc(r.d),esc(r.o),f1(r.v,0),f1(r.min,0),f1(r.d100),esc(r.ctx)]),num:[0,0,1,1,1,0]},{filter:false,sort:false}):'')+`<p class="sm">${esc(s.summary)}</p>`}
+function evAvail(ev){const a=ev.availability;return `<p class="sm">${esc(a.txt)}${a.bulletin&&a.bulletin.source?` <a href="${esc(a.bulletin.source)}" rel="noopener">PDF do boletim</a>`:''}</p>${a.teammates.length?`<p class="sm"><b>Companheiros no boletim:</b> ${a.teammates.map(esc).join(' · ')}</p>`:''}${a.alerts.length?`<ul class="cl sm">${a.alerts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="mu sm">Sem retornos ou mudanças de rotação identificados na equipe.</p>'}`}
+function evFull(ev,p){
+  const col=(c,t,arr,none)=>`<div class="${c}"><h5>${t}</h5>${arr.length?`<ul>${arr.map(a=>`<li>${a}</li>`).join('')}</ul>`:`<div class="none">${none}</div>`}</div>`;
+  const ax=`<dl class="axes">${AXL.map(([k,l])=>{const a=ev.axes[k]||{};return `<div><dt>${l}</dt><dd><b>${esc(a.label||'—')}</b><span>${esc(a.txt||'')}</span></dd></div>`}).join('')}</dl>`;
+  return `<div class="read">${clsChip(ev.klass)} ${dirChip(ev.side==='Over'?'alta':'baixa')} <span class="mu sm">${refsLine(ev)} · prob. experimental <b>${Math.round(ev.refs.prob*100)}%</b> (${esc(ev.refs.method_lbl)})</span></div>
+   <p class="mu sm">${esc(ev.refs.note)}</p>
+   <div class="ev ev6">${col('fav','Evidências favoráveis',ev.fav.map(x=>esc(x.t)),'Nenhuma no sentido da leitura.')}${col('con','Evidências contrárias',ev.con.map(x=>esc(x.t)),'Nenhuma família de evidência contra a leitura nos dados usados.')}${col('risk','Riscos contextuais',ev.risks.map(esc),'Nenhum identificado (não é o mesmo que ausência de evidência contrária).')}
+   ${col('unav','Informações indisponíveis',ev.unavailable.map(esc),'')}${col('cond','Condições para a expectativa se sustentar',ev.conditions.map(esc),'')}${col('conc','Conclusão objetiva',[esc(ev.conclusion)],'')}</div>
+   ${ev.neutral.length?`<p class="mu sm" style="margin-top:6px">Neutras: ${ev.neutral.map(x=>esc(x.t)).join(' ')}</p>`:''}
+   <h4 style="margin-top:14px">Eixos de leitura (separados; não formam nota)</h4>${ax}
+   ${lazy('Potencial do confronto ligado a '+esc(ML[ev.metric].toLowerCase()),()=>evPot(ev),true)}
+   ${lazy('Sustentação da tendência · temporada, L10 e L5',()=>evSustain(ev),true)}
+   ${lazy('Defesa adversária em camadas',()=>evDefense(ev,p),false)}
+   ${lazy('Adversários semelhantes nesta métrica (descritivo)',()=>evSimilar(ev),false)}
+   ${lazy('Disponibilidade e rotação',()=>evAvail(ev),false)}`;
+}
+/* ordenação alternativa dos destaques (não é ranking de probabilidade) */
+const HSORT={cls:['Classificação (padrão)',(a,b)=>clsOrd(a)-clsOrd(b)||(b.pk.prob-a.pk.prob)],conv:['Intensidade da convergência',(a,b)=>(Math.abs((b.pk.ev||{}).score||0)-Math.abs((a.pk.ev||{}).score||0))],tip:['Horário',(a,b)=>GAMES.indexOf(a.g)-GAMES.indexOf(b.g)||clsOrd(a)-clsOrd(b)],metric:['Métrica',(a,b)=>M4.indexOf(a.pk.metric)-M4.indexOf(b.pk.metric)||clsOrd(a)-clsOrd(b)],risk:['Risco contextual (menos riscos primeiro)',(a,b)=>nRisk(a)-nRisk(b)||clsOrd(a)-clsOrd(b)]};
+function clsOrd(x){const c=pkCls(x.pk);return /forte/.test(c)?0:/moderada/.test(c)?1:2}
+function nRisk(x){return x.pk.ev?x.pk.ev.n_risks:risksFor(PL[x.pk.name],x.pk.metric,x.pk).length}
 function statGrid(p,m){
   const pr=p.proj[m]||{};const mm=(p.m||{})[m]||{};const mins=p.proj.mins||{};
-  const g=(k)=>pr[k]?pr[k].t:'—';
-  const cells=[['Temporada',g('Temp.')],['L5',g('L5')],['L10',g('L10')],['V3',g('V3'),1],['V7.1 média',g('V7.1 média'),1],['V7.1 mediana',g('V7.1 mediana'),1],['Intervalo V7.1 10–90%',pr['10–90%']?pr['10–90%'].t:(mm.p10!=null?`${mm.p10}–${mm.p90}`:'—')],['Min. esperados (V3)',mins['V3']?mins['V3'].t:(p.mn!=null?f1(p.mn):'—')]];
+  const g=(k)=>pr[k]?pr[k].t:'—';const E=evOf(p,m);const R=E?E.ev.refs:null;
+  const cells=[['Temporada',g('Temp.')],['L5',g('L5')],['L10',g('L10')],['V3',R?f1(R.v3):g('V3'),1],['V7.1 média',R?f1(R.v71_mean):g('V7.1 média'),1],['V7.1 mediana',R?f1(R.v71_med):g('V7.1 mediana'),1],['Intervalo V7.1 10–90%',R?`${f1(R.p10,0)}–${f1(R.p90,0)}`:pr['10–90%']?pr['10–90%'].t:(mm.p10!=null?`${mm.p10}–${mm.p90}`:'—')],['Min. esperados (V3)',R?f1(R.min_v3):mins['V3']?mins['V3'].t:(p.mn!=null?f1(p.mn):'—')]];
   return `<dl class="stat-grid">${cells.map(c=>`<div class="${c[2]?'md':''}"><dt>${c[0]}</dt><dd>${esc(c[1])}</dd></div>`).join('')}</dl>`;
 }
 function modelBox(p,m){
@@ -239,12 +278,13 @@ function l10Mini(p,pk){const s=pk.l10;if(!s.length)return '';const vals=s.map(x=
    <div class="mcap"><span>Últimas ${n} · mais antiga → recente · abaixo: adversário e minutos</span><span><b>${h}/${n}</b> do lado da seleção · linha ${f1(pk.line)}</span></div></div>`}
 function hcard(pk,g){
   const p=PL[pk.name];const pr=p.proj[pk.metric]||{};const cls=pkCls(pk);const strong=/forte/.test(cls);const mm=(p.m||{})[pk.metric]||{};
-  const val=k=>pr[k]?esc(pr[k].t):'—';
-  const rng=pr['10–90%']?esc(pr['10–90%'].t):(mm.p10!=null?`${mm.p10}–${mm.p90}`:'—');
+  const E=pk.ev,R=E?E.refs:null;const RK={'V3':'v3','V7.1 média':'v71_mean','V7.1 mediana':'v71_med'};
+  const val=k=>R&&RK[k]?f1(R[RK[k]]):pr[k]?esc(pr[k].t):'—';
+  const rng=R?`${f1(R.p10,0)}–${f1(R.p90,0)}`:pr['10–90%']?esc(pr['10–90%'].t):(mm.p10!=null?`${mm.p10}–${mm.p90}`:'—');
   const advT=pr['Adv. cede']?pr['Adv. cede'].t:'';
   const why=(pk.why||[]).find(x=>/cede|defesa|mais cede|menos cede/.test(x))||pk.why[1]||'';
   const main=pk.why[0]||'';
-  const risks=risksFor(p,pk.metric,pk);
+  const risks=E?E.risks.map(esc):risksFor(p,pk.metric,pk);
   const dir=pk.side==='Over'?'alta':'baixa';
   return `<a class="hc ${strong?'prem':'comp'}" href="#jogador-${p.slug}" aria-label="${esc(pk.name)}: ${esc(pk.line_txt)}, ${esc(cls)}. Abrir análise completa">
    <div class="hc-h"><div class="hc-who"><div class="hc-n">${esc(pk.name)}</div><div class="hc-s">${esc(pk.team)} vs ${esc(pk.opp)} · ${esc(g.tip)} · ${esc(pk.pos||p.pos)}</div></div><div class="hc-cls">${esc(cls)}</div></div>
@@ -253,23 +293,27 @@ function hcard(pk,g){
     <dl class="hc-k"><div><dt>Temporada</dt><dd>${val('Temp.')}</dd></div><div><dt>L5</dt><dd>${val('L5')}</dd></div><div class="md"><dt>V3</dt><dd>${val('V3')}</dd></div><div class="md"><dt>V7.1 média</dt><dd>${val('V7.1 média')}</dd></div><div class="md"><dt>V7.1 mediana</dt><dd>${val('V7.1 mediana')}</dd></div><div class="md rg"><dt>V7.1 10–90%</dt><dd>${rng}</dd></div></dl>
     <div class="hc-row"><span class="hc-def"><span class="lb">Defesa adversária</span> ${defLine(advT,pk.opp,pk.pos||p.pos)}</span><span>Prob. experimental <b>${pk.prob}%</b> · odd teórica <b>${esc(pk.odd)}</b></span></div>
     ${l10Mini(p,pk)}
-    <div class="hc-t"><h5>Principal justificativa</h5><p>${boldNums(main)}</p>${why&&why!==main?`<p class="mu">${boldNums(why)}</p>`:''}</div>
-    <div class="hc-f"><div class="hc-fr"><span class="lb">Disponibilidade</span>${stChip(p.st)}</div><div class="hc-fr"><span class="lb">Riscos contextuais</span><span class="hc-r">${risks.length?risks.map(r=>`<span class="chip a">${r}</span>`).join(' '):'<span class="mu sm">Nenhum registrado</span>'}</span></div></div>
+    <div class="hc-t"><h5>Principal justificativa</h5><p>${boldNums(main)}</p>${why&&why!==main?`<p class="mu">${boldNums(why)}</p>`:''}${E?hcEv(E):''}</div>
+    <div class="hc-f"><div class="hc-fr"><span class="lb">Disponibilidade</span>${stChip(p.st)}${E&&E.availability.bulletin.time?`<span class="mu sm">boletim ${esc(E.availability.bulletin.time)}</span>`:''}</div><div class="hc-fr"><span class="lb">Riscos contextuais</span><span class="hc-r">${risks.length?risks.slice(0,3).map(r=>`<span class="chip a">${r}</span>`).join(' ')+(risks.length>3?` <span class="mu sm">+${risks.length-3} na análise completa</span>`:''):'<span class="mu sm">Nenhum registrado</span>'}</span></div></div>
    </div></a>`}
+function hcEv(ev){const P=ev.potential,S=ev.sustain;const pr=P.rows.find(r=>r.tier==='preditivo'&&r.k!=='poss')||P.rows[0];const d=S.l5;
+  return `<p class="hc-ev"><span class="lb">Potencial ligado</span> ${esc(pr.lab)} <b>${esc(pr.val)}</b> (${esc(pr.rel)} vs liga)${P.chain!=null?` · cadeia ${esc(ML[ev.metric].toLowerCase())} <b>${f1(P.chain)}</b>`:''}</p>
+   <p class="hc-ev"><span class="lb">Sustentação</span> ${d&&d.parts?`L5 <b>${f1(d.recent)}</b> × temp. <b>${f1(d.base)}</b>: ${esc(d.kind)}`:'—'} · ${esc(S.structural.label)}</p>
+   <p class="hc-ev"><span class="lb">Evidências</span> <b>${new Set(ev.fav.map(x=>x.fam)).size}</b> a favor · <b>${new Set(ev.con.map(x=>x.fam)).size}</b> contra · coerência ${esc(ev.axes.coherence.label)}</p>`}
 function hrow(pk,g){const p=PL[pk.name];const pr=p.proj[pk.metric]||{};const mm=(p.m||{})[pk.metric]||{};const cls=pkCls(pk);const strong=/forte/.test(cls);
   const rng=pr['10–90%']?esc(pr['10–90%'].t):(mm.p10!=null?`${mm.p10}–${mm.p90}`:'—');const n=pk.l10.filter(z=>z.v!=null).length,hh=pk.l10.filter(z=>z.hit).length;
   const d=defRank(pr['Adv. cede']?pr['Adv. cede'].t:'');const risks=risksFor(p,pk.metric,pk);
   return `<a class="hr ${strong?'prem':''}" href="#jogador-${p.slug}"><span class="hr-n"><b>${esc(pk.name)}</b> <span class="mu">${esc(pk.team)} vs ${esc(pk.opp)} · ${esc(g.tip)}</span></span><span class="hr-l"><b>${pk.side==='Over'?'Mais de':'Menos de'} ${f1(pk.line)}</b> <span class="mu">${esc(ML[pk.metric])}</span></span><span class="hr-c">${esc(cls.replace('Convergência ','Conv. '))}</span><span class="hr-k"><span>V7.1 <b>${pr['V7.1 média']?esc(pr['V7.1 média'].t):'—'}</b> · ${rng}</span><span>L10 <b>${hh}/${n}</b></span><span><b>${pk.prob}%</b></span>${d?`<span class="hide-m">defesa ${esc(pk.opp)}: ${esc(d.txt)}</span>`:''}</span><span class="hr-f">${stChip(p.st)}${risks.length?`<span class="chip a">${risks.length} risco(s)</span>`:''}</span></a>`}
 function highlights(picks){
   if(!picks.length)return `<section class="sec hl-sec"><header><h2>Principais destaques da rodada</h2></header><p class="mu">Nenhuma seleção nesta edição.</p></section>`;
-  const ord=c=>/forte/.test(c)?0:/moderada/.test(c)?1:2;
-  const ps=picks.slice().sort((a,b)=>ord(pkCls(a.pk))-ord(pkCls(b.pk))||(b.pk.prob-a.pk.prob));
+  let so='cls';try{so=localStorage.getItem('bdh-hlsort')||'cls'}catch(e){}if(!HSORT[so])so='cls';
+  const ps=picks.slice().sort(HSORT[so][1]);
   const strong=ps.filter(x=>/forte/.test(pkCls(x.pk))),rest=ps.filter(x=>!/forte/.test(pkCls(x.pk)));
-  return `<section class="sec hl-sec" aria-labelledby="hl-t"><header><h2 id="hl-t">Principais destaques da rodada</h2><span class="mu sm">${strong.length} convergência(s) forte(s) · ${rest.length} moderada(s) · toque para a análise completa</span><div class="seg hl-view" role="group" aria-label="Visualização dos destaques"><button type="button" data-v="cards" aria-pressed="true">Cartões</button><button type="button" data-v="list" aria-pressed="false">Compacta</button></div></header>
-   <p class="mu sm hl-note">O destaque visual segue a classificação da convergência (critério existente); não é certeza de resultado. A probabilidade de cada cartão é a experimental do V7.1.</p>
+  return `<section class="sec hl-sec" aria-labelledby="hl-t"><header><h2 id="hl-t">Principais destaques da rodada</h2><span class="mu sm">${strong.length} convergência(s) forte(s) · ${rest.length} moderada(s) · toque para a análise completa</span><select id="hlsort" aria-label="Ordenar destaques">${Object.entries(HSORT).map(([k,v])=>`<option value="${k}"${k===so?' selected':''}>Ordenar: ${v[0]}</option>`).join('')}</select><div class="seg hl-view" role="group" aria-label="Visualização dos destaques"><button type="button" data-v="cards" aria-pressed="true">Cartões</button><button type="button" data-v="list" aria-pressed="false">Compacta</button></div></header>
+   <p class="mu sm hl-note">O destaque visual segue a classificação da convergência (critério existente); não é certeza de resultado. A probabilidade de cada cartão é a experimental da distribuição V7.1. Nenhuma ordenação é ranking de probabilidade de acerto.</p>
    <div class="hgrid">${ps.map(({pk,g})=>hcard(pk,g)).join('')}</div><div class="hlist" hidden>${ps.map(({pk,g})=>hrow(pk,g)).join('')}</div></section>`}
 function hlView(v){const s=$('.hl-sec');if(!s)return;const g=$('.hgrid',s),l=$('.hlist',s);if(!g||!l)return;g.hidden=v==='list';l.hidden=v!=='list';$$('.hl-view button',s).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
-function wireOverview(){let v='cards';try{v=localStorage.getItem('bdh-hlview')||'cards'}catch(e){}hlView(v);
+function wireOverview(){const hs_=$('#hlsort');if(hs_)hs_.onchange=()=>{try{localStorage.setItem('bdh-hlsort',hs_.value)}catch(e){}const sec=$('.hl-sec');const picks=GAMES.flatMap(g=>g.picks.map(pk=>({pk,g})));const t=document.createElement('div');t.innerHTML=highlights(picks);sec.replaceWith(t.firstElementChild);wireOverview()};let v='cards';try{v=localStorage.getItem('bdh-hlview')||'cards'}catch(e){}hlView(v);
   $$('.hl-view button').forEach(b=>b.onclick=()=>{hlView(b.dataset.v);try{localStorage.setItem('bdh-hlview',b.dataset.v)}catch(e){}});
   const t=$('#tdest');if(!t)return;const f=()=>{const q=norm($('#dq').value),c=$('#dc').value,m=$('#dm').value,d=$('#dd').value;[...t.tBodies[0].rows].forEach(r=>{r.hidden=(q&&!norm(r.textContent).includes(q))||(c&&r.dataset.c!==c)||(m&&r.dataset.m!==m)||(d&&r.dataset.d!==d)})};['#dq','#dc','#dm','#dd'].forEach(s=>$(s).addEventListener('input',f))}
 function gameStrip(g){if(!g.picks.length)return '';return `<div class="gstrip" aria-label="Destaques deste confronto"><span class="gs-t">Destaques deste confronto</span>${g.picks.map(pk=>{const c=pkCls(pk);return `<a class="gs ${/forte/.test(c)?'prem':''}" href="#jogador-${slug(pk.name)}"><b>${esc(pk.name)}</b><span>${esc(pk.line_txt)}</span><span class="mu">${esc(c)} · ${pk.prob}%</span></a>`}).join('')}<button type="button" class="btn" data-sec="s-f">Ver cartões ${ic('chev')}</button></div>`}
@@ -483,8 +527,8 @@ function vRound(){setNav('rodada');return `<h1>Detalhes da rodada</h1><p class="
 function vExtra(id){const x=(R.extras||[]).find(e=>e.id===id);if(!x)return vOverview();setNav('extra-'+id);return `<h1>${esc(x.title)}</h1><div class="panel">${rb(x.blocks)}</div>`}
 function vStatus(){setNav('status');const M=META;const C=M.cmp||{};
   return `<h1>Status operacional</h1><p class="lead">Origem dos dados desta edição e próximas entregas.</p>
-  <div class="grid g12"><div class="panel c6"><h3>Edição</h3>${table({hd:[['Item','Valor']],rows:[['Tipo',esc(M.kind)],['Gerada às',esc(M.generated)],['Base estatística',`até ${esc(M.base_br)}`],['Boletim oficial',esc(M.bulletin)],['Fora no boletim',esc(M.out_bulletin)],['Registro de projeções',`<code>${esc(M.registry)}</code>`],['Motor congelado',`<code>${esc(M.engine)}</code>`],['Arquivo de origem',`<code>${esc(M.source)}</code>`]],num:[0,0]},{filter:false,sort:false})}</div>
-   <div class="panel c6"><h3>Próximas entregas</h3>${table({hd:[['Horário do jogo','Jogos','T-60 completo']],rows:M.slots.map(s=>[esc(s.tip),esc(s.games),esc(s.t60)]),num:[1,0,1]},{filter:false,sort:false})}<p class="mu sm">${esc(M.band)}</p></div>
+  <div class="grid g12"><div class="panel c6"><h3>Edição</h3>${table({hd:[['Item','Valor']],rows:[['Tipo',esc(M.kind)],['Gerada às',esc(M.generated)],['Base estatística',`até ${esc(M.base_br)}`],['Boletim oficial',esc(M.bulletin)],['Fora no boletim',esc(M.out_bulletin)],['Registro de projeções',`<code>${esc(M.registry)}</code>`],['Motor congelado',`<code>${esc(M.engine)}</code>`],['Arquivo de origem',`<code>${esc(M.source)}</code>`],...(M.consistency?[['Fonte estruturada dos destaques',`${M.consistency.with_evidence} de ${M.consistency.picks} com evidência · <code>${esc(M.consistency.evidence||'—')}</code>`],['Conferência de consistência',M.consistency.issues.length?`<span class="chip a">${M.consistency.issues.length} divergência(s)</span> ${M.consistency.issues.map(esc).join('; ')}`:`${M.consistency.checked} comparações entre cartão, tabela, registro e projeções: nenhuma divergência`]]:[])],num:[0,0]},{filter:false,sort:false})}</div>
+   <div class="panel c6"><h3>Próximas entregas</h3><p class="sm">T-60 = análise completa (1 h antes de cada horário) · T-30 = atualização complementar · T-15 = conferência final.</p>${table({hd:[['Horário do jogo','Jogos','T-60 completo']],rows:M.slots.map(s=>[esc(s.tip),esc(s.games),esc(s.t60)]),num:[1,0,1]},{filter:false,sort:false})}<p class="mu sm">${esc(M.band)}</p></div>
    ${(C.rows||[]).length?`<div class="panel c12"><h3>Relatório anterior × nova interface</h3>${table({hd:[['Critério','Formato anterior','Interface v2']],rows:C.rows.map(r=>r.map(esc)),num:[0,1,1]},{filter:false,sort:false})}<p class="mu sm">${esc(C.note||'')}</p></div>`:''}</div>`}
 
 /* ---------- roteador ---------- */

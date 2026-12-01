@@ -454,3 +454,19 @@ td .tm{white-space:nowrap}
 .hc-fr .chip{white-space:normal}
 #hl-t:focus{outline:none}
 .hc-def .nw{white-space:nowrap}
+
+/* evidência estruturada (itens 1–6 do refinamento de 01/12) */
+.ev.ev6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ev>div.unav{border-top-color:var(--ln2)}
+.ev>div.cond{border-top-color:var(--blue)}
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.axes>div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--sf2)}
+.axes dt{font-size:11.5px;color:var(--mu)}
+.axes dd{margin:2px 0 0;font-size:13px}
+.axes dd b{display:block;color:var(--ink)}
+.axes dd span{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.hc-ev{font-size:12.5px;margin:4px 0 0;color:var(--tx)}
+.hc-ev .lb{margin-right:4px}
+#hlsort{font-size:12.5px;min-height:32px}
+@media (max-width:900px){.ev.ev6{grid-template-columns:repeat(2,minmax(0,1fr))}.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ev.ev6{grid-template-columns:minmax(0,1fr)}.axes{grid-template-columns:minmax(0,1fr)}}

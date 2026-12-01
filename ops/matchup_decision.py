@@ -184,9 +184,7 @@ def why_sentences(P, m, cl, line, side, oab, hits, n):
     out = []
     if L5 and S:
         o = P["origin"][m]
-        up = L5[m] >= S[m]
-        drv = ({"minutos": "porque ganhou minutos", "volume": "porque está participando mais das jogadas", "eficiência": "puxado por aproveitamento acima do normal"} if up else
-               {"minutos": "porque perdeu minutos", "volume": "porque está participando menos das jogadas", "eficiência": "puxado por aproveitamento abaixo do normal"}).get(o["kind"], "")
+        drv = numeric_driver(S, L5, m, o["kind"])
         out.append(f"Nas últimas 5 atuações faz {n1(L5[m])} {ML[m]} por jogo, contra {n1(S[m])} na temporada"
                    + (f", em {n1(L5['mins'], 0)} min (temporada {n1(S['mins'], 0)})" if abs(L5["mins"] - S["mins"]) >= 2 else "")
                    + (f" — {drv}" if drv else "") + ".")
@@ -198,9 +196,30 @@ def why_sentences(P, m, cl, line, side, oab, hits, n):
         else:
             out.append(f"{oab} é o {31 - rk}º time que menos cede {ML[m]} a {pos_label(lab)}: {round(100 * ratio)}% do esperado ({npg} atuações).")
     v3 = float(getattr(P["pr"], "v3_" + m))
-    rel = "abaixo" if line < v3 else "acima"
-    out.append(f"A linha {n1(line)} fica {rel} da projeção ({n1(v3)}), e ele {'passou' if side == 'Over' else 'ficou abaixo'} dela em {hits} das últimas {n} atuações.")
+    vm = float(getattr(P["pr"], "dec_mean_" + m))
+    rel = "abaixo" if line < vm else "acima"
+    out.append(f"A linha {n1(line)} fica {rel} da média V7.1 ({n1(vm)}; V3 {n1(v3)}), e ele {'passou' if side == 'Over' else 'ficou abaixo'} dela em {hits} das últimas {n} atuações.")
     return out
+
+
+def numeric_driver(S, L5, m, kind):
+    """Item 2 do refinamento de 01/12: a origem da mudança em números (temporada → L5), nunca frase genérica."""
+    if kind == "estável":
+        return ""
+    def pm(w, k):
+        return w[k] / w["mins"] if w.get("mins") else float("nan")
+    if m == "fg3m":
+        bits = [f"3PA {n1(S['fg3a'])} → {n1(L5['fg3a'])}", f"3PA por minuto {n1(pm(S, 'fg3a'), 3)} → {n1(pm(L5, 'fg3a'), 3)}",
+                f"3P% {n1(100 * S['p3'], 0)}% → {n1(100 * L5['p3'], 0)}%"]
+    elif m == "pts":
+        bits = [f"FGA {n1(S['fga'])} → {n1(L5['fga'])}", f"FTA {n1(S['fta'])} → {n1(L5['fta'])}", f"TS% {n1(100 * S['ts'], 0)}% → {n1(100 * L5['ts'], 0)}%"]
+    elif m == "reb":
+        bits = [f"rebotes por 36 min {n1(S['reb36'])} → {n1(L5['reb36'])}"] + ([f"% dos rebotes do time {n1(100 * S['reb_share'], 0)}% → {n1(100 * L5['reb_share'], 0)}%"] if "reb_share" in S and "reb_share" in L5 else [])
+    else:
+        bits = [f"assistências por 36 min {n1(S['ast36'])} → {n1(L5['ast36'])}"] + ([f"FG% dos companheiros {n1(100 * S['mates_fg'], 0)}% → {n1(100 * L5['mates_fg'], 0)}%"] if "mates_fg" in S and "mates_fg" in L5 else [])
+    if abs(L5["mins"] - S["mins"]) >= 2:
+        bits.insert(0, f"minutos {n1(S['mins'], 0)} → {n1(L5['mins'], 0)}")
+    return f"origem: {kind}; " + ", ".join(bits)
 
 
 def low_minutes_reason(x, mpg, margins):
@@ -270,7 +289,7 @@ def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge, 
             f"<div class='ln'>{'Mais de' if side == 'Over' else 'Menos de'} {n1(line)} {ML[m]}</div>"
             f"<div class='od'>Odd teórica <b>{dec(best['odd'])}</b> <span class='mu'>(probabilidade experimental {round(100 * best['chance'])}%)</span> · "
             f"{book_marker(gid, P, m, side, line, start_utc)}</div>{alt_txt}</div>"
-            f"<div class='pj'><span class='mu'>Projeção</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span><br><span class='mu'>em ~{n1(getattr(pr, 'v3_min', None), 0)} min</span></div></div>"
+            f"<div class='pj'><span class='mu'>Projeção V3</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span><br><span class='mu'>em ~{n1(getattr(pr, 'v3_min', None), 0)} min</span></div></div>"
             f"<div class='mu' style='margin-top:6px;font-size:13px'>Últimas 10 atuações (mais antiga → mais recente; verde = bateu a linha; embaixo, adversário e minutos)</div>"
             f"{seq_html(mx, P, m, line, side, abbr, margins)}{h2h_player_html(mx, P, m, line, side, oab, AB2ID(abbr, oab), margins=margins)}"
             f"<ul class='why'>{''.join(f'<li>{e(x)}</li>' for x in why)}</ul>{risk}"

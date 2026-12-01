@@ -164,6 +164,12 @@ def blocks(container: Tag):
 
 
 # ---------------------------------------------------------------- extratores específicos
+def minutes(t):
+    """'17′ ?' (atuação atípica marcada) -> 17.0; o marcador não pode apagar o número."""
+    m = re.search(r"\d+(?:[.,]\d+)?", str(t or ""))
+    return num(m.group(0)) if m else None
+
+
 def parse_seq(div: Tag):
     out = []
     for sp in div.find_all("span", recursive=False):
@@ -173,7 +179,7 @@ def parse_seq(div: Tag):
             {
                 "v": num(txt(b)) if b else None,
                 "o": sm[0] if sm else "",
-                "min": num(sm[1]) if len(sm) > 1 else None,
+                "min": minutes(sm[1]) if len(sm) > 1 else None,
                 "hit": "h" in (sp.get("class") or []),
                 "low": bool(sp.find(class_="lm")) or "lm" in str(sp),
                 "x": txt(sp.find("i")) if sp.find("i") else "",
@@ -182,16 +188,18 @@ def parse_seq(div: Tag):
     return out
 
 
+# número no formato brasileiro sem engolir a vírgula que separa itens ("12,7, mediana" -> "12,7")
+_N = r"(\d+(?:,\d+)?)"
 GREY_RX = {
-    "l5": r"últimas 5 atuações ([\d,]+)",
-    "season": r"temp\. ([\d,]+)",
-    "min_season": r"min ([\d,]+) →",
-    "min_exp": r"min [\d,]+ → ([\d,]+)",
-    "v3": r"V3 ([\d,]+)",
-    "v71_mean": r"V7\.1 média ([\d,]+)",
-    "v71_med": r"mediana ([\d,]+)",
-    "p10": r"\[([\d,]+)–",
-    "p90": r"–([\d,]+)\]",
+    "l5": r"últimas 5 atuações " + _N,
+    "season": r"temp\. " + _N,
+    "min_season": r"min " + _N + r" →",
+    "min_l5": r"min \d+(?:,\d+)? → " + _N,          # minutos no L5 (não é o esperado)
+    "v3": r"V3 " + _N,
+    "v71_mean": r"V7\.1 média " + _N,
+    "v71_med": r"mediana " + _N,
+    "p10": r"\[" + _N + r"–",
+    "p90": r"–" + _N + r"\]",
     "played": r"jogou (\d+ dos últimos \d+)",
 }
 METRIC_WORD = {"pontos": "pts", "rebotes": "reb", "assistências": "ast", "cestas de 3": "fg3m"}
@@ -258,7 +266,7 @@ def parse_pick(pk: Tag):
     vals = [x["v"] for x in l10 if x["v"] is not None]
     if vals:
         stats["l10"] = round(sum(vals) / len(vals), 1)
-    mp = re.search(r"Projeção ([\d,]+)", pjt)
+    mp = re.search(r"Projeção(?: V3)? ([\d,]+)", pjt)
     mmed = re.search(r"mediana V7\.1 ([\d,]+)", pjt)
     mmin = re.search(r"~(\d+) min", pjt)
     return {

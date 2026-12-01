@@ -131,6 +131,18 @@ jobs:
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
           python ops_src/ops/external_audit.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
             --date "$PREV" --picks-dir ops_src/external_picks records/external_picks --reports "records/reports/$PREV" --out "records/reports/$PREV"
+      - name: Evidência estruturada dos destaques (potencial ligado à métrica, sustentação, defesa em camadas; não altera V3/V7.1)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          SEL=$(find "records/reports/$TARGET" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_SELECOES_*.csv" | sort | tail -1)
+          if [ -z "$SEL" ]; then echo "EVIDENCIA: nenhuma seleção nesta execução ($MODE)"; exit 0; fi
+          python ops_src/ops/evidence.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "$MODE" --selections "$SEL"
       - name: Interface v2 (formato visual padrão do BDH; lê o relatório já gerado, não recalcula nada)
         # Converte o CONFRONTO desta execução (manhã, T-60, T-30) e a auditoria do dia num HTML único e offline.
         # O formato atual continua sendo gerado ao lado; uma falha aqui nunca bloqueia a entrega.
@@ -146,7 +158,9 @@ jobs:
           if [ -z "$SRC" ]; then echo "INTERFACE v2: nenhum CONFRONTO novo nesta execução ($MODE)"; exit 0; fi
           AUD=$(ls "$R"/BDH_${TARGET}_AUDITORIA_*_20*Z.html 2>/dev/null | sort | tail -1)
           OUT="${SRC/_CONFRONTO_/_INTERFACE_}"
-          (cd ops_src && python -m ops.ui.build --report "../$SRC" ${AUD:+--audit "../$AUD"} --out "../$OUT")
+          SEL="${SRC/_CONFRONTO_/_SELECOES_}"; SEL="${SEL%.html}.csv"; [ -f "$SEL" ] || SEL=""
+          EVJ=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_EVIDENCIA_*.json" | sort | tail -1)
+          (cd ops_src && python -m ops.ui.build --report "../$SRC" ${AUD:+--audit "../$AUD"} ${EVJ:+--evidence "../$EVJ"} ${SEL:+--selections "../$SEL"} --out "../$OUT")
           echo "INTERFACE v2: $OUT"
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
