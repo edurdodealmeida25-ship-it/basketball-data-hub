@@ -110,8 +110,9 @@ def test_shapley_sums_exactly_and_handles_zero():
 
 
 def test_decompose_reb_and_ast_chains_reproduce_the_box_score():
-    pref = dict(reb=dict(part=1.6, oreb=0.05, dreb=0.2), ast=dict(part=0.5), pts=dict(part=1.2, eff=1.1), fg3m=dict(part=1.0, eff=0.36))
-    box = NS(mins=30.0, reb=7, ast=2, fga=20, fta=0, pts=32, fg3a=12, fg3m=5)
+    pref = dict(reb=dict(part=1.6, oreb=0.05, dreb=0.2), ast=dict(part=0.5), pts=dict(part=1.2, eff=1.1), fg3m=dict(part=1.0, eff=0.36),
+                fga_pm=0.45, fgm_pm=0.2)
+    box = NS(mins=30.0, reb=7, ast=2, fga=20, fgm=10, fta=0, pts=32, fg3a=12, fg3m=5)
     team = dict(glen=48.0, fga=84, fgm=40, fta=20, fg3a=40, fg_pct=40 / 84)
     env = dict(fga=88, fta=22, fg3a=38, fg_pct=0.47, reb_game=90.0)
     for m, real in (("reb", 7), ("ast", 2), ("pts", 32), ("fg3m", 5)):
@@ -132,7 +133,19 @@ def test_judge_separates_hit_quality_and_miss_context():
     assert j3["quality"] == "Erro associado à mudança de contexto" and "Minutos" in j3["cause"]   # caso Naz Reid
     r4 = NS(metric="ast", side="Over", line=3.5, real=2.0, resultado="não bateu")
     j4 = AP.judge(r4, dict(ambiente_fga=-0.2, ambiente_fg=0.4, minutos=0.7, participacao=-3.7), [], (2, 8))
-    assert j4["quality"] == "Erro com cenário previsto confirmado" and "Participação (fator associado)" in j4["cause"]   # caso Coby White
+    assert j4["quality"] == "Erro com cenário previsto confirmado" and "Participação contra" in j4["cause"] and "proxy" in j4["cause"]   # caso Coby White
+    # refinamento 7: minutos e ambiente juntos contra (caso Diabaté) não deixam o cenário como confirmado
+    r5 = NS(metric="reb", side="Over", line=10.5, real=7.0, resultado="não bateu")
+    j5 = AP.judge(r5, dict(ambiente=-0.9, minutos=-1.0, participacao=-3.8), [], (7, 16))
+    assert j5["quality"] == "Erro associado à mudança de contexto" and "Ambiente coletivo contra" in j5["cause"]
+
+
+def test_order_range_brackets_shapley():
+    ref = dict(ambiente=90.0, minutos=33 / 48, participacao=0.2)
+    act = dict(ambiente=81.0, minutos=29.8 / 48, participacao=0.14)
+    rg_, sh = AP.order_range(ref, act), AP.shapley(ref, act)
+    for k in ref:
+        assert rg_[k][0] - 1e-12 <= sh[k] <= rg_[k][1] + 1e-12
 
 
 def test_dependence_bounds_and_counts():
@@ -185,3 +198,18 @@ def test_registered_expectation_only_before_tip(tmp_path):
     name, x = AP.registered(tmp_path, "2026-11-30", "espn:1", pd.Timestamp("2026-12-01T00:30:00Z"))
     assert name.endswith("20261130T120000Z.csv") and float(x.expected.iloc[0]) == 100.0     # o T-30 gerado depois do início não vale
     assert AP.registered(tmp_path, "2026-11-30", "espn:1", pd.Timestamp("2026-11-30T11:00:00Z")) is None
+
+
+def test_validation_scores_and_chronology():
+    import potential_validation as V
+    p, t = _league(n_rounds=30)
+    _, t, g = _env(p, t)
+    dates = sorted(g.game_date.unique())
+    rows = V.collect(g, dates[20], dates[-1])
+    assert rows and all(r["date"] > dates[19] for r in rows)
+    P = V.predict(rows, V.NAMED["atual 50/30/20"])
+    real = V.matrix(rows, "real")
+    sc = V.scores(P, real, np.array([r["game_id"] for r in rows]), base=V.matrix(rows, "league"), B=50)
+    for k, v in sc.items():
+        assert v["mae_lo"] <= v["mae"] + 1e-9 and v["mae"] <= v["mae_hi"] + 1e-9 and v["rmse"] >= v["mae"] - 1e-9
+    assert all(abs(sum(w.values()) - 1) < 1e-9 for w in V.grid())

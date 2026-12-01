@@ -43,13 +43,13 @@ PCT_STATS = ["fg2_pct", "fg3_pct", "ft_pct", "ast_rate", "oreb_share"]   # perce
 OWN_ONLY = {"ft_pct"}                                                     # a defesa praticamente não influencia
 # indicador -> (rótulo, casas decimais, é percentual)
 IND = {
-    "poss": ("Posses", 1, False), "pace": ("Ritmo (posses/48 min)", 1, False),
+    "poss": ("Posses por equipe (total = média do confronto)", 1, False), "pace": ("Pace (posses normalizadas para 48 min)", 1, False),
     "fga": ("Arremessos tentados (FGA)", 1, False), "fgm": ("Arremessos convertidos (FGM)", 1, False),
     "miss": ("Arremessos errados", 1, False), "fg_pct": ("Aproveitamento geral (FG%)", 1, True),
     "fg2_pct": ("Aproveitamento de 2 (2P%)", 1, True), "fg3_pct": ("Aproveitamento de 3 (3P%)", 1, True),
     "fg3a": ("Tentativas de 3 (3PA)", 1, False), "fg3m": ("Cestas de 3 (3PM)", 1, False),
     "efg": ("eFG%", 1, True), "ts": ("TS%", 1, True),
-    "reb_avail": ("Rebotes disponíveis", 1, False), "oreb": ("Rebotes ofensivos", 1, False), "dreb": ("Rebotes defensivos", 1, False),
+    "reb_avail": ("Rebotes disponíveis (registrados a partir dos erros)", 1, False), "oreb": ("Rebotes ofensivos", 1, False), "dreb": ("Rebotes defensivos", 1, False),
     "oreb_share": ("Rebotes ofensivos capturados (% das chances)", 1, True),
     "ast": ("Assistências esperadas (equipe)", 1, False), "ast_rate": ("Cestas assistidas (%)", 1, True),
     "fta": ("Lances livres tentados", 1, False), "ft_pct": ("Lances livres (FT%)", 1, True),
@@ -57,7 +57,7 @@ IND = {
     "pts": ("Pontos esperados", 1, False), "ortg": ("Pontos por 100 posses (ORtg)", 1, False),
 }
 MAIN_TABLE = ["poss", "fga", "fg_pct", "miss", "reb_avail", "ast", "fg3a", "pts"]   # tabela obrigatória do §20
-CLASS_LBL = dict(elevado="Potencial elevado", moderado="Potencial moderado", reduzido="Potencial reduzido",
+CLASS_LBL = dict(contexto="Contextual (baixa previsibilidade)", elevado="Potencial elevado", moderado="Potencial moderado", reduzido="Potencial reduzido",
                  conflito="Sinais conflitantes", insuficiente="Dados insuficientes")
 
 
@@ -214,7 +214,18 @@ def _adj(stats, against, lg, k, mult=True):
     return stats[k] * lg[k] / m if m else stats[k]
 
 
-def expected_team(g, lg, tid, oid, is_home, date, lg_team):
+def combine_rates(wins, weights=None):
+    """Combina as taxas das janelas com pesos fixos (as janelas se sobrepõem: o L5 também está no L10 e na temporada)."""
+    weights = weights or W
+    comb = {}
+    keys = RATE_STATS + PCT_STATS + ["poss", "pace", "reb_per_miss"]
+    for k in keys:
+        vals = [(weights.get(w, 0.0), wins[w]["rate"][k]) for w in wins if weights.get(w, 0.0) > 0 and np.isfinite(wins[w]["rate"].get(k, np.nan))]
+        comb[k] = sum(w * v for w, v in vals) / sum(w for w, _ in vals) if vals else np.nan
+    return comb
+
+
+def expected_team(g, lg, tid, oid, is_home, date, lg_team, weights=None):
     """Taxas esperadas da equipe `tid` contra `oid` (por janela e combinadas) + referências históricas."""
     pre = g[g.game_date < pd.Timestamp(date)]
     cur = pre.season_label.max()
@@ -227,7 +238,7 @@ def expected_team(g, lg, tid, oid, is_home, date, lg_team):
     L = lg.all
     keys = RATE_STATS + PCT_STATS + ["poss", "reb_per_miss"]
     wins = {}
-    for wname, n in (("season", None), ("l10", 10), ("l5", 5)):
+    for wname, n in (("season", None), ("l20", 20), ("l10", 10), ("l5", 5)):
         a = A if n is None else A.tail(n)
         b = B if n is None else B.tail(n)
         if len(a) == 0 or len(b) == 0:
@@ -244,11 +255,7 @@ def expected_team(g, lg, tid, oid, is_home, date, lg_team):
         rate["pace"] = L["pace"] * (own["pace"] / L["pace"]) * (window_stats(b)["pace"] / L["pace"])
         rate["reb_per_miss"] = L["reb_per_miss"]
         wins[wname] = dict(rate=rate, n_a=len(a), n_b=len(b), own=own, al=al)
-    comb = {}
-    for k in keys + ["pace"]:
-        vals = [(W[w], wins[w]["rate"][k]) for w in wins if np.isfinite(wins[w]["rate"].get(k, np.nan))]
-        comb[k] = sum(w * v for w, v in vals) / sum(w for w, _ in vals) if vals else np.nan
-    return dict(rate=comb, wins=wins, n_a=len(A), n_b=len(B), own=wins.get("season", {}).get("own"), al=wins.get("season", {}).get("al"))
+    return dict(rate=combine_rates(wins, weights), weights=weights, wins=wins, n_a=len(A), n_b=len(B), own=wins.get("season", {}).get("own"), al=wins.get("season", {}).get("al"))
 
 
 def league_team_table(g, date):
@@ -256,6 +263,43 @@ def league_team_table(g, date):
     cur = pre.season_label.max()
     S = pre[pre.season_label == cur]
     return {int(tid): dict(own=window_stats(x), al=window_stats(x, "al_")) for tid, x in S.groupby("team_id") if len(x) >= 3}
+
+
+CAL_PATH = Path(__file__).with_name("potential_calibration.json")
+
+
+def calibration():
+    """Classe de previsibilidade e quantis dos resíduos (ops/potential_validation.py, estimados só no período de calibração)."""
+    try:
+        return json.loads(CAL_PATH.read_text())
+    except Exception:   # noqa: BLE001
+        return {}
+
+
+CAL = calibration()
+
+
+def tier(k):
+    t = CAL.get("tiers", {}).get(k)
+    return t["tier"] if t else "sem teste"
+
+
+def interval(k, v, total=False):
+    """Intervalo de previsão 10–90% (resíduos da calibração). No total do jogo, soma de duas equipes: largura × √2 (aproximação)."""
+    q = CAL.get("intervals", {}).get(k)
+    if not q or not np.isfinite(v):
+        return (np.nan, np.nan)
+    f = np.sqrt(2) if total else 1.0
+    mid = (q["q10"] + q["q90"]) / 2
+    half = (q["q90"] - q["q10"]) / 2 * f
+    return (v + mid * (2 if total else 1) - half, v + mid * (2 if total else 1) + half)
+
+
+def display_class(k, klass):
+    """O que aparece na tela: direção só vira ‘elevado/reduzido’ em indicador com ganho preditivo demonstrado (item 1)."""
+    if klass in ("insuficiente", "conflito"):
+        return klass
+    return klass if tier(k) == "preditivo" else "contexto"
 
 
 def classify(z_main, z_short, n_ok):
@@ -268,10 +312,10 @@ def classify(z_main, z_short, n_ok):
     return "elevado" if z_main >= Z_CUT else ("reduzido" if z_main <= -Z_CUT else "moderado")
 
 
-def game_potential(g, lg, home, away, date, lg_team=None):
+def game_potential(g, lg, home, away, date, lg_team=None, weights=None):
     """Potencial do confronto: valores esperados por equipe e total, referências e classe por indicador."""
     lg_team = lg_team if lg_team is not None else league_team_table(g, date)
-    ex = {home: expected_team(g, lg, home, away, True, date, lg_team), away: expected_team(g, lg, away, home, False, date, lg_team)}
+    ex = {home: expected_team(g, lg, home, away, True, date, lg_team, weights), away: expected_team(g, lg, away, home, False, date, lg_team, weights)}
     poss = (ex[home]["rate"]["poss"] + ex[away]["rate"]["poss"]) / 2     # as duas equipes têm praticamente as mesmas posses
     pace = (ex[home]["rate"]["pace"] + ex[away]["rate"]["pace"]) / 2
     val = {}
@@ -326,7 +370,10 @@ def game_potential(g, lg, home, away, date, lg_team=None):
                     vs = np.nan
             z = (v - lref) / sdx if sdx and np.isfinite(sdx) and sdx > 0 else np.nan
             zs = (vs - lref) / sdx if sdx and np.isfinite(sdx) and sdx > 0 and np.isfinite(vs) else np.nan
-            rows.append(dict(metric=k, side=side, team_id=tid, expected=v, league=lref, z=z, z_l5=zs, klass=classify(z, zs, n_ok)))
+            kl = classify(z, zs, n_ok)
+            lo, hi = interval(k, v, total=(tid is None and not (IND[k][2] or k in ("poss", "pace"))))
+            rows.append(dict(metric=k, side=side, team_id=tid, expected=v, league=lref, z=z, z_l5=zs, klass=kl, tier=tier(k),
+                             shown=display_class(k, kl), lo=lo, hi=hi))
     P = pd.DataFrame(rows)
     return dict(table=P, val=val, total=total, ex=ex, home=home, away=away, poss=poss, pace=pace, n_ok=n_ok)
 
@@ -442,6 +489,11 @@ def rotation(proj, status, shares, tid, names):
             alerts.append(f"{nm}: retorno à rotação (ficou fora de {int(r.missed_last5)} dos últimos 5 jogos da equipe); pode tirar minutos e volume de companheiros.")
         if r.st in ("questionable", "doubtful"):
             alerts.append(f"{nm}: em dúvida no boletim ({fmt(r.v3_min, 0)} min projetados em jogo).")
+    if len(shares):
+        proj_ids = set(sp.player_id.astype(int))
+        recent = shares[(~shares.player_id.isin(proj_ids)) & (shares.missed_last5 <= 1) & (shares.min_l5 >= 10)]
+        for r in recent.itertuples():
+            alerts.append(f"{names.get(int(r.player_id), r.player_id)}: jogou {fmt(r.min_l5, 0)} min por jogo recentemente e não está na projeção do V3.")
     # desfalques relevantes: quanto da produção da temporada está fora
     gone = shares[shares.player_id.isin(out_ids)] if len(shares) else shares
     absent = {k: float(gone[f"season_share_{k}"].sum()) if len(gone) else 0.0 for k in ("min", "fga", "reb", "ast", "fg3a")}
@@ -452,7 +504,8 @@ def rotation(proj, status, shares, tid, names):
 # ------------------------------------------------------------------ registro (CSV gravado uma vez por execução)
 REG_COLS = ["target_date", "mode", "generated_at_utc", "data_max_date", "game_id", "start_utc", "home_team_id", "away_team_id",
             "game", "side", "team_id", "team", "metric", "expected", "league", "z", "z_l5", "klass",
-            "season_own", "season_opp_allowed", "l10_own", "l10_opp_allowed", "n_team", "n_opp", "absent_share", "rest_days"]
+            "season_own", "season_opp_allowed", "l10_own", "l10_opp_allowed", "n_team", "n_opp", "absent_share", "rest_days",
+            "tier", "shown", "lo", "hi", "weights"]
 PART_COLS = ["target_date", "mode", "generated_at_utc", "game_id", "team_id", "team", "player_id", "player", "status", "v3_min",
              "min_season", "min_l10", "n_season", "usg", "sh_fga", "sh_fg3a", "sh_fta", "sh_reb", "sh_oreb", "sh_dreb", "sh_ast", "on_court", "missed_last5"]
 PG_REF = dict(fga="pg_fga", fgm="pg_fgm", fg3a="pg_fg3a", fg3m="pg_fg3m", fta="pg_fta", oreb="pg_oreb", reb="pg_reb", ast="pg_ast", tov="pg_tov",
@@ -480,7 +533,7 @@ def registry_rows(pot, meta, game, gid, start, rot):
                         season_own=own, season_opp_allowed=al, l10_own=own10, l10_opp_allowed=al10,
                         n_team=pot["ex"][tid]["n_a"] if tid is not None and np.isfinite(tid) else "", n_opp=pot["ex"][tid]["n_b"] if tid is not None and np.isfinite(tid) else "",
                         absent_share=json.dumps({k: round(v, 3) for k, v in rot[tid]["absent"].items()}) if tid is not None and np.isfinite(tid) and tid in rot else "",
-                        rest_days=""))
+                        rest_days="", tier=r.tier, shown=r.shown, lo=r.lo, hi=r.hi, weights=json.dumps(W)))
     return out
 
 
@@ -503,8 +556,50 @@ def chip(k):
     return f"<span class='pc pc-{k}' title='{e(CLASS_LBL.get(k, k))}'>{e(SHORT_LBL.get(k, k))}</span>"
 
 
+FORMULAS = [
+    ("Posses por equipe", "FGA − OREB + TOV + 0,44·FTA (box score oficial); no esperado, as duas equipes recebem a média do confronto"),
+    ("Posses médias do confronto", "(posses A + posses B) ÷ 2"),
+    ("Pace", "posses × 48 ÷ minutos jogados pela equipe (normaliza prorrogação)"),
+    ("Arremessos errados", "FGA − FGM (só arremessos de quadra)"),
+    ("Rebotes registrados", "OREB + DREB creditados aos jogadores e à equipe no box score"),
+    ("Rebotes disponíveis (esperado)", "arremessos errados esperados × (rebotes por erro de quadra na liga); inclui rebotes de lance livre na média da liga"),
+    ("Oportunidades reais de rebote", "indisponíveis: exigem play-by-play/tracking (Rebound Chances); não são estimadas"),
+    ("Assistências da equipe", "FGM da equipe × % de cestas assistidas"),
+    ("Cestas dos companheiros", "FGM da equipe − FGM do próprio jogador (denominador da participação na criação)"),
+    ("Participação nos arremessos", "(FGA + 0,44·FTA do jogador ÷ o mesmo do time) ÷ (minutos do jogador ÷ minutos do jogo)"),
+    ("Intervalo 80%", "quantis 10–90% dos resíduos esperado − realizado no período de calibração (validação cronológica)"),
+]
+
+
+def chip_for(row):
+    k = row.shown if hasattr(row, "shown") else row.klass
+    if k == "contexto":
+        arrow = {"elevado": " ↑", "reduzido": " ↓"}.get(row.klass, "")
+        return f"<span class='pc pc-insuficiente' title='{e(CLASS_LBL['contexto'])}'>Contextual{arrow}</span>"
+    return chip(k)
+
+
+def rotation_scenario(sp):
+    """Cenário contextual (separado do V3/V7.1): minutos de quem pode jogar reescalados para 240, dúvida pesa metade.
+    Não substitui nenhuma projeção; só mostra a composição coerente com os minutos regulamentares."""
+    w = sp.st.map(dict(out=0.0, doubtful=0.25, questionable=0.5)).fillna(1.0)
+    base = sp.v3_min.astype(float) * w
+    if base.sum() <= 0:
+        return sp.assign(scen_min=np.nan)
+    scen = base * 240 / base.sum()
+    for _ in range(5):            # ninguém acima de 42 min; o excesso volta proporcionalmente aos demais
+        over = scen > 42
+        if not over.any():
+            break
+        extra = (scen[over] - 42).sum()
+        scen[over] = 42
+        free = ~over & (scen > 0)
+        scen[free] += extra * scen[free] / scen[free].sum()
+    return sp.assign(scen_min=scen)
+
+
 def section_html(pot, rot, names, ctx, title=True):
-    """Seção compacta: tabela obrigatória (§20), classes com motivo, jogadores mais expostos e 240 minutos (detalhes recolhidos)."""
+    """Seção compacta: tabela obrigatória (§20) com intervalo, leitura por previsibilidade, jogadores expostos, 240 minutos e fórmulas."""
     h, a = pot["home"], pot["away"]
     A, H = ABBR.get(a, a), ABBR.get(h, h)
     T = pot["table"]
@@ -517,48 +612,48 @@ def section_html(pot, rot, names, ctx, title=True):
     for k in MAIN_TABLE:
         lab, d, pct = IND[k]
         ra, rh, rt = cell(k, "away"), cell(k, "home"), cell(k, "total")
+        ref = rt if rt is not None else ra
         tot = rt.expected if rt is not None else np.nan
-        lgv = (rt.league if rt is not None else (ra.league if ra is not None else np.nan))
-        kl = (rt if rt is not None else ra).klass
-        rows.append(f"<tr><td>{e(lab)}</td><td>{fmt(ra.expected, d, pct)}</td><td>{fmt(rh.expected, d, pct)}</td>"
-                    f"<td><b>{fmt(tot, d, pct)}</b></td><td>{fmt(lgv, d, pct)}</td><td>{chip(kl)}</td></tr>")
-    main = (f"<div class='ptw'><table class='pt'><tr><th>Indicador</th><th>{e(A)}</th><th>{e(H)}</th><th>Total</th><th>Liga</th><th>Potencial</th></tr>"
-            + "".join(rows) + "</table></div>")
-    # leitura integrada (§7): frases curtas a partir das classes, sem forçar destaque
-    kl = {k: (cell(k, "total") if cell(k, "total") is not None else cell(k, "home")).klass for k in IND if cell(k, "total") is not None or cell(k, "home") is not None}
+        lo, hi = (getattr(ref, "lo", np.nan), getattr(ref, "hi", np.nan))
+        iv = f"{fmt(lo, 0 if not pct else 1, pct)}–{fmt(hi, 0 if not pct else 1, pct)}" if np.isfinite(lo) else "—"
+        rows.append(f"<tr><td>{e(lab.split(' (')[0])}<br>{chip_for(ref)}</td><td>{fmt(ra.expected, d, pct)}</td><td>{fmt(rh.expected, d, pct)}</td>"
+                    f"<td><b>{fmt(tot, d, pct)}</b><br><span class='mu'>{iv}</span></td><td>{fmt(ref.league, d, pct)}</td></tr>")
+    main = (f"<div class='ptw'><table class='pt'><tr><th>Indicador</th><th>{e(A)}</th><th>{e(H)}</th><th>Total<br>(80%)</th><th>Liga</th></tr>"
+            + "".join(rows) + "</table></div><p class='mu'>Posses: por equipe; total = média do confronto. Faixa sob o total: onde o realizado caiu em 8 de 10 jogos "
+            "na validação. ‘Contextual’: indicador sem ganho demonstrado sobre um baseline simples; a seta só indica o lado da liga.</p>")
+    shown = {k: (cell(k, "total") if cell(k, "total") is not None else cell(k, "home")) for k in IND}
+    sh = {k: getattr(v, "shown", v.klass) if v is not None else None for k, v in shown.items()}
+    raw = {k: v.klass if v is not None else None for k, v in shown.items()}
     story = []
-    if kl.get("poss") in ("elevado", "reduzido"):
-        story.append(f"Ritmo {'acima' if kl['poss'] == 'elevado' else 'abaixo'} da liga ({fmt(pot['poss'])} posses por equipe): mais/menos oportunidades de tudo.".replace("mais/menos", "mais" if kl["poss"] == "elevado" else "menos"))
-    if kl.get("miss") == "elevado" and kl.get("fg_pct") == "reduzido":
-        story.append("Aproveitamento esperado baixo: sobra mais arremesso errado, o que favorece rebotes e reduz assistências.")
-    elif kl.get("fg_pct") == "elevado":
-        story.append("Aproveitamento esperado alto: favorece pontos e assistências, mas deixa menos rebotes disponíveis.")
-    if kl.get("fg3a") in ("elevado", "reduzido"):
-        story.append(f"Volume de três {'alto' if kl['fg3a'] == 'elevado' else 'baixo'} (tentativas), separado do aproveitamento esperado de {fmt(cell('fg3_pct', 'total').expected if cell('fg3_pct', 'total') is not None else np.nan, 1, True)}.")
+    if sh.get("poss") in ("elevado", "reduzido"):
+        story.append(f"Ritmo {'acima' if sh['poss'] == 'elevado' else 'abaixo'} da liga ({fmt(pot['poss'])} posses por equipe): {'mais' if sh['poss'] == 'elevado' else 'menos'} oportunidades de tudo.")
+    if sh.get("fg3a") in ("elevado", "reduzido"):
+        story.append(f"Volume de três {'alto' if sh['fg3a'] == 'elevado' else 'baixo'} nas tentativas; o aproveitamento de três não se antecipa e fica só como contexto.")
+    if sh.get("ast") in ("elevado", "reduzido"):
+        story.append(f"Assistências esperadas {'acima' if sh['ast'] == 'elevado' else 'abaixo'} da liga.")
+    if raw.get("fg_pct") in ("elevado", "reduzido") or raw.get("reb_avail") in ("elevado", "reduzido"):
+        story.append("Aproveitamento e rebotes disponíveis aparecem só como contexto (baixa previsibilidade): mais acerto tende a deixar menos rebote, e o contrário.")
     if not story:
-        story.append("Ambiente sem desvio relevante da liga nos indicadores principais.")
-    # detalhes: todas as métricas por equipe, com referências históricas e por 100 posses
+        story.append("Nenhum indicador de boa previsibilidade foge da liga o suficiente para um destaque.")
     det = []
     for k, (lab, d, pct) in IND.items():
         ra, rh, rt = cell(k, "away"), cell(k, "home"), cell(k, "total")
         if ra is None:
             continue
+        ref = rt if rt is not None else ra
         txt, bits = reasons(pot, k) if k in ("poss", "fga", "miss", "reb_avail", "ast", "fg3a", "pts", "fta", "tov", "fg_pct") else ("", [])
         det.append(f"<tr><td>{e(lab)}</td><td>{fmt(ra.expected, d, pct)}</td><td>{fmt(rh.expected, d, pct)}</td>"
-                   f"<td>{fmt(rt.expected, d, pct) if rt is not None else '—'}</td><td>{fmt(ra.league, d, pct)}</td>"
-                   f"<td>{chip((rt if rt is not None else ra).klass)}</td></tr>"
+                   f"<td>{fmt(rt.expected, d, pct) if rt is not None else '—'}</td><td>{fmt(ra.league, d, pct)}</td><td>{chip_for(ref)}</td></tr>"
                    + (f"<tr><td colspan='6' class='mu' style='text-align:left;white-space:normal'>{e(txt)}{(' · ' + e('; '.join(bits))) if bits else ''}</td></tr>" if txt or bits else ""))
-    full = (f"<details><summary>Todos os indicadores (por equipe, por 100 posses e referência)</summary><div class='ptw'><table class='pt'>"
-            f"<tr><th>Indicador</th><th>{e(A)}</th><th>{e(H)}</th><th>Total</th><th>Liga (equipe)</th><th>Ambiente</th></tr>{''.join(det)}</table></div>"
-            "<p class='mu'>Esperado = combinação fixa (temporada 50%, L10 30%, L5 20%) da produção própria e da concessão do adversário, "
-            "ajustadas pela força dos adversários já enfrentados e pelo mando (fator da liga). Contagens multiplicam as taxas por 100 posses; "
-            "percentuais somam os desvios. ‘Rebotes disponíveis’ = rebotes que saem dos arremessos errados (nem todo erro vira rebote: "
-            "usa a taxa da liga de rebotes por erro). Classe: distância à média da liga em desvios entre equipes (≥ 0,5 elevado; ≤ −0,5 reduzido); "
-            "‘sinais conflitantes’ quando temporada e últimos 5 jogos apontam em sentidos opostos. Nenhum valor usa linhas de mercado.</p></details>")
-    # jogadores mais expostos ao ambiente (§20): só quando a classe não é moderada/conflitante, e só os de maior participação
+    full = (f"<details><summary>Todos os indicadores, fórmulas e denominadores</summary><div class='ptw'><table class='pt'>"
+            f"<tr><th>Indicador</th><th>{e(A)}</th><th>{e(H)}</th><th>Total</th><th>Liga (equipe)</th><th>Leitura</th></tr>{''.join(det)}</table></div>"
+            "<p class='mu'>Esperado = combinação fixa (temporada 50%, L10 30%, L5 20%; as janelas se sobrepõem) da produção própria e da concessão do adversário, "
+            "ajustadas pela força dos adversários já enfrentados e pelo mando. Contagens multiplicam taxas por 100 posses; percentuais somam desvios. "
+            "Direção: distância à média da liga em desvios entre equipes (≥ 0,5 / ≤ −0,5); só vira ‘elevado/reduzido’ em indicador com ganho preditivo demonstrado. "
+            "Nenhum valor usa linhas de mercado.</p><ul class='mu'>" + "".join(f"<li><b>{e(a_)}</b>: {e(b_)}</li>" for a_, b_ in FORMULAS) + "</ul></details>")
     expo = []
-    for k, sk, lab in (("reb_avail", "sh_reb", "dos rebotes"), ("ast", "sh_ast", "das assistências"), ("fg3a", "sh_fg3a", "das tentativas de 3"), ("fga", "sh_fga", "dos arremessos")):
-        c = kl.get(k)
+    for k, sk, lab in (("ast", "sh_ast", "das assistências"), ("fg3a", "sh_fg3a", "das tentativas de 3"), ("fga", "sh_fga", "dos arremessos")):
+        c = sh.get(k)
         if c not in ("elevado", "reduzido"):
             continue
         for tid in (a, h):
@@ -568,39 +663,42 @@ def section_html(pot, rot, names, ctx, title=True):
             top = sp[~sp.st.isin(["out"])].dropna(subset=[sk]).sort_values(sk, ascending=False).head(2)
             for r in top.itertuples():
                 if getattr(r, sk) >= 0.15:
-                    expo.append(f"{names.get(int(r.player_id), r.player_id)} ({ABBR.get(tid)}) — {fmt(getattr(r, sk) * 100, 0)}% {lab} da equipe nos últimos jogos; ambiente {CLASS_LBL[c].lower().replace('potencial ', '')}.")
-    expo_html = ("<ul class='mu'>" + "".join(f"<li>{e(x)}</li>" for x in expo[:6]) + "</ul>") if expo else "<p class='mu'>Nenhum jogador destacado: o ambiente não foge da liga o suficiente para justificar um destaque.</p>"
-    # 240 minutos e disponibilidade
+                    expo.append(f"{names.get(int(r.player_id), r.player_id)} ({ABBR.get(tid)}): {fmt(getattr(r, sk) * 100, 0)}% {lab} da equipe nos últimos jogos; ambiente {CLASS_LBL[c].lower().replace('potencial ', '')}.")
+    expo_html = ("<ul class='mu'>" + "".join(f"<li>{e(x)}</li>" for x in expo[:6]) + "</ul>") if expo else "<p class='mu'>Nenhum jogador destacado: o ambiente previsível não foge da liga o suficiente.</p>"
     rot_html = []
     for tid in (a, h):
         R = rot[tid]
-        groups = []
-        for lab_, items in R["groups"].items():
-            groups.append(f"<b>{e(lab_)}</b>: " + ", ".join(f"{e(names.get(int(r.player_id), r.player_id))} {fmt(r.v3_min, 0)}" for r in sorted(items, key=lambda r: -r.v3_min)))
         ab = R["absent"]
         abs_txt = (f"Fora: {fmt(100 * ab['min'], 0)}% dos minutos, {fmt(100 * ab['fga'], 0)}% dos arremessos, {fmt(100 * ab['reb'], 0)}% dos rebotes e "
                    f"{fmt(100 * ab['ast'], 0)}% das assistências da equipe na temporada." if ab["min"] > 0.005 else "Nenhum jogador com minutos na temporada está fora no boletim.")
         c_ = ctx.get(tid, {})
         rest = c_.get("rest")
         rest_txt = ("" if rest is None or not np.isfinite(rest) else (" · segundo jogo em noites seguidas" if rest == 0 else f" · {int(rest)} dia(s) de descanso"))
-        rot_html.append(f"<p><b>{e(ABBR.get(tid))}</b> — minutos projetados (V3, registro preservado) para quem pode jogar: <b>{fmt(R['total'], 0)}</b> de 240{e(rest_txt)}.<br>"
-                        f"<span class='mu'>{e(abs_txt)}</span></p><p class='mu'>{'<br>'.join(groups)}</p>"
-                        + "".join(f"<p class='mu'>⚠️ {e(x)}</p>" for x in R["flags"] + R["alerts"][:4]))
+        sc = rotation_scenario(R["sp"]).sort_values("v3_min", ascending=False)
+        trs = "".join(f"<tr><td>{e(names.get(int(r.player_id), r.player_id))}<br><span class='mu'>{e(STATUS_LBL.get(r.st, r.st))}</span></td><td>{fmt(r.v3_min, 0)}</td>"
+                      f"<td><b>{fmt(r.scen_min, 0)}</b></td></tr>" for r in sc.itertuples() if r.v3_min >= 3 or r.scen_min >= 3)
+        rot_html.append(f"<p><b>{e(ABBR.get(tid))}</b>: V3 soma <b>{fmt(R['total'], 0)}</b> min para quem pode jogar (regulamentar 240){e(rest_txt)}.<br>"
+                        f"<span class='mu'>{e(abs_txt)}</span></p><div class='ptw'><table class='pt'><tr><th>Jogador</th><th>V3</th>"
+                        f"<th>Cenário 240</th></tr>{trs}</table></div>"
+                        + "".join(f"<p class='mu'>⚠️ {e(x)}</p>" for x in R["flags"] + R["alerts"][:5]))
     head = "<h3>Potencial estatístico do confronto</h3>" if title else ""
     return (head + main + "<p class='mu'>" + " ".join(e(s) for s in story) + "</p>"
             + "<p class='mu'><b>Jogadores mais expostos a esse ambiente</b></p>" + expo_html
-            + full + "<details><summary>Distribuição dos 240 minutos e disponibilidade</summary>" + "".join(rot_html)
-            + "<p class='mu'>Projeção original preservada para auditoria mesmo quando o atleta está fora. Participações = produção no box score "
+            + full + "<details><summary>Rotação: 240 minutos, disponibilidade e cenário contextual</summary>" + "".join(rot_html)
+            + "<p class='mu'>‘Cenário 240’ é contextual e separado: reescala os minutos do V3 de quem pode jogar (dúvida pesa metade; improvável, um quarto; "
+              "teto de 42 min) para fechar 240. V3 e V7.1 ficam como estão e são a referência da auditoria. Participações = produção no box score "
               "(proxy de oportunidade), não tracking.</p></details>")
 
 
 def summary_line(pot):
     T = pot["table"]
     bits = []
-    for k, lab in (("poss", "ritmo"), ("miss", "arremessos errados"), ("reb_avail", "rebotes"), ("ast", "assistências"), ("fg3a", "três (volume)"), ("pts", "pontos")):
+    for k, lab in (("poss", "ritmo"), ("fga", "arremessos"), ("ast", "assistências"), ("fg3a", "três (volume)"), ("pts", "pontos"), ("reb_avail", "rebotes")):
         r = T[(T.metric == k) & (T.side == "total")]
         if len(r):
-            bits.append(f"{lab}: {CLASS_LBL[r.iloc[0].klass].replace('Potencial ', '').lower()}")
+            x = r.iloc[0]
+            k_ = getattr(x, "shown", x.klass)
+            bits.append(f"{lab}: {'contextual' if k_ == 'contexto' else CLASS_LBL[k_].replace('Potencial ', '').lower()}")
     return " · ".join(bits)
 
 
