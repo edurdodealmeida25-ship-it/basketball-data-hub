@@ -1,12 +1,12 @@
 name: BDH game reports
-# Relatórios HTML por partida (PRELIMINAR / T60 / T15). O motor (V3 + V7.1 congelado) roda sempre no SHA fixado abaixo;
+# Relatórios HTML por partida: PRELIMINAR (manhã, com o "como foi" da rodada anterior) e T30 (validação 30 min antes; T60/T15 só manual). O motor (V3 + V7.1 congelado) roda sempre no SHA fixado abaixo;
 # este branch só acrescenta a camada de relatório (ops/). Registros e relatórios são gravados, só por acréscimo,
 # na branch bdh/prospective-records. Nunca grava na branch principal.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: PRELIMINAR, T60 ou T15
+        description: PRELIMINAR (manhã) ou T30 (validação); T60/T15 ainda aceitos
         default: PRELIMINAR
       window_min:
         description: só jogos que começam nos próximos N minutos (0 = todos os não iniciados)
@@ -74,7 +74,7 @@ jobs:
           python ops_src/ops/matchup_report.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
             --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --window-min "${{ github.event.inputs.window_min || '0' }}" $DIST $SLA
       - name: Casas × odd mínima (SportsGameOdds, só T-60) — pós-modelo, nada volta para o motor
-        if: always() && github.event.inputs.mode == 'T60'
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -82,14 +82,28 @@ jobs:
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode T60 --ledger records/ops/odds_usage.csv
+          python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv
       - name: Odds das casas na vista de decisão (só informação; não entra no motor)
-        if: always() && github.event.inputs.mode == 'T60'
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/matchup_decision.py --fill-odds --out "records/reports/$TARGET" --max-age-min 30
+      - name: Como foi a rodada anterior (manhã; confere seleções gravadas antes do início com o resultado real)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --target "$TARGET"
+      - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
+        if: always() && github.event.inputs.mode == 'T30'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/routine.py ajuste --records records --rec-dir "$D" --target "$TARGET"
       - name: Conferência das referências externas da véspera (só auditoria; nada entra no motor)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
