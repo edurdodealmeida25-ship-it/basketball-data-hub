@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-11-30",
+ "generated_at_utc": "2026-12-01T02:26:10.359019+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "1836c7a0413ec401141b7635583272af710f26d9",
+ "projection_run_id": "20261201T022609Z_e8727754",
+ "rec_dir": "records/prospective/2026-11-30/20261201T022541Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910067",
+   "matchup": "NOP@SAC",
+   "start_utc": "2026-12-01T03:00:00+00:00",
+   "start_sp": "2026-12-01 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-11-30_NOP-SAC_espn401910067_T30_20261201T022610Z.html",
+   "sha256": "976bec3326a84ae7140575f13a60e411db26942e1d9905d3793dbe8f476e16c8",
+   "players": 21,
+   "generated_at_utc": "2026-12-01T02:26:10.562250+00:00",
+   "minutes_before_tip": 33.8
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-11-30 21:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46560908898"
+}
