@@ -1,15 +1,15 @@
-name: BDH scheduler (T-60 / T-15)
+name: BDH scheduler (manhã + T-30)
 # Fila operacional por partida. ATENÇÃO: o GitHub só executa `schedule` a partir da branch principal (main).
 # Enquanto este arquivo não estiver na main, ele só roda por workflow_dispatch (manual ou via API).
 # Custo: cada verificação leva ~20 s, mas o GitHub cobra 1 min por job em repositório privado.
-# 15h00–05h45 UTC a cada 15 min = 60 verificações/dia ≈ 1.800 min/mês, mais ~25 min/dia de relatórios.
+# 12h00–05h50 UTC a cada 15 min = 72 verificações/dia (repositório público: minutos do Actions sem custo).
 on:
   workflow_dispatch:
   push:   # registra o workflow e valida o agendador a cada mudança (só dispara o que estiver vencido; sem duplicidade)
     branches: [bdh/game-reports]
     paths: ['ops/scheduler.py', '.github/workflows/bdh-scheduler.yml']
   schedule:
-    - cron: '5,20,35,50 15-23 * * *'
+    - cron: '5,20,35,50 12-23 * * *'   # 12h UTC = 09h Brasília: relatório da manhã
     - cron: '5,20,35,50 0-5 * * *'
 permissions:
   contents: write
