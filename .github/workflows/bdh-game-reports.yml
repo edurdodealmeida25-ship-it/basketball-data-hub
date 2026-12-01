@@ -167,10 +167,25 @@ jobs:
         run: |
           cd records
           git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          # Execuções simultâneas (ex.: T-30 e T-60 no mesmo minuto) gravam os mesmos arquivos compartilhados.
+          # Em conflito: CSVs de registro = união das linhas (sem duplicar); demais (boletim baixado) = versão já publicada.
+          sync_records() {
+            git pull -q --rebase origin bdh/prospective-records && return 0
+            while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+              for f in $(git diff --name-only --diff-filter=U); do
+                case "$f" in
+                  *.csv) { git show ":2:$f" 2>/dev/null; git show ":3:$f" 2>/dev/null; } | awk '!seen[$0]++' > "$f.u" && mv "$f.u" "$f" ;;
+                  *) git checkout --ours -- "$f" ;;
+                esac
+                git add "$f"
+              done
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; return 1; }
+            done
+          }
           git add -A
           if git diff --cached --quiet; then echo "nada a registrar"; exit 0; fi
           git commit -q -m "Relatórios ${{ github.event.inputs.mode || 'PRELIMINAR' }} $(date -u +%Y-%m-%dT%H:%MZ) run $GITHUB_RUN_ID"
-          OK=0; for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && OK=1 && break; git pull -q --rebase origin bdh/prospective-records; sleep 3; done
+          OK=0; for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && OK=1 && break; sync_records; sleep 3; done
           git log -1 --format='PUBLICADO %H %cI'
           # SLA etapa 2 (publicação): horário em que o push foi aceito, por relatório; registro só por acréscimo
           if [ "$OK" = 1 ]; then
@@ -181,7 +196,7 @@ jobs:
               echo "$(basename "$f"),${{ github.event.inputs.mode || 'PRELIMINAR' }},$GITHUB_RUN_ID,$PUB" >> "$L"
             done
             git add ops/ && ! git diff --cached --quiet && git commit -q -m "SLA publicação run $GITHUB_RUN_ID" && \
-              for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; git pull -q --rebase origin bdh/prospective-records; sleep 3; done
+              for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; sync_records; sleep 3; done
           fi
       - name: Enviar ao Drive (só se as credenciais existirem)
         if: always()
