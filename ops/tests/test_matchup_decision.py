@@ -56,3 +56,13 @@ def test_play_positions_fix_bigs_from_profile():
     assert pos[4] == "G" and {c[0] for c in ch} == {1, 2}
     pos2, ch2 = M.play_positions(q, "S", espn, out_today={1})
     assert pos2[2] == "C" and 2 not in {c[0] for c in ch2}   # pivô interior fora hoje: o ala-pivô aberto volta a ser C
+
+
+def test_low_minutes_reason_from_box_score():
+    from types import SimpleNamespace as N
+    mk = lambda mins, pf, gid="1": N(mins=mins, pf=pf, game_id=gid, team_id=10)
+    assert DV.low_minutes_reason(mk(30, 5), 32, {}) is None                       # minutos normais: sem marca
+    assert DV.low_minutes_reason(mk(18, 6), 32, {})[0] == "6F"
+    assert DV.low_minutes_reason(mk(18, 5), 32, {})[0] == "5F"
+    assert DV.low_minutes_reason(mk(18, 2), 32, {("1", 10): -24.0})[0] == "PE"    # placar elástico
+    assert DV.low_minutes_reason(mk(18, 2), 32, {("1", 10): -5.0})[0] == "?"      # sem explicação no box score

@@ -530,6 +530,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     round_picks = []   # (forte?, probabilidade, html, game_id) — vista de decisão
     round_games = []   # (início, game_id, cabeçalho html, confrontos diretos) na ordem de início
     import matchup_decision as DV
+    margins = {(str(a), int(b)): float(c) for a, b, c in zip(col.g.game_id, col.g.team_id, col.g.margin)}
     lg_pace = float(np.mean([v["pace"] for v in col.season.values()])) if col.season else np.nan
     for g in fx.itertuples():
         home, away = int(g.home_team_id), int(g.away_team_id)
@@ -621,7 +622,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                 ch = card(P, m, cl, oab_, sl)
                 cards.append(ch)
                 if sl:
-                    pk = DV.pick_card(mx, P, m, cl, sl, oab_, g.game_id, g.start_utc, ABBR, ch, badge)
+                    pk = DV.pick_card(mx, P, m, cl, sl, oab_, g.game_id, g.start_utc, ABBR, ch, badge, margins)
                     picks.append(pk)
                     round_picks.append((cl["klass"] == "Convergência forte", sl["rungs"][0]["chance"], pk, g.game_id))
                 round_cards.append((cl["klass"], P["W"][0][1]["mins"], ch, f"{A}@{H} {tip}"))
