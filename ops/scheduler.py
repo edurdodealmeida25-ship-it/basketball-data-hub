@@ -1,12 +1,13 @@
-"""BDH — fila operacional por partida (T-60 / T-15 / preliminar), baseada no calendário real.
+"""BDH — fila operacional por partida (relatório da manhã + validação T-30), baseada no calendário real.
 
 Decide, a cada execução, quais relatórios precisam ser disparados AGORA e evita duplicidade consultando
 os relatórios já publicados em bdh/prospective-records. Não gera relatório: só decide e registra o SLA.
 
-Janelas (minutos antes do início, horário oficial em UTC):
-  T60  — dispara entre T-100 e T-62 (preparação antecipada; relatório pronto antes de T-60).
-  T15  — dispara entre T-30  e T-12.
-  PRELIMINAR — primeira execução a partir das 13h00 de Brasília (ou antes, se houver jogo antes das 15h).
+Rotina pedida pelo Eduardo em 01/12/2026 (substitui T-60 + T-15):
+  PRELIMINAR (manhã) — primeira verificação a partir das 09h00 de Brasília (ou antes, se houver jogo nas próximas 4 h);
+                       traz a análise completa da rodada e o "como foi" da rodada anterior.
+  T30 — uma validação por horário de jogo, disparada entre T-40 e T-22 (pronta cerca de 30 min antes do início);
+        jogos no mesmo horário saem na mesma execução.
 Jogo já iniciado nunca recebe relatório pré-jogo (registrado como MISSED no SLA).
 """
 import argparse
@@ -19,7 +20,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 SP = ZoneInfo("America/Sao_Paulo")
-WIN = dict(T60=(100, 62), T15=(30, 12))
+WIN = dict(T30=(40, 22))
+MORNING_HOUR_SP = 9
 
 
 def fixtures_espn(day):
@@ -52,7 +54,7 @@ def plan(fx, records, date, now):
         for g in fx.itertuples():
             mins = (g.start_utc - now).total_seconds() / 60
             done = published(records, date, g.game_id, mode)
-            target = g.start_utc - pd.Timedelta(minutes=60 if mode == "T60" else 15)
+            target = g.start_utc - pd.Timedelta(minutes=30)
             if done:
                 continue
             if g.state != "pre" or mins <= 0:
@@ -70,7 +72,7 @@ def plan(fx, records, date, now):
     upcoming = fx[(fx.state == "pre") & (fx.start_utc > now)]
     first = upcoming.start_utc.min() if len(upcoming) else None
     sp_now = now.tz_convert(SP)
-    if not has_pre and len(upcoming) and (sp_now.hour >= 13 or (first is not None and (first - now).total_seconds() < 4 * 3600)):
+    if not has_pre and len(upcoming) and (sp_now.hour >= MORNING_HOUR_SP or (first is not None and (first - now).total_seconds() < 4 * 3600)):
         jobs.insert(0, dict(mode="PRELIMINAR", window_min=0))
     return jobs, sla
 

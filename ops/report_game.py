@@ -1,4 +1,4 @@
-"""BDH — relatórios HTML por partida (PRELIMINAR / T60 / T15).
+"""BDH — relatórios HTML por partida (PRELIMINAR / T30; T60 e T15 mantidos só para disparo manual).
 
 Camada de APRESENTAÇÃO. Não calcula nem altera projeções: lê o registro prospectivo já gravado
 (shadow_projections.csv do motor congelado V3 + V7.1, SHA fixado) e a base histórica, e descreve
@@ -296,7 +296,7 @@ def render_game(G, ctx):
              f"<title>BDH {A} @ {H} {ctx['mode']}</title><style>{CSS}</style></head><body><main>"]
     parts.append(f"<p class='mut'>Basketball Data Hub · relatório {h(ctx['mode'])} · gerado {now.tz_convert(SP):%d/%m/%Y %H:%M} (Brasília) / {now:%H:%M} UTC</p>")
     parts.append(f"<h1>{A} @ {H}</h1><p><b>Início oficial:</b> {tip_sp:%d/%m %H:%M} Brasília · {tip.tz_convert(ET):%H:%M} ET · {tip:%Y-%m-%d %H:%M} UTC · "
-                 f"<b>Entrega T-60 prevista:</b> {(tip_sp - pd.Timedelta(minutes=60)):%H:%M} Brasília</p>")
+                 f"<b>Validação T-30 prevista:</b> {(tip_sp - pd.Timedelta(minutes=30)):%H:%M} Brasília</p>")
     parts.append("<nav><a href='#b1'>Resumo</a><a href='#b2'>Coletivo</a><a href='#b3'>Individual</a><a href='#b4'>Histórico</a><a href='#b6'>Cenários</a><a href='#b7'>Conclusão</a><a href='#b8'>Rastreabilidade</a></nav>")
 
     # ---- contexto coletivo
@@ -641,7 +641,7 @@ def write_painel(summ, meta, mode, out, stamp, now, run_url, files):
     S_ = sorted(summ, key=lambda g: g["tip_sp"] if g["tip_sp"] >= "12:00" else "z" + g["tip_sp"])
     n_out = sum(1 for g in S_ for i in g["inj"] if i[2] == "out")
     n_dbt = sum(1 for g in S_ for i in g["inj"] if i[2] in ("doubtful", "questionable"))
-    lab = dict(PRELIMINAR="Preliminar", T60="T-60", T15="Revisão T-15")[mode]
+    lab = dict(PRELIMINAR="Preliminar", T30="Validação T-30", T60="T-60", T15="Revisão T-15")[mode]
     o = [f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'>",
          "<link rel='preconnect' href='https://fonts.googleapis.com'><link href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap' rel='stylesheet'>",
          f"<style>{PAINEL_CSS}</style>",
@@ -705,7 +705,7 @@ def main():
     ap.add_argument("--players", required=True); ap.add_argument("--teams", required=True)
     ap.add_argument("--rec-dir", required=True, help="pasta do registro prospectivo desta execução")
     ap.add_argument("--injury-dir", default="data/injury_reports")
-    ap.add_argument("--mode", choices=["PRELIMINAR", "T60", "T15"], required=True)
+    ap.add_argument("--mode", choices=["PRELIMINAR", "T30", "T60", "T15"], required=True)
     ap.add_argument("--window-min", type=int, default=0, help="T60/T15: só jogos que começam nos próximos N minutos (0 = todos)")
     ap.add_argument("--out", required=True); ap.add_argument("--ops-sha", default="unknown"); ap.add_argument("--run-url", default="local")
     z = ap.parse_args()
