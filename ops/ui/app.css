@@ -387,7 +387,7 @@ td .tm{white-space:nowrap}
 .hc-t b{color:var(--ink);font-weight:700}
 .hc-r{display:flex;gap:4px;flex-wrap:wrap}
 .hc-r .chip{white-space:normal}
-/* premium: convergência forte */
+/* premium: destaque principal */
 .hc.prem{border-color:var(--navy)}
 .hc.prem .hc-h{background:#14243C;border-bottom:0;padding:14px 16px}
 .hc.prem .hc-n{font-size:19px;color:#fff}
@@ -399,7 +399,7 @@ td .tm{white-space:nowrap}
 :root[data-theme=dark] .hc.prem{border-color:#34527E}
 :root[data-theme=dark] .hc.prem .hc-h{background:#1C3354}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hc.prem{border-color:#34527E}:root:not([data-theme=light]) .hc.prem .hc-h{background:#1C3354}}
-/* compacto: convergência moderada */
+/* compacto: destaque secundário */
 .hc.comp .hc-k dd{font-size:15px}
 .hc.comp .hc-line{font-size:18px}
 /* marcação discreta de confrontos com destaques */

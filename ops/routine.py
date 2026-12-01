@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from labels import disp  # noqa: E402  rótulos de exibição
 
 SP = ZoneInfo("America/Sao_Paulo")
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3", pra="pontos + rebotes + assistências")
@@ -240,7 +241,7 @@ def cmd_como_foi(z):
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"BDH_{z.target}_AUDITORIA_{day}_{now:%Y%m%dT%H%M%SZ}.html"   # relatório separado (pedido do Eduardo, 01/12)
     page = deep_page(z, g, day, audit, now)
-    f.write_text(page if page else audit_page(g, day, hist, audit, now), encoding="utf-8")
+    f.write_text(disp(page if page else audit_page(g, day, hist, audit, now)), encoding="utf-8")   # rótulos de exibição
     print(json.dumps(dict(como_foi="ok", day=day, file=f.name, n=0 if g is None else len(g),
                           bateu=0 if g is None else int((g.resultado == "bateu").sum()))))
 
@@ -409,7 +410,7 @@ def cmd_ajuste(z):
     sels = sorted(out.glob(f"BDH_{z.target}_*_SELECOES_{page.stem.rsplit('_', 1)[-1]}.csv"))
     selected = set(pd.read_csv(sels[-1]).player_id.astype(int)) if sels else set()
     block, nch, nrows = adjust_block(z.rec_dir, mor, names, ABBR, selected)
-    page.write_text(inject_resumo(page.read_text(), block))
+    page.write_text(disp(inject_resumo(page.read_text(), block)))
     print(json.dumps(dict(ajuste="ok", page=page.name, morning=mor.name, mudancas=nch, linhas=nrows)))
 
 

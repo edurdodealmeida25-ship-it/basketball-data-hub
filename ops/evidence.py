@@ -32,6 +32,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import potential as PT  # noqa: E402
+from labels import klass as klass_lbl  # noqa: E402
 
 SP = ZoneInfo("America/Sao_Paulo")
 ET = ZoneInfo("America/New_York")
@@ -603,7 +604,7 @@ def build_one(sel, ctx):
              "Temporada, L5, L10, V7.1 e a cadeia do potencial compartilham a mesma informação do jogador: a quantidade de sinais na mesma direção não mede confiança."
              + (f" {def_div}" if def_div else ""))
     axes = dict(
-        convergence=dict(label=str(sel.klass), txt=(f"Força combinada {f(cr.score, 2)} (individual {f(cr.si, 2)}, adversário {f(cr.sa, 2)}; forte ≥ 1,00, moderada ≥ 0,50). "
+        convergence=dict(label=klass_lbl(str(sel.klass)), txt=(f"Força combinada {f(cr.score, 2)} (individual {f(cr.si, 2)}, adversário {f(cr.sa, 2)}; destaque principal ≥ 1,00, secundário ≥ 0,50). "
                                                      "Mede quantos sinais apontam no mesmo sentido, não a chance de acerto." if cr is not None else "Classificação existente.")),
         structural=dict(label=sus["structural"]["label"], txt=sus["structural"]["txt"]),
         coherence=coherence(refs, line, side),
@@ -767,7 +768,7 @@ def cumulative_html(ledger):
     L["faixa"] = pd.cut(L.chance, [0, 0.55, 0.60, 0.65, 1.0], labels=["50–55%", "55–60%", "60–65%", "≥ 65%"], right=False)
     cal = "".join(row(f"prob. {b}", v) for b, v in L.groupby("faixa", observed=True))
     met = "".join(row(ML.get(m, m), v) for m, v in L.groupby("metric"))
-    kl = "".join(row(k, v) for k, v in L.groupby("klass"))
+    kl = "".join(row(klass_lbl(k), v) for k, v in L.groupby("klass"))
     dr = "".join(row("Mais de (Over)" if d == "Over" else "Menos de (Under)", v) for d, v in L.groupby("side"))
     brier = float(((L.chance - L.ok) ** 2).mean())
     days = L.target_date.nunique()
