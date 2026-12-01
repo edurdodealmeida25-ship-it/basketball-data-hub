@@ -1,0 +1,13 @@
+target_date,source,captured_at_utc,game,player,team,stance,metric,note,line,proj,book_american
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,LAC@PHX,Devin Booker,PHX,over,pts,1. arremessos de média distância; LAC último nessa defesa,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,IND@CLE,Tyrese Haliburton,IND,over,ast,2. primeira aposta de assistências; CLE permite 28.6 ast,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,ATL@MIA,Jalen Johnson,ATL,over,ast,3. preferido a Brunson se linhas próximas; MIA permite 28.8,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,NYK@CHI,Jalen Brunson,NYK,over,ast,4. boa combinação mas prefere Jalen Johnson,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,NYK@CHI,Karl-Anthony Towns,NYK,over,reb,5. CHI permite 13.7 reb ofensivos,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,ATL@MIA,Giannis Antetokounmpo,MIA,watch,reb,6. ressalva: ATL recupera 29.3% dos próprios erros,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,MEM@PHI,Cedric Coward,MEM,over,reb,7. PHI recupera só 22.2% dos rebotes ofensivos,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,TOR@HOU,Scottie Barnes,TOR,over,pts,8. pontos de Scottie em vez de Quickley,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,TOR@HOU,Immanuel Quickley,TOR,avoid,fg3m,8. HOU permite só 31% acima do lance livre,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,LAC@PHX,Darius Garland,LAC,over,fg3m,9. PHX permite 37.5% acima do lance livre,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,LAC@PHX,Brandon Ingram,LAC,watch,fg3m,9. mesma combinação de Garland com menos volume,,,
+2026-12-01,Kaz (@Kaz_cbk),2026-12-01T22:17:28Z,IND@CLE,Peyton Watson,CLE,over,fg3m,10. ao menos 1 triplo (do canto); 2+ não,0.5,,
