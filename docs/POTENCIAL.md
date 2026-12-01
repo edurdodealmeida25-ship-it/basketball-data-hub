@@ -21,28 +21,61 @@ Lógica: **potencial da partida → produção coletiva → distribuição das o
 * Ajuste pela força dos adversários já enfrentados (um passo) e pelo fator de mando da liga.
 * Janelas combinadas com pesos fixos: temporada 0,5 · L10 0,3 · L5 0,2. Com menos de 5 jogos na temporada, a janela inclui a temporada anterior.
 * Convertidos, errados, pontos, assistências e rebotes saem **por identidade** (erros = tentativas − convertidos; assistências = cestas × % assistidas; rebotes disponíveis = erros × rebotes por erro da liga). Assim as métricas são coerentes entre si (§7). Nem todo arremesso errado vira rebote (§3).
+* Fórmulas e denominadores aparecem no relatório ("Todos os indicadores, fórmulas e denominadores"). Posses por equipe, posses médias do confronto e pace (por 48 min) ficam separados. Arremessos errados, rebotes registrados e oportunidades reais de rebote (indisponíveis) também.
+* Rotação: o **cenário 240** reescala os minutos do V3 de quem pode jogar (dúvida pesa metade; improvável, um quarto; teto de 42 min) até fechar 240. É contextual e separado, e o V3 e o V7.1 seguem preservados. Também aponta quem jogou recentemente e está fora da projeção.
 * Classe por indicador: distância à média da liga medida em desvios-padrão entre as médias das equipes. ≥ 0,5 é **elevado**, ≤ −0,5 é **reduzido** e o restante é **moderado**. **Sinais conflitantes** aparece quando a temporada e o L5 apontam para lados opostos. **Dados insuficientes** aparece com menos de 5 jogos.
 * Disponibilidade e composição são **descritivas**: mostra quanto dos minutos, arremessos, rebotes e assistências da temporada está fora, os dias de descanso, os retornos à rotação e a soma dos minutos projetados contra 240. Nenhuma redistribuição automática é aplicada (§9).
 
-## Validação retrospectiva (testes do §26)
+## Validação cronológica (refinamentos 1, 2, 3 e 8 do Eduardo)
 
-Regra aplicada sem ajuste a cada jogo, só com os dados anteriores. Amostra de 2025-26: 640 equipes-jogo, um dia a cada três, de dezembro a abril. Amostra de 2026-27: 328 equipes-jogo, de 08 a 30/11.
+`ops/potential_validation.py` recalcula o esperado de cada jogo só com dados anteriores e compara com o realizado. A calibração vai de 15/11/2025 a 28/02/2026 (1410 equipes-jogo). O holdout cronológico cobre 01/03 a 12/04/2026 e 01 a 30/11/2026 (1098 equipes-jogo). Os intervalos de confiança de 90% vêm de bootstrap **por jogo**, então as duas equipes do mesmo jogo saem juntas.
 
-| Indicador | r 25-26 | r 26-27 | Leitura |
-|---|---|---|---|
-| Tentativas de 3 | 0,58 | 0,50 | antecipa bem o volume |
-| Posses | 0,46 | 0,30 | bom |
-| Assistências | 0,42 | 0,33 | bom |
-| Pontos | 0,38 | 0,31 | moderado |
-| Cestas de 3 | 0,37 | 0,25 | moderado (o volume ajuda, o aproveitamento não) |
-| FTA / TOV / PF | 0,32–0,35 | 0,29–0,34 | moderado |
-| FGA / FGM / FG% | 0,28–0,34 | 0,24–0,31 | moderado |
-| Rebotes ofensivos | 0,28 | 0,15 | fraco |
-| Arremessos errados | 0,24 | 0,19 | fraco |
-| Rebotes disponíveis | 0,23 | 0,12 | fraco |
-| **3P%** | **0,07** | **−0,04** | **não se antecipa** |
+Os baselines simples são três: a média da liga, a média da própria equipe e a média entre a produção da equipe e a concessão do adversário. Um indicador só é **preditivo** quando, no holdout, o MAE do esquema em uso fica abaixo do MAE do *melhor* baseline, com o IC 90% da diferença inteiro abaixo de zero e ganho de pelo menos 3%. Correlação positiva não basta.
 
-Conclusão: o volume se antecipa e o aproveitamento quase não. Nos rebotes, a diferença real entre jogos classificados como elevado e como reduzido é de cerca de 2,6 por equipe. Por isso a classe de rebotes é contexto, e não um sinal forte. Isto também é evidência de partida para H10, H14 e H15.
+| Indicador | Classe | MAE holdout (IC 90%) | RMSE | Viés | Melhor baseline (MAE) | Ganho sobre ele (IC da diferença) | Cobertura do intervalo 80% |
+|---|---|---|---|---|---|---|---|
+| Posses | **preditivo** | 3,54 (3,35–3,74) | 4,65 | +0,45 | própria+adv. 3,74 | +5,4% (-0,33 a -0,08) | 81% |
+| Pace | **preditivo** | 3,14 (2,97–3,34) | 4,08 | +0,37 | própria+adv. 3,37 | +6,9% (-0,34 a -0,12) | 82% |
+| FGA | **contextual** | 5,26 (5,06–5,47) | 6,71 | +0,20 | própria+adv. 5,16 | -1,9% (-0,00 a 0,20) | 81% |
+| FGM | **contextual** | 4,07 (3,92–4,24) | 5,15 | +0,08 | própria+adv. 4,06 | -0,4% (-0,08 a 0,10) | 81% |
+| Arremessos errados | **contextual** | 5,02 (4,83–5,21) | 6,34 | +0,12 | própria+adv. 5,02 | +0,1% (-0,11 a 0,09) | 83% |
+| FG% | **contextual** | 4,2 p.p. (4,1 p.p.–4,4 p.p.) | 5,3 p.p. | -0,1 p.p. | própria+adv. 4,2 p.p. | +0,4% (-0,1 p.p. a 0,1 p.p.) | 83% |
+| 3PA | **preditivo** | 4,77 (4,58–4,96) | 6,00 | -0,07 | própria 4,96 | +3,9% (-0,31 a -0,06) | 79% |
+| 3PM | **contextual** | 2,95 (2,83–3,06) | 3,74 | -0,01 | própria+adv. 2,93 | -0,5% (-0,05 a 0,08) | 81% |
+| 3P% | **contextual** | 6,3 p.p. (6,1 p.p.–6,6 p.p.) | 8,0 p.p. | +0,1 p.p. | liga 6,1 p.p. | -3,3% (0,1 p.p. a 0,3 p.p.) | 82% |
+| Rebotes disponíveis | **contextual** | 5,01 (4,83–5,17) | 6,30 | +0,07 | própria+adv. 4,96 | -0,8% (-0,05 a 0,15) | 80% |
+| OREB | **contextual** | 3,10 (2,97–3,22) | 3,88 | -0,07 | própria+adv. 3,02 | -2,4% (0,01 a 0,13) | 81% |
+| Assistências | **contextual** | 3,94 (3,80–4,08) | 4,94 | -0,00 | própria+adv. 4,00 | +1,6% (-0,15 a 0,03) | 80% |
+| FTA | **contextual** | 5,65 (5,40–5,87) | 7,15 | +0,24 | própria+adv. 5,64 | -0,1% (-0,11 a 0,14) | 79% |
+| TOV | **contextual** | 2,97 (2,85–3,09) | 3,74 | +0,06 | própria+adv. 3,03 | +1,9% (-0,12 a 0,01) | 82% |
+| Pontos | **contextual** | 9,73 (9,37–10,08) | 12,18 | +0,38 | própria+adv. 9,85 | +1,1% (-0,33 a 0,09) | 80% |
+
+Leitura:
+
+* **Preditivos:** posses, pace e tentativas de 3.
+* **Contextuais:** assistências e pontos têm ganho pequeno, e o IC da diferença cruza zero. Seguem como contextuais até acumular evidência, sempre com prioridade de investigação. Volume (FGA), arremessos errados, rebotes disponíveis, OREB, FTA, TOV e 3P% não superam o baseline *própria + adversário*.
+* **3P% e rebotes disponíveis** continuam sendo indicadores de baixa previsibilidade.
+* Os erros de aproveitamento aparecem em pontos percentuais.
+
+**Pesos das janelas (refinamento 2).** As janelas se sobrepõem: um jogo do L5 também está no L10, no L20 e na temporada. Por isso o peso efetivo do jogo mais recente é a soma dos pesos. Os esquemas foram comparados no holdout. A busca em grade (passo 0,25, escolhida só na calibração) selecionou {"season": 0.75, "l10": 0.25}. No holdout, ela não superou de forma consistente o esquema atual: ganha em uns indicadores e perde em outros, por centésimos. **Os pesos atuais (50/30/20) foram mantidos.** Trocar exigiria ganho fora da calibração, o que não apareceu.
+
+MAE no holdout, por esquema:
+
+| Esquema | Posses | FGA | 3PA | Assistências | Pontos | Rebotes disponíveis |
+|---|---|---|---|---|---|---|
+| L10 | 3,71 | 5,52 | 4,92 | 4,08 | 10,03 | 5,18 |
+| L20 | 3,66 | 5,28 | 4,73 | 3,91 | 9,75 | 5,04 |
+| L5 | 3,95 | 5,84 | 5,38 | 4,43 | 10,93 | 5,58 |
+| atual 50/30/20 | 3,54 | 5,26 | 4,77 | 3,94 | 9,73 | 5,01 |
+| escolhido na calibração (season75 l1025) | 3,61 | 5,22 | 4,79 | 3,91 | 9,68 | 4,98 |
+| liga | 4,08 | 5,53 | 5,78 | 4,28 | 10,56 | 5,11 |
+| própria | 3,95 | 5,48 | 4,96 | 4,17 | 10,31 | 5,11 |
+| própria+adv. | 3,74 | 5,16 | 5,01 | 4,00 | 9,85 | 4,96 |
+| temporada | 3,70 | 5,22 | 4,87 | 3,95 | 9,75 | 5,00 |
+
+**Intervalos de previsão (refinamento 3).** Cada indicador tem uma faixa de 10–90%, feita com os quantis dos resíduos na calibração. A cobertura no holdout ficou em torno de 80% em todos os indicadores, portanto bem calibrada. No total do jogo, a faixa é aproximada pela largura × √2.
+
+**Na tela.** Só os indicadores **preditivos** recebem *elevado/reduzido*. Os demais aparecem como **Contextual**, com uma seta indicando o lado da liga. O registro grava as duas coisas (`klass` = direção e `shown` = o que foi exibido), além de `tier`, `lo`, `hi` e os pesos usados.
 
 ## Decomposição do erro (§13–§16)
 
@@ -51,7 +84,9 @@ Cada resultado individual é escrito como produto de componentes:
 * pontos = arremessos do time (FGA + 0,44·FTA) × minutos/48 × parcela dos arremessos por minuto em quadra × pontos por arremesso;
 * cestas de 3 = 3PA do time × minutos/48 × parcela das tentativas × 3P%;
 * rebotes = rebotes do jogo × minutos/48 × participação (**proxy** feita com a própria produção);
-* assistências = FGA do time × FG% do time × minutos/48 × participação na criação (**proxy**).
+* assistências = FGA dos **companheiros** × FG% dos companheiros × minutos/48 × participação na criação (**proxy**). O denominador são as cestas do time menos as do próprio jogador.
+
+Também ficam separados o **erro do motor** (real − V7.1) e o **erro da cadeia contextual** (real − referência da cadeia). A decomposição explica só o segundo. A tabela mostra, para cada componente, a faixa que ele receberia numa decomposição sequencial conforme a ordem de substituição. O Shapley usa a média de todas as ordens.
 
 A referência usa o esperado coletivo registrado (ou reconstruído, sempre rotulado como tal), os minutos do V3 do registro preservado e a participação e eficiência das últimas 10 atuações. A diferença entre referência e real é repartida pelo **valor de Shapley**, que faz a média de todas as ordens de substituição. As parcelas somam exatamente a diferença e as interações são repartidas. A maior variação percentual não é, por si só, a maior contribuição.
 
@@ -62,7 +97,7 @@ Natureza da evidência (§15):
 
 Um componente é citado quando contribui com pelo menos 2 pontos, 1 rebote, 1 assistência ou 0,5 cesta de 3. Sem componente contra e com o resultado dentro do p10–p90 do registro, a classificação é **variabilidade compatível**. Sem componente contra e fora do intervalo, é **causa não identificada**.
 
-Qualidade (§16):
+Qualidade (§16, revisada no refinamento 7). Todos os fatores são listados por contribuição, com a fração do total, o tamanho (relevante ≥ limiar; secundário ≥ metade) e a qualidade da evidência. O cenário só conta como confirmado quando minutos e ambiente **juntos** não desviaram contra a seleção (soma < metade do limiar):
 
 * acerto sem desvio relevante, ou só com participação/eficiência a favor: **acerto com cenário confirmado**;
 * acerto com minutos ou ambiente fora do previsto, componente contra ou contexto (prorrogação, placar elástico, 5+ faltas): **acerto apesar de cenário diferente**;
@@ -92,4 +127,11 @@ As definições de H1–H8 não mudam. Cada hipótese nova é medida por rodada 
 
 * **Medido** (box score oficial, a mesma base do motor): posses, ritmo, FGA, FGM, 3PA, 3PM, FTA, OREB, DREB, AST, TOV, STL, BLK, PF, PTS, percentuais derivados, minutos, parcela de arremessos, tentativas de 3 e lances livres, e Usage.
 * **Proxy** (calculada com a própria produção): participação em rebotes (REB%, rebotes ÷ rebotes do jogo) e na criação (AST%, assistências ÷ cestas do time).
-* **Indisponível** e não inventado: Potential Assists, Rebound Chances, Touches e Passes. Buscar fontes gratuitas de tracking fica para a P2.
+* **Indisponível** e não inventado: Potential Assists, Rebound Chances, Touches e Passes.
+
+### Fontes gratuitas de tracking (refinamento 6, em investigação)
+
+* **NBA Stats (stats.nba.com):** `leaguedashptstats` (Passing tem POTENTIAL_AST e PASSES_MADE; Rebounding tem REB_CHANCES; Possessions tem TOUCHES) e, por jogo, `boxscoreplayertrackv3` (touches, passes, rebound chances). É gratuito e oficial, mas costuma recusar conexões de nuvem e exige cabeçalhos de navegador.
+* **cdn.nba.com liveData:** box score e play-by-play por jogo. Não traz Potential Assists nem Rebound Chances, mas o play-by-play permitiria **medir** as oportunidades de rebote (cada erro e quem pegou).
+* **pbpstats.com:** API gratuita derivada do play-by-play, com rebotes por tipo de erro e assistências por tipo de cesta.
+* **Situação:** nenhuma dessas fontes foi consultada ainda. Este contêiner não alcança esses hosts. Uma sondagem só de leitura pelo GitHub Actions depende da autorização do Eduardo. Até lá, nenhum dado de tracking entra no relatório.

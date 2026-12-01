@@ -33,7 +33,7 @@ THR = dict(pts=2.0, reb=1.0, ast=1.0, fg3m=0.5)          # contribuição mínim
 MLBL = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
 AUDIT_IND = ["poss", "pace", "fga", "fgm", "fg_pct", "fg2_pct", "fg3_pct", "fg3a", "miss", "reb_avail", "oreb", "dreb", "ast", "ast_rate",
              "pts", "fta", "tov"]
-COMP_LBL = dict(ambiente="Ambiente coletivo", ambiente_fga="Volume coletivo (FGA)", ambiente_fg="Conversão dos companheiros (FG% do time)",
+COMP_LBL = dict(ambiente="Ambiente coletivo", ambiente_fga="Arremessos dos companheiros (FGA)", ambiente_fg="Conversão dos companheiros (FG%)",
                 minutos="Minutos", participacao="Participação", eficiencia="Eficiência")
 # natureza da evidência de cada componente (§14/§15)
 COMP_KIND = dict(ambiente="medido", ambiente_fga="medido", ambiente_fg="medido", minutos="medido",
@@ -146,7 +146,8 @@ def player_ref(p, t, pid, day, n=10):
                           eff=h.fg3m.sum() / h.fg3a.sum() if h.fg3a.sum() else np.nan),
                 reb=dict(part=(h.reb.sum() / reb_game) / on if reb_game and on else np.nan,
                          oreb=h.oreb.sum() / max(1, h.mins.sum()), dreb=h.dreb.sum() / max(1, h.mins.sum())),
-                ast=dict(part=(h.ast.sum() / tm.fgm.sum()) / on if tm.fgm.sum() and on else np.nan),
+                ast=dict(part=(h.ast.sum() / (tm.fgm.sum() - h.fgm.sum())) / on if (tm.fgm.sum() - h.fgm.sum()) and on else np.nan),
+                fga_pm=h.fga.sum() / h.mins.sum(), fgm_pm=h.fgm.sum() / h.mins.sum(),
                 fga=h.fga.mean(), usg=h.usg_pct.mean() if "usg_pct" in h else np.nan, ast_pct=h.ast_pct.mean() if "ast_pct" in h else np.nan,
                 reb_pct=h.reb_pct.mean() if "reb_pct" in h else np.nan, ts=h.pts.sum() / (2 * tsa_p) if tsa_p else np.nan,
                 reb_game=reb_game / len(h), fga_team=tm.fga.mean(), ast_l10=h.ast.mean(), reb_l10=h.reb.mean(), pts_l10=h.pts.mean())
@@ -175,10 +176,16 @@ def decompose(metric, ref_env, M_ref, pref, box, team_real, game_real):
         ref = dict(ambiente=env_r, minutos=on_ref, participacao=pref["reb"]["part"])
         act = dict(ambiente=env_a, minutos=on_act, participacao=(box.reb / env_a) / on_act if on_act and env_a else 0.0)
     elif metric == "ast":
-        ref = dict(ambiente_fga=ref_env["fga"], ambiente_fg=ref_env["fg_pct"], minutos=on_ref, participacao=pref["ast"]["part"])
-        fgm_a = team_real["fgm"]
-        act = dict(ambiente_fga=team_real["fga"], ambiente_fg=fgm_a / team_real["fga"], minutos=on_act,
-                   participacao=(box.ast / fgm_a) / on_act if on_act and fgm_a else 0.0)
+        # refinamento 9: o denominador é a cesta dos COMPANHEIROS (o jogador não assiste a si mesmo)
+        mf = M_ref * pref["fga_pm"]
+        mm = M_ref * pref["fgm_pm"]
+        tfga_r = ref_env["fga"] - mf
+        tfg_r = (ref_env["fga"] * ref_env["fg_pct"] - mm) / tfga_r if tfga_r > 0 else np.nan
+        tfga_a = team_real["fga"] - box.fga
+        tfgm_a = team_real["fgm"] - box.fgm
+        ref = dict(ambiente_fga=tfga_r, ambiente_fg=tfg_r, minutos=on_ref, participacao=pref["ast"]["part"])
+        act = dict(ambiente_fga=tfga_a, ambiente_fg=tfgm_a / tfga_a if tfga_a else np.nan, minutos=on_act,
+                   participacao=(box.ast / tfgm_a) / on_act if on_act and tfgm_a else 0.0)
     else:
         return None
     if any(not np.isfinite(v) for v in list(ref.values()) + list(act.values())):
@@ -197,27 +204,30 @@ def interval_for(rec_dir, pid, metric):
     return float(r[f"p10_{metric}"]), float(r[f"p90_{metric}"])
 
 
+CTX = ("minutos", "ambiente", "ambiente_fga", "ambiente_fg")
+
+
 def judge(r, contrib, flags, interval):
-    """§15/§16: fatores com natureza da evidência, variabilidade e qualidade do acerto/erro."""
+    """§15/§16 + refinamento 7: todos os fatores ordenados por contribuição, com a qualidade da evidência; o cenário só conta como
+    confirmado quando minutos e ambiente juntos não desviaram contra a seleção (soma contra < metade do limiar)."""
     s = 1 if r.side == "Over" else -1
     thr = THR[r.metric]
+    tot = sum(abs(v) for v in contrib.values()) or 1.0
     factors = []
     for k, v in sorted(contrib.items(), key=lambda kv: -abs(kv[1])):
-        if abs(v) < thr:
-            continue
-        against = v * s < 0
         kind = COMP_KIND[k][r.metric] if isinstance(COMP_KIND[k], dict) else COMP_KIND[k]
-        level = "Fator observado e documentado" if kind.startswith("medido") else "Fator associado"
-        factors.append(dict(comp=k, v=v, against=against, level=level, kind=kind))
+        level = "Fator observado e documentado" if kind.startswith("medido") else "Fator associado (proxy)"
+        size = "relevante" if abs(v) >= thr else ("secundário" if abs(v) >= 0.5 * thr else "desprezível")
+        factors.append(dict(comp=k, v=v, against=v * s < 0, level=level, kind=kind, size=size, share=abs(v) / tot))
     within = interval is not None and interval[0] <= r.real <= interval[1]
-    bad = [f for f in factors if f["against"]]
-    ctx = ("minutos", "ambiente", "ambiente_fga", "ambiente_fg")
-    ctx_bad = [f for f in bad if f["comp"] in ctx]
-    ctx_any = [f for f in factors if f["comp"] in ctx]        # contexto fora do previsto, a favor ou contra
+    ctx_against = -sum(v * s for k, v in contrib.items() if k in CTX and v * s < 0)
+    ctx_moved = sum(abs(v) for k, v in contrib.items() if k in CTX)
+    bad = [f for f in factors if f["against"] and f["size"] != "desprezível"]
     if r.resultado == "bateu":
-        q = "Acerto apesar de cenário diferente" if (bad or ctx_any or flags) else "Acerto com cenário previsto confirmado"
+        clean = ctx_moved < 0.5 * thr and not [f for f in bad if f["size"] == "relevante"] and not flags
+        q = "Acerto com cenário previsto confirmado" if clean else "Acerto apesar de cenário diferente"
     elif r.resultado == "não bateu":
-        if ctx_bad or flags:
+        if ctx_against >= 0.5 * thr or flags:
             q = "Erro associado à mudança de contexto"
         elif bad or within:
             q = "Erro com cenário previsto confirmado"
@@ -227,16 +237,25 @@ def judge(r, contrib, flags, interval):
         q = "Resultado inconclusivo"
     if r.resultado == "não bateu" and not bad:
         cause = "Variabilidade compatível com a projeção" if within else "Causa não identificada"
-    elif r.resultado == "bateu":
-        fav = [f for f in factors if not f["against"]]
-        cause = ("a favor: " + ", ".join(COMP_LBL[f["comp"]] for f in fav) if fav else "") + (("; contra: " if fav else "contra: ") + ", ".join(COMP_LBL[f["comp"]] for f in bad) if bad else "")
-        cause = cause or "—"
     else:
-        cause = ", ".join(f"{COMP_LBL[f['comp']]} ({f['level'].lower()})" for f in bad)
-    minor = [k for k, v in contrib.items() if 0.5 * thr <= abs(v) < thr and v * s < 0]
-    if minor and r.resultado != "bateu":
-        cause += " · menores, também contra: " + ", ".join(f"{COMP_LBL[k]} {contrib[k]:+.1f}".replace(".", ",") for k in minor)
-    return dict(factors=factors, within=within, quality=q, cause=cause)
+        cause = "; ".join(f"{COMP_LBL[f['comp']]} {'contra' if f['against'] else 'a favor'} {f['v']:+.1f} ({fmt(100 * f['share'], 0)}% · {f['size']} · {f['level'].lower()})".replace(".", ",", 1)
+                          for f in factors if f["size"] != "desprezível") or "—"
+    return dict(factors=factors, within=within, quality=q, cause=cause, ctx_against=ctx_against)
+
+
+def order_range(ref, act):
+    """Refinamento 5: quanto a contribuição de cada componente muda conforme a ordem de substituição (mínimo e máximo entre as ordens)."""
+    keys = list(ref)
+    lo, hi = {k: np.inf for k in keys}, {k: -np.inf for k in keys}
+    for perm in itertools.permutations(keys):
+        cur = dict(ref)
+        val = float(np.prod([cur[k] for k in keys]))
+        for k in perm:
+            cur[k] = act[k]
+            nv = float(np.prod([cur[k2] for k2 in keys]))
+            lo[k], hi[k] = min(lo[k], nv - val), max(hi[k], nv - val)
+            val = nv
+    return {k: (lo[k], hi[k]) for k in keys}
 
 
 # ------------------------------------------------------------------ dependência (§17)
@@ -293,10 +312,11 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
     b1 = ["<h2 id='p1'>Bloco 1 · Resultado geral e dependência entre seleções</h2>"]
     if dep:
         b1.append(f"<p><b>{dep['hits']} acertos em {dep['n']}</b> (esperado {fmt(dep['exp'])}). Probabilidade de {dep['hits']} ou menos: "
-                  f"<b>{fmt(100 * dep['p_ind'], 0)}%</b> se as seleções fossem independentes; <b>{fmt(100 * dep['p_dep'], 0)}%</b> no extremo oposto, "
-                  f"em que tudo dentro do mesmo jogo acerta ou erra junto. A verdade fica entre os dois. {dep['below']} de {dep['n_games']} jogos ficaram abaixo do "
+                  f"cerca de <b>{fmt(100 * dep['p_ind'], 0)}%</b> num cenário em que as seleções fossem independentes, e cerca de <b>{fmt(100 * dep['p_dep'], 0)}%</b> num cenário "
+                  f"extremo em que tudo dentro do mesmo jogo acerta ou erra junto. {dep['below']} de {dep['n_games']} jogos ficaram abaixo do "
                   f"esperado; {dep['multi_player']} jogador(es) com mais de uma seleção (pontos e rebotes do mesmo atleta dependem dos mesmos minutos).</p>"
-                  "<p class='mu'>Com uma rodada e poucos jogos, nenhum dos dois números comprova falha estrutural: as hipóteses seguem em acompanhamento. "
+                  "<p class='mu'>Os dois números são cenários ilustrativos, não limites matemáticos comprovados: a correlação real entre seleções do mesmo jogo "
+                  "e do mesmo jogador não é conhecida. Com uma rodada, nenhum dos dois comprova falha estrutural: as hipóteses seguem em acompanhamento. "
                   "A análise agrupada por jogo e por rodada passa a valer quando houver ao menos 10 rodadas.</p>")
     else:
         b1.append("<p class='mu'>Sem seleções conferidas nesta rodada.</p>")
@@ -319,7 +339,8 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
                 diff = y - x if np.isfinite(x) and np.isfinite(y) else np.nan
                 sd = lg.game_sd.get(k, np.nan) * (math.sqrt(2) if key == "total" and not pct and k not in ("poss", "pace") else 1)
                 mark = "" if not np.isfinite(diff) or not np.isfinite(sd) else (" ▲" if diff > sd else (" ▼" if diff < -sd else ""))
-                cells.append(f"<td>{fmt(x, d, pct)}</td><td>{fmt(y, d, pct)}</td><td>{('+' if diff > 0 else '') + fmt(diff, d, pct) if np.isfinite(diff) else '—'}{mark}</td>")
+                dtxt = "—" if not np.isfinite(diff) else (("+" if diff > 0 else "") + (fmt(100 * diff, 1) + " p.p." if pct else fmt(diff, d)))
+                cells.append(f"<td>{fmt(x, d, pct)}</td><td>{fmt(y, d, pct)}</td><td>{dtxt}{mark}</td>")
             trs.append(f"<tr><td>{e(nm)}</td>{''.join(cells)}</tr>")
         b2.append(f"<h3>{e(ABBR[a])} @ {e(ABBR[h])} <span class='mu'>· {e(lab)}</span></h3>"
                   f"<div class='ptw'><table class='pt'><tr><th></th><th colspan='3'>{e(ABBR[a])}</th><th colspan='3'>{e(ABBR[h])}</th><th colspan='3'>Jogo</th></tr>"
@@ -447,10 +468,11 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
                 flags.append(f"{int(box.pf)} faltas")
             iv = interval_for(rd, int(r.player_id), r.metric)
             jd = judge(r, contrib, flags, iv)
+            orng = order_range(ref, actv)
             sel_rows.append(dict(game=gname, player=r.player, player_id=int(r.player_id), team=ABBR[tid], metric=r.metric, side=r.side, line=r.line, real=r.real,
                                  resultado=r.resultado, chance=r.chance, proj=proj, x_ref=x_ref, min_ref=M_ref, min_act=float(box.mins),
                                  **{f"c_{k}": v for k, v in contrib.items()}, **{f"ref_{k}": v for k, v in ref.items()}, **{f"act_{k}": v for k, v in actv.items()},
-                                 quality=jd["quality"], cause=jd["cause"], within=jd["within"], p10=iv[0] if iv else np.nan, p90=iv[1] if iv else np.nan,
+                                 orng=orng, quality=jd["quality"], cause=jd["cause"], within=jd["within"], p10=iv[0] if iv else np.nan, p90=iv[1] if iv else np.nan,
                                  flags="; ".join(flags), env_origin=E[gid]["origin"],
                                  env_class=ex.get(("klass", "total"), {}).get("reb_avail" if r.metric == "reb" else ("ast" if r.metric == "ast" else ("fg3a" if r.metric == "fg3m" else "fga")), ""),
                                  pref=pref))
@@ -486,6 +508,12 @@ def selection_card(s):
     m = s["metric"]
     comps = [k for k in ("ambiente", "ambiente_fga", "ambiente_fg", "minutos", "participacao", "eficiencia")
              if f"c_{k}" in s and isinstance(s[f"c_{k}"], (int, float)) and np.isfinite(s[f"c_{k}"])]
+    def rng(k):
+        o = s.get("orng", {}).get(k) if isinstance(s.get("orng"), dict) else None
+        if not o:
+            return ""
+        return "ordem: " + (fmt(o[0], 1) if abs(o[1] - o[0]) >= 0.05 else "não muda") + ("" if abs(o[1] - o[0]) < 0.05 else f" a {fmt(o[1], 1)}")
+
     def show(k, v):
         if k == "minutos":
             return fmt(v * 48, 1) + " min"
@@ -499,10 +527,16 @@ def selection_card(s):
             return fmt(v, 2) + " pts/arremesso"
         return fmt(v, 1)
     trs = "".join(f"<tr><td>{e(COMP_LBL[k])}<br><span class='mu'>{e(COMP_KIND[k][m] if isinstance(COMP_KIND[k], dict) else COMP_KIND[k])}</span></td>"
-                  f"<td>{show(k, s['ref_' + k])}</td><td>{show(k, s['act_' + k])}</td><td><b>{('+' if s['c_' + k] > 0 else '') + fmt(s['c_' + k], 1)}</b></td></tr>"
+                  f"<td>{show(k, s['ref_' + k])}</td><td>{show(k, s['act_' + k])}</td><td><b>{('+' if s['c_' + k] > 0 else '') + fmt(s['c_' + k], 1)}</b>"
+                  f"<br><span class='mu'>{rng(k)}</span></td></tr>"
                   for k in comps)
     ok = s["resultado"] == "bateu"
     p = s["pref"]
+    eng = s["real"] - s["proj"] if np.isfinite(s.get("proj", np.nan)) else np.nan
+    chain = s["real"] - s["x_ref"]
+    sep = (f"<p class='mu'><b>Erro do motor</b> (real − V7.1): {('+' if eng > 0 else '') + fmt(eng)} = <b>erro da cadeia contextual</b> (real − referência da cadeia) "
+           f"{('+' if chain > 0 else '') + fmt(chain)} + diferença entre a cadeia e o motor {('+' if s['x_ref'] - s['proj'] > 0 else '') + fmt(s['x_ref'] - s['proj'])}. "
+           "A decomposição abaixo explica só o erro da cadeia; o motor continua sendo a projeção registrada.</p>") if np.isfinite(eng) else ""
     extra = ""
     if m == "reb":
         extra = (f"OREB/min L10 {fmt(p['reb']['oreb'], 3)}, DREB/min {fmt(p['reb']['dreb'], 3)}; REB% L10 {fmt(100 * p['reb_pct'], 0)}%. "
@@ -517,9 +551,11 @@ def selection_card(s):
             f"<p class='mu'>Projeção V7.1 {fmt(s['proj'])} · referência pela cadeia {fmt(s['x_ref'])}"
             + (f" (o motor projetava {fmt(abs(gap))} {'a mais' if gap > 0 else 'a menos'} que a cadeia: parte da projeção não vem destes componentes)" if np.isfinite(gap) and abs(gap) >= THR[m] else "")
             + f" · intervalo do registro p10–p90 {fmt(s['p10'], 0)}–{fmt(s['p90'], 0)} · esperado coletivo {e(s['env_origin'])}.</p>"
-            f"<div class='ptw'><table class='pt'><tr><th>Componente</th><th>Ref.</th><th>Real</th><th>Contribuição ({e(MLBL[m])})</th></tr>{trs}"
+            + sep +
+            f"<div class='ptw'><table class='pt'><tr><th>Componente</th><th>Ref.</th><th>Real</th><th>Shapley ({e(MLBL[m])})</th></tr>{trs}"
             f"<tr><td><b>Total</b></td><td>{fmt(s['x_ref'])}</td><td>{fmt(s['real'], 0)}</td><td><b>{('+' if s['real'] - s['x_ref'] > 0 else '') + fmt(s['real'] - s['x_ref'])}</b></td></tr></table></div>"
-            f"<p><b>{e(s['quality'])}</b> · causa: {e(s['cause'])}{(' · contexto: ' + e(s['flags'])) if s['flags'] else ''}"
+            "<p class='mu'>Shapley = média de todas as ordens de substituição; ‘ordem’ mostra a faixa que o mesmo componente receberia numa decomposição sequencial, conforme a ordem escolhida.</p>"
+            f"<p><b>{e(s['quality'])}</b> · fatores: {e(s['cause'])}{(' · contexto: ' + e(s['flags'])) if s['flags'] else ''}"
             f"{' · resultado dentro do intervalo da projeção' if s['within'] else ''}.</p><p class='mu'>{e(extra)}</p></div>")
 
 
