@@ -276,6 +276,7 @@ def deep_page(z, g, day, audit, now):
                     print(f"::warning::hipóteses de {d_} não registradas ({ex!r})")
         page, cur = AD.build(g, day, z.records, z.players, teams, names, ABBR, hist, audit, now, getattr(z, "deep_game", None))
         page = potential_blocks(z, g, day, names, page)
+        page = cumulative_block(z, page)
         if not getattr(z, "no_ledger", False) and day not in done:
             led.parent.mkdir(parents=True, exist_ok=True)
             cur.to_csv(led, mode="a", header=not led.exists(), index=False)
@@ -301,6 +302,23 @@ def potential_blocks(z, g, day, names, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::blocos do potencial falharam ({ex!r}); auditoria aprofundada publicada sem eles")
+        return page
+
+
+def cumulative_block(z, page):
+    """Item 13 (01/12, 17h13Z): desempenho acumulado com calibração e IC; falha nunca derruba a auditoria."""
+    try:
+        import evidence as EV
+        sl = Path(z.records) / "ops" / "selecoes_resultado.csv"
+        if not sl.exists():
+            return page
+        blk = EV.cumulative_html(sl)
+        i = page.rfind("</div></body></html>")
+        return page[:i] + blk + page[i:] if i >= 0 else page + blk
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::desempenho acumulado falhou ({ex!r})")
         return page
 
 

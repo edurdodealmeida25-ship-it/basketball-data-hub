@@ -746,7 +746,8 @@ def run(players, teams, rec_dir, out, mode, names=None, now=None):
                     row["rest_days"] = ctx[int(row["team_id"])]["rest"]
             reg += rows
             sections[f"{ABBR.get(a, '').lower()}-{ABBR.get(h, '').lower()}"] = dict(html=section_html(pot, rot, names, ctx), html_inj=section_html(pot, rot, names, ctx, title=False),
-                                                                                      line=summary_line(pot),
+                                                                                      line=summary_line(pot), poss=pot["poss"], lg_poss=lg.mean["poss"],
+                                                                                      poss_lo=_tot(pot, "poss", "lo"), poss_hi=_tot(pot, "poss", "hi"),
                                                                                       game=gname, start=fxr.start_utc)
         except Exception as ex:   # noqa: BLE001 — falha visível por jogo, nunca derruba os demais
             import traceback
@@ -764,11 +765,53 @@ def run(players, teams, rec_dir, out, mode, names=None, now=None):
     return dict(target=target, registry=f_reg, participation=f_part, sections=sections, stamp=stamp)
 
 
+def _tot(pot, k, c):
+    r = pot["table"][(pot["table"].metric == k) & (pot["table"].side == "total")]
+    return float(r[c].iloc[0]) if len(r) else np.nan
+
+
+PACE_RX = r"Ritmo esperado de cerca de (\d+) posses, (acima|abaixo|perto) da média da liga \((\d+)\): [^<]*"
+
+
+def align_pace(page, sections):
+    """Item 8 (01/12): o contexto do jogo citava a estimativa DESCRITIVA da seção D (posses = FGA − OREB + TOV + 0,44·FTA,
+    por jogo, incluindo prorrogação, média contra adversários de ritmo parecido), enquanto o potencial usa as posses oficiais
+    com janelas, força dos adversários e mando, validadas fora da amostra. Para não haver duas conclusões, o contexto passa a
+    citar o estimador validado e mostra o descritivo entre parênteses, com a diferença de definição explicada."""
+    import re as _re
+    for tid_, s in sections.items():
+        if "poss" not in s or not np.isfinite(s["poss"]):
+            continue
+        anchor = f"<section class='tab' id='{tid_}'>"
+        i = page.find(anchor)
+        if i < 0:
+            continue
+        j = page.find("<section class='tab'", i + len(anchor))
+        j = len(page) if j < 0 else j
+        seg = page[i:j]
+
+        def rep(mt):
+            v, lg_ = s["poss"], s["lg_poss"]
+            rel = "acima" if v > lg_ + 1 else "abaixo" if v < lg_ - 1 else "perto"
+            eff = ("mais posses tendem a inflar números." if rel == "acima" else "menos posses tendem a segurar números." if rel == "abaixo" else "sem efeito claro.")
+            return (f"Ritmo esperado de {fmt(v)} posses por equipe (faixa 80% {fmt(s['poss_lo'])}–{fmt(s['poss_hi'])}), {rel} da média da liga ({fmt(lg_)}): {eff} "
+                    f"Estimador do potencial, validado fora da amostra. A estimativa descritiva da seção D ({mt.group(1)}, liga {mt.group(3)}) usa outra definição de posse "
+                    "(FGA − OREB + TOV + 0,44·FTA, cerca de 2 acima da oficial) e só a média contra adversários de ritmo parecido: serve de contexto, não orienta a leitura.")
+        seg2 = _re.sub(PACE_RX, rep, seg, count=1)
+        seg2 = seg2.replace("Estimativa descritiva ≈", "Estimativa descritiva (não é o ritmo esperado do potencial; outra definição de posse, ~2 acima da oficial) ≈", 1)
+        page = page[:i] + seg2 + page[j:]
+    return page
+
+
 def inject(page, sections):
     """Coloca a seção recolhida no topo de cada aba de jogo da vista de decisão (antes dos jogadores selecionados)."""
     if "BDH:POTENCIAL" in page:
         return page
     page = page.replace("</style>", CSS + "</style>", 1)
+    try:
+        page = align_pace(page, sections)
+    except Exception as ex:   # noqa: BLE001 — o alinhamento do texto nunca impede a injeção
+        print(f"::warning::alinhamento do ritmo falhou ({ex!r})")
     for tid_, s in sections.items():
         anchor = f"<section class='tab' id='{tid_}'>"
         i = page.find(anchor)
