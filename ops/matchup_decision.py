@@ -123,7 +123,7 @@ def absences_line(mx, status, tid, ab, season, min_mpg=15):
 
 def odds_marker(gid, A, H, start_utc):
     meta = json.dumps(dict(gid=str(gid), A=A, H=H, start=pd.Timestamp(start_utc).isoformat()))
-    return f"<!--BDH:GODDS {meta}--><span class='mu'>Odds do jogo: ainda não coletadas hoje (a coleta acontece na validação T-30 de cada horário).</span><!--/BDH:GODDS-->"
+    return f"<!--BDH:GODDS {meta}--><span class='mu'>Odds do jogo: ainda não coletadas nesta edição (a coleta acontece no T-60 de cada horário, com atualização no T-30).</span><!--/BDH:GODDS-->"
 
 
 def game_header(col, mx, status, home, away, A, H, tip, gid, start_utc, abbr, pace_est, lg_pace, ctx, envl, badge):

@@ -176,11 +176,12 @@ def driver(base, recent, m):
 
 
 def sustain(fr, m):
-    W = [("Temporada", wstats(fr)), ("L10", wstats(fr.tail(10))), ("L5", wstats(fr.tail(5)))]
+    prior = fr.iloc[max(0, len(fr) - 15):max(0, len(fr) - 5)]       # 10 jogos ANTES do L5 (sem sobreposição)
+    W = [("Temporada", wstats(fr)), ("L10", wstats(fr.tail(10))), ("L5", wstats(fr.tail(5))), ("10 antes do L5", wstats(prior))]
     rows = []
     for lab, k, fmt in SUSTAIN_ROWS[m]:
         cells = []
-        for _, w in W:
+        for _, w in W:  # noqa: B007
             if not w:
                 cells.append("—")
             elif isinstance(k, tuple):
@@ -190,11 +191,12 @@ def sustain(fr, m):
             else:
                 cells.append(f(w[k], fmt))
         rows.append([lab] + cells)
-    S, L10, L5 = (w for _, w in W)
+    S, L10, L5, PR = (w for _, w in W)
     d5, d10 = driver(S, L5, m), driver(S, L10, m)
-    struct = structural(d5, d10)
+    dp = driver(PR, L5, m) if PR and PR["n"] >= 5 else None
+    struct = structural(d5, dp)
     txt = driver_text(d5, m, "L5") if d5 else "Sem jogos suficientes."
-    return dict(hdr=["Indicador"] + [f"{lab} ({w['n'] if w else 0} j)" for lab, w in W], rows=rows, l5=d5, l10=d10, txt=txt, structural=struct,
+    return dict(hdr=["Indicador"] + [f"{lab} ({w['n'] if w else 0} j)" for lab, w in W], rows=rows, l5=d5, l10=d10, prior=dp, txt=txt, structural=struct,
                 W={lab: w for lab, w in W})
 
 
@@ -208,21 +210,48 @@ def driver_text(d, m, lab):
             f"De onde vem: {bits}. Fator principal: {d['kind']}.")
 
 
-def structural(d5, d10):
-    """Sustentação estrutural: mudança puxada por minutos/volume é mais estrutural; por eficiência tende a oscilar mais."""
+def structural(d5, dp):
+    """Leitura da mudança recente (item 4 de 01/12, 17h46Z): L5 e L10 se sobrepõem, então a comparação que conta é o L5 contra
+    os 10 jogos ANTERIORES a ele. Nem assim isso comprova mudança de função: só diz se a diferença já existia antes do L5."""
     if not d5 or d5.get("parts") is None:
         return dict(label="indeterminada", txt="Sem decomposição possível.")
-    k5, k10 = d5["kind"], (d10 or {}).get("kind", "")
-    if k5 == "estável":
-        return dict(label="estável", txt="Produção recente em linha com a temporada; não há tendência a sustentar.")
-    same_dir = d10 and d10.get("delta") is not None and np.sign(d10["delta"]) == np.sign(d5["delta"])
-    if k5 in ("eficiência", "participação"):
-        return dict(label=f"dependente de {k5}", txt=("A mudança vem sobretudo do aproveitamento, que oscila mais de jogo para jogo; sustentação mais frágil." if k5 == "eficiência" else
-                                                      "A mudança vem sobretudo da participação em quadra (fatia das oportunidades que ele converte), que oscila mais que minutos; sustentação mais frágil."))
-    if k5 in ("minutos", "volume") or ("eficiência" not in k5 and "participação" not in k5 and "+" in k5):
-        return dict(label="estrutural" + (" (confirmada no L10)" if same_dir else " (só no L5)"),
-                    txt="A mudança vem de minutos e/ou volume de oportunidades" + (", e o L10 aponta no mesmo sentido." if same_dir else "; o L10 ainda não confirma."))
-    return dict(label="mista", txt="Minutos, volume e eficiência contribuem juntos; leitura de sustentação incerta.")
+    if d5["kind"] == "estável":
+        return dict(label="sem mudança recente", txt="L5 em linha com a temporada (< 10%); não há tendência a sustentar.")
+    k = d5["kind"]
+    if not dp or dp.get("parts") is None:
+        return dict(label=f"mudança recente ({k}), sem janela anterior para comparar",
+                    txt="Há menos de 5 jogos antes do L5 na temporada; não dá para separar mudança recente de oscilação.")
+    same = dp.get("delta") is not None and np.sign(dp["delta"]) == np.sign(d5["delta"]) and abs(dp.get("rel") or 0) >= 0.10
+    frag = " Puxada por aproveitamento/participação, que oscila mais de jogo para jogo." if k in ("eficiência", "participação") else ""
+    if same:
+        return dict(label=f"mudança recente ({k}) também presente contra os 10 jogos anteriores",
+                    txt=f"L5 {f(d5['recent'])} × 10 jogos antes do L5 {f(dp['base'])} ({sg(100 * dp['rel'], 0)}%), sem sobreposição de janelas. "
+                        "Indica que a diferença não vem de um único trecho, mas não comprova mudança de função." + frag)
+    return dict(label=f"mudança recente ({k}) não confirmada contra os 10 jogos anteriores",
+                txt=f"L5 {f(d5['recent'])} × 10 jogos antes do L5 {f(dp['base'])} ({sg(100 * (dp['rel'] or 0), 0)}%): a diferença para a temporada "
+                    "pode ser oscilação de curto prazo." + frag)
+
+
+def rotation_changes(p, fr, tid):
+    """Alterações efetivas de rotação no período: companheiros relevantes (≥ 20 min/jogo na temporada) ausentes no L5 do jogador
+    × presentes nos 10 jogos anteriores, e a variação da fatia de minutos e arremessos dele. Só box score; sem titularidade."""
+    if len(fr) < 8:
+        return []
+    l5, pr = set(fr.tail(5).game_id), set(fr.iloc[max(0, len(fr) - 15):max(0, len(fr) - 5)].game_id)
+    q = p[(p.team_id == tid) & (p.game_id.isin(l5 | pr)) & (p.mins > 0)]
+    cur = p[(p.team_id == tid) & (p.season_label == fr.season_label.iloc[-1]) & (p.mins > 0)]
+    avg = cur.groupby("player_id").mins.mean()
+    out = []
+    for pid_, mn in avg[avg >= 20].items():
+        if pid_ == fr.player_id.iloc[0]:
+            continue
+        g5 = q[(q.player_id == pid_) & q.game_id.isin(l5)].game_id.nunique()
+        gp = q[(q.player_id == pid_) & q.game_id.isin(pr)].game_id.nunique()
+        if len(pr) and (5 - g5) >= 2 and gp >= 0.7 * len(pr):
+            out.append(dict(pid=int(pid_), txt=f"ausente em {5 - g5} dos 5 jogos do L5 (jogou {gp} dos {len(pr)} anteriores; {f(mn, 0)} min/jogo)"))
+        elif len(pr) and g5 >= 4 and gp <= 0.3 * len(pr):
+            out.append(dict(pid=int(pid_), txt=f"voltou no L5 ({g5} de 5 jogos; tinha jogado {gp} dos {len(pr)} anteriores; {f(mn, 0)} min/jogo)"))
+    return out
 
 
 # ------------------------------------------------------------------ defesa em camadas
@@ -321,9 +350,11 @@ def similar(fr, dt, oid, m, cur, line, side, n_max=8):
         return dict(criterion=crit_txt(m, tv, sd), rows=[], summary="Nenhum jogo da temporada contra defesa parecida nesta métrica.", n=0)
     vals = np.array([r["v"] for r in rows], float)
     hits = int((vals > line).sum() if side == "Over" else (vals < line).sum())
-    smry = (f"{len(rows)} jogo{'s' if len(rows) > 1 else ''} · média {f(vals.mean())} {ML[m]} em {f(np.mean([r['min'] for r in rows]), 0)} min "
+    small = len(rows) <= 4
+    smry = (("Amostra insuficiente para confirmação estatística (" + str(len(rows)) + f" jogo{'s' if len(rows) > 1 else ''}); só contexto descritivo. ") if small else "") + (
+            f"{len(rows)} jogo{'s' if len(rows) > 1 else ''} · média {f(vals.mean())} {ML[m]} em {f(np.mean([r['min'] for r in rows]), 0)} min "
             f"(temporada {f(fr[m].mean())}) · {hits} de {len(rows)} do lado da seleção (linha {f(line)}). Descritivo: o filtro por semelhança não mostrou ganho preditivo na validação.")
-    return dict(criterion=crit_txt(m, tv, sd), rows=rows, summary=smry, n=len(rows), mean=jf(vals.mean()), hits=hits)
+    return dict(criterion=crit_txt(m, tv, sd), rows=rows, summary=smry, n=len(rows), mean=jf(vals.mean()), hits=hits, insufficient=small)
 
 
 def crit_txt(m, tv, sd):
@@ -484,32 +515,50 @@ def build_one(sel, ctx):
 
     def put(j, txt, fam):
         (fav if j > 0 else con if j < 0 else neu).append(dict(t=txt, fam=fam))
-    # família produção recente (L5, L10 e acertos contam juntos)
+    # sinais que compartilham informação (temporada, L5, L10, projeção, cadeia) NÃO são contados como confirmações independentes
     if L10:
         hits = int((fr.tail(10)[m] > line).sum() if side == "Over" else (fr.tail(10)[m] < line).sum())
-        jj = judge(L10[m], line, side)
-        put(jj, f"Produção recente: L10 {f(L10[m])} e L5 {f(L5[m])} {ML[m]} por jogo; {hits} de {L10['n']} do lado da seleção (linha {f(line)}).", "recente")
+        put(judge(L10[m], line, side), f"Produção recente: L10 {f(L10[m])} e L5 {f(L5[m])} {ML[m]} por jogo; {hits} de {L10['n']} do lado da seleção (linha {f(line)}).", "recente")
     if S:
         put(judge(S[m], line, side), f"Temporada: {f(S[m])} {ML[m]} por jogo em {S['n']} jogos.", "temporada")
     jm_ = (judge(refs["v71_mean"], line, side), judge(refs["v71_med"], line, side))
     put(jm_[0] if jm_[0] == jm_[1] else 0, f"Modelo{' (dividido entre média e mediana)' if jm_[0] != jm_[1] else ''}: média V7.1 {f(refs['v71_mean'])} e mediana V7.1 {f(refs['v71_med'])} contra a linha {f(line)}; "
-        f"probabilidade experimental {pc(refs['prob'])} pela {refs['method_lbl']}.", "modelo")
+        f"probabilidade experimental {pc(refs['prob'])} pela {refs['method_lbl']}. Usa a mesma história do jogador que a temporada e o L10.", "modelo")
+    def_div = None
     if dfn:
-        dv = (dfn["rel"] - 1) if dfn["rel"] is not None else dfn["p100_rel"]     # a relativa (ajustada ao calendário) decide; a coletiva vai no texto
+        dv = (dfn["rel"] - 1) if dfn["rel"] is not None else dfn["p100_rel"]
         jd = 0 if dv is None or abs(dv) < 0.03 else (1 if (dv > 0) == (side == "Over") else -1)
-        put(jd, f"Defesa de {ABBR.get(oid)} (uma evidência): cede {sg(100 * dfn['p100_rel'], 0)}% de {ML[m]} por posse vs. liga"
-            + (f", {pc(dfn['rel'])} do que os ataques enfrentados costumavam produzir" if dfn["rel"] is not None else "") + ".", "defesa")
-    if link["chain"] is not None:
-        put(judge(link["chain"], line, side), f"Potencial do confronto ligado a ele: referência da cadeia {f(link['chain'])} ({link['chain_txt']}). Contextual, não é projeção.", "potencial")
+        ab, rl = dfn["p100_rel"], (dfn["rel"] - 1) if dfn["rel"] is not None else None
+        if ab is not None and rl is not None and abs(ab) >= 0.03 and abs(rl) >= 0.03 and np.sign(ab) != np.sign(rl):
+            def_div = (f"Concessão absoluta e relativa divergem: {ABBR.get(oid)} cede {sg(100 * ab, 0)}% de {ML[m]} por posse vs. liga, "
+                       f"mas {pc(dfn['rel'])} do que os ataques enfrentados costumavam produzir "
+                       f"({'enfrentou ataques fortes nessa métrica' if ab > 0 else 'enfrentou ataques fracos nessa métrica'}). "
+                       "A leitura da defesa fica inconclusiva.")
+            jd = 0
+        put(jd, (def_div or f"Defesa de {ABBR.get(oid)} (uma evidência): cede {sg(100 * dfn['p100_rel'], 0)}% de {ML[m]} por posse vs. liga"
+                 + (f", {pc(dfn['rel'])} do que os ataques enfrentados costumavam produzir" if dfn["rel"] is not None else "") + "."), "defesa")
     if L10 and np.isfinite(min_exp):
         dmin = min_exp - L10["mins"]
         jm = 0 if abs(dmin) < 2 else (1 if (dmin > 0) == (side == "Over") else -1)
         put(jm, f"Minutos: V3 espera {f(min_exp, 0)} min; L10 {f(L10['mins'], 0)} min; temporada {f(S['mins'], 0)} min.", "minutos")
     d5 = sus["l5"]
     if d5 and d5.get("parts") and d5["kind"] in ("eficiência", "participação") and ((d5["delta"] > 0) == (side == "Over")):
-        con.append(dict(t=f"A tendência recente a favor vem de {d5['kind']}, que oscila mais de jogo para jogo: sustentação frágil.", fam="sustentação"))
+        con.append(dict(t=f"A tendência recente a favor vem de {d5['kind']}, que oscila mais de jogo para jogo.", fam="sustentação"))
+    # contexto, nunca confirmação: a cadeia do potencial reusa as taxas recentes; semelhantes com n ≤ 4 são só descrição
+    if link["chain"] is not None:
+        neu.append(dict(t=f"Cadeia do potencial coletivo: {f(link['chain'])} ({link['chain_txt']}). Usa as mesmas taxas recentes do jogador e o mesmo minuto do V3: "
+                          "é contexto e não confirma a projeção.", fam="potencial"))
     if sim and sim.get("n"):
-        put(judge(sim["mean"], line, side), f"Adversários semelhantes (descritivo): {sim['summary'].split(' Descritivo')[0]}", "semelhantes")
+        if sim.get("insufficient"):
+            neu.append(dict(t=f"Adversários semelhantes: {sim['summary'].split(' Descritivo')[0]}", fam="semelhantes"))
+        else:
+            put(judge(sim["mean"], line, side), f"Adversários semelhantes (descritivo): {sim['summary'].split(' Descritivo')[0]}", "semelhantes")
+    rch = rotation_changes(ctx["p"], fr, tid)
+    for x in rch:
+        x["txt"] = f"{ctx['names'].get(x['pid'], x['pid'])}: {x['txt']}"
+    sus["structural"]["rotation"] = [x["txt"] for x in rch]
+    if rch:
+        sus["structural"]["txt"] += " Alterações de rotação no período: " + "; ".join(x["txt"] for x in rch) + "."
 
     risks = []
     if cr is not None and isinstance(cr.risks, str) and cr.risks.strip():
@@ -529,30 +578,30 @@ def build_one(sel, ctx):
     unavail = [TRACKING[m], "Escalação titular e plano de minutos da comissão técnica não são públicos antes do jogo.",
                "Posição oficial PG/SG/SF/PF/C não está em fonte acessível; usamos a listada na ESPN e funções estatísticas (proxy)."]
     conds = []
-    need = np.floor(line) + 1 if side == "Over" else np.floor(line)
-    if L10 and np.isfinite(L10.get(m + "_pm", np.nan) if m != "fg3m" else L10["fg3a_pm"]):
+    # extrapolações de taxa média (não são limites): produção esperada mantendo a taxa por minuto e uma quantidade de minutos
+    if L10 and np.isfinite(min_exp):
         rate = L10[m + "_pm"] if m != "fg3m" else L10["fg3a_pm"] * L10["p3"]
+        rate_s = S[m + "_pm"] if m != "fg3m" else S["fg3a_pm"] * S["p3"]
         if rate and rate > 0:
-            mm = need / rate
-            if side == "Over":
-                conds.append(f"Jogar pelo menos {f(mm, 0)} min no ritmo por minuto do L10 ({f(rate, 3)} {ML[m]}/min) para chegar a {int(need)}; o V3 espera {f(min_exp, 0)} min.")
-            else:
-                conds.append(f"No ritmo por minuto do L10 ({f(rate, 3)} {ML[m]}/min), só passaria de {int(need)} com {f((need + 1) / rate, 0)} min ou mais; o V3 espera {f(min_exp, 0)} min.")
-    if m == "fg3m" and L10 and np.isfinite(L10["p3"]) and L10["p3"] > 0:
-        conds.append(f"Com {pc(S['p3'], 1)} de acerto (temporada), {'precisa de' if side == 'Over' else 'fica abaixo com até'} ~{f(need / S['p3'], 1)} tentativas de 3; L10 {f(L10['fg3a'])}.")
-    if m == "pts" and S and np.isfinite(S["ts"]) and S["ts"] > 0:
-        conds.append(f"Com TS% {pc(S['ts'], 1)} (temporada), {int(need)} pontos pedem ~{f(need / (2 * S['ts']), 1)} tentativas (FGA + 0,44·FTA); L10 {f(L10['tsa'])}.")
+            conds.append(f"Extrapolação de média, não limite: mantendo a taxa do L10 ({f(rate, 3)} {ML[m]}/min), {f(min_exp, 0)} min (V3) dariam cerca de "
+                         f"{f(rate * min_exp)}; com a taxa da temporada ({f(rate_s, 3)}/min), cerca de {f(rate_s * min_exp)}. Linha {f(line)} ({side_word(side)}).")
+    if m == "fg3m" and L10 and S and np.isfinite(S["p3"]):
+        conds.append(f"Volume e acerto: {f(L10['fg3a'])} tentativas de 3 por jogo no L10 com {pc(S['p3'], 1)} de acerto (temporada) dão cerca de {f(L10['fg3a'] * S['p3'])} cestas.")
+    if m == "pts" and L10 and S and np.isfinite(S["ts"]):
+        conds.append(f"Volume e eficiência: {f(L10['tsa'])} tentativas (FGA + 0,44·FTA) por jogo no L10 com TS% {pc(S['ts'], 1)} (temporada) dão cerca de {f(L10['tsa'] * 2 * S['ts'])} pontos.")
     rr = pot["table"]
     pr_ = rr[(rr.metric == "poss") & (rr.side == "total")]
     if len(pr_):
         conds.append(f"Ritmo perto do esperado: {f(pot['poss'])} posses por equipe (faixa 80% {f(pr_.lo.iloc[0])}–{f(pr_.hi.iloc[0])}).")
     conds.append("Status mantido até o T-15 e nenhuma mudança de rotação relevante no boletim seguinte.")
 
-    fam_f, fam_c = {x["fam"] for x in fav}, {x["fam"] for x in con}
-    strong = [x["fam"] for x in fav]
-    concl = (f"{side_word(side).capitalize()} {f(line)} {ML[m]}: {len(fam_f)} família(s) de evidência a favor ({', '.join(sorted(fam_f)) or 'nenhuma'}) "
-             f"e {len(fam_c)} contra ({', '.join(sorted(fam_c)) or 'nenhuma registrada'}). Sustentação {sus['structural']['label']}. "
-             f"Depende principalmente de {conds[0][0].lower() + conds[0][1:] if conds else 'minutos'}")
+    main_for = next((x["t"] for x in fav if x["fam"] in ("recente", "modelo")), None)
+    main_con = next((x["t"] for x in con), None)
+    concl = (f"{side_word(side).capitalize()} {f(line)} {ML[m]}. A favor: {main_for or 'nenhum sinal individual claro'} "
+             f"Contra: {(main_con or 'nenhum sinal contrário nos dados usados (não é garantia)').rstrip('.')}. "
+             f"{sus['structural']['label'][0].upper() + sus['structural']['label'][1:]}. "
+             "Temporada, L5, L10, V7.1 e a cadeia do potencial compartilham a mesma informação do jogador: a quantidade de sinais na mesma direção não mede confiança."
+             + (f" {def_div}" if def_div else ""))
     axes = dict(
         convergence=dict(label=str(sel.klass), txt=(f"Força combinada {f(cr.score, 2)} (individual {f(cr.si, 2)}, adversário {f(cr.sa, 2)}; forte ≥ 1,00, moderada ≥ 0,50). "
                                                      "Mede quantos sinais apontam no mesmo sentido, não a chance de acerto." if cr is not None else "Classificação existente.")),
@@ -564,12 +613,35 @@ def build_one(sel, ctx):
                          txt=f"Intervalo de {f(refs['p90'] - refs['p10'], 0)} {ML[m]} para uma linha de {f(line)}; probabilidade experimental {pc(refs['prob'])} "
                              "(registro prospectivo ainda curto para atestar calibração)."),
     )
+    synth = synthesis(m, side, line, S, L5, L10, sus, dfn, def_div, link, sim, axes, av, refs, min_exp, concl)
     return dict(
         key=f"{sel.game_id}|{pid}|{m}", game_id=sel.game_id, game=sel.game, tip=sel.tip, start_utc=str(sel.start_utc), player_id=pid, player=sel.player,
         team=ABBR.get(tid), opp=ABBR.get(oid), metric=m, side=side, line=line, klass=str(sel.klass), strength=str(sel.strength),
         score=jf(cr.score) if cr is not None else None, refs=refs, potential=link, sustain={k: v for k, v in sus.items() if k != "W"},
         defense=dfn, similar=sim, availability=av, fav=fav, con=con, neutral=neu, risks=risks, unavailable=unavail, conditions=conds,
-        conclusion=concl, axes=axes, n_risks=len(risks))
+        conclusion=concl, axes=axes, n_risks=len(risks), synthesis=synth)
+
+
+VOL = dict(pts=("tsa", "tentativas (FGA + 0,44·FTA)"), reb=("game_reb", "rebotes registrados no jogo"), ast=("mates_fgm", "cestas dos companheiros"), fg3m=("fg3a", "tentativas de 3"))
+
+
+def synthesis(m, side, line, S, L5, L10, sus, dfn, def_div, link, sim, axes, av, refs, min_exp, concl):
+    """Item 9: síntese compacta ao fim de cada destaque (só dados já calculados acima)."""
+    vk, vl = VOL[m]
+    pr = sus.get("prior")
+    rows = [
+        ["Tendência individual", f"temporada {f(S[m])} · L10 {f(L10[m])} · L5 {f(L5[m])}" + (f" · 10 antes do L5 {f(pr['base'])}" if pr and pr.get("base") is not None else "")
+         + f" — {sus['structural']['label']}"],
+        ["Volume", f"{vl}: temporada {f(S[vk])} · L10 {f(L10[vk])} · L5 {f(L5[vk])}"],
+        ["Minutos", f"temporada {f(S['mins'], 0)} · L10 {f(L10['mins'], 0)} · L5 {f(L5['mins'], 0)} · V3 hoje {f(min_exp, 0)}"],
+        ["Concessão", (def_div or (f"{sg(100 * dfn['p100_rel'], 0)}% por posse vs. liga; relativa {pc(dfn['rel'])}" if dfn else "—"))],
+        ["Potencial coletivo", "; ".join(f"{r['lab']} {r['val']} ({r['rel']}, {r['tier']})" for r in link["rows"][:2]) + " — contexto, não confirmação"],
+        ["Histórico comparável", (sim["summary"].split(" Descritivo")[0] if sim and sim.get("n") else "sem jogos comparáveis na temporada")],
+        ["Coerência matemática", axes["coherence"]["txt"]],
+        ["Disponibilidade", av["txt"]],
+        ["Conclusão", concl],
+    ]
+    return rows
 
 
 def coherence(refs, line, side):
@@ -595,9 +667,9 @@ def data_quality(fr, S, av, link):
         bits.append(f"boletim das {av['bulletin']['time']}")
     else:
         miss.append("sem boletim oficial")
-    lab = "completa" if not miss else "com lacunas"
-    return dict(label=lab, txt="; ".join(bits) + (f". Lacunas: {', '.join(miss)}." if miss else ". Sem lacunas nas fontes usadas.")
-                + " Tracking indisponível (ver Informações indisponíveis).")
+    lab = "sem lacunas nas fontes disponíveis" if not miss else "com lacunas nas fontes disponíveis"
+    return dict(label=lab, txt="; ".join(bits) + (f". Lacunas: {', '.join(miss)}." if miss else ".")
+                + " Tracking, titularidade e plano de minutos continuam indisponíveis.")
 
 
 def run(players, teams, rec_dir, sel_path, classes_path, out, mode, names=None, now=None):

@@ -61,6 +61,17 @@ def test_evidence_end_to_end_uses_only_past_and_has_every_section(tmp_path):
         assert it["unavailable"] and it["conditions"]
         fams = [x["fam"] for x in it["fav"] + it["con"] + it["neutral"]]
         assert fams.count("defesa") <= 1                                           # defesa conta uma vez só
+        # refinamentos de 01/12, 17h46Z
+        assert all(x["fam"] != "potencial" for x in it["fav"] + it["con"])          # cadeia nunca confirma a projeção
+        assert any("Extrapolação de média, não limite" in c for c in it["conditions"])
+        assert not any("pelo menos" in c and "min" in c for c in it["conditions"])
+        assert "família" not in it["conclusion"] and "a favor (" not in it["conclusion"]
+        assert it["axes"]["data"]["label"].endswith("nas fontes disponíveis")
+        assert [r[0] for r in it["synthesis"]] == ["Tendência individual", "Volume", "Minutos", "Concessão", "Potencial coletivo",
+                                                  "Histórico comparável", "Coerência matemática", "Disponibilidade", "Conclusão"]
+        assert "estrutural" not in it["sustain"]["structural"]["label"]
+        if it["similar"] and it["similar"].get("n") and it["similar"]["n"] <= 4:
+            assert it["similar"]["insufficient"] and all(x["fam"] != "semelhantes" for x in it["fav"] + it["con"])
     assert doc["bulletin"]["time"] == "14h00"                                      # 12:00 PM ET = 14h00 em Brasília
     # o mesmo arquivo nunca é sobrescrito
     try:
@@ -135,3 +146,16 @@ def test_card_justification_is_numeric():
     t = DV.numeric_driver(S, L5, "fg3m", "volume")
     assert "3PA 6,0 → 4,4" in t and "minutos 30 → 26" in t and "participando" not in t
     assert DV.numeric_driver(S, L5, "pts", "estável") == ""
+
+
+def test_rotation_return_confirmed_vs_inferred():
+    import pandas as pd_
+    sp = pd_.DataFrame([dict(player_id=1, team_id=9, v3_min=20.0, status="available"), dict(player_id=2, team_id=9, v3_min=20.0, status=np.nan)])
+    sh = pd_.DataFrame([dict(player_id=1, missed_last5=4, n_season=10, min_l5=0, season_share_min=0.1, season_share_fga=0.1, season_share_reb=0.1,
+                             season_share_ast=0.1, season_share_fg3a=0.1),
+                        dict(player_id=2, missed_last5=3, n_season=10, min_l5=0, season_share_min=0.1, season_share_fga=0.1, season_share_reb=0.1,
+                             season_share_ast=0.1, season_share_fg3a=0.1)])
+    st = pd_.DataFrame([dict(player_id=1, team_id=9, status="available")])
+    r = PT.rotation(sp, st, sh, 9, {1: "Um", 2: "Dois"})
+    assert any(a.startswith("Um: retorno confirmado pelo boletim") for a in r["alerts"])
+    assert any(a.startswith("Dois: possível retorno, inferido") for a in r["alerts"])

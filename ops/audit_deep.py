@@ -174,7 +174,7 @@ def enrich(g, records, day):
 # ------------------------------------------------------------------ causa do erro (item 4)
 CAUSE_RULE = ("Regra: cada componente é comparado com a referência pré-jogo (minutos = projeção do V3; volume, aproveitamento e contexto = "
               "média das últimas 10 atuações do jogador e do time). Um componente só explica o resultado se desviou pelo menos 10% "
-              "no sentido contrário à seleção; a causa principal é o maior desvio. Pontos: volume = arremessos (FGA + 0,44·FTA) por minuto, "
+              "no sentido contrário à seleção; o fator associado principal é o maior desvio (associação, não causa comprovada). Pontos: volume = arremessos (FGA + 0,44·FTA) por minuto, "
               "aproveitamento = pontos por arremesso, contexto = ritmo do jogo. Cestas de 3: volume = tentativas de 3 por minuto, "
               "aproveitamento = % de 3, contexto = ritmo. Rebotes: volume = participação nos rebotes disponíveis enquanto em quadra (REB%), "
               "contexto = rebotes disponíveis no jogo (arremessos errados dos dois times). Assistências: volume = participação nas cestas "
@@ -267,7 +267,7 @@ def calib_table(rows, lab):
                  f"<td class='n'>{n1(r['exp_hits'])}</td><td class='n {'bad' if r['real'] - r['exp'] < -0.1 else 'ok' if r['real'] - r['exp'] > 0.1 else ''}'>{pp(r['real'] - r['exp'])}</td>"
                  f"<td class='n'>{pc(r['p_le'])}</td></tr>" for r in rows)
     return (f"<div class='tw'><table><thead><tr><th>{e(lab)}</th><th class='n'>Bateram</th><th class='n'>Real</th><th class='n'>Esperado</th>"
-            f"<th class='n'>Acertos esperados</th><th class='n'>Diferença</th><th class='n' title='probabilidade de acertar tão pouco ou menos, se o modelo estivesse certo'>P(≤ real)</th>"
+            f"<th class='n'>Acertos esperados</th><th class='n'>Diferença</th><th class='n' title='probabilidade de acertar tão pouco ou menos, se o modelo estivesse certo e as seleções fossem independentes'>P(≤ real)</th>"
             f"</tr></thead><tbody>{tr}</tbody></table></div>")
 
 
@@ -592,14 +592,15 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
     summ = []
     if len(j):
         summ.append(f"{hits} de {len(j)} seleções bateram ({pc(hits / len(j))}); o modelo esperava {pc(j.chance.mean())}, ou seja, "
-                    f"{n1(exp_h)} acertos. Se as probabilidades estivessem certas, acertar {hits} ou menos aconteceria em {pc(p_le)} das rodadas "
+                    f"{n1(exp_h)} acertos. Se as probabilidades estivessem certas e as seleções fossem independentes entre si, acertar {hits} ou menos aconteceria em {pc(p_le)} das rodadas "
+                    "(seleções do mesmo jogo ou do mesmo contexto tendem a errar juntas; com essa dependência, rodadas extremas são mais frequentes do que esse número indica) "
                     + ("— resultado ruim, mas ainda dentro do que uma rodada pode produzir." if p_le >= 0.05 else "— abaixo do que o acaso explica bem; vale acompanhar.") )
         o, u = j[j.side == "Over"], j[j.side == "Under"]
         if len(o) and len(u):
             summ.append(f"Over: {int((o.resultado == 'bateu').sum())} de {len(o)} (esperado {pc(o.chance.mean())}). "
                         f"Under: {int((u.resultado == 'bateu').sum())} de {len(u)} (esperado {pc(u.chance.mean())}).")
     if len(mc):
-        summ.append("Causa principal dos " + str(len(miss)) + " erros: " + ", ".join(f"{CAUSE_LBL[k].lower()} {v}" for k, v in mc.items()) + ".")
+        summ.append("Fator associado principal dos " + str(len(miss)) + " erros: " + ", ".join(f"{CAUSE_LBL[k].lower()} {v}" for k, v in mc.items()) + ".")
     worst = pd.Series([c["game"] for c in miss]).value_counts()
     if len(worst):
         summ.append(f"Jogo com mais erros: {worst.index[0]} ({worst.iloc[0]} de {len(miss)}).")
@@ -623,7 +624,8 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
     H.append(calib_table(calib(g, "side"), "Direção"))
     # 2 esperado × realizado
     H.append("<h2 id='s2'>2. Esperado × realizado</h2><p class='mu'>‘Esperado’ é a média da probabilidade experimental do V7.1 na linha selecionada. "
-             "‘P(≤ real)’ é a chance de acertar tão pouco ou menos se as probabilidades estivessem certas: abaixo de 5% indica desvio que o acaso explica mal. "
+             "‘P(≤ real)’ é a chance de acertar tão pouco ou menos se as probabilidades estivessem certas <b>e as seleções fossem independentes</b>; seleções do mesmo jogo "
+             "compartilham ritmo, placar e rotação, então esse valor subestima a chance de rodadas extremas. Abaixo de 5% merece acompanhamento, não conclusão. "
              "Com poucas seleções por grupo, nenhuma linha isolada é conclusiva.</p>")
     for col, lab, mp in (("metric", "Métrica", ML), ("klass", "Classificação", None), ("game", "Confronto", None)):
         H.append(f"<h3>Por {lab.lower()}</h3>" + calib_table(calib(g, col, mp), lab))
@@ -656,7 +658,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
              + "".join(trs) + "</tbody></table></div>")
 
     # 4 causas
-    H.append(f"<h2 id='s4'>4. Por que cada seleção errou (e o que pesou nas que bateram)</h2><div class='kpis'>"
+    H.append(f"<h2 id='s4'>4. Fatores associados a cada erro (e o que pesou nas que bateram)</h2><p class='mu'>São fatores associados ao resultado, medidos depois do jogo; não são causas comprovadas.</p><div class='kpis'>"
              + "".join(f"<div class='kpi'><b>{v}</b>{e(CAUSE_LBL[k])}</div>" for k, v in mc.items()) + "</div>")
     lis = []
     for c in sorted(causes, key=lambda c: (c["resultado"] != "não bateu", c["game"], c["player"])):
@@ -666,7 +668,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
             tag = "<span class='tag'>acertou</span>" + (f"<span class='tag'>apesar de: {e(CAUSE_LBL[c['main']].lower())}</span>" if c["main"] != "variancia" else "")
         lis.append(f"<li>{ic} <b>{e(c['player'])}</b> ({e(c['team'])}, {e(c['game'])}) · {e(c['side'])} {n1(c['line'])} {e(ML.get(c['metric']))} "
                    f"· <span class='mu'>{e(c['klass'])}, {pc(c['chance'])}</span><br>{tag} {e(c['text'])}</li>")
-    H.append(f"<ul>{''.join(lis)}</ul><details><summary>Como a causa é definida</summary><p class='mu'>{e(CAUSE_RULE)}</p></details>")
+    H.append(f"<ul>{''.join(lis)}</ul><details><summary>Como o fator associado é definido</summary><p class='mu'>{e(CAUSE_RULE)}</p></details>")
 
     # 5 jogo aprofundado
     worst_gid = None
@@ -721,7 +723,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
              f"<p>{'✅' if ok else '⚠️'} Seleções geradas pelo motor no SHA <code>{e(', '.join(s[:7] for s in shas) or FROZEN_SHA[:7])}</code> "
              f"(congelado: <code>{FROZEN_SHA[:7]}</code>). Esta auditoria não altera parâmetros do V3 nem do V7.1, não elimina classes nem muda o corte de "
              "odd teórica: ela só lê o que foi gravado antes do jogo e o resultado oficial.</p>" + engine_line(audit))
-    H.append("<p class='mu'>Vale a linha principal de cada cartão na última edição gravada antes do início (validação T-30/T-60 prevalece sobre a preliminar). "
+    H.append("<p class='mu'>Vale a linha principal de cada cartão na última edição gravada antes do início (T-60, T-30 e T-15 prevalecem sobre a edição da manhã). "
              "‘Não jogou’ fica fora da conta. Resultados e tentativas: base oficial de estatísticas (mesma do motor).</p></div></body></html>")
     return "".join(H), cur_hyp
 

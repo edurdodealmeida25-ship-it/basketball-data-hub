@@ -673,7 +673,8 @@ def ops_table(records, day, fx, shadow_cache):
         tip = info["start"]
         before = [x for x in eds if x["stamp"] < tip]
         val = [x for x in before if x["mode"] in ("T30", "T60", "T15")]
-        win = [x for x in val if tip - pd.Timedelta(minutes=40) <= x["stamp"] <= tip - pd.Timedelta(minutes=12)]
+        t60 = [x for x in val if x["mode"] == "T60" and tip - pd.Timedelta(minutes=100) <= x["stamp"] <= tip - pd.Timedelta(minutes=50)]
+        win = t60 or [x for x in val if tip - pd.Timedelta(minutes=40) <= x["stamp"] <= tip - pd.Timedelta(minutes=12)]
         last = max(before, key=lambda x: x["stamp"]) if before else None
         rd = shadow_cache.get(gid)
         bol = "—"
@@ -681,15 +682,15 @@ def ops_table(records, day, fx, shadow_cache):
             st = pd.read_csv(Path(rd) / "status_pre_jogo.csv")
             if len(st):
                 bol = pd.Timestamp(st.observed_at.max()).tz_convert(SP).strftime("%Hh%M")
-        status = ("validação no prazo" if win else ("registro pré-jogo sem validação no prazo" if before else "sem registro pré-jogo"))
-        trs.append(f"<tr><td>{e(ABBR[info['away']])}@{e(ABBR[info['home']])}</td><td>{tip.tz_convert(SP):%Hh%M}</td><td>{(tip - pd.Timedelta(minutes=30)).tz_convert(SP):%Hh%M}</td>"
+        status = ("T-60 no prazo" if t60 else "só atualização T-30/T-15 no prazo (T-60 ausente)" if win else ("registro pré-jogo sem validação no prazo" if before else "sem registro pré-jogo"))
+        trs.append(f"<tr><td>{e(ABBR[info['away']])}@{e(ABBR[info['home']])}</td><td>{tip.tz_convert(SP):%Hh%M}</td><td>{(tip - pd.Timedelta(minutes=60)).tz_convert(SP):%Hh%M}</td>"
                    f"<td>{', '.join(sorted(set(x['mode'] for x in before))) or '—'}</td>"
                    f"<td>{last['stamp'].tz_convert(SP):%Hh%M} ({e(last['mode'])})</td>" if last else "<td>—</td>")
         trs[-1] += f"<td>{e(bol)}</td><td>{e(status)}</td></tr>"
-    return ("<div class='ptw'><table class='pt'><tr><th>Jogo</th><th>Início</th><th>T-30 previsto</th><th>Edições antes do início</th><th>Último registro válido</th>"
+    return ("<div class='ptw'><table class='pt'><tr><th>Jogo</th><th>Início</th><th>T-60 previsto</th><th>Edições antes do início</th><th>Último registro válido</th>"
             "<th>Boletim (coleta)</th><th>Status</th></tr>" + "".join(trs) + "</table></div>"
-            "<p class='mu'>Horários de Brasília. Registro pré-jogo ≠ entrega no prazo: ‘validação no prazo’ exige uma edição T-30/T-60/T-15 gerada entre 40 e 12 minutos "
-            "antes do início. Todas as versões ficam preservadas em reports/&lt;data&gt;/. Avaliação operacional independente da estatística.</p>")
+            "<p class='mu'>Horários de Brasília. Registro pré-jogo ≠ entrega no prazo: o requisito é o T-60 completo, gerado entre 100 e 50 minutos "
+            "antes do início; T-30 e T-15 são complementares. Todas as versões ficam preservadas em reports/&lt;data&gt;/. Avaliação operacional independente da estatística.</p>")
 
 
 # ------------------------------------------------------------------ registro por rodada (uma vez)
