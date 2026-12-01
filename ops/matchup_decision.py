@@ -61,7 +61,7 @@ CSS = """
 .pick .top>div:first-child{flex:1 1 180px}.pick .ln{font-size:20px;font-weight:700}.pick .od{font-size:14px;margin-top:2px}
 .pick .pj{text-align:right;min-width:90px}.pick .pj b{font-size:26px;display:block;line-height:1.1}
 .seq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.seq span{min-width:38px;text-align:center;border-radius:6px;padding:3px 4px;font-size:13px;line-height:1.2}
-.seq .h{background:rgba(22,163,74,.16)}.seq .m{background:rgba(220,38,38,.14)}.seq small{display:block;font-size:10px;opacity:.75}
+.seq .h{background:rgba(22,163,74,.16)}.seq .m{background:rgba(220,38,38,.14)}.seq small{display:block;font-size:10px;opacity:.75}.seq .lm{font-style:normal;font-weight:700;color:var(--bad)}
 .pick .why{margin:6px 0 0;padding-left:18px}.pick .why li{margin:3px 0}
 details.full>summary{font-weight:600;margin:14px 0 6px}
 """
@@ -203,30 +203,52 @@ def why_sentences(P, m, cl, line, side, oab, hits, n):
     return out
 
 
-def seq_html(mx, P, m, line, side, abbr):
-    import matchup_detail as D_
-    app = D_.appearances(mx, P["pid"], mx.season, P["tid"]).tail(10)
-    cells = []
-    for x in app.itertuples():
+def low_minutes_reason(x, mpg, margins):
+    """Motivo visível no box score quando jogou bem menos que o normal (< 75% da média): faltas ou placar elástico.
+    Lesão durante o jogo, restrição de minutos e decisão técnica não aparecem no box score → 'motivo não identificado'."""
+    if not np.isfinite(mpg) or x.mins >= 0.75 * mpg:
+        return None
+    pf = int(getattr(x, "pf", 0) or 0)
+    mg = (margins or {}).get((str(x.game_id), int(x.team_id)))
+    if pf >= 6:
+        return ("6F", "excluído com 6 faltas")
+    if pf >= 5:
+        return ("5F", "5 faltas")
+    if mg is not None and abs(mg) >= 20:
+        return ("PE", f"placar elástico ({'+' if mg > 0 else ''}{int(mg)})")
+    return ("?", "motivo não identificado no box score (lesão, restrição ou decisão técnica)")
+
+
+def _cells(rows, m, line, side, label, mpg, margins):
+    cells, notes = [], []
+    for x in rows.itertuples():
         v = float(getattr(x, m))
         hit = v > line if side == "Over" else v < line
-        cells.append(f"<span class='{'h' if hit else 'm'}'><b>{int(v)}</b><small>{e(abbr.get(int(x.opp_team_id), '?'))}</small></span>")
-    return "<div class='seq'>" + "".join(cells) + "</div>"
+        why = low_minutes_reason(x, mpg, margins)
+        cells.append(f"<span class='{'h' if hit else 'm'}'><b>{int(v)}</b><small>{e(label(x))}</small><small>{int(round(x.mins))}′"
+                     + (f" <i class='lm'>{why[0]}</i>" if why else "") + "</small></span>")
+        if why:
+            lab = label(x)
+            notes.append(f"{int(round(x.mins))}′ em {pd.Timestamp(x.game_date):%d/%m/%y}" + ("" if "/" in lab else f" vs {lab}") + f": {why[1]}")
+    note = ("<div class='mu' style='font-size:12px'>Jogou menos que o normal — " + e("; ".join(notes)) + ".</div>") if notes else ""
+    return "<div class='seq'>" + "".join(cells) + "</div>" + note
 
 
-def h2h_player_html(mx, P, m, line, side, oab, oid, n=3):
+def seq_html(mx, P, m, line, side, abbr, margins=None):
+    import matchup_detail as D_
+    app = D_.appearances(mx, P["pid"], mx.season, P["tid"]).tail(10)
+    mpg = float(P["W"][0][1]["mins"]) if P.get("W") and P["W"][0][1] else np.nan
+    return _cells(app, m, line, side, lambda x: abbr.get(int(x.opp_team_id), "?"), mpg, margins)
+
+
+def h2h_player_html(mx, P, m, line, side, oab, oid, n=3, margins=None):
     """Últimas n atuações do jogador contra o adversário de hoje (todas as temporadas da base)."""
     v = mx.q[(mx.q.player_id == P["pid"]) & (mx.q.opp_team_id == oid) & (mx.q.mins > 0)].sort_values("game_date").tail(n)
     if v.empty:
         return f"<div class='mu' style='font-size:13px'>Contra {e(oab)}: nenhum jogo na base (desde 2025-26).</div>"
-    cells = []
-    for x in v.itertuples():
-        val = float(getattr(x, m))
-        hit = val > line if side == "Over" else val < line
-        tag = pd.Timestamp(x.game_date).strftime("%m/%y") + ("*" if x.season_label == mx.season else "")
-        cells.append(f"<span class='{'h' if hit else 'm'}'><b>{int(val)}</b><small>{tag}</small></span>")
+    mpg = float(P["W"][0][1]["mins"]) if P.get("W") and P["W"][0][1] else np.nan
     return (f"<div class='mu' style='font-size:13px'>Contra {e(oab)} — últimos {len(v)} jogos (* = esta temporada)</div>"
-            "<div class='seq'>" + "".join(cells) + "</div>")
+            + _cells(v, m, line, side, lambda x: pd.Timestamp(x.game_date).strftime("%m/%y") + ("*" if x.season_label == mx.season else ""), mpg, margins))
 
 
 def book_marker(gid, P, m, side, line, start_utc):
@@ -234,7 +256,7 @@ def book_marker(gid, P, m, side, line, start_utc):
     return f"<!--BDH:BOOK {meta}--><span class='mu'>casa: sem cotação coletada</span><!--/BDH:BOOK-->"
 
 
-def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge):
+def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge, margins=None):
     best = sl["rungs"][0]
     side, line = sl["side"], best["line"]
     pr = P["pr"]
@@ -248,9 +270,9 @@ def pick_card(mx, P, m, cl, sl, oab, gid, start_utc, abbr, details_html, badge):
             f"<div class='ln'>{'Mais de' if side == 'Over' else 'Menos de'} {n1(line)} {ML[m]}</div>"
             f"<div class='od'>Odd teórica <b>{dec(best['odd'])}</b> <span class='mu'>(probabilidade experimental {round(100 * best['chance'])}%)</span> · "
             f"{book_marker(gid, P, m, side, line, start_utc)}</div>{alt_txt}</div>"
-            f"<div class='pj'><span class='mu'>Projeção</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span></div></div>"
-            f"<div class='mu' style='margin-top:6px;font-size:13px'>Últimas 10 atuações (mais antiga → mais recente; verde = bateu a linha)</div>"
-            f"{seq_html(mx, P, m, line, side, abbr)}{h2h_player_html(mx, P, m, line, side, oab, AB2ID(abbr, oab))}"
+            f"<div class='pj'><span class='mu'>Projeção</span><b>{n1(getattr(pr, 'v3_' + m))}</b><span class='mu'>mediana V7.1 {n1(getattr(pr, 'dec_med_' + m), 0)}</span><br><span class='mu'>em ~{n1(getattr(pr, 'v3_min', None), 0)} min</span></div></div>"
+            f"<div class='mu' style='margin-top:6px;font-size:13px'>Últimas 10 atuações (mais antiga → mais recente; verde = bateu a linha; embaixo, adversário e minutos)</div>"
+            f"{seq_html(mx, P, m, line, side, abbr, margins)}{h2h_player_html(mx, P, m, line, side, oab, AB2ID(abbr, oab), margins=margins)}"
             f"<ul class='why'>{''.join(f'<li>{e(x)}</li>' for x in why)}</ul>{risk}"
             f"<details><summary>Ver detalhes</summary>{details_html}</details></div>")
 
