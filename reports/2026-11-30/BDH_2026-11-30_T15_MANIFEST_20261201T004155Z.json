@@ -1,0 +1,40 @@
+{
+ "mode": "T15",
+ "target_date": "2026-11-30",
+ "generated_at_utc": "2026-12-01T00:41:55.813212+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "5f428616d6492930e6ec58d8c469fe64742c1d67",
+ "projection_run_id": "20261201T004154Z_bc28daa7",
+ "rec_dir": "records/prospective/2026-11-30/20261201T004117Z",
+ "games_in_calendar": 3,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910065",
+   "matchup": "BOS@DAL",
+   "start_utc": "2026-12-01T01:00:00+00:00",
+   "start_sp": "2026-11-30 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-11-30_BOS-DAL_espn401910065_T15_20261201T004155Z.html",
+   "sha256": "951ca0e36d05fefc8cf2f9e1759c02b9794d19faa3b52a66e68bba04ec458ba5",
+   "players": 26,
+   "generated_at_utc": "2026-12-01T00:41:56.130678+00:00",
+   "minutes_before_tip": 18.1
+  },
+  {
+   "game_id": "espn:401910066",
+   "matchup": "SAS@MIL",
+   "start_utc": "2026-12-01T01:00:00+00:00",
+   "start_sp": "2026-11-30 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-11-30_SAS-MIL_espn401910066_T15_20261201T004155Z.html",
+   "sha256": "5a5b82c10254dd63dd7eb4da237fa2c5805956da9df134f2f5575f4d2478998d",
+   "players": 25,
+   "generated_at_utc": "2026-12-01T00:41:56.430380+00:00",
+   "minutes_before_tip": 18.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-11-30 19:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46547145339"
+}
