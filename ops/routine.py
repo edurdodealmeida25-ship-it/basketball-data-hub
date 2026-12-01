@@ -227,7 +227,7 @@ def cmd_como_foi(z):
     if not act.empty:
         g = grade(sel, act)
         hist = pd.read_csv(ledger, dtype={"game_id": str}) if ledger.exists() else pd.DataFrame()
-        if len(g) and (hist.empty or day not in set(hist.target_date.astype(str))):   # grava uma única vez por rodada
+        if len(g) and not getattr(z, "no_ledger", False) and (hist.empty or day not in set(hist.target_date.astype(str))):   # grava uma única vez por rodada
             ledger.parent.mkdir(parents=True, exist_ok=True)
             cols = ["target_date", "mode", "generated_at_utc", "game_id", "game", "tip", "start_utc", "player_id", "player", "team",
                     "metric", "side", "line", "chance", "odd_min", "klass", "real", "resultado"]
@@ -236,12 +236,54 @@ def cmd_como_foi(z):
     af = Path(z.records) / "audits" / f"{day}.json"
     audit = json.loads(af.read_text()) if af.exists() else None
     now = pd.Timestamp.now(tz="UTC")
-    out = Path(z.records) / "reports" / z.target
+    out = Path(getattr(z, "out", None) or Path(z.records) / "reports" / z.target)
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"BDH_{z.target}_AUDITORIA_{day}_{now:%Y%m%dT%H%M%SZ}.html"   # relatório separado (pedido do Eduardo, 01/12)
-    f.write_text(audit_page(g, day, hist, audit, now), encoding="utf-8")
+    page = deep_page(z, g, day, audit, now)
+    f.write_text(page if page else audit_page(g, day, hist, audit, now), encoding="utf-8")
     print(json.dumps(dict(como_foi="ok", day=day, file=f.name, n=0 if g is None else len(g),
                           bateu=0 if g is None else int((g.resultado == "bateu").sum()))))
+
+
+HYP_LEDGER = ("ops", "auditoria_hipoteses.csv")
+
+
+def deep_page(z, g, day, audit, now):
+    """Auditoria aprofundada (ops/audit_deep.py, itens 1–10 do Eduardo em 01/12). Grava a linha de cada hipótese uma única vez
+    por rodada. Se faltar alguma base (ex.: teste sem times), devolve None e a página simples continua valendo."""
+    teams = getattr(z, "teams", None)
+    if g is None or g.empty or not teams or not Path(teams).exists():
+        return None
+    try:
+        import audit_deep as AD
+        import report_game as rg
+        from matchup_report import ABBR
+        names = {} if getattr(z, "no_names", False) else rg.load_registry()[0]
+        led = Path(z.records).joinpath(*HYP_LEDGER)
+        hist = pd.read_csv(led) if led.exists() else pd.DataFrame()
+        done = set() if hist.empty else set(hist.target_date.astype(str))
+        if not getattr(z, "no_ledger", False):
+            # rodadas anteriores conferidas antes desta auditoria existir: registra as hipóteses delas uma vez (só leitura dos registros)
+            sl = Path(z.records) / "ops" / "selecoes_resultado.csv"
+            old = pd.read_csv(sl, dtype={"game_id": str}) if sl.exists() else pd.DataFrame()
+            for d_ in sorted(set(old.target_date.astype(str)) - done - {day}) if len(old) else []:
+                try:
+                    _, c_ = AD.build(old[old.target_date.astype(str) == d_].reset_index(drop=True), d_, z.records, z.players, teams, names, ABBR, hist, None, now)
+                    led.parent.mkdir(parents=True, exist_ok=True)
+                    c_.to_csv(led, mode="a", header=not led.exists(), index=False)
+                    hist, done = pd.read_csv(led), done | {d_}
+                except Exception as ex:
+                    print(f"::warning::hipóteses de {d_} não registradas ({ex!r})")
+        page, cur = AD.build(g, day, z.records, z.players, teams, names, ABBR, hist, audit, now, getattr(z, "deep_game", None))
+        if not getattr(z, "no_ledger", False) and day not in done:
+            led.parent.mkdir(parents=True, exist_ok=True)
+            cur.to_csv(led, mode="a", header=not led.exists(), index=False)
+        return page
+    except Exception as ex:   # a auditoria simples nunca deixa de sair
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::auditoria aprofundada falhou ({ex!r}); publicada a versão simples")
+        return None
 
 
 # ------------------------------------------------------------------ ajuste aos desfalques (T-30)
@@ -342,6 +384,11 @@ def main():
     a.add_argument("--records", required=True); a.add_argument("--players", required=True); a.add_argument("--target", required=True)
     a.add_argument("--day", help="rodada a conferir (padrão: a anterior com seleções)")
     a.add_argument("--max-age-min", type=float, default=30)
+    a.add_argument("--teams", help="base de times (habilita a auditoria aprofundada)")
+    a.add_argument("--deep-game", help="jogo a aprofundar (ex.: WAS@CHA; padrão: o que teve mais erros)")
+    a.add_argument("--out", help="pasta de saída (padrão: records/reports/<target>)")
+    a.add_argument("--no-ledger", action="store_true", help="não grava registros (reprocessamento de rodada antiga)")
+    a.add_argument("--no-names", action="store_true")
     b = sub.add_parser("ajuste")
     b.add_argument("--records", required=True); b.add_argument("--rec-dir", required=True); b.add_argument("--target", required=True)
     b.add_argument("--max-age-min", type=float, default=30); b.add_argument("--no-names", action="store_true")

@@ -96,7 +96,7 @@ jobs:
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --target "$TARGET"
+          python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET"
       - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
         if: always() && github.event.inputs.mode == 'T30'
         continue-on-error: true
