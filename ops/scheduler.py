@@ -1,13 +1,14 @@
-"""BDH — fila operacional por partida (relatório da manhã + validação T-30), baseada no calendário real.
+"""BDH — fila operacional por partida, baseada no calendário real.
 
 Decide, a cada execução, quais relatórios precisam ser disparados AGORA e evita duplicidade consultando
 os relatórios já publicados em bdh/prospective-records. Não gera relatório: só decide e registra o SLA.
 
-Rotina pedida pelo Eduardo em 01/12/2026 (substitui T-60 + T-15):
-  PRELIMINAR (manhã) — primeira verificação a partir das 09h00 de Brasília (ou antes, se houver jogo nas próximas 4 h);
-                       traz a análise completa da rodada e o "como foi" da rodada anterior.
-  T30 — uma validação por horário de jogo, disparada entre T-40 e T-22 (pronta cerca de 30 min antes do início);
-        jogos no mesmo horário saem na mesma execução.
+Operação definida pelo Eduardo em 01/12/2026 (item 10):
+  PRELIMINAR (manhã) — primeira verificação a partir das 09h00 de Brasília: projeção do dia + auditoria da rodada anterior.
+  T60 — relatório COMPLETO por horário de jogo, disparado entre T-100 e T-62 (pronto antes de T-60). Requisito principal.
+  T30 — atualização complementar, disparada entre T-45 e T-28.
+  T15 — conferência final, disparada entre T-24 e T-8.
+  Jogos no mesmo horário saem na mesma execução. Janela perdida com o jogo ainda pré-jogo: gera mesmo assim (DISPATCHED_LATE).
 Jogo já iniciado nunca recebe relatório pré-jogo (registrado como MISSED no SLA).
 """
 import argparse
@@ -20,7 +21,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 SP = ZoneInfo("America/Sao_Paulo")
-WIN = dict(T30=(40, 22))
+WIN = dict(T60=(100, 62), T30=(45, 28), T15=(24, 8))
+DUE = dict(T60=60, T30=30, T15=15)
 MORNING_HOUR_SP = 9
 
 
@@ -54,7 +56,7 @@ def plan(fx, records, date, now):
         for g in fx.itertuples():
             mins = (g.start_utc - now).total_seconds() / 60
             done = published(records, date, g.game_id, mode)
-            target = g.start_utc - pd.Timedelta(minutes=30)
+            target = g.start_utc - pd.Timedelta(minutes=DUE[mode])
             if done:
                 continue
             if g.state != "pre" or mins <= 0:

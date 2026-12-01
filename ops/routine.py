@@ -395,6 +395,76 @@ def cmd_ajuste(z):
     print(json.dumps(dict(ajuste="ok", page=page.name, morning=mor.name, mudancas=nch, linhas=nrows)))
 
 
+
+# ------------------------------------------------------------------ SLA em três etapas (geração, publicação, entrega)
+DUE_MIN = dict(T60=60, T30=30, T15=15)
+
+
+def _git_time(records, rel):
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", str(records), "log", "--diff-filter=A", "--format=%aI", "-1", "--", rel],
+                             capture_output=True, text=True, timeout=30).stdout.strip()
+        return pd.Timestamp(out).tz_convert("UTC") if out else None
+    except Exception:
+        return None
+
+
+def sla_rows(records, day):
+    """Uma linha por jogo × modo (T60/T30/T15): prazo, geração (manifesto), publicação (commit na branch de registros)
+    e entrega no chat (ops/<dia>/entregas_chat.csv, registrada pela operação). Cada etapa é auditada separadamente."""
+    rep = Path(records) / "reports" / day
+    pubf = Path(records) / "ops" / day / "publicacoes.csv"
+    publog = {}
+    if pubf.exists():
+        pl = pd.read_csv(pubf)
+        publog = pl.sort_values("published_utc").drop_duplicates("file").set_index("file").published_utc.to_dict()
+    rows = []
+    for m in sorted(rep.glob(f"BDH_{day}_T[136][05]_MANIFEST_*.json")):
+        man = json.loads(m.read_text())
+        mode = man.get("mode")
+        if mode not in DUE_MIN:
+            continue
+        for r in man.get("reports", []):
+            start = pd.Timestamp(r["start_utc"])
+            due = start - pd.Timedelta(minutes=DUE_MIN[mode])
+            gen = pd.Timestamp(r["generated_at_utc"])
+            pub = pd.Timestamp(publog[r["file"]]) if r["file"] in publog else _git_time(records, f"reports/{day}/{r['file']}")
+            rows.append(dict(game_id=r["game_id"], matchup=r["matchup"], mode=mode, start_utc=start, due_utc=due,
+                             generated_utc=gen, published_utc=pub, file=r["file"]))
+    if not rows:
+        return pd.DataFrame()
+    d = pd.DataFrame(rows).sort_values("generated_utc").drop_duplicates(["game_id", "mode"], keep="first")   # vale a 1ª edição
+    ent = Path(records) / "ops" / day / "entregas_chat.csv"
+    if ent.exists():
+        e_ = pd.read_csv(ent)
+        e_["delivered_utc"] = pd.to_datetime(e_.delivered_utc, utc=True)
+        first = e_.sort_values("delivered_utc").drop_duplicates(["game_id", "mode"])
+        d = d.merge(first[["game_id", "mode", "delivered_utc"]], on=["game_id", "mode"], how="left")
+    else:
+        d["delivered_utc"] = pd.NaT
+    for k, c in (("geracao", "generated_utc"), ("publicacao", "published_utc"), ("entrega", "delivered_utc")):
+        t = pd.to_datetime(d[c], utc=True)
+        d[k] = ["sem registro" if pd.isna(x) else ("no prazo" if x <= dd else "atrasado") for x, dd in zip(t, d.due_utc)]
+        d[k + "_min_antes_prazo"] = ((d.due_utc - t).dt.total_seconds() / 60).round(1)
+    return d
+
+
+def cmd_entrega(z):
+    d = sla_rows(z.records, z.day)
+    if d.empty:
+        print(json.dumps(dict(entrega="sem manifestos T60/T30/T15", day=z.day)))
+        return
+    out = Path(z.records) / "ops" / z.day / "sla_entrega.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        print(json.dumps(dict(entrega="já auditado; nada sobrescrito", file=str(out))))
+        return
+    d.to_csv(out, index=False)
+    tot = {m: dict(d[d["mode"] == m][k].value_counts()) for m in d["mode"].unique() for k in ["entrega"]}
+    print(json.dumps(dict(entrega="ok", file=str(out), linhas=len(d), resumo={m: {kk: int(v) for kk, v in x.items()} for m, x in tot.items()}), ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -410,8 +480,10 @@ def main():
     b = sub.add_parser("ajuste")
     b.add_argument("--records", required=True); b.add_argument("--rec-dir", required=True); b.add_argument("--target", required=True)
     b.add_argument("--max-age-min", type=float, default=30); b.add_argument("--no-names", action="store_true")
+    c = sub.add_parser("entrega")
+    c.add_argument("--records", required=True); c.add_argument("--day", required=True)
     z = ap.parse_args()
-    (cmd_como_foi if z.cmd == "como-foi" else cmd_ajuste)(z)
+    dict(**{"como-foi": cmd_como_foi, "ajuste": cmd_ajuste, "entrega": cmd_entrega})[z.cmd](z)
 
 
 if __name__ == "__main__":

@@ -85,3 +85,16 @@ def test_adjust_without_changes_says_morning_still_valid(tmp_path):
     cur = _rec(tmp_path, "20261201T233000Z", [[99, 100, "out", "Star, Big"]], _proj([30, 25], [20, 10]))
     block, nch, _ = R.adjust_block(cur, mor, {}, {}, set())
     assert nch == 0 and "continuam valendo" in block
+
+
+def test_sla_three_stages_audited_separately(tmp_path):
+    rep = tmp_path / "reports" / "2026-12-01"; rep.mkdir(parents=True)
+    man = dict(mode="T60", reports=[dict(game_id="espn:1", matchup="A@B", start_utc="2026-12-02T00:00:00+00:00",
+                                         generated_at_utc="2026-12-01T22:30:00+00:00", file="f60.html")])
+    (rep / "BDH_2026-12-01_T60_MANIFEST_20261201T223000Z.json").write_text(json.dumps(man))
+    ops = tmp_path / "ops" / "2026-12-01"; ops.mkdir(parents=True)
+    (ops / "publicacoes.csv").write_text("file,mode,run_id,published_utc\nf60.html,T60,1,2026-12-01T22:33:00Z\n")
+    (ops / "entregas_chat.csv").write_text("game_id,mode,delivered_utc\nespn:1,T60,2026-12-01T23:05:00Z\n")
+    d = R.sla_rows(tmp_path, "2026-12-01").iloc[0]
+    assert (d.geracao, d.publicacao, d.entrega) == ("no prazo", "no prazo", "atrasado")
+    assert d.entrega_min_antes_prazo == -5.0
