@@ -830,7 +830,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                   "<li>Nenhuma linha ou odd de casa entra no cálculo; a análise estatística é independente do mercado.</li></ul></details>")
     resumo.append("</details></section>")
     first = fx.iloc[0] if len(fx) else None
-    head = (f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'><style>{CSS}{DV.CSS}</style><div class='wrap'>"
+    head = (f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'><style>{CSS}{DV.CSS}{DV.SEARCH_CSS}</style><div class='wrap'>"
             f"<h1>NBA – {lab} – {pd.Timestamp(meta['target_date']):%d/%m/%Y}</h1>"
             f"<div class='mu'>{len(fx)} jogos · gerada às {now.tz_convert(SP):%Hh%M} (Brasília) · base até {e(mx.hist_max)} · {n_out} fora no boletim"
             + (f" · 1º jogo {ABBR[int(first.away_team_id)]} @ {ABBR[int(first.home_team_id)]} {first.start_utc.tz_convert(SP):%Hh%M}" if first is not None else "") + "</div>"
@@ -844,7 +844,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             "(▲▲ 1º–5º que mais cede … ▼▼ 26º–30º) · V3, média e mediana V7.1 com intervalo 10–90%.</li>"
             "<li>Confiabilidade testada: defesa no geral é estável; por posição, moderada; por função, fraca; ‘adversários semelhantes’ e ‘varia com a defesa’ não previram o jogo seguinte. "
             "Nada disso altera as projeções.</li></ul></details>"
-            "<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button>" + "".join(tabs) + "<!--BDH:TABS_END--></nav>")
+            "<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button><button data-t='busca'>🔎 Buscar jogador</button>" + "".join(tabs) + "<!--BDH:TABS_END--></nav>")
     foot = (f"<footer><b>Limitações:</b> posições G/F/C listadas pela ESPN e casadas por nome único ({mx.pos_cov.get('matched', 0)} de {mx.pos_cov.get('roster', 0)}), com {mx.pos_cov.get('adjusted', 0)} grandes ajustados para a posição de jogo (F ↔ C pelo perfil da temporada); PG/SG/SF/PF/C oficiais indisponíveis; "
             "funções são proxies estatísticos; sem escalações confirmadas; sem tracking; ausência no boletim não confirma disponibilidade.<br><b>Fontes:</b> basketball-data.billmill.org (estatísticas), "
             "ESPN (calendário, rosters), official.nba.com (boletim), nba_api (nomes). "
@@ -859,7 +859,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
           "d=th.dataset.d==='1'?-1:1;th.dataset.d=d===1?'1':'0';var r=[].slice.call(tb.rows);r.sort(function(a,b){var x=a.cells[k],y=b.cells[k],"
           "u=x.dataset.v,v=y.dataset.v;if(u!==undefined&&v!==undefined){u=u===''?-1e9:+u;v=v===''?-1e9:+v;return d*(v-u)}return d*x.textContent.localeCompare(y.textContent)});"
           "r.forEach(function(z){tb.appendChild(z)})}});})();</script>")
-    page = head + "".join(resumo) + "".join(sections) + "<!--BDH:SECTIONS_END-->" + foot + js
+    busca = DV.search_tab(DV.search_data(proj, dist, mx.nm, ABBR, fx))
+    page = head + "".join(resumo) + busca + "".join(sections) + "<!--BDH:SECTIONS_END-->" + foot + js
     raw = DV.latest_raw(out_dir, meta["target_date"]) if out_dir is not None else None
     if raw is not None:
         page = DV.fill_odds(page, raw)

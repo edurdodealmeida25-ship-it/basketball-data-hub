@@ -66,3 +66,20 @@ def test_low_minutes_reason_from_box_score():
     assert DV.low_minutes_reason(mk(18, 5), 32, {})[0] == "5F"
     assert DV.low_minutes_reason(mk(18, 2), 32, {("1", 10): -24.0})[0] == "PE"    # placar elástico
     assert DV.low_minutes_reason(mk(18, 2), 32, {("1", 10): -5.0})[0] == "?"      # sem explicação no box score
+
+
+def test_search_data_lists_every_projected_player_with_frozen_lines():
+    import numpy as np
+    import pandas as pd
+    fx = pd.DataFrame([dict(game_id="g1", away_team_id=1610612764, home_team_id=1610612766, start_utc=pd.Timestamp("2026-12-01T00:00Z"))])
+    row = dict(game_id="g1", team_id=1610612766, player_id=7, opp_team_id=1610612764, v3_min=30.0, status=np.nan)
+    for m in ("pts", "reb", "ast", "fg3m"):
+        row.update({f"v3_{m}": 5.0, f"dec_med_{m}": 5.0, f"p10_{m}": 1.0, f"p90_{m}": 9.0})
+    proj = pd.DataFrame([row, dict(row, player_id=8)])
+    lines = [x + 0.5 for x in range(0, 61)]
+    dist = {("g1", 7, "reb"): dict(method="binomial_negativa", lines=lines, p_over=[max(0.0, 1 - x / 12) for x in lines])}
+    d = DV.search_data(proj, dist, lambda pid: f"P{pid}", {1610612764: "WAS", 1610612766: "CHA"}, fx)
+    assert [x["n"] for x in d] == ["P7", "P8"]                                # todos, inclusive quem não tem distribuição
+    assert [r[0] for r in d[0]["m"]["reb"]["lad"]] == [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]   # mediana ± 2,5
+    assert d[1]["m"]["reb"]["lad"] == [] and d[0]["g"] == "WAS @ CHA"
+    assert "</script>" not in DV.search_tab([dict(n="</script>", t="X", o="Y", g="g", h="h", st="", mn=1, m={})]).split("<script>")[1][:-len("</script></section>")]
