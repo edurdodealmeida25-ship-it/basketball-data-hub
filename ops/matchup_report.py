@@ -527,7 +527,8 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     status_map = {"out": "fora", "doubtful": "em dúvida", "questionable": "em dúvida", "probable": "provável", "available": "disponível", "unverified": "não listado no boletim"}
     tabs, sections, fails, legs, classes = [], [], [], [], []
     round_cards = []   # (classe, minutos, html, jogo)
-    round_picks = []   # (forte?, probabilidade, html, jogo) — vista de decisão
+    round_picks = []   # (forte?, probabilidade, html, game_id) — vista de decisão
+    round_games = []   # (início, game_id, cabeçalho html, confrontos diretos) na ordem de início
     import matchup_decision as DV
     lg_pace = float(np.mean([v["pace"] for v in col.season.values()])) if col.season else np.nan
     for g in fx.itertuples():
@@ -622,7 +623,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                 if sl:
                     pk = DV.pick_card(mx, P, m, cl, sl, oab_, g.game_id, g.start_utc, ABBR, ch, badge)
                     picks.append(pk)
-                    round_picks.append((cl["klass"] == "Convergência forte", sl["rungs"][0]["chance"], pk, f"{A} @ {H} · {tip}"))
+                    round_picks.append((cl["klass"] == "Convergência forte", sl["rungs"][0]["chance"], pk, g.game_id))
                 round_cards.append((cl["klass"], P["W"][0][1]["mins"], ch, f"{A}@{H} {tip}"))
                 if sl:
                     for k, x in enumerate(sl["rungs"]):
@@ -741,6 +742,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                     + f"<li>Hash do arquivo de projeções: <code>{e(meta.get('_proj_hash'))}</code> · status: <code>{e(meta.get('_status_hash'))}</code>.</li>"
                     f"<li>Página gerada às {now.tz_convert(SP):%d/%m %Hh%M} (Brasília) por ops/matchup_report.py.</li></ul>")
             _, _, pace_est = D_.pace_story(col, home, away, A, H)
+            round_games.append((g.start_utc, g.game_id, f"{badge(A)} @ {badge(H)} <b>{tip}</b>", DV.h2h_games(col, home, away, ABBR), tid_))
             head_dv = DV.game_header(col, mx, status, home, away, A, H, tip, g.game_id, g.start_utc, ABBR, pace_est, lg_pace, ctx, envl, badge)
             body = [f"<div class='gh'>{badge(A)}@{badge(H)} {tip}</div>", head_dv,
                     f"<h3>Jogadores selecionados ({len(picks)})</h3>",
@@ -772,10 +774,18 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
     mod = [x for x in round_cards if x[0] == "Convergência moderada"]
     n_ident = cnt.get("Convergência forte", 0) + cnt.get("Convergência moderada", 0)
     round_picks.sort(key=lambda x: (not x[0], -x[1]))
+    by_game = []
+    for st_, gid_, hdr, h2h, tab_ in sorted(round_games, key=lambda x: x[0]):
+        pk_ = [h for f_, c_, h, gg in round_picks if gg == gid_]
+        h2h_txt = ("🆚 " + " · ".join(e(x.split(" — ")[0]) for x in h2h)) if h2h else "🆚 sem confronto direto na base"
+        by_game.append(f"<div class='dg' style='margin-top:16px'><div style='font-size:16px'>{hdr} "
+                       f"<a href='#{tab_}' onclick=\"document.querySelector('#tabs button[data-t={tab_}]').click();return false\" class='mu'>contexto do jogo ›</a></div>"
+                       f"<div class='mu' style='margin-top:4px'>{h2h_txt}</div></div>"
+                       + ("".join(pk_) or "<p class='mu'>Nenhum jogador selecionado neste jogo.</p>"))
     resumo = [f"<section class='tab' id='resumo'><div class='kpis'><div class='kpi'><b>{len(fx)}</b>jogos</div><div class='kpi'><b class='g'>{len(round_picks)}</b>jogadores selecionados</div></div>",
               "<p class='mu'>Cada cartão traz a linha, a odd teórica (1 ÷ probabilidade experimental do modelo) e, quando coletada, a odd da casa; a projeção; as últimas 10 atuações; "
               "como a defesa cede para a posição dele; e o porquê. ⭐ = sinais mais fortes. Toque no jogo (abas acima) para o contexto completo.</p>",
-              "".join(f"<div class='mu' style='margin-top:12px'>{e(gm)}</div>{h}" for _, _, h, gm in round_picks) or "<p>Nenhum jogador selecionado na rodada.</p>",
+              "".join(by_game) or "<p>Nenhum jogo na rodada.</p>",
               "<details class='full'><summary>Ver detalhes da rodada (classes, alterações, entrega e método)</summary>",
               "<div class='band'><b>Como o resumo é montado.</b> Cada jogador (≥ 15 min/jogo) × métrica relevante recebe uma classe. "
               "Duas dimensões independentes recebem pontuação contínua: <b>individual</b> (magnitude da mudança ÷ 15% × intensidade absoluta × persistência nas últimas 10 atuações × parte que não é eficiência) "
