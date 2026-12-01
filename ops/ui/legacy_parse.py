@@ -548,7 +548,32 @@ def parse_report(html: str):
         s = sc.string or ""
         if s.startswith("(function(){var D="):
             search, _ = json.JSONDecoder().raw_decode(s[len("(function(){var D="):])
-    games = [parse_game(sec) for sec in soup.find_all("section", class_="tab") if sec["id"] not in ("resumo", "busca")]
+    tabs = soup.find_all("section", class_="tab")
+    # abas de jogo têm cabeçalho div.gh; as demais (ex.: "casas" no T-60/T-30) viram páginas genéricas
+    games = [parse_game(sec) for sec in tabs if sec["id"] not in ("resumo", "busca") and sec.find("div", class_="gh")]
+    extras = []
+    for sec in tabs:
+        if sec["id"] in ("resumo", "busca") or sec.find("div", class_="gh"):
+            continue
+        btn = soup.select_one(f'#tabs button[data-t="{sec["id"]}"]')
+        title = "Casas × modelo" if sec["id"] == "casas" else (txt(btn) if btn else sec["id"].replace("-", " ").capitalize())
+        extras.append({"id": sec["id"], "title": title, "blocks": blocks(sec)})
+    # resumo: o que vem antes dos indicadores (validação T-30, ajustes) e os detalhes da rodada (classes, alterações, entrega, método)
+    pre, rnd = [], []
+    res = soup.find("section", id="resumo")
+    if res is not None:
+        holder = BeautifulSoup("<div></div>", "lxml").div
+        for ch in list(res.children):
+            if isinstance(ch, Tag) and ("kpis" in (ch.get("class") or []) or "dg" in (ch.get("class") or [])):
+                break
+            holder.append(ch.extract() if isinstance(ch, Tag) else NavigableString(str(ch)))
+        pre = blocks(holder)
+        full = res.find("details", class_="full")
+        if full is not None:
+            sm = full.find("summary", recursive=False)
+            if sm:
+                sm.extract()
+            rnd = blocks(full)
     foot = wrap.find("footer")
     return {
         "title": title,
@@ -558,6 +583,9 @@ def parse_report(html: str):
         "howto": howto,
         "search": search,
         "games": games,
+        "extras": extras,
+        "pre": pre,
+        "round": rnd,
         "footer": clean_inline(foot) if foot else "",
     }
 

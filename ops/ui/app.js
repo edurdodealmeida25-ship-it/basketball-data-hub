@@ -84,6 +84,7 @@ function readFor(p,m){const pk=p.picks.find(x=>x.metric===m);if(pk){const c=(pk.
   const pr=p.proj[m];if(pr&&pr['Classe'])return {cls:pr['Classe'].t,dir:'',sus:'',x:'',flags:[]};return null}
 
 /* ---------- cabeçalho / navegação ---------- */
+function audd(){const a=R.audit;if(!a)return '';const m=(a.h1+' '+a.meta).match(/(\d{2})\/(\d{2})(?:\/\d{4})?/);return m?`${m[1]}/${m[2]}`:''}
 function shell(){
   const gl=GAMES.map(g=>`<a href="#jogo-${g.id}" data-nav="jogo-${g.id}" class="${g.picks.length?'hasc':''}"><span class="gm"><span>${esc(g.label)}</span><i>${esc(g.tip)}</i></span>${g.picks.length?`<span class="hl${g.picks.some(pk=>/forte/.test(pkCls(pk)))?' st':''}" title="${g.picks.length} destaque(s)${g.picks.some(pk=>/forte/.test(pkCls(pk)))?', com convergência forte':''}">${g.picks.length}</span>`:''}</a>`).join('')+'<p class="mu sm" style="margin:8px 10px 0">Número = destaques do confronto; contorno escuro = há convergência forte.</p>';
   $('#side').innerHTML=`<nav class="nav" aria-label="Seções">
@@ -91,7 +92,8 @@ function shell(){
    <a href="#destaques" data-nav="destaques">${ic('star')}Destaques da rodada<span class="ct">${GAMES.reduce((a,g)=>a+g.picks.length,0)}</span></a>
    <a href="#jogadores" data-nav="jogadores">${ic('users')}Jogadores<span class="ct">${PLIST.length}</span></a>
    <a href="#explorador" data-nav="explorador">${ic('search')}Explorador estatístico</a>
-   <a href="#auditoria" data-nav="auditoria">${ic('check')}Auditoria<span class="ct">30/11</span></a>
+   ${(R.round||[]).length?`<a href="#rodada" data-nav="rodada">${ic('book')}Detalhes da rodada</a>`:''}${(R.extras||[]).map(x=>`<a href="#extra-${x.id}" data-nav="extra-${x.id}">${ic('pulse')}${esc(x.title)}</a>`).join('')}
+   ${R.audit?`<a href="#auditoria" data-nav="auditoria">${ic('check')}Auditoria${audd()?`<span class="ct">${esc(audd())}</span>`:''}</a>`:''}
    <a href="#metodologia" data-nav="metodologia">${ic('book')}Metodologia</a>
    <a href="#status" data-nav="status">${ic('pulse')}Status operacional</a></nav>
    <h6>Confrontos · horário de Brasília</h6><nav class="nav" aria-label="Confrontos">${gl}</nav>`;
@@ -199,7 +201,7 @@ function vOverview(){
    <div class="kpi"><div class="v">${esc(GAMES[0].tip)}</div><div class="l">Primeiro jogo</div><div class="d">${esc(GAMES[0].label)}</div></div>
    <div class="kpi"><div class="v">${GAMES.filter(g=>g.potential&&Object.keys(g.sections).length).length}/${GAMES.length}</div><div class="l">Cobertura</div><div class="d">análise A–I e potencial · ${withF} fichas L10</div></div>
   </section>
-  ${highlights(picks)}
+  ${highlights(picks)}${(R.pre||[]).length?`<section class="sec"><header><h2>Atualização desta edição</h2><span class="mu sm">mudanças desde a análise anterior</span></header><div class="panel">${rb(R.pre)}</div></section>`:''}
   <section class="sec"><header><h2>Tabela consolidada dos destaques</h2><span class="mu sm">${picks.length} seleções · compare, filtre e ordene · toque na linha para a análise completa</span></header>
    <div class="tbar"><input type="search" id="dq" placeholder="Filtrar por jogador, equipe ou confronto…" aria-label="Filtrar destaques"><select id="dc" aria-label="Classificação"><option value="">Todas as classificações</option>${[...new Set(picks.map(({pk})=>pkCls(pk)))].map(c=>`<option>${esc(c)}</option>`).join('')}</select><select id="dm" aria-label="Métrica"><option value="">Todas as métricas</option>${[...new Set(picks.map(({pk})=>pk.metric))].map(m=>`<option value="${m}">${ML[m]}</option>`).join('')}</select><select id="dd" aria-label="Direção"><option value="">Todas as direções</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div>
    <div class="tbl fc"><table id="tdest"><thead><tr><th class="so" tabindex="0" aria-sort="none">Jogador</th><th>Confronto</th><th class="nr so" tabindex="0" aria-sort="none">Horário</th><th>Leitura</th><th class="hide-m so" tabindex="0" aria-sort="none">Classe</th><th class="nr so" tabindex="0" aria-sort="none">Prob. exp.</th><th class="nr hide-m so" tabindex="0" aria-sort="none">Odd teórica</th><th class="nr hide-m so" tabindex="0" aria-sort="none">Temp.</th><th class="nr hide-m so" tabindex="0" aria-sort="none">L5</th><th class="nr hide-m so" tabindex="0" aria-sort="none">V3</th><th class="nr hide-m so" tabindex="0" aria-sort="none">V7.1 média</th><th class="nr hide-m so" tabindex="0" aria-sort="none">L10 no lado</th><th class="hide-m">Boletim</th></tr></thead><tbody>
@@ -477,20 +479,22 @@ function vMethod(){setNav('metodologia');const g=GAMES[0];
    <div class="panel c6"><h3>Potencial estatístico</h3>${g.potential?g.potential.notes.slice(0,1).map(n=>`<p class="sm">${n}</p>`).join(''):''}<p class="sm">Faixa sob o total: onde o realizado caiu em 8 de 10 jogos na validação. Só indicadores com ganho demonstrado recebem elevado / reduzido.</p></div>
    <div class="panel c6"><h3>Auditoria</h3>${(()=>{const s=R.audit&&R.audit.sections.find(x=>/^4\./.test(x.title));const d=s&&s.blocks.find(b=>b.t==='d');return d?rb(d.c):''})()}</div>
    <div class="panel c12"><h3>Limitações e fontes</h3><p class="sm">${R.footer}</p></div></div>`}
+function vRound(){setNav('rodada');return `<h1>Detalhes da rodada</h1><p class="lead">Classes, alterações, entrega e método da edição, como no relatório de origem.</p><div class="panel">${rb(R.round)}</div>`}
+function vExtra(id){const x=(R.extras||[]).find(e=>e.id===id);if(!x)return vOverview();setNav('extra-'+id);return `<h1>${esc(x.title)}</h1><div class="panel">${rb(x.blocks)}</div>`}
 function vStatus(){setNav('status');const M=META;const C=M.cmp||{};
   return `<h1>Status operacional</h1><p class="lead">Origem dos dados desta edição e próximas entregas.</p>
   <div class="grid g12"><div class="panel c6"><h3>Edição</h3>${table({hd:[['Item','Valor']],rows:[['Tipo',esc(M.kind)],['Gerada às',esc(M.generated)],['Base estatística',`até ${esc(M.base_br)}`],['Boletim oficial',esc(M.bulletin)],['Fora no boletim',esc(M.out_bulletin)],['Registro de projeções',`<code>${esc(M.registry)}</code>`],['Motor congelado',`<code>${esc(M.engine)}</code>`],['Arquivo de origem',`<code>${esc(M.source)}</code>`]],num:[0,0]},{filter:false,sort:false})}</div>
    <div class="panel c6"><h3>Próximas entregas</h3>${table({hd:[['Horário do jogo','Jogos','T-60 completo']],rows:M.slots.map(s=>[esc(s.tip),esc(s.games),esc(s.t60)]),num:[1,0,1]},{filter:false,sort:false})}<p class="mu sm">${esc(M.band)}</p></div>
-   <div class="panel c12"><h3>Relatório anterior × nova interface</h3>${table({hd:[['Critério','Relatório atual (prévia 12h59)','Protótipo v2']],rows:(C.rows||[]).map(r=>r.map(esc)),num:[0,1,1]},{filter:false,sort:false})}<p class="mu sm">${esc(C.note||'')}</p></div></div>`}
+   ${(C.rows||[]).length?`<div class="panel c12"><h3>Relatório anterior × nova interface</h3>${table({hd:[['Critério','Formato anterior','Interface v2']],rows:C.rows.map(r=>r.map(esc)),num:[0,1,1]},{filter:false,sort:false})}<p class="mu sm">${esc(C.note||'')}</p></div>`:''}</div>`}
 
 /* ---------- roteador ---------- */
 function render(){
   LZ.length=0;const hs=(location.hash||'#visao').slice(1);let html;
-  if(hs.startsWith('jogo-'))html=vGame(hs.slice(5));else if(hs.startsWith('jogador-'))html=vPlayer(hs.slice(8));else if(hs==='explorador')html=vExplorer();else if(hs==='jogadores')html=vPlayers();else if(hs==='auditoria')html=vAudit();else if(hs==='metodologia')html=vMethod();else if(hs==='status')html=vStatus();else html=vOverview();const hl=hs==='destaques';
+  if(hs.startsWith('jogo-'))html=vGame(hs.slice(5));else if(hs.startsWith('jogador-'))html=vPlayer(hs.slice(8));else if(hs==='explorador')html=vExplorer();else if(hs==='jogadores')html=vPlayers();else if(hs==='auditoria')html=vAudit();else if(hs==='metodologia')html=vMethod();else if(hs==='status')html=vStatus();else if(hs==='rodada')html=vRound();else if(hs.startsWith('extra-'))html=vExtra(hs.slice(6));else html=vOverview();const hl=hs==='destaques';
   const main=$('#main');main.innerHTML=html+`<div class="foot">Basketball Data Hub · ${esc(META.date_br)} · motor V3 + V7.1 congelado <code>${esc(META.engine)}</code> · interface v2</div>`;
   $$('details[open][data-lz]',main).forEach(fillLazy);
   document.body.classList.remove('nav-open');window.scrollTo(0,0);if(hl){setNav('destaques');const s=$('.hl-sec',main);if(s)requestAnimationFrame(()=>{s.scrollIntoView({block:'start'});const h=$('#hl-t');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})}
-  if(hs.startsWith('jogo-'))wireGame(hs.slice(5));if(hs.startsWith('jogador-'))wirePlayer(hs.slice(8));if(hs==='explorador')wireExplorer();if(hs==='auditoria')wireAudit();if(!hs||hs==='visao'||!/^(jogo-|jogador-|explorador|jogadores|auditoria|metodologia|status)/.test(hs))wireOverview();
+  if(hs.startsWith('jogo-'))wireGame(hs.slice(5));if(hs.startsWith('jogador-'))wirePlayer(hs.slice(8));if(hs==='explorador')wireExplorer();if(hs==='auditoria')wireAudit();if(!hs||hs==='visao'||!/^(jogo-|jogador-|explorador|jogadores|auditoria|metodologia|status|rodada|extra-)/.test(hs))wireOverview();
   requestAnimationFrame(()=>placeRefs(main));
   const h1=$('h1',main);document.title=`BDH · ${h1?h1.textContent:'Rodada'} · ${META.date_br}`;
 }

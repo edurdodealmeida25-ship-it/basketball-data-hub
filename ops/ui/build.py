@@ -48,7 +48,7 @@ def meta_from(rep: dict, src: str) -> dict:
     base = re.search(r"base até (\d{4})-(\d{2})-(\d{2})", m)
     out = re.search(r"(\d+) fora no boletim", m)
     kind = "Prévia de validação" if "Prévia" in rep["h1"] or "validação" in rep["h1"] else rep["h1"].split("–")[1].strip() if "–" in rep["h1"] else "Relatório"
-    blob = json.dumps(rep["games"][0]["sections"].get("I. Rastreabilidade", []), ensure_ascii=False)
+    blob = json.dumps(rep["games"][0]["sections"].get("I. Rastreabilidade", []) if rep["games"] else [], ensure_ascii=False)
     bul = re.search(r"Boletim oficial publicado às (\d{2}h\d{2})", blob)
     reg = re.search(r"registro (\w+)", blob)
     eng = re.search(r"motor congelado <code>(\w+)</code>", blob)
@@ -60,6 +60,17 @@ def meta_from(rep: dict, src: str) -> dict:
         t = datetime.strptime(tip, "%Hh%M") - timedelta(minutes=60)
         sl.append({"tip": tip, "games": ", ".join(gs), "t60": "até " + t.strftime("%Hh%M")})
     band = rep["band"]
+    # próxima etapa conforme a edição: manhã/prévia → T-60; T-60 → T-30; T-30 → T-15
+    step, mins = ("T-60", 60)
+    if "T-60" in kind or "T60" in kind:
+        step, mins = ("T-30", 30)
+    elif "T-30" in kind or "T30" in kind:
+        step, mins = ("T-15", 15)
+    nxt = ""
+    if slots:
+        t0 = datetime.strptime(next(iter(slots)), "%Hh%M") - timedelta(minutes=mins)
+        nxt = f"{step} · {t0:%Hh%M}"
+    prelim = step == "T-60"
     return {
         "date_br": date_br,
         "kind": kind,
@@ -72,9 +83,9 @@ def meta_from(rep: dict, src: str) -> dict:
         "engine": eng.group(1)[:7] if eng else "c75efdd",
         "source": src,
         "slots": sl,
-        "next": f"T-60 · {sl[0]['t60'].replace('até ', '')}" if sl else "",
+        "next": nxt,
         "band": band,
-        "band_short": "Não substitui o T-60 completo de cada jogo; odds das casas só entram no T-60.",
+        "band_short": "Não substitui o T-60 completo de cada jogo; odds das casas só entram no T-60." if prelim else "",
     }
 
 
