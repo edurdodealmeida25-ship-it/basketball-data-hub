@@ -6,6 +6,7 @@ e conferidas depois com o resultado real, ao lado das nossas seleções da mesma
 Regra (as dicas não trazem linha):
   - "watch"/"like" = esperar jogo acima do normal → acerto se o valor real ≥ média do jogador na temporada ANTES do jogo;
   - "avoid" = esperar jogo abaixo do normal → acerto se o valor real < essa média;
+  - "over"/"under" com coluna `line` (tabelas com linha, ex.: Projections vs Odds) → acerto se passou/ficou abaixo da linha;
   - métrica vazia = pontos; jogador "*" = todos do time com ≥ 20 min/jogo (ex.: "props de rebote dos Wizards");
   - quem não jogou fica fora da conta ("não jogou").
 Nossas seleções: a melhor linha (best=True) do último registro gerado antes do início do jogo; acerto se bateu a linha.
@@ -69,7 +70,12 @@ def audit_external(picks, p_day, p_before, names):
                 rows.append(dict(base, result="não jogou"))
                 continue
             val = float(d[metric].iloc[0])
-            hit = val >= a[metric] if x.stance in ("watch", "like") else val < a[metric]
+            line = getattr(x, "line", None)
+            if x.stance in ("over", "under") and line is not None and pd.notna(line):   # dica com linha (ex.: tabela Projections vs Odds)
+                base["line"] = float(line)
+                hit = val > float(line) if x.stance == "over" else val < float(line)
+            else:
+                hit = val >= a[metric] if x.stance in ("watch", "like", "over") else val < a[metric]
             rows.append(dict(base, actual=val, result="acerto" if hit else "erro"))
     return pd.DataFrame(rows)
 
