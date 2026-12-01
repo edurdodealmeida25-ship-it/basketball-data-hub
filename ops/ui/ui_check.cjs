@@ -125,6 +125,43 @@ const ROUTES = ['visao', 'jogo-atl-mia', 'jogador-ivica-zubac', 'explorador', 'a
   await p2.screenshot({ path: path.join(OUT, 'light_celular_menu.png') });
   await p2.click('#side a[href="#jogo-tor-hou"]'); await p2.waitForTimeout(300);
   ck('Menu fecha e navega', (await p2.url()).includes('tor-hou') && !(await p2.evaluate(() => document.body.classList.contains('nav-open'))));
+  // refinamentos finais (01/12 16:46)
+  {
+    const c4 = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p4 = await c4.newPage();
+    p4.on('pageerror', e => report.errors.push('refinamentos: ' + e.message));
+    await p4.goto(url + '#visao'); await p4.waitForSelector('.hgrid .hc');
+    const rows = await p4.$$eval('.hgrid .hc', a => { const m = {}; a.forEach(x => { const r = x.getBoundingClientRect(); const k = Math.round(r.top); (m[k] = m[k] || []).push(Math.round(r.height)) }); return Object.values(m) });
+    ck('Cartões da mesma linha com altura igual', rows.every(r => Math.max(...r) - Math.min(...r) <= 1), JSON.stringify(rows));
+    const ax = await p4.$eval('.hgrid .hc', c => ({ o: c.querySelectorAll('.maxis:not(.mm) span').length, m: c.querySelectorAll('.maxis.mm span').length, b: c.querySelectorAll('.mbars span').length, ovf: [...c.querySelectorAll('.maxis span')].filter(s => s.scrollWidth > s.clientWidth + 1).length }));
+    ck('L10 do cartão com adversário e minutos legíveis', ax.o === ax.b && ax.m === ax.b && ax.ovf === 0, JSON.stringify(ax));
+    const rg = await p4.$$eval('.hgrid .hc', a => a.every(c => /V7\.1 10–90%/.test(c.querySelector('.hc-k').textContent) && /\d+–\d+/.test(c.querySelector('.hc-k .rg dd').textContent)));
+    ck('Intervalo de previsão em todos os cartões', rg);
+    const bn = await p4.$$eval('.hgrid .hc .hc-t p:first-of-type', a => a.every(p => p.querySelectorAll('b').length >= 1));
+    ck('Números da justificativa em negrito', bn);
+    const df = await p4.$$eval('.hgrid .hc .hc-def', a => a.map(x => x.textContent));
+    ck('Ranking defensivo padronizado (mais/menos cede)', df.every(t => /\d+% do esperado.*\d+º que (mais|menos) cede \(de 30\)/.test(t)), df[0]);
+    const ft = await p4.$$eval('.hgrid .hc .hc-f', a => a.every(f => /Disponibilidade/.test(f.textContent) && /Riscos contextuais/.test(f.textContent)));
+    const fb = await p4.$$eval('.hgrid .hc', a => a.every(c => Math.abs(c.querySelector('.hc-f').getBoundingClientRect().bottom - c.getBoundingClientRect().bottom) < 20));
+    ck('Disponibilidade e riscos no rodapé de todos os cartões', ft && fb);
+    await p4.click('.hl-view button[data-v="list"]'); await p4.waitForTimeout(100);
+    const lv = await p4.evaluate(() => ({ g: document.querySelector('.hgrid').offsetHeight === 0, l: document.querySelector('.hlist').offsetHeight === 0, n: document.querySelectorAll('.hlist .hr').length, c: document.querySelectorAll('.hgrid .hc').length }));
+    await p4.reload(); await p4.waitForSelector('.hl-sec');
+    const keep = await p4.evaluate(() => document.querySelector('.hgrid').offsetHeight === 0 && document.querySelector('.hlist').offsetHeight > 0);
+    ck('Seletor cartões × compacta (e lembra a escolha)', lv.g && !lv.l && lv.n === lv.c && keep, JSON.stringify(lv));
+    await p4.click('.hl-view button[data-v="cards"]');
+    await p4.goto(url + '#visao'); await p4.click('#side a[href="#destaques"]'); await p4.waitForTimeout(300);
+    const ds = await p4.evaluate(() => ({ top: Math.round(document.querySelector('.hl-sec').getBoundingClientRect().top), on: document.querySelector('#side a[href="#destaques"]').classList.contains('on') }));
+    ck('Atalho “Destaques” no menu lateral', ds.on && ds.top >= 0 && ds.top <= 140, JSON.stringify(ds));
+    await c4.close();
+    for (const w of [390, 360]) {
+      const c5 = await browser.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: 1 }); const p5 = await c5.newPage();
+      await p5.goto(url + '#visao'); await p5.waitForSelector('.hl-sec');
+      const m = await p5.evaluate(() => ({ kpiH: Math.round(document.querySelector('.kpis').getBoundingClientRect().height), hlTop: Math.round(document.querySelector('.hl-sec').getBoundingClientRect().top + scrollY) }));
+      ck(`KPIs compactos no celular (${w}px)`, m.kpiH <= 140 && m.hlTop < 800, JSON.stringify(m));
+      await p5.screenshot({ path: path.join(OUT, `light_${w}_destaques_topo.png`) });
+      await c5.close();
+    }
+  }
   // contraste básico de texto mudo
   for (const theme of ['light', 'dark']) {
     const c3 = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: theme }); const p3 = await c3.newPage();
