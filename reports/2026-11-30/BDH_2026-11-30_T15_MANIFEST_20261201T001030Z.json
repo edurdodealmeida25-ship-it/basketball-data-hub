@@ -1,0 +1,40 @@
+{
+ "mode": "T15",
+ "target_date": "2026-11-30",
+ "generated_at_utc": "2026-12-01T00:10:30.482644+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "fd1f4232de8869980e0295ea7f19b232ed40a03a",
+ "projection_run_id": "20261201T001029Z_f6530b6e",
+ "rec_dir": "records/prospective/2026-11-30/20261201T000947Z",
+ "games_in_calendar": 5,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910063",
+   "matchup": "OKC@BKN",
+   "start_utc": "2026-12-01T00:30:00+00:00",
+   "start_sp": "2026-11-30 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-11-30_OKC-BKN_espn401910063_T15_20261201T001030Z.html",
+   "sha256": "e5fe79ebf59d8e678f8fc4302c5585df76848a735712567da64bd7cdd91c9be7",
+   "players": 25,
+   "generated_at_utc": "2026-12-01T00:10:30.785844+00:00",
+   "minutes_before_tip": 19.5
+  },
+  {
+   "game_id": "espn:401910064",
+   "matchup": "LAL@HOU",
+   "start_utc": "2026-12-01T00:30:00+00:00",
+   "start_sp": "2026-11-30 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-11-30_LAL-HOU_espn401910064_T15_20261201T001030Z.html",
+   "sha256": "7308976da1aef55f14681a64e6e9fb18abb5d9c7aa5a973b4ef6108b0534c290",
+   "players": 23,
+   "generated_at_utc": "2026-12-01T00:10:31.080087+00:00",
+   "minutes_before_tip": 19.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-11-30 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46542788446"
+}
