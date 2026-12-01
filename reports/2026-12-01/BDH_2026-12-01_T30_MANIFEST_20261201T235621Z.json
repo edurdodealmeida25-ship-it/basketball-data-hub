@@ -1,0 +1,52 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-01",
+ "generated_at_utc": "2026-12-01T23:56:21.141591+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "6bf6b755afb91c1de46ae9ad67a084254131cf4e",
+ "projection_run_id": "20261201T235619Z_23f7451b",
+ "rec_dir": "records/prospective/2026-12-01/20261201T235538Z",
+ "games_in_calendar": 8,
+ "games_selected": 3,
+ "reports": [
+  {
+   "game_id": "espn:401910068",
+   "matchup": "IND@CLE",
+   "start_utc": "2026-12-02T00:00:00+00:00",
+   "start_sp": "2026-12-01 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-01_IND-CLE_espn401910068_T30_20261201T235621Z.html",
+   "sha256": "df987381e9c4c08b36c01e6eae3d31b3d7e217c30e1548b2ea20582d2b406dc7",
+   "players": 24,
+   "generated_at_utc": "2026-12-01T23:56:21.426561+00:00",
+   "minutes_before_tip": 3.6
+  },
+  {
+   "game_id": "espn:401910069",
+   "matchup": "MEM@PHI",
+   "start_utc": "2026-12-02T00:00:00+00:00",
+   "start_sp": "2026-12-01 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-01_MEM-PHI_espn401910069_T30_20261201T235621Z.html",
+   "sha256": "1eea8af9b74c141e0af755cb4add46874fd8dd3968210c0b9e130ab5e6728460",
+   "players": 27,
+   "generated_at_utc": "2026-12-01T23:56:21.723797+00:00",
+   "minutes_before_tip": 3.6
+  },
+  {
+   "game_id": "espn:401910070",
+   "matchup": "ATL@MIA",
+   "start_utc": "2026-12-02T00:30:00+00:00",
+   "start_sp": "2026-12-01 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-01_ATL-MIA_espn401910070_T30_20261201T235621Z.html",
+   "sha256": "4b7f033adbbeb875658fcf3e9d25aee6aa21864840b0621c9b08b9c28d9070e6",
+   "players": 22,
+   "generated_at_utc": "2026-12-01T23:56:21.986709+00:00",
+   "minutes_before_tip": 33.6
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-01 18:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46774179572"
+}
