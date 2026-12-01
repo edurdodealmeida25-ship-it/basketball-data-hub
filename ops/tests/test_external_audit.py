@@ -28,3 +28,14 @@ def test_external_rules_and_team_groups():
     assert dict(zip(grp.player, grp.result)) == {"Um Jogador": "acerto", "Dois": "erro"}   # 9 < 11 acerto; 6 ≥ 4 erro
     assert (r.result == "nome não encontrado").sum() == 1
     assert X.rate(r) == (2, 3)
+
+
+def test_external_over_under_with_line():
+    before = _p([[2027, pd.Timestamp("2026-11-22"), 1, 10, 30, 20, 10, 2, 1], [2027, pd.Timestamp("2026-11-22"), 2, 10, 30, 10, 5, 2, 3]])
+    day = _p([[2027, pd.Timestamp("2026-11-30"), 1, 10, 30, 14, 9, 2, 1], [2027, pd.Timestamp("2026-11-30"), 2, 10, 30, 12, 6, 5, 2]])
+    picks = pd.DataFrame([dict(game="G", player="Um", team="AAA", stance="over", metric="pts", note=None, line=13.5),
+                          dict(game="G", player="Dois", team="AAA", stance="under", metric="pts", note=None, line=11.5),
+                          dict(game="G", player="Dois", team="AAA", stance="over", metric="pts", note=None, line=None)])
+    r = X.audit_external(picks, day, before, {1: "Um", 2: "Dois"})
+    assert list(r.result) == ["acerto", "erro", "acerto"]   # 14 > 13.5; 12 não < 11.5; sem linha: 12 ≥ média 10
+    assert r.line.iloc[0] == 13.5
