@@ -299,7 +299,7 @@ def changes_since_preliminary(out, meta, mode, classes, status, fx_batch, fx_all
         if st_ is not None and st_ <= now:
             G["scope"].append(f"{lab}: já iniciada; fora do escopo deste relatório.")
         else:
-            G["pend"].append(f"{lab}: fora deste lote; a validação T-30 dela ainda não chegou (não é ausência nem falha).")
+            G["pend"].append(f"{lab}: fora deste lote; a análise T-60 dela ainda não chegou (não é ausência nem falha).")
     for gid in sorted(batch - pre_games):
         G["pend"].append(f"{gid}: não estava no preliminar gravado (sem base de comparação).")
     k = ["game_id", "player_id", "metric"]
@@ -352,7 +352,7 @@ def delivery_table(fx, fx_all, meta, now, mode, status, sla):
             if mode == "T60":
                 situ += " · dentro da janela T-60" if st_ - pd.Timedelta(minutes=100) <= now <= st_ else " · fora da janela T-60"
             elif mode == "T30":
-                situ += " · dentro da janela T-30" if st_ - pd.Timedelta(minutes=40) <= now <= st_ else " · fora da janela T-30"
+                situ += " · dentro da janela de entrega" if st_ - pd.Timedelta(minutes=40) <= now <= st_ else " · fora da janela de entrega"
         else:
             situ = "já iniciado (fora do escopo)" if st_ <= now else "fora deste lote: será gerado quando a janela chegar"
         sl = ""
@@ -362,7 +362,7 @@ def delivery_table(fx, fx_all, meta, now, mode, status, sla):
         rows.append([e(lab_), f"{st_.tz_convert(SP):%Hh%M}", f"{t60.tz_convert(SP):%Hh%M}", f"{now.tz_convert(SP):%Hh%M}" if str(g.game_id) in batch else "—",
                      f"{pub.tz_convert(SP):%Hh%M}" if pub is not None else "indisponível", e(situ), e(sl or "registrado pelo agendador")])
     return ("<details><summary>Controle da entrega por jogo</summary>"
-            + D_.table(["Jogo", "Início oficial", "Validação T-30", "Geração", "Boletim usado", "Situação", "Agendador"], rows, num_from=99)
+            + D_.table(["Jogo", "Início oficial", "Edição antes do jogo", "Geração", "Boletim usado", "Situação", "Agendador"], rows, num_from=99)
             + "<p class='mu'>Horários em Brasília. Publicação = commit na branch de registros; notificação = mensagem no chat (registradas pela operação). "
               "Jogos fora deste lote não são ausências nem falhas.</p></details>")
 
@@ -771,7 +771,7 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
             print("::error::", g.game_id, repr(ex))
             sections.append(f"<section class='tab' id='{tid_}'><p class='r'>Falha ao montar este jogo: {e(repr(ex))}</p></section>")
             tabs.append(f"<button data-t='{tid_}'>{A} @ {H} {tip}</button>")
-    lab = dict(PRELIMINAR="Preliminar", T30="Validação T-30", T60="T-60", T15="Revisão T-15").get(mode, mode)
+    lab = dict(PRELIMINAR="Preliminar", T30="Atualização T-30", T60="T-60 · análise completa", T15="Conferência final T-15").get(mode, mode)
     n_out = int((status.status.str.lower() == "out").sum()) if status is not None and len(status) else 0
     cnt = pd.Series([c["klass"] for c in classes]).value_counts().to_dict() if classes else {}
     forte = [x for x in round_cards if x[0] == "Convergência forte"]

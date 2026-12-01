@@ -470,3 +470,9 @@ td .tm{white-space:nowrap}
 #hlsort{font-size:12.5px;min-height:32px}
 @media (max-width:900px){.ev.ev6{grid-template-columns:repeat(2,minmax(0,1fr))}.axes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ev.ev6{grid-template-columns:minmax(0,1fr)}.axes{grid-template-columns:minmax(0,1fr)}}
+.syn{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.syn>div{display:contents}
+.syn dt,.syn dd{padding:6px 10px;border-bottom:1px solid var(--ln);font-size:13px;margin:0}
+.syn dt{background:var(--sf2);color:var(--mu);font-weight:600}
+.syn>div:last-child dt,.syn>div:last-child dd{border-bottom:0}
+@media (max-width:560px){.syn{grid-template-columns:minmax(0,1fr)}.syn dt{border-bottom:0;padding-bottom:0}}

@@ -296,7 +296,7 @@ def render_game(G, ctx):
              f"<title>BDH {A} @ {H} {ctx['mode']}</title><style>{CSS}</style></head><body><main>"]
     parts.append(f"<p class='mut'>Basketball Data Hub · relatório {h(ctx['mode'])} · gerado {now.tz_convert(SP):%d/%m/%Y %H:%M} (Brasília) / {now:%H:%M} UTC</p>")
     parts.append(f"<h1>{A} @ {H}</h1><p><b>Início oficial:</b> {tip_sp:%d/%m %H:%M} Brasília · {tip.tz_convert(ET):%H:%M} ET · {tip:%Y-%m-%d %H:%M} UTC · "
-                 f"<b>Validação T-30 prevista:</b> {(tip_sp - pd.Timedelta(minutes=30)):%H:%M} Brasília</p>")
+                 f"<b>Análise completa T-60 prevista:</b> {(tip_sp - pd.Timedelta(minutes=60)):%H:%M} Brasília (atualização T-30 e conferência T-15 depois)</p>")
     parts.append("<nav><a href='#b1'>Resumo</a><a href='#b2'>Coletivo</a><a href='#b3'>Individual</a><a href='#b4'>Histórico</a><a href='#b6'>Cenários</a><a href='#b7'>Conclusão</a><a href='#b8'>Rastreabilidade</a></nav>")
 
     # ---- contexto coletivo
@@ -641,7 +641,7 @@ def write_painel(summ, meta, mode, out, stamp, now, run_url, files):
     S_ = sorted(summ, key=lambda g: g["tip_sp"] if g["tip_sp"] >= "12:00" else "z" + g["tip_sp"])
     n_out = sum(1 for g in S_ for i in g["inj"] if i[2] == "out")
     n_dbt = sum(1 for g in S_ for i in g["inj"] if i[2] in ("doubtful", "questionable"))
-    lab = dict(PRELIMINAR="Preliminar", T30="Validação T-30", T60="T-60", T15="Revisão T-15")[mode]
+    lab = dict(PRELIMINAR="Preliminar", T30="Atualização T-30", T60="T-60 · análise completa", T15="Conferência final T-15")[mode]
     o = [f"<title>BDH {meta['target_date']} {lab}</title><meta name='claude:viewport-fit-sides' content='cover'>",
          "<link rel='preconnect' href='https://fonts.googleapis.com'><link href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap' rel='stylesheet'>",
          f"<style>{PAINEL_CSS}</style>",

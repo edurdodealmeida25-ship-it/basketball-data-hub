@@ -486,7 +486,13 @@ def rotation(proj, status, shares, tid, names):
         if np.isfinite(ns) and ns < MIN_GAMES:
             alerts.append(f"{nm}: só {int(ns)} jogo(s) na temporada (projeção com pouca base).")
         if getattr(r, "missed_last5", 0) >= 3:
-            alerts.append(f"{nm}: retorno à rotação (ficou fora de {int(r.missed_last5)} dos últimos 5 jogos da equipe); pode tirar minutos e volume de companheiros.")
+            # item 8 (01/12, 17h46Z): confirmado só quando o boletim o lista como disponível/provável; senão é inferência pelo histórico
+            if r.st in ("available", "probable"):
+                alerts.append(f"{nm}: retorno confirmado pelo boletim ({STATUS_LBL.get(r.st, r.st)}), depois de ficar fora de {int(r.missed_last5)} dos últimos 5 jogos; "
+                              "pode tirar minutos e volume de companheiros.")
+            else:
+                alerts.append(f"{nm}: possível retorno, inferido pelo histórico (fora de {int(r.missed_last5)} dos últimos 5 jogos) e pela projeção do V3; "
+                              "o boletim não confirma (não listado). Pode tirar minutos e volume de companheiros.")
         if r.st in ("questionable", "doubtful"):
             alerts.append(f"{nm}: em dúvida no boletim ({fmt(r.v3_min, 0)} min projetados em jogo).")
     if len(shares):

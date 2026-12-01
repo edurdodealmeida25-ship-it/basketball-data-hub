@@ -359,7 +359,7 @@ def adjust_block(cur_rec, mor_rec, names, abbr, selected):
         if st != old:
             changes.append((tid, pid, nm, old, st))
     if not changes:
-        return ("<div class='band'><b>Validação T-30:</b> nenhum status mudou no boletim desde a análise da manhã; "
+        return ("<div class='band'><b>Atualização T-30 (complementar ao T-60):</b> nenhum status mudou no boletim desde a análise da manhã; "
                 "as projeções e seleções da manhã continuam valendo.</div>"), 0, 0
     pc = pd.read_csv(Path(cur_rec) / "shadow_projections.csv")
     pm = pd.read_csv(Path(mor_rec) / "shadow_projections.csv")
@@ -388,7 +388,7 @@ def adjust_block(cur_rec, mor_rec, names, abbr, selected):
                "<p class='mu'>Em cada métrica: projeção principal (V3, não redistribui minutos) · ajustada aos desfalques de manhã → <b>ajustada agora</b>. "
                "A ajustada é o cenário condicionado do motor congelado (V7.1), recalculado com o boletim mais recente; ⭐ = tem cartão nesta página. "
                "Os cartões e as odds teóricas continuam usando a projeção principal.</p>")
-    block = (f"<div class='band'><b>Validação T-30: {len(changes)} mudança(s) no boletim desde a análise da manhã.</b><ul>{''.join(lis)}</ul></div>"
+    block = (f"<div class='band'><b>Atualização T-30 (complementar ao T-60): {len(changes)} mudança(s) no boletim desde a análise da manhã.</b><ul>{''.join(lis)}</ul></div>"
              + (f"<h3>Projeção ajustada aos desfalques (colegas de time)</h3>{tab}" if tab else ""))
     return block, len(changes), len(rows)
 
