@@ -1,0 +1,9 @@
+target_date,hyp,reading,n,value
+2026-11-30,H9,5 dessas com alta apoiada em mais minutos (função/rotação); 1 acerto(s),5,0.2
+2026-11-30,H10,"ambiente explica 14% do desvio absoluto (minutos 15%, participação 71%)",5,0.14082907364331962
+2026-11-30,H11,volume e conversão do time explicam 23% do desvio; participação (proxy) 64%,4,0.2270444728126086
+2026-11-30,H12,1 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos: Coby White assistências,19,0.05263157894736842
+2026-11-30,H13,"5 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Duncan Robinson (DET), Bryce Hopkins (DEN), Mitchell Robinson (BOS), Daeqwon Plowden (SAC), DeAndre Jordan (NOP); efeito nos companheiros no bloco 4",5,5.0
+2026-11-30,H14,3 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),3,0.0
+2026-11-30,H15,em 0 de 19 seleções o ambiente desviou no mesmo sentido do resultado,19,0.0
+2026-11-30,H16,11 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 2 acerto(s),11,0.18181818181818182
