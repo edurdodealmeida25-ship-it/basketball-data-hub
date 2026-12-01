@@ -3,8 +3,9 @@
 Dois passos, ambos só de apresentação (nada volta para o motor, nenhum registro existente é alterado):
 
   como-foi   (manhã)  confere as seleções da rodada anterior com o que aconteceu: para cada jogo vale a última edição
-                      gravada ANTES do início (linha principal de cada cartão). Acrescenta a aba "Como foi ontem" à página
-                      de confronto desta execução e grava, uma única vez por rodada, o resultado em ops/selecoes_resultado.csv.
+                      gravada ANTES do início (linha principal de cada cartão). Gera um relatório próprio de auditoria
+                      (BDH_<rodada>_AUDITORIA_<dia conferido>_<stamp>.html), separado da projeção do dia, e grava, uma única
+                      vez por rodada, o resultado em ops/selecoes_resultado.csv.
   ajuste     (T-30)   compara o boletim atual com o da análise da manhã; para os times com desfalque novo, mostra a
                       projeção ajustada aos desfalques (cenário condicionado do motor congelado, cond_*) da manhã e de agora,
                       ao lado da projeção principal (V3). Acrescenta o bloco no topo do resumo da página desta execução.
@@ -160,6 +161,60 @@ def prev_round(records, target):
     return days[-1] if days else None
 
 
+CSS = (":root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6673;--ln:#e2e5ea;--ac:#1f5fbf;--ok:#1a7f37;--bad:#c62828;--blue:#e8f0fc}"
+       "@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111418;--card:#1a1e24;--tx:#e8eaed;--mu:#9aa3ae;--ln:#2c323a;--ac:#6ea8ff;--ok:#4cc26b;--bad:#ff6b6b;--blue:#18263b}}"
+       ":root[data-theme=dark]{--bg:#111418;--card:#1a1e24;--tx:#e8eaed;--mu:#9aa3ae;--ln:#2c323a;--ac:#6ea8ff;--ok:#4cc26b;--bad:#ff6b6b;--blue:#18263b}"
+       "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}"
+       ".wrap{max-width:860px;margin:0 auto;padding:12px 16px 40px}h1{font-size:20px;margin:6px 0 2px}h2{font-size:16px;margin:20px 0 8px}"
+       ".mu{color:var(--mu);font-size:12.5px}.band{background:var(--blue);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}"
+       ".kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.kpi{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:8px;text-align:center}.kpi b{display:block;font-size:20px}"
+       ".tw{overflow-x:auto;border:1px solid var(--ln);border-radius:8px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:13px}"
+       "th,td{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}")
+
+
+def breakdown(g, col, lab):
+    j = g[g.resultado != "não jogou"]
+    if j.empty or col not in j.columns:
+        return ""
+    rows = []
+    for k, x in j.groupby(col):
+        h_ = int((x.resultado == "bateu").sum())
+        rows.append(f"<tr><td>{e(ML.get(k, k) if col == 'metric' else k)}</td><td class='n'>{h_} de {len(x)}</td><td class='n'>{h_ / len(x):.0%}</td><td class='n'>{x.chance.mean():.0%}</td></tr>")
+    return (f"<h2>Por {e(lab)}</h2><div class='tw'><table><thead><tr><th>{e(lab.capitalize())}</th><th class='n'>Bateram</th><th class='n'>Acerto</th>"
+            f"<th class='n'>Esperado</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+
+
+def engine_block(audit):
+    if not audit or audit.get("status") != "ok":
+        return ""
+    lv = audit.get("livro", {})
+    return ("<h2>Motor: quem foi projetado e não jogou</h2>"
+            f"<p>{audit['nao_jogaram']} dos {audit['projetados']} jogadores projetados não entraram em quadra ({audit['taxa_dnp']:.0%}); "
+            f"{audit.get('dnp_marcados_fora', 0)} estavam marcados como fora no boletim e {audit.get('dnp_sem_aviso', 0)} não tinham aviso.</p>"
+            f"<p class='mu'>Livro de confirmação do V7.1: {lv.get('n', 0)} de {lv.get('minimo_para_decidir', 3000)} projeções necessárias "
+            f"({lv.get('rodadas', 0)} rodada(s)). A decisão sobre as candidatas só acontece quando o livro completar, sem espiar antes.</p>")
+
+
+def audit_page(g, day, hist, audit, generated):
+    d = pd.Timestamp(day)
+    if g is None or g.empty:
+        body = f"<p class='mu'>Nenhuma seleção de {d:%d/%m} para conferir (ou resultados ainda fora da base).</p>"
+        kp = ""
+    else:
+        body, head = como_foi_html(g, day, hist)
+        jog = g[g.resultado != "não jogou"]
+        hits = int((jog.resultado == "bateu").sum())
+        kp = (f"<div class='kpis'><div class='kpi'><b>{hits} de {len(jog)}</b>bateram</div>"
+              f"<div class='kpi'><b>{(hits / len(jog) if len(jog) else 0):.0%}</b>acerto real</div>"
+              f"<div class='kpi'><b>{(jog.chance.mean() if len(jog) else 0):.0%}</b>esperado pelo modelo</div></div>")
+        body = body + breakdown(g, "klass", "classe") + breakdown(g, "metric", "métrica")
+    return (f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>BDH Auditoria {d:%d/%m}</title><style>{CSS}</style></head><body><div class='wrap'>"
+            f"<h1>Auditoria da rodada de {d:%d/%m/%Y}</h1><div class='mu'>gerada às {generated.tz_convert(SP):%Hh%M} (Brasília) · "
+            "seleções gravadas antes do início × resultado real</div>"
+            f"{kp}<h2>Seleção por seleção</h2>{body}{engine_block(audit)}</div></body></html>")
+
+
 def cmd_como_foi(z):
     day = z.day or prev_round(z.records, z.target)
     if not day:
@@ -168,10 +223,8 @@ def cmd_como_foi(z):
     sel = final_selections(Path(z.records) / "reports" / day)
     act = actuals(pd.read_parquet(z.players), day)
     ledger = Path(z.records) / "ops" / "selecoes_resultado.csv"
-    if act.empty:
-        g, body = None, f"<p class='mu'>Os resultados de {pd.Timestamp(day):%d/%m} ainda não estão na base: a conferência sai na próxima execução.</p>"
-        band = ""
-    else:
+    g, hist = None, None
+    if not act.empty:
         g = grade(sel, act)
         hist = pd.read_csv(ledger, dtype={"game_id": str}) if ledger.exists() else pd.DataFrame()
         if len(g) and (hist.empty or day not in set(hist.target_date.astype(str))):   # grava uma única vez por rodada
@@ -180,14 +233,14 @@ def cmd_como_foi(z):
                     "metric", "side", "line", "chance", "odd_min", "klass", "real", "resultado"]
             g[cols].to_csv(ledger, mode="a", header=not ledger.exists(), index=False)
             hist = pd.read_csv(ledger, dtype={"game_id": str})
-        body, head = como_foi_html(g, day, hist)
-        band = f"<div class='band'>{head} <a href='#comofoi' onclick=\"document.querySelector('#tabs button[data-t=comofoi]').click();return false\">Ver seleção por seleção ›</a></div>" if head else ""
-    page = this_run_page(Path(z.records) / "reports" / z.target, z.max_age_min)
-    if page is None:
-        print(json.dumps(dict(como_foi="sem página desta execução; nada alterado", day=day)))
-        return
-    page.write_text(inject_tab(page.read_text(), "comofoi", "Como foi ontem", body, band))
-    print(json.dumps(dict(como_foi="ok", day=day, page=page.name, n=0 if g is None else len(g),
+    af = Path(z.records) / "audits" / f"{day}.json"
+    audit = json.loads(af.read_text()) if af.exists() else None
+    now = pd.Timestamp.now(tz="UTC")
+    out = Path(z.records) / "reports" / z.target
+    out.mkdir(parents=True, exist_ok=True)
+    f = out / f"BDH_{z.target}_AUDITORIA_{day}_{now:%Y%m%dT%H%M%SZ}.html"   # relatório separado (pedido do Eduardo, 01/12)
+    f.write_text(audit_page(g, day, hist, audit, now), encoding="utf-8")
+    print(json.dumps(dict(como_foi="ok", day=day, file=f.name, n=0 if g is None else len(g),
                           bateu=0 if g is None else int((g.resultado == "bateu").sum()))))
 
 

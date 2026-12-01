@@ -10,7 +10,7 @@ import routine as R   # noqa: E402
 
 SEL_COLS = ["mode", "target_date", "generated_at_utc", "game_id", "game", "tip", "start_utc", "player_id", "player", "team",
             "metric", "side", "line", "chance", "odd_min", "klass", "best"]
-PAGE = ("<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button><!--BDH:TABS_END--></nav>"
+PAGE_UNUSED = ("<nav class='tabs' id='tabs'><button data-t='resumo'>Resumo</button><!--BDH:TABS_END--></nav>"
         "<section class='tab' id='resumo'>R</section><!--BDH:SECTIONS_END--><footer></footer>")
 
 
@@ -38,12 +38,12 @@ def test_final_selection_is_last_pre_tip_edition_and_grading(tmp_path):
     assert "1 de 1" in head
 
 
-def test_como_foi_writes_ledger_once_and_injects_tab(tmp_path):
+def test_como_foi_writes_ledger_once_and_separate_audit_page(tmp_path):
     d = tmp_path / "reports" / "2026-11-30"; d.mkdir(parents=True)
     sel("T30", "2026-11-30T23:30:00Z", [[2, "P2", "A", "reb", "Under", 6.5, 0.6, 1.67, "x", True]]).to_csv(d / "BDH_2026-11-30_T30_SELECOES_20261130T233000Z.csv", index=False)
+    (tmp_path / "audits").mkdir()
+    (tmp_path / "audits" / "2026-11-30.json").write_text(json.dumps(dict(status="ok", projetados=10, nao_jogaram=2, taxa_dnp=0.2, dnp_marcados_fora=1, dnp_sem_aviso=1, livro=dict(n=8, rodadas=1, minimo_para_decidir=3000))))
     t = tmp_path / "reports" / "2026-12-01"; t.mkdir(parents=True)
-    stamp = pd.Timestamp.now(tz="UTC").strftime("%Y%m%dT%H%M%SZ")
-    page = t / f"BDH_2026-12-01_PRELIMINAR_CONFRONTO_{stamp}.html"; page.write_text(PAGE)
     pq = tmp_path / "p.parquet"
     pd.DataFrame(dict(player_id=[2], game_date=["2026-11-30"], minutes_numeric=[30], pts=[10], reb=[8], ast=[1], fg3m=[0])).to_parquet(pq)
     args = type("Z", (), dict(records=str(tmp_path), players=str(pq), target="2026-12-01", day=None, max_age_min=30))
@@ -51,8 +51,9 @@ def test_como_foi_writes_ledger_once_and_injects_tab(tmp_path):
     R.cmd_como_foi(args)
     led = pd.read_csv(tmp_path / "ops" / "selecoes_resultado.csv")
     assert len(led) == 1 and led.resultado.iloc[0] == "não bateu"
-    html = page.read_text()
-    assert html.count("data-t='comofoi'") == 2 and "Como foi 30/11" in html   # duas execuções na mesma página: aba repetida aceita, livro não
+    pages = sorted(t.glob("BDH_2026-12-01_AUDITORIA_2026-11-30_*.html"))
+    assert pages and "0 de 1" in pages[-1].read_text() and "2 dos 10" in pages[-1].read_text()
+    assert not list(t.glob("*CONFRONTO*"))   # a projeção do dia não é tocada
 
 
 def _rec(root, name, status, proj):
