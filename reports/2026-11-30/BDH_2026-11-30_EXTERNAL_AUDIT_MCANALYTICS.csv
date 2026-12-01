@@ -1,0 +1,60 @@
+source,game,player,group,stance,metric,season_avg,actual,result
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Nikola Jokić,,watch,pts,24.17,28.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Aaron Gordon,,watch,pts,11.28,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,DeMar DeRozan,,watch,pts,9.59,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Ausar Thompson,,watch,pts,10.83,10.0,erro
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Duncan Robinson,,watch,pts,17.42,6.0,erro
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Daniss Jenkins,,watch,pts,13.79,4.0,erro
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Jamal Murray,,avoid,pts,25.94,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,Paul Reed,,avoid,pts,11.89,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),DEN@DET,John Collins,,avoid,pts,10.84,33.0,erro
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Trae Young,,watch,pts,17.15,26.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,AJ Dybantsa,,watch,pts,16.69,17.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Anthony Davis,,watch,pts,25.59,20.0,erro
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Brandon Miller,,watch,pts,19.81,24.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Coby White,,watch,pts,15.36,32.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Moussa Diabaté,,watch,reb,10.8,7.0,erro
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Anthony Davis,props de rebotes dos Wizards,avoid,reb,10.12,10.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,AJ Dybantsa,props de rebotes dos Wizards,avoid,reb,7.12,6.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Kyshawn George,props de rebotes dos Wizards,avoid,reb,4.6,4.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Alex Sarr,props de rebotes dos Wizards,avoid,reb,6.42,5.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Bilal Coulibaly,props de rebotes dos Wizards,avoid,reb,4.21,3.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Trae Young,props de rebotes dos Wizards,avoid,reb,2.65,2.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),WAS@CHA,Naz Reid,,avoid,pts,18.22,16.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Luka Dončić,,watch,pts,36.39,26.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Austin Reaves,,watch,pts,24.57,18.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Fred VanVleet,,watch,pts,13.76,9.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Luka Dončić,props de rebotes dos Lakers,avoid,reb,6.61,1.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Quentin Grimes,props de rebotes dos Lakers,avoid,reb,3.11,1.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Matisse Thybulle,props de rebotes dos Lakers,avoid,reb,2.35,4.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Ziaire Williams,props de rebotes dos Lakers,avoid,reb,2.41,5.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Austin Reaves,props de rebotes dos Lakers,avoid,reb,4.0,0.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Sandro Mamukelashvili,props de rebotes dos Lakers,avoid,reb,4.25,6.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Walker Kessler,props de rebotes dos Lakers,avoid,reb,11.16,12.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Jake LaRavia,props de rebotes dos Lakers,avoid,reb,4.42,7.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Alperen Sengun,,avoid,pts,21.94,27.0,erro
+M.C. Analytics (@MCAnalyticsHQ),LAL@HOU,Collin Sexton,,avoid,pts,10.58,2.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Kyrie Irving,,watch,pts,21.27,15.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,P.J. Washington,,watch,pts,13.59,11.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Derrick White,,watch,pts,12.47,12.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Jayson Tatum,,watch,pts,26.67,22.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Mitchell Robinson,,watch,reb,5.36,8.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Kyrie Irving,reboteiros de Dallas,avoid,reb,3.73,2.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Caleb Martin,reboteiros de Dallas,avoid,reb,3.53,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,P.J. Washington,reboteiros de Dallas,avoid,reb,6.59,7.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Daniel Gafford,reboteiros de Dallas,avoid,reb,5.53,1.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Naji Marshall,reboteiros de Dallas,avoid,reb,2.56,1.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Zaccharie Risacher,reboteiros de Dallas,avoid,reb,5.11,2.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Cooper Flagg,reboteiros de Dallas,avoid,reb,6.33,7.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Cooper Flagg,,avoid,pts,24.83,17.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Neemias Queta,,avoid,pts,10.53,12.0,erro
+M.C. Analytics (@MCAnalyticsHQ),BOS@DAL,Mitchell Robinson,,avoid,pts,5.14,5.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Darius Acuff Jr.,,watch,pts,24.79,32.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Domantas Sabonis,,watch,pts,15.17,6.0,erro
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Zach LaVine,,watch,pts,20.31,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Zion Williamson,,watch,pts,22.06,34.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Derik Queen,,watch,pts,12.48,7.0,erro
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Saddiq Bey,,avoid,pts,15.33,12.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Dejounte Murray,,avoid,pts,13.44,,não jogou
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,De'Andre Hunter,,avoid,pts,14.59,7.0,acerto
+M.C. Analytics (@MCAnalyticsHQ),NOP@SAC,Keegan Murray,,avoid,pts,10.92,14.0,erro

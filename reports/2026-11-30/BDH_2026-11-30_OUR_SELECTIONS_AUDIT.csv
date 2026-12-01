@@ -1,0 +1,33 @@
+game,player,metric,side,line,odd_teorica,prob,mode,result,actual
+NOP@SAC,Trey Murphy III,pts,Over,12.5,1.49,0.675,PRELIMINAR,não jogou,
+SAS@MIL,Jaime Jaquez Jr.,pts,Under,17.5,1.44,0.6987,PRELIMINAR,não jogou,
+DEN@DET,Paul Reed,reb,Under,7.5,1.57,0.6405,PRELIMINAR,não jogou,
+WAS@CHA,Grayson Allen,fg3m,Under,3.5,1.41,0.7104,PRELIMINAR,acerto,3.0
+NOP@SAC,Derik Queen,pts,Over,9.5,1.53,0.6543,PRELIMINAR,erro,7.0
+WAS@CHA,Alex Sarr,pts,Under,11.5,1.51,0.6636,T60,acerto,9.0
+OKC@BKN,Michael Porter Jr.,pts,Under,20.5,1.53,0.6568,T60,erro,24.0
+BOS@DAL,P.J. Washington,pts,Under,13.5,1.58,0.635,T60,acerto,11.0
+BOS@DAL,Payton Pritchard,ast,Over,3.5,1.51,0.6653,T60,erro,2.0
+BOS@DAL,Zaccharie Risacher,reb,Over,4.5,1.65,0.6078,T60,erro,2.0
+BOS@DAL,Daniel Gafford,reb,Over,4.5,1.66,0.606,T60,erro,1.0
+WAS@CHA,Moussa Diabaté,pts,Over,8.5,1.67,0.5993,PRELIMINAR,erro,7.0
+WAS@CHA,Naz Reid,pts,Over,18.5,1.54,0.6504,PRELIMINAR,erro,16.0
+WAS@CHA,Moussa Diabaté,reb,Over,9.5,1.55,0.647,PRELIMINAR,erro,7.0
+WAS@CHA,Kyshawn George,fg3m,Over,1.5,1.5,0.6695,PRELIMINAR,erro,1.0
+WAS@CHA,Alex Sarr,reb,Under,6.5,1.64,0.6104,PRELIMINAR,acerto,5.0
+WAS@CHA,Coby White,ast,Over,3.5,1.61,0.623,PRELIMINAR,erro,2.0
+OKC@BKN,Shai Gilgeous-Alexander,pts,Over,31.5,1.52,0.6623,PRELIMINAR,erro,31.0
+OKC@BKN,Shai Gilgeous-Alexander,ast,Over,4.5,1.77,0.5663,PRELIMINAR,acerto,6.0
+OKC@BKN,Kenrich Williams,pts,Over,7.5,1.64,0.6129,PRELIMINAR,acerto,9.0
+LAL@HOU,Luka Dončić,reb,Under,6.5,1.72,0.5842,PRELIMINAR,acerto,1.0
+LAL@HOU,Austin Reaves,ast,Under,4.5,1.69,0.5918,PRELIMINAR,acerto,4.0
+LAL@HOU,Jabari Smith Jr.,reb,Under,6.5,1.53,0.6557,PRELIMINAR,erro,11.0
+LAL@HOU,Tari Eason,reb,Under,5.5,1.72,0.5827,PRELIMINAR,acerto,4.0
+SAS@MIL,Kyle Kuzma,reb,Under,5.5,1.53,0.6544,PRELIMINAR,erro,9.0
+SAS@MIL,Brayden Burries,reb,Over,5.5,1.75,0.574,PRELIMINAR,erro,5.0
+SAS@MIL,Julian Champagnie,pts,Over,9.5,1.56,0.6451,PRELIMINAR,acerto,27.0
+SAS@MIL,Stephon Castle,ast,Over,6.5,1.73,0.5809,PRELIMINAR,acerto,8.0
+SAS@MIL,Stephon Castle,pts,Over,14.5,1.5,0.6711,PRELIMINAR,acerto,27.0
+NOP@SAC,Jordan Poole,pts,Over,10.5,1.52,0.6585,T30,erro,10.0
+NOP@SAC,Keegan Murray,pts,Over,9.5,1.5,0.6701,T30,acerto,14.0
+NOP@SAC,De'Andre Hunter,pts,Over,12.5,1.56,0.6433,T30,erro,7.0
