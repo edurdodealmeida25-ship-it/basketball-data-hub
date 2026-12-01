@@ -73,6 +73,15 @@ jobs:
           SLA=""; [ -f "records/ops/$TARGET/sla_scheduler.csv" ] && SLA="--sla records/ops/$TARGET/sla_scheduler.csv"
           python ops_src/ops/matchup_report.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
             --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --window-min "${{ github.event.inputs.window_min || '0' }}" $DIST $SLA
+      - name: Potencial estatístico do confronto (contexto coletivo independente; registro gravado antes do jogo, não altera projeções)
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/potential.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}"
       - name: Casas × odd mínima (SportsGameOdds, só T-60) — pós-modelo, nada volta para o motor
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
