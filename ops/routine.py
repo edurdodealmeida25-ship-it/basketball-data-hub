@@ -275,6 +275,7 @@ def deep_page(z, g, day, audit, now):
                 except Exception as ex:
                     print(f"::warning::hipóteses de {d_} não registradas ({ex!r})")
         page, cur = AD.build(g, day, z.records, z.players, teams, names, ABBR, hist, audit, now, getattr(z, "deep_game", None))
+        page = potential_blocks(z, g, day, names, page)
         if not getattr(z, "no_ledger", False) and day not in done:
             led.parent.mkdir(parents=True, exist_ok=True)
             cur.to_csv(led, mode="a", header=not led.exists(), index=False)
@@ -284,6 +285,23 @@ def deep_page(z, g, day, audit, now):
         traceback.print_exc()
         print(f"::warning::auditoria aprofundada falhou ({ex!r}); publicada a versão simples")
         return None
+
+
+def potential_blocks(z, g, day, names, page):
+    """Blocos 1–8 da auditoria na estrutura do potencial (ops/audit_potential.py, pedido do Eduardo 01/12). Acrescenta ao fim da
+    página aprofundada; qualquer falha deixa a página como estava. Grava a decomposição e H9–H16 uma única vez por rodada."""
+    try:
+        import audit_potential as AP
+        blocks, S, hyp = AP.build_blocks(g, day, z.records, z.players, z.teams, names)
+        if not getattr(z, "no_ledger", False):
+            AP.record(z.records, day, S, hyp)
+        i = page.rfind("</div></body></html>")
+        return page[:i] + blocks + page[i:] if i >= 0 else page + blocks
+    except Exception as ex:   # noqa: BLE001 — a auditoria aprofundada nunca deixa de sair por causa deste bloco
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::blocos do potencial falharam ({ex!r}); auditoria aprofundada publicada sem eles")
+        return page
 
 
 # ------------------------------------------------------------------ ajuste aos desfalques (T-30)
