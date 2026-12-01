@@ -85,7 +85,7 @@ function readFor(p,m){const pk=p.picks.find(x=>x.metric===m);if(pk){const c=(pk.
 
 /* ---------- cabeçalho / navegação ---------- */
 function shell(){
-  const gl=GAMES.map(g=>`<a href="#jogo-${g.id}" data-nav="jogo-${g.id}"><span class="gm"><span>${esc(g.label)}</span><i>${esc(g.tip)}</i></span>${g.picks.length?`<span class="hl" title="${g.picks.length} destaque(s)">${g.picks.length}</span>`:''}</a>`).join('');
+  const gl=GAMES.map(g=>`<a href="#jogo-${g.id}" data-nav="jogo-${g.id}" class="${g.picks.length?'hasc':''}"><span class="gm"><span>${esc(g.label)}</span><i>${esc(g.tip)}</i></span>${g.picks.length?`<span class="hl${g.picks.some(pk=>/forte/.test(pkCls(pk)))?' st':''}" title="${g.picks.length} destaque(s)${g.picks.some(pk=>/forte/.test(pkCls(pk)))?', com convergência forte':''}">${g.picks.length}</span>`:''}</a>`).join('')+'<p class="mu sm" style="margin:8px 10px 0">Número = destaques do confronto; contorno escuro = há convergência forte.</p>';
   $('#side').innerHTML=`<nav class="nav" aria-label="Seções">
    <a href="#visao" data-nav="visao">${ic('grid')}Visão geral</a>
    <a href="#jogadores" data-nav="jogadores">${ic('users')}Jogadores<span class="ct">${PLIST.length}</span></a>
@@ -112,7 +112,8 @@ function gcard(g){
   const a=teamOf(g,g.away),h=teamOf(g,g.home);
   const pot=g.potential?g.potential.rows.find(r=>/Posses/.test(r.ind)):null;
   const out=Object.values(g.head.absences).join(' ').match(/fora:/g);
-  return `<a class="gcard" href="#jogo-${g.id}"><div class="r1"><span class="tip">${esc(g.tip)}</span><span>${g.picks.length?`<span class="hl">${g.picks.length}</span> destaque${g.picks.length>1?'s':''}`:'sem destaque'}</span></div>
+  const fs=g.picks.filter(pk=>/forte/.test(pkCls(pk))).length,ms=g.picks.length-fs;
+  return `<a class="gcard${g.picks.length?' hasc':''}" href="#jogo-${g.id}"><div class="r1"><span class="tip">${esc(g.tip)}</span><span>${g.picks.length?`${fs?`<span class="chip b">${fs} forte${fs>1?'s':''}</span> `:''}${ms?`<span class="chip">${ms} moderada${ms>1?'s':''}</span>`:''}`:'sem destaque'}</span></div>
    ${[a,h].map((t,i)=>`<div class="tm-row"><span class="sw" style="background:${esc(t.color)}"></span><span class="ab">${esc(t.ab)}</span><span class="rec">${esc(t.record)} · ${esc(t.rank)}</span>${f5(t.last5||'')}</div>`).join('')}
    <div class="r3">${pot?`<span class="pc pc-${esc(pot.ck)}">Ritmo ${esc(pot.cls.toLowerCase())}</span>`:''}${(()=>{const t=Object.entries(g.head.absences).filter(([k,x])=>/fora:/.test(x)).map(([k])=>k);const d=Object.entries(g.head.absences).filter(([k,x])=>/dúvida/.test(x)).map(([k])=>k);return (t.length?`<span class="chip r">Fora: ${esc(t.join(', '))}</span>`:'')+(d.length?`<span class="chip a">Dúvida: ${esc(d.join(', '))}</span>`:'')+(!t.length&&!d.length?'<span class="chip n">Sem desfalque relevante</span>':'')})()}</div></a>`;
 }
@@ -197,17 +198,58 @@ function vOverview(){
    <div class="kpi"><div class="v">${esc(GAMES[0].tip)}</div><div class="l">Primeiro jogo</div><div class="d">${esc(GAMES[0].label)}</div></div>
    <div class="kpi"><div class="v">${GAMES.filter(g=>g.potential&&Object.keys(g.sections).length).length}/${GAMES.length}</div><div class="l">Cobertura</div><div class="d">análise A–I e potencial · ${withF} fichas L10</div></div>
   </section>
-  <section class="sec"><header><h2>Calendário da rodada</h2><span class="mu sm">horário de Brasília · campanha, posição e últimos 5</span></header><div class="cal">${GAMES.map(gcard).join('')}</div></section>
-  <section class="sec"><header><h2>Destaques da rodada</h2><span class="mu sm">${picks.length} seleções · toque na linha para a análise completa</span></header>
-   <div class="tbl fc" data-own><table id="tdest"><thead><tr><th class="so" tabindex="0" aria-sort="none">Jogador</th><th>Confronto</th><th class="nr so" tabindex="0" aria-sort="none">Horário</th><th>Leitura</th><th class="hide-m">Classe</th><th class="nr so" tabindex="0" aria-sort="none">Prob. exp.</th><th class="nr hide-m">Odd teórica</th><th class="nr hide-m">V3</th><th class="nr hide-m">V7.1 média</th><th class="nr hide-m">L10 no lado</th><th class="hide-m">Boletim</th></tr></thead><tbody>
-   ${picks.map(({pk,g})=>{const p=PL[pk.name]||{};const pr=(p.proj||{})[pk.metric]||{};const n=pk.l10.filter(z=>z.v!=null).length,hh=pk.l10.filter(z=>z.hit).length;const c=(pk.chips.find(x=>/^Converg|^Sinal/.test(x))||'');return `<tr class="click" data-go="#jogador-${slug(pk.name)}" tabindex="0"><td><b class="pn">${esc(pk.name)}</b> ${tm(pk.team)}<div class="mu sm">${esc(pk.pos)} · vs ${esc(pk.opp)}</div></td><td class="nw">${esc(g.label)}</td><td class="nr">${esc(g.tip)}</td><td>${dirChip(pk.side==='Over'?'alta':'baixa')} <span style="white-space:nowrap">${esc(pk.line_txt)}</span></td><td class="hide-m">${clsChip(c)}</td><td class="nr">${pk.prob}%</td><td class="nr hide-m">${esc(pk.odd)}</td><td class="nr hide-m">${f1(pk.proj_v3)}</td><td class="nr hide-m">${pr['V7.1 média']?esc(pr['V7.1 média'].t):'—'}</td><td class="nr hide-m">${hh}/${n}</td><td class="hide-m">${p.st?esc(ST[p.st]):'—'}</td></tr>`}).join('')}
+  ${highlights(picks)}
+  <section class="sec"><header><h2>Tabela consolidada dos destaques</h2><span class="mu sm">${picks.length} seleções · compare, filtre e ordene · toque na linha para a análise completa</span></header>
+   <div class="tbar"><input type="search" id="dq" placeholder="Filtrar por jogador, equipe ou confronto…" aria-label="Filtrar destaques"><select id="dc" aria-label="Classificação"><option value="">Todas as classificações</option>${[...new Set(picks.map(({pk})=>pkCls(pk)))].map(c=>`<option>${esc(c)}</option>`).join('')}</select><select id="dm" aria-label="Métrica"><option value="">Todas as métricas</option>${[...new Set(picks.map(({pk})=>pk.metric))].map(m=>`<option value="${m}">${ML[m]}</option>`).join('')}</select><select id="dd" aria-label="Direção"><option value="">Todas as direções</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div>
+   <div class="tbl fc"><table id="tdest"><thead><tr><th class="so" tabindex="0" aria-sort="none">Jogador</th><th>Confronto</th><th class="nr so" tabindex="0" aria-sort="none">Horário</th><th>Leitura</th><th class="hide-m so" tabindex="0" aria-sort="none">Classe</th><th class="nr so" tabindex="0" aria-sort="none">Prob. exp.</th><th class="nr hide-m so" tabindex="0" aria-sort="none">Odd teórica</th><th class="nr hide-m so" tabindex="0" aria-sort="none">Temp.</th><th class="nr hide-m so" tabindex="0" aria-sort="none">L5</th><th class="nr hide-m so" tabindex="0" aria-sort="none">V3</th><th class="nr hide-m so" tabindex="0" aria-sort="none">V7.1 média</th><th class="nr hide-m so" tabindex="0" aria-sort="none">L10 no lado</th><th class="hide-m">Boletim</th></tr></thead><tbody>
+   ${picks.map(({pk,g})=>{const p=PL[pk.name]||{};const pr=(p.proj||{})[pk.metric]||{};const n=pk.l10.filter(z=>z.v!=null).length,hh=pk.l10.filter(z=>z.hit).length;const c=(pk.chips.find(x=>/^Converg|^Sinal/.test(x))||'');return `<tr class="click" data-go="#jogador-${slug(pk.name)}" tabindex="0" data-c="${esc(c)}" data-m="${pk.metric}" data-d="${pk.side==='Over'?'alta':'baixa'}"><td><b class="pn">${esc(pk.name)}</b> ${tm(pk.team)}<div class="mu sm">${esc(pk.pos)} · vs ${esc(pk.opp)}</div></td><td class="nw">${esc(g.label)}</td><td class="nr">${esc(g.tip)}</td><td>${dirChip(pk.side==='Over'?'alta':'baixa')} <span style="white-space:nowrap">${esc(pk.line_txt)}</span></td><td class="hide-m">${clsChip(c)}</td><td class="nr">${pk.prob}%</td><td class="nr hide-m">${esc(pk.odd)}</td><td class="nr hide-m">${pr['Temp.']?esc(pr['Temp.'].t):'—'}</td><td class="nr hide-m">${pr['L5']?esc(pr['L5'].t):'—'}</td><td class="nr hide-m">${f1(pk.proj_v3)}</td><td class="nr hide-m">${pr['V7.1 média']?esc(pr['V7.1 média'].t):'—'}</td><td class="nr hide-m">${hh}/${n}</td><td class="hide-m">${p.st?esc(ST[p.st]):'—'}</td></tr>`}).join('')}
    </tbody></table></div><p class="mu sm">Leitura = direção estatística da seleção (mais de / menos de). Verde e vermelho ficam reservados ao resultado; a direção não carrega juízo.</p></section>
+  <section class="sec"><header><h2>Calendário da rodada</h2><span class="mu sm">horário de Brasília · campanha, posição e últimos 5</span></header><div class="cal">${GAMES.map(gcard).join('')}</div></section>
   <section class="sec grid g12">
    <div class="panel c7"><header><h3>Potencial dos confrontos</h3><span class="mu sm">posses por equipe e total esperado de pontos (faixa 80%)</span></header>${potOverview()}</div>
    <div class="panel c5"><header><h3>Desfalques por confronto</h3><span class="mu sm">boletim de ${esc(META.bulletin)}</span></header>${GAMES.map(g=>`<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><a href="#jogo-${g.id}"><b>${esc(g.label)}</b></a> <span class="mu sm">${esc(g.tip)}</span>${Object.entries(g.head.absences).map(([t,x])=>`<div class="sm" style="margin-top:3px">${tm(t)} ${/nenhum/.test(x)?`<span class="mu">${esc(x)}</span>`:esc(x)}</div>`).join('')}</div>`).join('')}</div>
   </section>`;
   return h;
 }
+function pkCls(pk){return pk.chips.find(x=>/^Converg|^Sinal/.test(x))||''}
+function risksFor(p,m,pk){const out=[];
+  (pk.signals||[]).forEach(([k,v])=>{if(/Risco contextual/.test(k)&&!/nenhum/.test(v))out.push(esc(v))});
+  const r=p.reads.find(x=>x.metric===m);(r?r.flags:[]).forEach(f=>out.push(esc(f)));
+  const s=l10Series(p,m);const mins=s.map(z=>z.min).filter(v=>v!=null).sort((a,b)=>a-b);
+  if(mins.length){const med=mins[Math.floor(mins.length/2)];const lo=s.filter(z=>z.min!=null&&z.min<med*.75).length;if(lo)out.push(`${lo} de ${s.length} atuações com minutos atípicos`);const dn=s.filter(z=>z.dnp).length;if(dn)out.push(`${dn} jogo(s) do time sem o jogador`)}
+  const v=(pk.porque.match(/V7\.1 (incoerente)/)||[])[1];if(v)out.push('V7.1 incoerente com a direção');
+  return out}
+function l10Mini(p,pk){const s=pk.l10;if(!s.length)return '';const vals=s.map(x=>x.v).filter(v=>v!=null);const mx=Math.max(1,...vals,pk.line)*1.05;
+  const n=s.filter(x=>x.v!=null).length,h=s.filter(x=>x.hit).length;
+  return `<div class="mini" role="img" aria-label="Últimas ${n} atuações: ${s.map(x=>x.v==null?'não jogou':f1(x.v,0)).join(', ')}; ${h} de ${n} do lado da seleção"><div class="mbars">${s.map(x=>`<span class="${x.v==null?'dnp':x.hit?'hit':'miss'}" style="height:${x.v==null?100:Math.max(4,x.v/mx*100)}%" title="${esc(x.o)} · ${x.v==null?'—':f1(x.v,0)}${x.min!=null?' · '+f1(x.min,0)+' min':''}"><i>${x.v==null?'–':f1(x.v,0)}</i></span>`).join('')}<b class="mline" style="bottom:${pk.line/mx*100}%"></b></div><div class="mcap"><span>Últimas ${n} · mais antiga → recente</span><span><b>${h}/${n}</b> do lado da seleção · linha ${f1(pk.line)}</span></div></div>`}
+function hcard(pk,g){
+  const p=PL[pk.name];const pr=p.proj[pk.metric]||{};const cls=pkCls(pk);const strong=/forte/.test(cls);
+  const val=k=>pr[k]?esc(pr[k].t):'—';
+  const adv=pr['Adv. cede']?esc(pr['Adv. cede'].t):'—';
+  const why=(pk.why||[]).find(x=>/cede|defesa|mais cede|menos cede/.test(x))||pk.why[1]||'';
+  const main=pk.why[0]||'';
+  const risks=risksFor(p,pk.metric,pk);
+  const dir=pk.side==='Over'?'alta':'baixa';
+  return `<a class="hc ${strong?'prem':'comp'}" href="#jogador-${p.slug}" aria-label="${esc(pk.name)}: ${esc(pk.line_txt)}, ${esc(cls)}. Abrir análise completa">
+   <div class="hc-h"><div class="hc-who"><div class="hc-n">${esc(pk.name)}</div><div class="hc-s">${esc(pk.team)} vs ${esc(pk.opp)} · ${esc(g.tip)} · ${esc(pk.pos||p.pos)}</div></div><div class="hc-cls">${esc(cls)}</div></div>
+   <div class="hc-b">
+    <div class="hc-l"><span class="hc-m">${esc(ML[pk.metric])}</span><span class="hc-line">${pk.side==='Over'?'Mais de':'Menos de'} ${f1(pk.line)}</span>${dirChip(dir)}</div>
+    <dl class="hc-k"><div><dt>Temporada</dt><dd>${val('Temp.')}</dd></div><div><dt>L5</dt><dd>${val('L5')}</dd></div><div class="md"><dt>V3</dt><dd>${val('V3')}</dd></div><div class="md"><dt>V7.1 média</dt><dd>${val('V7.1 média')}</dd></div><div class="md"><dt>V7.1 mediana</dt><dd>${val('V7.1 mediana')}</dd></div></dl>
+    <div class="hc-row"><span>Concessão do adversário <b>${adv}</b></span><span>Prob. experimental <b>${pk.prob}%</b> · odd teórica ${esc(pk.odd)}</span></div>
+    ${l10Mini(p,pk)}
+    <div class="hc-t"><h5>Principal justificativa</h5><p>${main}</p>${why&&why!==main?`<p class="mu">${why}</p>`:''}</div>
+    <div class="hc-f"><div>${stChip(p.st)}</div><div class="hc-r">${risks.length?risks.map(r=>`<span class="chip a">${r}</span>`).join(' '):'<span class="mu sm">Sem risco contextual registrado</span>'}</div></div>
+   </div></a>`}
+function highlights(picks){
+  if(!picks.length)return `<section class="sec hl-sec"><header><h2>Principais destaques da rodada</h2></header><p class="mu">Nenhuma seleção nesta edição.</p></section>`;
+  const ord=c=>/forte/.test(c)?0:/moderada/.test(c)?1:2;
+  const ps=picks.slice().sort((a,b)=>ord(pkCls(a.pk))-ord(pkCls(b.pk))||(b.pk.prob-a.pk.prob));
+  const strong=ps.filter(x=>/forte/.test(pkCls(x.pk))),rest=ps.filter(x=>!/forte/.test(pkCls(x.pk)));
+  return `<section class="sec hl-sec" aria-labelledby="hl-t"><header><h2 id="hl-t">Principais destaques da rodada</h2><span class="mu sm">${strong.length} convergência(s) forte(s) · ${rest.length} moderada(s) · toque no cartão para a análise completa</span></header>
+   <p class="mu sm hl-note">O destaque visual segue a classificação da convergência (critério existente); não é certeza de resultado. A probabilidade de cada cartão é a experimental do V7.1.</p>
+   <div class="hgrid">${ps.map(({pk,g})=>hcard(pk,g)).join('')}</div></section>`}
+function wireOverview(){const t=$('#tdest');if(!t)return;const f=()=>{const q=norm($('#dq').value),c=$('#dc').value,m=$('#dm').value,d=$('#dd').value;[...t.tBodies[0].rows].forEach(r=>{r.hidden=(q&&!norm(r.textContent).includes(q))||(c&&r.dataset.c!==c)||(m&&r.dataset.m!==m)||(d&&r.dataset.d!==d)})};['#dq','#dc','#dm','#dd'].forEach(s=>$(s).addEventListener('input',f))}
+function gameStrip(g){if(!g.picks.length)return '';return `<div class="gstrip" aria-label="Destaques deste confronto"><span class="gs-t">Destaques deste confronto</span>${g.picks.map(pk=>{const c=pkCls(pk);return `<a class="gs ${/forte/.test(c)?'prem':''}" href="#jogador-${slug(pk.name)}"><b>${esc(pk.name)}</b><span>${esc(pk.line_txt)}</span><span class="mu">${esc(c)} · ${pk.prob}%</span></a>`}).join('')}<button type="button" class="btn" data-sec="s-f">Ver cartões ${ic('chev')}</button></div>`}
 function potOverview(){
   const rows=GAMES.filter(g=>g.potential).map(g=>{const r=g.potential.rows;const pos=r.find(x=>/Posses/.test(x.ind)),pts=r.find(x=>/Pontos/.test(x.ind)),p3=r.find(x=>/Tentativas de 3/.test(x.ind));return [`<a href="#jogo-${g.id}">${esc(g.label)}</a>`,pos?`${esc(pos.tot)} <span class="pc pc-${esc(pos.ck)}">${esc(pos.cls)}</span>`:'—',pts?`${esc(pts.tot)} <span class="mu">${esc(pts.rng)}</span>`:'—',p3?`${esc(p3.tot)} <span class="pc pc-${esc(p3.ck)}">${esc(p3.cls)}</span>`:'—']});
   return table({hd:[['Confronto','Posses/equipe','Pontos (total)','3PA (total)']],rows,num:[0,1,1,1]},{filter:false});
@@ -231,7 +273,7 @@ function vGame(id){
    <div class="team h"><span class="bd" style="background:${esc(hm.color)}"></span><div><div class="nm">${esc(g.home)}</div><div class="sub">mandante · ${esc(hm.record)} · ${esc(hm.rank)}</div></div></div></div>
    <dl class="facts">${[a,hm].map(t=>`<div><dt>${esc(t.ab)} · últimos 5 (mais recente à direita)</dt><dd>${f5(t.last5||'')} <span class="mu sm">${esc(t.streak)}</span></dd></div>`).join('')}
    ${[g.away,g.home].map(ab=>`<div><dt>${esc(ab)} · descanso</dt><dd>${esc(rest(ab).replace(/dia\(s\)/,'dia(s)'))||'—'}</dd></div>`).join('')}
-   <div><dt>Destaques</dt><dd>${g.picks.length||'nenhum'}</dd></div></dl></section>
+   <div><dt>Destaques</dt><dd>${g.picks.length||'nenhum'}</dd></div></dl>${gameStrip(g)}</section>
   <nav class="subnav" aria-label="Seções do confronto">${SECS.map(([k,t])=>`<button type="button" data-sec="s-${k}">${t}</button>`).join('')}<a href="#visao" style="margin-left:auto">↩ Resumo da rodada</a></nav>`;
   // B
   h+=`<section class="sec" id="s-b">${secH('b','Campanha e indicadores','temporada, mando, ritmo e eficiência')}<div class="grid g12"><div class="c8">${tA?table(tA,{filter:false,sort:false}):''}${rb(secA.filter(b=>b!==tA))}</div>
@@ -427,11 +469,12 @@ function render(){
   const main=$('#main');main.innerHTML=html+`<div class="foot">Basketball Data Hub · ${esc(META.date_br)} · motor V3 + V7.1 congelado <code>${esc(META.engine)}</code> · interface v2 (protótipo)</div>`;
   $$('details[open][data-lz]',main).forEach(fillLazy);
   document.body.classList.remove('nav-open');window.scrollTo(0,0);
-  if(hs.startsWith('jogo-'))wireGame(hs.slice(5));if(hs.startsWith('jogador-'))wirePlayer(hs.slice(8));if(hs==='explorador')wireExplorer();if(hs==='auditoria')wireAudit();
+  if(hs.startsWith('jogo-'))wireGame(hs.slice(5));if(hs.startsWith('jogador-'))wirePlayer(hs.slice(8));if(hs==='explorador')wireExplorer();if(hs==='auditoria')wireAudit();if(!hs||hs==='visao'||!/^(jogo-|jogador-|explorador|jogadores|auditoria|metodologia|status)/.test(hs))wireOverview();
   requestAnimationFrame(()=>placeRefs(main));
   const h1=$('h1',main);document.title=`BDH · ${h1?h1.textContent:'Rodada'} · ${META.date_br}`;
 }
 function wireGame(id){const g=G[id];
+  $$('.gstrip [data-sec]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.sec);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
   $$('.subnav button').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.sec);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
   const sel=$('#gsel');if(sel)sel.onchange=()=>{location.hash='jogo-'+sel.value};
   $('#gm')&&$('#gm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#gm button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#gtab').innerHTML=projTable(g,b.dataset.m)});
