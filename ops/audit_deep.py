@@ -749,14 +749,14 @@ def conv_html(j):
     disc_m = md.metric.isin(["reb", "ast", "fg3m"]).mean() if len(md) else np.nan
     pts_f, pts_m = f[f.metric == "pts"].chance.mean(), md[md.metric == "pts"].chance.mean()
     oth_f, oth_m = f[f.metric != "pts"].chance.mean(), md[md.metric != "pts"].chance.mean()
-    return ("<p><b>O que acontece:</b> a classe (forte/moderada) e a probabilidade vêm de lugares diferentes. A classe mede quantos sinais descritivos "
+    return ("<p><b>O que acontece:</b> a classe (destaque principal/secundário) e a probabilidade vêm de lugares diferentes. A classe mede quantos sinais descritivos "
             "concordam (tendência individual e adversário); a probabilidade vem só da distribuição do V7.1 congelado na linha escolhida. "
             "A linha escolhida é a de maior probabilidade dentro da faixa 55%–67% (o teto de 67% é o corte de odd teórica ≥ 1,50). "
             "Por isso a probabilidade não cresce com a força do sinal: ela fica limitada pelo teto e depende de quão perto do teto cai a meia-linha disponível.</p>"
-            f"<p><b>Nesta rodada:</b> {pc(disc_f)} das fortes eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} das moderadas). "
+            f"<p><b>Nesta rodada:</b> {pc(disc_f)} dos destaques principais eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} dos secundários). "
             "Nessas métricas de contagem baixa, cada meia-linha muda muito a probabilidade, e a linha que cabe abaixo de 67% costuma ficar perto de 57%–61%; "
-            f"em pontos a escada é fina e a linha fica colada no teto (forte {pc(pts_f)}, moderada {pc(pts_m)} em pontos; "
-            f"forte {pc(oth_f)}, moderada {pc(oth_m)} nas demais). A diferença de médias é, em grande parte, composição de métricas, não sinal de que a moderada seja mais segura.</p>"
+            f"em pontos a escada é fina e a linha fica colada no teto (principal {pc(pts_f)}, secundário {pc(pts_m)} em pontos; "
+            f"principal {pc(oth_f)}, secundário {pc(oth_m)} nas demais). A diferença de médias é, em grande parte, composição de métricas, não sinal de que o destaque secundário seja mais seguro.</p>"
             "<div class='tw'><table><thead><tr><th>Classe</th><th>Métrica</th><th class='n'>n</th><th class='n'>Prob. média</th><th class='n'>Bateram</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div><p class='mu'>Hipótese H3 em acompanhamento. Nada muda no motor nem nas classes.</p>")
 

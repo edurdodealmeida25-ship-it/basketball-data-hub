@@ -21,6 +21,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matchup as M  # noqa: E402
 from matchup_detail import pc, sg  # noqa: E402
+from labels import STRENGTH, disp  # noqa: E402
 
 SP = ZoneInfo("America/Sao_Paulo")
 ABBR = dict(zip(range(1610612737, 1610612767),
@@ -719,13 +720,13 @@ def build_page(mx, fx, proj, meta, now, status=None, scen=None, mode="PRELIMINAR
                         + "<p class='mu'>V3 = média exponencial da temporada (estimativa de média). Média V7.1 = V3 recalculado por minutos × volume × eficiência com encolhimento. "
                           "Mediana V7.1 = valor do meio da distribuição (empírica por faixa em pontos; binomial negativa nas demais): é outro alvo e não se compara com a média como se fosse a mesma coisa.</p>")
             # H — síntese
-            ben = [f"{P['name']} ({ML[m]}, {cl['strength']})" for P, m, cl, rec in game_classes if cl["direction"] == "alta" and cl["strength"] in ("forte", "moderada")]
-            pre = [f"{P['name']} ({ML[m]}, {cl['strength']})" for P, m, cl, rec in game_classes if cl["direction"] == "baixa" and cl["strength"] in ("forte", "moderada")]
+            ben = [f"{P['name']} ({ML[m]}, {STRENGTH.get(cl['strength'], cl['strength'])})" for P, m, cl, rec in game_classes if cl["direction"] == "alta" and cl["strength"] in ("forte", "moderada")]
+            pre = [f"{P['name']} ({ML[m]}, {STRENGTH.get(cl['strength'], cl['strength'])})" for P, m, cl, rec in game_classes if cl["direction"] == "baixa" and cl["strength"] in ("forte", "moderada")]
             cond = [f"{P['name']} ({ML[m]})" for P, m, cl, rec in game_classes if cl["klass"] == "Cenário condicionado à disponibilidade"]
             confl = [f"{P['name']} ({ML[m]})" for P, m, cl, rec in game_classes if cl["klass"] == "Sinais em conflito"]
             secH = ["<h3>H. Síntese contextual</h3><ul>",
-                    f"<li><b>Potencialmente beneficiados:</b> {e(', '.join(ben) or 'nenhum com sustentação moderada ou forte')}.</li>",
-                    f"<li><b>Potencialmente prejudicados:</b> {e(', '.join(pre) or 'nenhum com sustentação moderada ou forte')}.</li>",
+                    f"<li><b>Potencialmente beneficiados:</b> {e(', '.join(ben) or 'nenhum destaque principal ou secundário')}.</li>",
+                    f"<li><b>Potencialmente prejudicados:</b> {e(', '.join(pre) or 'nenhum destaque principal ou secundário')}.</li>",
                     f"<li><b>Convergências coletivas positivas:</b> {e('; '.join(envl['pos']) or 'nenhuma nos extremos da liga')}.</li>",
                     f"<li><b>Convergências coletivas negativas:</b> {e('; '.join(envl['neg']) or 'nenhuma')}.</li>",
                     f"<li><b>Resistência defensiva:</b> {e('; '.join(envl['res']) or 'nenhuma')}.</li>",
@@ -921,7 +922,7 @@ def main():
     if z.sla and Path(z.sla).exists():
         sla = pd.read_csv(z.sla)
     page, fails, legs, classes = build_page(mx, fx, proj, meta, now, status, scen, z.mode, out_dir=out, dist=D_.load_dist(z.dist), fx_all=fx_all, sla=sla)
-    path.write_text(page, encoding="utf-8")
+    path.write_text(disp(page), encoding="utf-8")   # rótulos de exibição (labels.py)
     write_records(out, meta, z.mode, now, legs, classes)
     print(json.dumps(dict(file=str(path), games=len(fx), failures=fails, positions=mx.pos_cov, selections=len(legs), readings=len(classes))))
     if fails:

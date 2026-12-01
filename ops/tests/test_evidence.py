@@ -67,6 +67,7 @@ def test_evidence_end_to_end_uses_only_past_and_has_every_section(tmp_path):
         assert not any("pelo menos" in c and "min" in c for c in it["conditions"])
         assert "família" not in it["conclusion"] and "a favor (" not in it["conclusion"]
         assert it["axes"]["data"]["label"].endswith("nas fontes disponíveis")
+        assert it["axes"]["convergence"]["label"] == "Destaque secundário" and it["klass"] == "Convergência moderada"   # só exibição muda
         assert [r[0] for r in it["synthesis"]] == ["Tendência individual", "Volume", "Minutos", "Concessão", "Potencial coletivo",
                                                   "Histórico comparável", "Coerência matemática", "Disponibilidade", "Conclusão"]
         assert "estrutural" not in it["sustain"]["structural"]["label"]
