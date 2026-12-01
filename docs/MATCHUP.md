@@ -96,3 +96,4 @@ Dicas de terceiros (ex.: M.C. Analytics no X) são gravadas **antes do primeiro 
 - as dicas não trazem linha: "observar" acerta se o jogador ficou na própria média da temporada (antes do jogo) ou acima; "evitar" acerta se ficou abaixo; métrica vazia = pontos; "props de rebote do time X" = todos do elenco atual com ≥ 20 min/jogo; quem não jogou sai da conta;
 - nossas seleções: melhor linha do último registro gerado antes do início; acerta se bateu a linha;
 - saída em `reports/<véspera>/BDH_<véspera>_EXTERNAL_AUDIT_<FONTE>.csv/.html`. As duas medidas não são equivalentes; o que conta é o acumulado de várias rodadas.
+- **Aba "🔎 Buscar jogador"** (pedido do Eduardo, 30/11 21h19): todos os jogadores com projeção na rodada (também os fora/em dúvida, marcados), com projeção V3, mediana e faixa 80% do V7.1 e as linhas ao redor da mediana (pontos ± 4,5; demais ± 2,5) com probabilidade experimental do método congelado e odd teórica para Mais e Menos. Não é seleção.

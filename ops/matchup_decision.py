@@ -409,3 +409,64 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ busca: todos os jogadores da rodada (pedido do Eduardo, 30/11 21h19)
+SEARCH_CSS = """
+#busca input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx)}
+#busca .pl{border:1px solid var(--ln);border-radius:10px;background:var(--card);padding:10px;margin:8px 0}
+#busca .pl h4{margin:0 0 4px;font-size:15px}#busca table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+#busca td,#busca th{padding:3px 4px;border-bottom:1px solid var(--ln);text-align:center}#busca td:first-child,#busca th:first-child{text-align:left}
+#busca .lad{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}#busca .lad span{border:1px solid var(--ln);border-radius:6px;padding:2px 5px;font-size:12px}
+"""
+
+
+def search_data(proj, dist, nm, abbr, fx, sp=SP):
+    """Projeções de TODOS os jogadores-alvo da rodada + linhas com a probabilidade do método congelado (quando conferida)."""
+    tips = {str(g.game_id): (f"{abbr[int(g.away_team_id)]} @ {abbr[int(g.home_team_id)]}", pd.Timestamp(g.start_utc).tz_convert(sp).strftime("%Hh%M"))
+            for g in fx.itertuples()}
+    out = []
+    for r in proj.itertuples():
+        gid = str(r.game_id)
+        if gid not in tips:
+            continue
+        mets = {}
+        for m in ("pts", "reb", "ast", "fg3m"):
+            d = dist.get((gid, int(r.player_id), m))
+            med = float(getattr(r, "dec_med_" + m))
+            lad = []
+            if d:
+                for L, po in zip(d["lines"], d["p_over"]):
+                    if abs(L - med) <= (4.5 if m == "pts" else 2.5):
+                        lad.append([L, round(po, 3)])
+            mets[m] = dict(v3=round(float(getattr(r, "v3_" + m)), 1), med=round(med, 1), p10=round(float(getattr(r, "p10_" + m))), p90=round(float(getattr(r, "p90_" + m))),
+                           method=(d or {}).get("method"), lad=lad)
+        st = str(r.status).lower() if isinstance(r.status, str) else "unverified"
+        out.append(dict(n=nm(int(r.player_id)), t=abbr.get(int(r.team_id), "?"), o=abbr.get(int(r.opp_team_id), "?"), g=tips[gid][0], h=tips[gid][1],
+                        st={"out": "fora", "doubtful": "duvidoso", "questionable": "questionável", "probable": "provável"}.get(st, ""),
+                        mn=round(float(r.v3_min), 0), m=mets))
+    out.sort(key=lambda x: x["n"])
+    return out
+
+
+def search_tab(data):
+    js_data = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return ("<section class='tab' id='busca'>"
+            "<p class='mu'>Todos os jogadores com projeção na rodada. Digite parte do nome (ou o time). As linhas mostram a probabilidade experimental "
+            "do modelo (método congelado do V7.1) e a odd teórica (1 ÷ probabilidade) para Mais e Menos. Não é seleção: só jogadores com convergência viram cartão no Resumo.</p>"
+            "<input id='q' type='search' placeholder='Buscar jogador ou time (ex.: Reid, CHA)' autocomplete='off'>"
+            "<div id='res'><p class='mu'>Comece a digitar.</p></div>"
+            f"<script>(function(){{var D={js_data};var L={{pts:'Pontos',reb:'Rebotes',ast:'Assistências',fg3m:'Cestas de 3'}};"
+            "function f(x){return String(x).replace('.',',')}"
+            "function odd(p){return p>0?f((Math.ceil(100/p)/100).toFixed(2)):'—'}"
+            "function norm(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}"
+            "function card(p){var h='<div class=\"pl\"><h4>'+p.n+' <span class=\"mu\">'+p.t+' vs '+p.o+' · '+p.g+' '+p.h+(p.st?' · <b>'+p.st+'</b>':'')+' · ~'+p.mn+' min</span></h4>';"
+            "h+='<table><tr><th></th><th>Projeção</th><th>Mediana</th><th>Faixa 80%</th></tr>';"
+            "for(var k in L){var m=p.m[k];h+='<tr><td>'+L[k]+'</td><td><b>'+f(m.v3)+'</b></td><td>'+f(m.med)+'</td><td>'+f(m.p10)+'–'+f(m.p90)+'</td></tr>'}h+='</table>';"
+            "for(var k in L){var m=p.m[k];if(!m.lad.length)continue;h+='<div class=\"mu\" style=\"margin-top:6px\">'+L[k]+' — linhas ('+(m.method=='empirica_por_faixa'?'empírica':'binomial negativa')+')</div><div class=\"lad\">';"
+            "m.lad.forEach(function(r){var po=r[1],pu=1-po;h+='<span><b>'+f(r[0])+'</b> Mais '+Math.round(100*po)+'% ('+odd(po)+') · Menos '+Math.round(100*pu)+'% ('+odd(pu)+')</span>'});h+='</div>'}"
+            "return h+'</div>'}"
+            "var q=document.getElementById('q'),res=document.getElementById('res');"
+            "q.oninput=function(){var s=norm(q.value.trim());if(s.length<2){res.innerHTML='<p class=\"mu\">Digite pelo menos 2 letras.</p>';return}"
+            "var r=D.filter(function(p){return norm(p.n).indexOf(s)>=0||norm(p.t)==s||norm(p.g).indexOf(s)>=0}).slice(0,25);"
+            "res.innerHTML=r.length?r.map(card).join(''):'<p class=\"mu\">Nenhum jogador encontrado.</p>'}})();</script></section>")
