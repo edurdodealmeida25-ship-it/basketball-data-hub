@@ -1,0 +1,40 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-02",
+ "generated_at_utc": "2026-12-02T22:23:53.312737+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "fe3cd40cd16f48456b08dd8ca5375d4866591705",
+ "projection_run_id": "20261202T222352Z_a2c3afc7",
+ "rec_dir": "records/prospective/2026-12-02/20261202T222312Z",
+ "games_in_calendar": 11,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910076",
+   "matchup": "MEM@DET",
+   "start_utc": "2026-12-03T00:00:00+00:00",
+   "start_sp": "2026-12-02 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-02_MEM-DET_espn401910076_T60_20261202T222353Z.html",
+   "sha256": "5aa3fb404c0fb5e89dbec35fefc31685f3a0dd0681e6f48c528066349929acec",
+   "players": 27,
+   "generated_at_utc": "2026-12-02T22:23:53.546990+00:00",
+   "minutes_before_tip": 96.1
+  },
+  {
+   "game_id": "espn:401910077",
+   "matchup": "DEN@PHI",
+   "start_utc": "2026-12-03T00:00:00+00:00",
+   "start_sp": "2026-12-02 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-02_DEN-PHI_espn401910077_T60_20261202T222353Z.html",
+   "sha256": "a7805b243679424cb10ee9701009e825a9689901ccebae13d2dcabddb0331196",
+   "players": 22,
+   "generated_at_utc": "2026-12-02T22:23:53.735560+00:00",
+   "minutes_before_tip": 96.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-02 17:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46984328876"
+}
