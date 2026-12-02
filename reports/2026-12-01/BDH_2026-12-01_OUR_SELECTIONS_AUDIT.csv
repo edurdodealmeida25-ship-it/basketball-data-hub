@@ -1,0 +1,11 @@
+game,player,metric,side,line,odd_teorica,prob,mode,actual,result
+MEM@PHI,VJ Edgecombe,fg3m,Under,1.5,1.76,0.5691,PRELIMINAR,1.0,acerto
+IND@CLE,Ivica Zubac,pts,Over,10.5,1.59,0.6313,PRELIMINAR,5.0,erro
+ATL@MIA,Onyeka Okongwu,fg3m,Over,1.5,1.74,0.5755,T60,1.0,erro
+ATL@MIA,Klay Thompson,fg3m,Under,3.5,1.78,0.5638,T60,7.0,erro
+ATL@MIA,Dyson Daniels,ast,Over,5.5,1.78,0.5626,T60,5.0,erro
+NYK@CHI,Landry Shamet,pts,Over,8.5,1.5,0.6703,T30,7.0,erro
+NYK@CHI,Mikal Bridges,pts,Over,8.5,1.58,0.6348,T30,22.0,acerto
+TOR@HOU,Scottie Barnes,reb,Under,7.5,1.55,0.6488,T60,4.0,acerto
+TOR@HOU,Tari Eason,reb,Under,5.5,1.59,0.6312,T60,11.0,erro
+UTA@GSW,Yaxel Lendeborg,pts,Under,21.5,1.57,0.6403,T60,22.0,erro

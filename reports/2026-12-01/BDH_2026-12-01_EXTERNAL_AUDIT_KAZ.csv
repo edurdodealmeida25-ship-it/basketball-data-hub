@@ -1,0 +1,13 @@
+source,game,player,group,stance,metric,season_avg,actual,result,line
+Kaz (@Kaz_cbk),LAC@PHX,Devin Booker,,over,pts,24.79,13.0,erro,
+Kaz (@Kaz_cbk),IND@CLE,Tyrese Haliburton,,over,ast,9.5,6.0,erro,
+Kaz (@Kaz_cbk),ATL@MIA,Jalen Johnson,,over,ast,6.69,7.0,acerto,
+Kaz (@Kaz_cbk),NYK@CHI,Jalen Brunson,,over,ast,5.85,6.0,acerto,
+Kaz (@Kaz_cbk),NYK@CHI,Karl-Anthony Towns,,over,reb,13.32,13.0,erro,
+Kaz (@Kaz_cbk),ATL@MIA,Giannis Antetokounmpo,,watch,reb,13.06,9.0,erro,
+Kaz (@Kaz_cbk),MEM@PHI,Cedric Coward,,over,reb,8.15,3.0,erro,
+Kaz (@Kaz_cbk),TOR@HOU,Scottie Barnes,,over,pts,26.64,39.0,acerto,
+Kaz (@Kaz_cbk),TOR@HOU,Immanuel Quickley,,avoid,fg3m,2.71,3.0,erro,
+Kaz (@Kaz_cbk),LAC@PHX,Darius Garland,,over,fg3m,2.47,5.0,acerto,
+Kaz (@Kaz_cbk),LAC@PHX,Brandon Ingram,,watch,fg3m,0.5,4.0,acerto,
+Kaz (@Kaz_cbk),IND@CLE,Peyton Watson,,over,fg3m,1.25,1.0,acerto,0.5
