@@ -9,6 +9,10 @@ confere com o resultado real e acumula. Parâmetros congelados em ops/shadow_exp
   B  Redistribuição por desfalque declarado (pontos): método de redistribuição do próprio motor com o status do boletim
      (fora = 0); correção linear congelada sobre a média do V7.1.
   C  Regra de seleção sem Under 'forte' e sem gatilho de defesa por função: filtro sobre as seleções entregues.
+  D  Leitura coletiva do jogo (Eduardo, 02/12 19h13Z): o potencial do time no confronto (ops/potential.py, já gravado em cada
+     execução) contra o lado da seleção — Over com o time 'reduzido' na métrica coletiva ligada, ou Under com 'elevado' = conflito.
+     Pares fixos: pts↔posses e cestas de 3↔tentativas de 3 (as duas validadas: principal); rebotes↔rebotes disponíveis e
+     assistências↔assistências do time (contextuais: secundário). Nada é filtrado; só registra conflito/apoio/neutro.
 
 As probabilidades em sombra usam a MESMA distribuição congelada do V7.1 (empírica em pontos, binomial negativa nas demais),
 apenas avaliada na média alternativa. Uso (na raiz do checkout do motor):
@@ -102,6 +106,29 @@ def c_exclusion(klass, side, why):
     return "; ".join(motivos)
 
 
+def d_relation(side, klass):
+    """conflito / apoio / neutro entre o lado da seleção e a classe do potencial coletivo do time."""
+    if klass not in ("elevado", "reduzido") or side not in ("Over", "Under"):
+        return "neutro"
+    return "apoio" if (side == "Over") == (klass == "elevado") else "conflito"
+
+
+def d_lookup(pot):
+    """{(team_id, métrica do jogador): (métrica coletiva, classe, camada)} a partir do arquivo POTENCIAL da execução."""
+    if pot is None or not len(pot):
+        return {}
+    pairs = CFG["D"]["pares"]
+    p = pot[pot.team_id.notna()].copy()
+    p["team_id"] = pd.to_numeric(p.team_id).astype("int64")
+    idx = {(int(r.team_id), r.metric): (r.klass, r.tier) for r in p.itertuples()}
+    out = {}
+    for tid in set(p.team_id):
+        for m, tm in pairs.items():
+            if (tid, tm) in idx:
+                out[(tid, m)] = (tm,) + idx[(tid, tm)]
+    return out
+
+
 def side_chance(p_over, side):
     return float(p_over) if side == "Over" else float(1.0 - p_over)
 
@@ -161,7 +188,7 @@ def prob_over(dist, mean, line):
     return dist.prob_over(mean, np.full(len(mean), float(line)))
 
 
-def build_rows(S, sel=None, cls=None, mode="T60", now=None):
+def build_rows(S, sel=None, cls=None, mode="T60", now=None, pot=None):
     """Junta A, B e C numa linha por jogador × métrica (todos os elegíveis) + campos da seleção quando houver."""
     now = pd.Timestamp(now or pd.Timestamp.now(tz="UTC"))
     base, fx = S["base"], S["fx"]
@@ -174,6 +201,7 @@ def build_rows(S, sel=None, cls=None, mode="T60", now=None):
     if sel is not None and len(sel):
         s1 = sel[sel.best.astype(str).str.lower().eq("true")] if "best" in sel else sel
         sel_idx = {(int(r.player_id), r.metric): r for r in s1.itertuples()}
+    dl = d_lookup(pot)
     why = {} if cls is None or not len(cls) else {(int(r.player_id), r.metric): r.why for r in cls.itertuples()}
     for r in base.itertuples():
         tr = ret[(ret.team_id == r.team_id) & (ret.returning_id != r.player_id)]
@@ -191,6 +219,9 @@ def build_rows(S, sel=None, cls=None, mode="T60", now=None):
                        A_mean=round(float(a_mean(v, m, flag)), 4),
                        B_redis_min=round(float(np.nan_to_num(r.redis_min)), 4), B_rel=round(float(np.nan_to_num(rel)), 4),
                        B_mean=round(float(b_mean([v], [r.v3_min], [r.redis_min], [rel], m)[0]), 4) if m in CFG["B"]["metricas"] else np.nan)
+            dk = dl.get((int(r.team_id), m))
+            if dk:
+                row.update(D_metrica=dk[0], D_classe=dk[1], D_camada=dk[2], D_principal=m in CFG["D"]["principal"])
             sr = sel_idx.get((int(r.player_id), m))
             if sr is not None:
                 d = S["dists"][m]
@@ -205,6 +236,7 @@ def build_rows(S, sel=None, cls=None, mode="T60", now=None):
                 row["B_mantem"] = (row["chance_B"] >= lo) if "chance_B" in row else np.nan
                 row["C_exclui"] = c_exclusion(getattr(sr, "klass", ""), side, why.get((int(r.player_id), m)))
                 row["C_mantem"] = row["C_exclui"] == ""
+                row["D_relacao"] = d_relation(side, row.get("D_classe"))
             else:
                 row["selecionado"] = False
             rows.append(row)
@@ -216,6 +248,7 @@ def main():
     ap.add_argument("--players", required=True); ap.add_argument("--teams", required=True)
     ap.add_argument("--rec-dir", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--mode", default="T60"); ap.add_argument("--selections"); ap.add_argument("--classes")
+    ap.add_argument("--potential", help="BDH_<d>_<MODO>_POTENCIAL_*.csv desta execução (experimento D)")
     ap.add_argument("--engine-root", default=".")
     ap.add_argument("--now", help="reprocessamento de rodada antiga: instante de referência (UTC) no lugar de agora")
     z = ap.parse_args()
@@ -223,8 +256,9 @@ def main():
     S = engine_state(z.players, z.teams, rec, Path(z.engine_root).resolve())
     sel = pd.read_csv(z.selections, dtype={"game_id": str}) if z.selections and Path(z.selections).exists() and Path(z.selections).stat().st_size > 0 else None
     cls = pd.read_csv(z.classes, dtype={"game_id": str}) if z.classes and Path(z.classes).exists() and Path(z.classes).stat().st_size > 0 else None
+    pot = pd.read_csv(z.potential, dtype={"game_id": str}) if z.potential and Path(z.potential).exists() and Path(z.potential).stat().st_size > 0 else None
     now = pd.Timestamp(z.now, tz="UTC") if z.now else pd.Timestamp.now(tz="UTC")
-    rows, ret = build_rows(S, sel, cls, z.mode, now)
+    rows, ret = build_rows(S, sel, cls, z.mode, now, pot)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
     f = out / f"BDH_{S['date'].date()}_{z.mode}_SOMBRA_{now.strftime('%Y%m%dT%H%M%SZ')}.csv"
     rows.to_csv(f, index=False)

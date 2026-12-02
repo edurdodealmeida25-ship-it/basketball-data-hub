@@ -126,3 +126,15 @@ def test_wilson_and_boot():
     assert 0.29 < lo < 0.32 and 0.83 < hi < 0.86
     m, lo, hi = SA.boot([1, 1, 1, 1], ["a", "a", "b", "b"])
     assert m == lo == hi == 1
+
+
+def test_d_relation_and_lookup():
+    assert SE.d_relation("Over", "reduzido") == "conflito" and SE.d_relation("Under", "elevado") == "conflito"
+    assert SE.d_relation("Over", "elevado") == "apoio" and SE.d_relation("Under", "reduzido") == "apoio"
+    assert SE.d_relation("Over", "moderado") == "neutro" and SE.d_relation("Over", None) == "neutro"
+    pot = pd.DataFrame([dict(team_id=1, metric="poss", klass="reduzido", tier="preditivo"),
+                        dict(team_id=1, metric="fg3a", klass="elevado", tier="preditivo"),
+                        dict(team_id=np.nan, metric="poss", klass="reduzido", tier="preditivo")])
+    d = SE.d_lookup(pot)
+    assert d[(1, "pts")] == ("poss", "reduzido", "preditivo") and d[(1, "fg3m")] == ("fg3a", "elevado", "preditivo")
+    assert (1, "reb") not in d and SE.d_lookup(None) == {}

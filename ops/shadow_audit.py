@@ -116,6 +116,24 @@ def summary(L):
             rows.append(dict(experimento="C", recorte=lab, rodadas=rodadas, n=n, jogos=g[S.index][mask].nunique(), ref=float(S.chance_prod[mask].mean()) if n else np.nan,
                              alt=k / n if n else np.nan, dif=(k / n - S.chance_prod[mask].mean()) if n else np.nan, lo=lo, hi=hi,
                              medida="taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa"))
+    # D: leitura coletiva — (1) todas as leituras: resíduo do V7.1 por classe do potencial do time; (2) seleções por relação
+    if "D_classe" in L:
+        for camada, ms in (("principal", ["pts", "fg3m"]), ("secundário", ["reb", "ast"])):
+            for k in ("elevado", "reduzido"):
+                x = L[L.metric.isin(ms) & L.D_classe.eq(k)]
+                r = boot(x.actual - x.v71_mean, g[x.index])
+                rows.append(dict(experimento="D", recorte=f"{camada}: time {k} (todas as leituras)", rodadas=rodadas, n=len(x), jogos=g[x.index].nunique(),
+                                 ref=np.nan, alt=np.nan, dif=r[0], lo=r[1], hi=r[2], medida="resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"))
+        if len(S) and "D_relacao" in S:
+            for camada, ms in (("principal", ["pts", "fg3m"]), ("secundário", ["reb", "ast"])):
+                for rel in ("conflito", "apoio", "neutro"):
+                    mask = S.metric.isin(ms) & S.D_relacao.eq(rel)
+                    k, n = int(S.acerto[mask].sum()), int(mask.sum())
+                    lo, hi = wilson(k, n)
+                    rows.append(dict(experimento="D", recorte=f"seleções {camada}: {rel}", rodadas=rodadas, n=n, jogos=g[S.index][mask].nunique(),
+                                     ref=float(S.chance_prod[mask].mean()) if n else np.nan, alt=k / n if n else np.nan,
+                                     dif=(k / n - S.chance_prod[mask].mean()) if n else np.nan, lo=lo, hi=hi,
+                                     medida="taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa"))
     return pd.DataFrame(rows)
 
 
