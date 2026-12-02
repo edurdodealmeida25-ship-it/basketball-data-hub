@@ -1,0 +1,23 @@
+name: BDH research data (branch de pesquisa)
+on:
+  push:
+    branches: [claude/project-thread-ph9tpd]
+    paths: ['.github/workflows/bdh-research-data.yml', 'research/scripts/fetch_injury_history.py', 'research/scripts/export_data.py']
+permissions:
+  contents: write
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - run: python research/scripts/export_data.py
+      - run: python research/scripts/fetch_injury_history.py "$(cat research/data/game_days.txt)"
+      - run: |
+          git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
+          git add research/data
+          git commit -m "Pesquisa: base histórica + boletins de lesão [skip ci]" && git push
