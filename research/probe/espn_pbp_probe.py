@@ -2,7 +2,7 @@
 pontos/arremessos cedidos por zona e rebotes por zona do arremesso errado? Só leitura; grava um resumo."""
 import json, sys, urllib.request, collections, math
 from pathlib import Path
-ids = sys.argv[1:] or ["401910075", "401910074"]
+ids = sys.argv[1:] or ["401910075", "401910074", "401910070"]
 out = {}
 for gid in ids:
     u = f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={gid}"
