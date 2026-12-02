@@ -1,0 +1,308 @@
+<title>BDH Experimentos Preditivos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: relatório de pesquisa para decisão, lido com calma
+   IDEA pôster de laboratório: achado no topo, evidência em painéis com a mesma escala
+   PICTURE taxa real × esperada por período, com intervalo, do histórico até a auditoria
+   COLOUR faixa azul-oxford, painéis brancos, magenta para o resultado em foco
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT faixa de título com achado e números; gráfico largo; seções numeradas pelos 10 itens */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1b3d);--ink:light-dark(#0b1532,#e8ecf7);--mu:light-dark(#5a6684,#9aa6c6);--line:light-dark(#dfe4f0,#22305a);--band:#0b1f4b;--bandink:#ffffff;--acc:#e0115f;--pos:light-dark(#0a7a4f,#45d19a);--neg:light-dark(#b4123f,#ff6b93);--soft:light-dark(#eef1f8,#14224a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;max-width:24ch}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-bottom:.5rem}
+h3{font-size:18px;font-weight:700;margin:1.4rem 0 .4rem}
+p{margin:.5rem 0;max-width:78ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.top .lede{font-size:18px;max-width:70ch;color:#d6def3}
+.meta{font-size:14px;color:#aab6d8;margin-bottom:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:1.4rem}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:800 clamp(24px,2.6vw,32px)/1.1 "Red Hat Display",sans-serif}
+.kpi span{font-size:14px;color:#cdd6ef}
+.kpi.hl b{color:#ff7aa8}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px);margin-top:16px}
+.hero h2{font-size:clamp(20px,2.2vw,26px)}
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row .lab{font-size:15px;font-weight:500}
+.row .lab small{display:block;color:var(--mu);font-size:13px;font-weight:400}
+.track{position:relative;height:30px}
+.track .ci{position:absolute;top:12px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--band) 35%,transparent)}
+.track .dot{position:absolute;top:7px;width:16px;height:16px;border-radius:50%;background:var(--band);transform:translateX(-50%);border:2px solid var(--panel)}
+.track .exp{position:absolute;top:2px;width:2px;height:26px;background:var(--acc);transform:translateX(-50%)}
+.row.audit .dot{background:var(--acc)}
+.row.audit .ci{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.row .val{font:700 18px "Red Hat Display",sans-serif;text-align:right;white-space:nowrap}
+.row .val small{display:block;font:400 13px "Red Hat Text",sans-serif;color:var(--mu)}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;font-size:13px;color:var(--mu)}
+.axis .ticks{position:relative;height:18px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.legend{font-size:14px;color:var(--mu);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--band);vertical-align:-1px;margin-right:4px}
+.legend em{display:inline-block;width:2px;height:14px;background:var(--acc);vertical-align:-2px;margin:0 6px 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sec{border-top:1px solid var(--line)}
+.sec .num{font:800 15px "Red Hat Display",sans-serif;color:var(--acc)}
+.call{background:var(--soft);border-left:4px solid var(--band);padding:10px 14px;border-radius:0 8px 8px 0;margin:.8rem 0;max-width:none}
+.scroll{overflow-x:auto;margin:.6rem 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:700;text-align:left;border-bottom:2px solid var(--ink);padding:7px 8px;white-space:nowrap;font-size:13px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.num td{font-variant-numeric:tabular-nums}
+table.tiny{font-size:13px}
+.mu{color:var(--mu);font-size:.92em}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.sig{font-weight:700}
+.hot{font-weight:700;color:var(--acc)}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:.5rem 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.t-s{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos)}
+.t-c{background:color-mix(in srgb,var(--neg) 16%,transparent);color:var(--neg)}
+.t-i{background:var(--soft);color:var(--mu)}
+.t-n{background:transparent;border:1px solid var(--line);color:var(--mu)}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Red Hat Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+ol.rec li{margin:.45rem 0;max-width:80ch}
+.foot{font-size:14px;color:var(--mu)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.6em}.row .val{font-size:16px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--mu)}}
+</style>
+
+<header class="band top"><div class="wrap">
+<div class="meta">BDH · Relatório de experimentos preditivos · 02/12/2026 · pesquisa em paralelo, nada promovido</div>
+<h1>O motor está calibrado. O ganho da leitura contextual é pequeno e não se confirmou em 2026-27.</h1>
+<p class="lede">Reproduzi a cadeia completa (V3 e V7.1 congelados, classificação e regra de seleção) em três temporadas, só com dados anteriores a cada jogo. Os destaques históricos acertaram 2 a 3 pontos acima do que o motor prometia; em 2026-27 ficaram abaixo, e as duas rodadas auditadas ficaram muito abaixo. O mecanismo com evidência mais forte para a próxima evolução é a rotação: retornos de jogadores centrais e desfalques declarados.</p>
+<div class="kpis">
+<div class="kpi"><b>4.611</b><span>destaques históricos reproduzidos com as regras atuais</span></div>
+<div class="kpi"><b>64,6%</b><span>acerto 2024-26 (n = 4.393) contra 62,5% esperado</span></div>
+<div class="kpi hl"><b>57,8%</b><span>acerto 2026-27 até 01/12 (n = 218) contra 62,5% esperado</span></div>
+<div class="kpi"><b>≤ 3 pp</b><span>desvio de calibração do motor na faixa 55–70%, todas as métricas</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="panel hero">
+<h2>Os destaques renderam o esperado no histórico; 2026-27 e a auditoria ficam abaixo</h2>
+<p class="mu">Taxa de acerto real (ponto) com intervalo de 95% (barra) e a probabilidade média que o motor atribuía (traço magenta). Mesma regra de seleção em todos os períodos.</p>
+<div class="axis"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+<div class="rows" id="hero"></div>
+<div class="legend"><i></i>taxa real <em></em>esperado pelo motor · barra = IC 95% (Wilson)</div>
+<p class="call">Se as 29 seleções fossem independentes, a chance de acertar 11 ou menos com 62% esperado seria de 0,7%; para 4 ou menos em 18 Over, 0,06%. Como os erros se concentram por jogo (item 8, H6), a incerteza real é maior. No replay das mesmas datas, a mesma regra de linha aplicada a <b>todos</b> os jogadores elegíveis acertou 60–66% por métrica, em linha com o esperado: o motor funcionou nesses dias; o desvio ficou concentrado no subconjunto escolhido pela leitura contextual.</p>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">Como foi feito</span>
+<h2>Partição cronológica fixada antes de qualquer análise</h2>
+<div class="grid2">
+<div>
+<p><b>Desenvolvimento:</b> 2023-24 (aquecimento) e 2024-25. <b>Validação:</b> 2025-26. <b>Teste:</b> 2026-27 até 28/11. As rodadas de 29/11 a 01/12 aparecem só como replay e não entram em nenhuma escolha. Nenhum parâmetro foi escolhido olhando o teste, e nada foi recalibrado com as duas rodadas auditadas.</p>
+<p>V3 e V7.1 foram importados do commit congelado, sem alteração. O V3 reproduz a produção exatamente; o V7.1 difere em média 0,004 ponto (o ajuste do teste usa 2023-26, a produção também usa os jogos anteriores de 2026-27). A classificação e a regra de linha usam o próprio código de <code>ops/</code>. Em 01/12 o replay reproduziu 9 das 10 seleções com a mesma linha; em 30/11, 13 de 19 (posição ESPN e versão do código daquele dia diferem).</p>
+</div>
+<div>
+<p>Intervalos de confiança por reamostragem de datas (jogos do mesmo dia são dependentes). "Esperado" é sempre a probabilidade do próprio motor; nenhuma linha ou odd de casa foi usada. Disponibilidade histórica vem do boletim oficial da NBA das ~17h ET (fonte gratuita), arquivado para os 205 dias de 2025-26 e 2026-27, com 97% dos nomes casados por correspondência exata.</p>
+<p>Código, dados e resultados ficam na branch de pesquisa <code>claude/project-thread-ph9tpd</code>, pasta <code>research/</code>. A operação diária, o layout e os registros prospectivos não foram tocados.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">1</span>
+<h2>Desempenho histórico do método atual</h2>
+<p>A regra atual entregou o que prometia em 2024-26, com Over e Under equivalentes e destaques principais sem vantagem sobre os secundários. Em 2026-27 o acerto caiu para perto de 58%, abaixo do esperado, mas com amostra ainda curta (IC 51–64%).</p>
+{{T1}}
+<h3>Por métrica e lado (acertos/total e diferença para o esperado)</h3>
+<p class="mu">Negrito = intervalo de 95% não inclui o esperado. Verde acima, vermelho abaixo.</p>
+{{T1m}}
+<h3>Calibração por faixa de probabilidade dos destaques</h3>
+<p>Dentro da faixa usada (55% a 67%), o acerto acompanha a probabilidade: a faixa 64–67% acertou 68–71% no desenvolvimento e na validação. A faixa não distorce a calibração.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">2</span>
+<h2>Grupos com maior dificuldade</h2>
+<p>Só dois padrões se repetem em dois períodos independentes. Os demais oscilam de sinal entre períodos e não sustentam conclusão.</p>
+<ul>
+<li><b>Under em destaque principal (forte):</b> −6,5 pp no desenvolvimento (n = 116) e −5,3 pp na validação (n = 168). A pontuação forte para baixo exagera a queda: jogadores em baixa voltam mais do que a leitura supõe.</li>
+<li><b>Defesa medida por função (peso 0,5):</b> −16,5 pp (Over, n = 64) e −13,4 pp (Under, n = 35) no desenvolvimento; −9,3 pp (Over, n = 21) na validação. Amostras pequenas, mas o sinal é negativo onde há volume.</li>
+<li><b>2026-27:</b> rebotes (Over e Under, −9 a −10 pp) e Under por volume (−20 pp, n = 31) ficaram abaixo, sem confirmação histórica.</li>
+</ul>
+<p class="mu">Abra cada dimensão para ver os grupos. Força da convergência, origem da tendência, ritmo esperado e histórico comparável não separam acertos de erros de forma consistente.</p>
+{{G1}}
+<h3>Separar motor e seleção</h3>
+<p><b>Projeção matemática.</b> O V7.1 tem viés perto de zero em todas as métricas e o menor RMSE, mas no erro absoluto empata com um baseline simples (taxa por minuto da temporada × minutos do V3): 4,634 × 4,636 em pontos na validação. A média de temporada pura erra 2% mais em pontos; a média L5 erra 5% mais.</p>
+{{T6p}}
+<p><b>Distribuição.</b> Calibrada (item 6). <b>Classificação contextual.</b> Aplicando a mesma regra de linha a todas as leituras, as que a classificação seleciona acertam 2 a 3 pp acima do esperado em 2024-26, e as que vão contra a direção da leitura, 1 a 2 pp abaixo. Em 2026-27 a vantagem some.</p>
+{{T2rule}}
+<p><b>Regra de seleção (55–67%).</b> Não distorce a calibração, mas muda a composição: 100% das convergências de pontos ganham linha, contra 95% em rebotes, 81% em assistências e 50% em cestas de 3, porque linhas inteiras de métricas de contagem baixa pulam a faixa. A linha escolhida fica abaixo da média projetada nos Over (2,8 pontos, 1,3 rebote, 1,0 assistência) e acima nos Under, mais nos Over, pela assimetria das distribuições. <b>Interação:</b> o único efeito recorrente é o Under forte acima.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">3</span>
+<h2>Sustentabilidade das tendências individuais</h2>
+<p>Comparando janelas sem sobreposição (os 10 jogos antes do L5, o L5 e os 5 jogos seguintes), só cerca de 30% de uma alta recente em pontos persiste; em rebotes, 20%; em cestas de 3, 13%. Variações de minutos persistem mais (cerca de 0,5 a 0,6 da mudança) do que de volume por minuto ou eficiência (cerca de 0,35 a 0,40).</p>
+<div class="grid2">
+<div><h3>Quanto da mudança recente continua nos 5 jogos seguintes</h3>{{T4}}</div>
+<div><h3>Quanto de uma sequência continua (real − temporada) ÷ (L5 − temporada)</h3>{{T4s}}</div>
+</div>
+<h3>As sequências de alta estão sendo superestimadas?</h3>
+<p>Pela média L5, sim: erraria 2,6 a 2,8 pontos para cima. Pelo V7.1, não em pontos (viés −0,03 a +0,13, sem significância). Em rebotes o V7.1 superestima levemente as altas recentes (+0,11, +0,23 e +0,27 nos três períodos). A leitura de texto "em alta" no relatório pesa mais do que o motor, que já desconta cerca de dois terços da alta.</p>
+{{T4h}}
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">4</span>
+<h2>Contribuição incremental de cada indicador</h2>
+<p>Cada grupo entrou como correção linear do resíduo do V7.1, ajustada no desenvolvimento e avaliada na validação; depois ajustada em desenvolvimento + validação e avaliada no teste. Critério fixado antes: útil se reduz o erro absoluto em pelo menos 0,5% com IC abaixo de zero na validação e mantém o sinal no teste. Valores = variação % do erro absoluto (negativo = melhor); negrito = IC não inclui zero.</p>
+{{T5}}
+<div class="call">Só dois casos passam o critério, ambos com margem pequena: as pontuações da classificação em rebotes (−0,62% na validação, −0,45% no teste) e a concessão por função encolhida do motor em assistências (−0,52% e −0,15%). Concessão coletiva e concessão por posição melhoram 0,2% a 0,5% e mantêm o sinal no teste em pontos, rebotes e assistências, abaixo do limiar. Produção histórica, tendência de minutos/volume, ritmo e histórico comparável não agregam nada relevante ao V7.1. A rotação real (que usa quem de fato jogou) mostra o teto: 1,2% a 1,8% em pontos.</div>
+<h3>Redundância (correlação entre os sinais, pontos, 2024-26)</h3>
+<p class="mu">Destacado: |r| ≥ 0,5. A concessão coletiva, a concessão por posição e a pontuação defensiva da classificação medem quase a mesma coisa e contam como uma só dimensão.</p>
+{{T5c}}
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">5</span>
+<h2>Influência da composição da equipe</h2>
+<p>Associação, não causalidade: efeito dentro do mesmo jogador e temporada, controlando outros desfalques do núcleo, defesa do adversário e mando. Ausência = não entrou e voltou a jogar pelo time depois (exclui trocas).</p>
+<details open><summary>Companheiros com e sem o criador, o finalizador e o reboteiro principais</summary>{{T3w}}</details>
+<p>Sem o criador principal, cada companheiro de rotação ganha em média 1,9 minuto, 1,3 arremesso e 1,5 ponto; a participação nas assistências sobe 2,2 pp. Sem o reboteiro, a participação nos rebotes sobe 1,2 pp. Os efeitos se repetem em 2026-27 com o mesmo sinal.</p>
+<h3>Retorno de jogador central: o ponto cego do motor</h3>
+<p>Quando um jogador de 25+ minutos volta depois de 5+ jogos fora, os companheiros ficam abaixo do V7.1 nos 5 jogos seguintes: −0,44 e −0,49 ponto, −0,6 a −0,7 minuto, nos dois períodos e com IC excluindo zero. O motor só enxerga quem jogou nos últimos 10 jogos, então um retorno longo não entra na projeção.</p>
+{{T3r}}
+<h3>Estudo de caso: Zubac e o retorno de Haliburton</h3>
+<div class="grid2"><div>
+<p>Haliburton jogou os 4 primeiros jogos de 2026-27, ficou 16 fora e voltou em 01/12. Com ele em quadra, Zubac teve 6,5% dos arremessos do time contra 9,9% sem ele, e 8,0 pontos contra 11,3. A participação nos rebotes não mudou (23%).</p>
+<p>Em 01/12 o V7.1 projetou 12,7 pontos (Over 10,5 com 63%); Zubac fez 5 com 3 arremessos em 30 minutos. A decomposição atribui −5,8 pontos ao volume, −2,7 à eficiência e +0,7 aos minutos. Os minutos se mantiveram; caíram os arremessos.</p>
+</div><div>
+<p class="call">Com 4 jogos com Haliburton, isto ilustra o mecanismo, não o prova. O padrão geral acima (106 e 115 retornos) é a evidência. Siakam e Toppin ganharam volume no mesmo retorno; Nembhard, Oubre e Zubac perderam.</p>
+</div></div>
+<h3>Cenários coerentes com 240 minutos</h3>
+<p>Escalar os minutos do V3 de forma proporcional para fechar 240 por equipe piorou o erro de minutos em 0,36 a 0,71 minuto no teste e na validação. A soma do V3 da rotação já fica perto de 230; o desvio está em quem ganha os minutos de quem sai, não no total. A coerência com 240 serve como verificação, não como correção proporcional.</p>
+{{T3m}}
+<p>A redistribuição pelo próprio método do motor, alimentada pelos OUT do boletim das ~17h ET, melhorou pontos em 0,97% na segunda metade de 2025-26 (IC excluindo zero) e 0,35% no teste (IC incluindo zero). Rebotes −0,40% e −0,17%; assistências −0,40% e +0,70%. É o único caminho de contexto com ganho perto do critério.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">6</span>
+<h2>Qualidade das probabilidades</h2>
+<div class="grid2">
+<div>
+<h3>Curva de calibração (validação, todas as leituras)</h3>
+<div class="fig" id="cal"></div>
+<p class="mu">Cada ponto: probabilidade média × frequência observada por faixa de 5 pp, lado escolhido. Diagonal = calibração perfeita. Faixa magenta = 55–67% usada na seleção.</p>
+</div>
+<div>
+<h3>Intervalo 10–90%</h3>
+{{T6c}}
+<p>A cobertura fica em 80–81% em quase tudo; no teste, assistências cobrem 78% e cestas de 3, 75%, com mais jogos acima do p90 (14%).</p>
+</div>
+</div>
+<h3>Brier e log loss na linha da média da temporada (proxy de linha de mercado)</h3>
+{{T6b}}
+<p>O motor ganha 2% a 4% de Brier sobre uma taxa constante em pontos, rebotes e assistências e 10% a 11% em cestas de 3: a capacidade de separar Over e Under numa linha central é modesta por natureza. Nada aqui foi recalibrado.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">7</span>
+<h2>Comparação dos métodos alternativos</h2>
+<p>Experimentos independentes, escolhidos na validação e conferidos no teste, sem tocar no motor. Log loss em todas as linhas com probabilidade de produção entre 5% e 95% (menor = melhor).</p>
+{{T7a}}
+<p>A distribuição de produção já é a melhor ou empata em todas as métricas; a binomial negativa em pontos, a normal e a Poisson pioram; a recalibração isotônica não ajuda fora da amostra. Junto com a escala para 240 minutos (pior) e os indicadores do item 4, nenhum método alternativo supera o atual de forma consistente. O único candidato a experimento prospectivo é a redistribuição por desfalques declarados (item 5).</p>
+<h3>Auditoria: protótipo em unidades da métrica</h3>
+<p>Decomposição Shapley preservada, agora em unidades (minutos × volume × eficiência), separando o erro do motor (real − média V7.1) da margem da cadeia (média V7.1 − linha). Rebotes e assistências trazem a taxa por minuto rotulada como proxy, porque oportunidades de rebote e assistências potenciais não estão disponíveis.</p>
+{{T7}}
+<p>Volume/taxa ser o principal fator em 12 dos 18 erros é o padrão normal de um erro: no histórico, volume/taxa explica 48–59% dos erros, eficiência 26–32% e minutos 11–22%.</p>
+{{T7b}}
+<p><b>Ajustes propostos para a auditoria (pesquisa; a produção não muda sem aprovação):</b> fator principal pela maior contribuição em unidades contra a seleção, não pelo maior desvio percentual; erro do motor e margem da cadeia em colunas separadas; oportunidade medida (minutos, FGA, 3PA, FTA) separada de proxy de participação (rebotes e assistências por minuto); hipótese sem observação marcada como "não avaliável"; um único identificador de edição (modo + carimbo do registro do motor) em todas as tabelas; e três relógios separados: pontualidade do T-60, atualizações T-30/T-15 e último registro válido antes do jogo.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">8</span>
+<h2>Hipóteses sustentadas, contrariadas ou inconclusivas</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hipótese</th><th>Veredito</th><th>Evidência</th></tr></thead><tbody>
+<tr><td data-l="Hipótese">H1 Over rende menos que Under</td><td data-l="Veredito"><span class="tag t-c">contrariada</span></td><td data-l="Evidência">Over 66% / 65% / 61% contra Under 62% / 65% / 58% (desenv., valid., teste).</td></tr>
+<tr><td data-l="Hipótese">H2 Alta + defesa permissiva fica abaixo do V7.1</td><td data-l="Veredito"><span class="tag t-c">contrariada</span></td><td data-l="Evidência">Com defesa permissiva, o real fica 3–6% acima do V7.1 nos três períodos: a defesa tem informação que o motor não usa (ganho pequeno, item 4).</td></tr>
+<tr><td data-l="Hipótese">H3 Probabilidade média da moderada maior que a da forte</td><td data-l="Veredito"><span class="tag t-s">sustentada, sem impacto</span></td><td data-l="Evidência">Forte 61,8–62,5% contra moderada 62,4–62,7%; a força da convergência não melhora o acerto.</td></tr>
+<tr><td data-l="Hipótese">H4 Minutos são a principal causa dos erros</td><td data-l="Veredito"><span class="tag t-c">contrariada</span></td><td data-l="Evidência">Minutos explicam 11–22% dos erros históricos; volume/taxa 48–59%.</td></tr>
+<tr><td data-l="Hipótese">H5 Ausências de 15+ min não anunciadas</td><td data-l="Veredito"><span class="tag t-s">sustentada (risco estrutural)</span></td><td data-l="Evidência">0,22 jogador de rotação por jogo de equipe não estava no boletim das ~17h e não jogou; outros 0,22 "questionable" ficaram fora. Só o boletim das 17h foi avaliado, não o do T-60.</td></tr>
+<tr><td data-l="Hipótese">H6 Um jogo concentra 40%+ dos erros</td><td data-l="Veredito"><span class="tag t-s">sustentada (normal)</span></td><td data-l="Evidência">Acontece em 41–42% das rodadas históricas com 5+ erros: é dependência por jogo, não defeito.</td></tr>
+<tr><td data-l="Hipótese">H7 Over de rebotes abaixo do esperado</td><td data-l="Veredito"><span class="tag t-i">inconclusiva</span></td><td data-l="Evidência">+5 e +4 pp em 2024-26; −9 pp no teste (n = 21).</td></tr>
+<tr><td data-l="Hipótese">H8 Alta individual regride</td><td data-l="Veredito"><span class="tag t-s">sustentada</span></td><td data-l="Evidência">Só ~30% da alta em pontos persiste; o V7.1 já desconta em pontos, mas superestima levemente as altas de rebote.</td></tr>
+<tr><td data-l="Hipótese">N1 Under em destaque principal rende abaixo</td><td data-l="Veredito"><span class="tag t-s">sustentada em 2 períodos</span></td><td data-l="Evidência">−6,5 pp e −5,3 pp; IC individual inclui o esperado; sem amostra no teste.</td></tr>
+<tr><td data-l="Hipótese">N2 Defesa por função como gatilho prejudica</td><td data-l="Veredito"><span class="tag t-i">inconclusiva, sinal negativo</span></td><td data-l="Evidência">−16,5 pp (n = 64) e −9,3 pp (n = 21) no Over.</td></tr>
+<tr><td data-l="Hipótese">N3 Retorno de jogador central derruba os companheiros abaixo do V7.1</td><td data-l="Veredito"><span class="tag t-s">sustentada em 2 períodos</span></td><td data-l="Evidência">−0,44 e −0,49 ponto nos 5 jogos após 106 e 115 retornos; 3 eventos no teste.</td></tr>
+<tr><td data-l="Hipótese">N4 Desfalques declarados melhoram a projeção de pontos</td><td data-l="Veredito"><span class="tag t-i">inconclusiva, promissora</span></td><td data-l="Evidência">−0,97% de erro (IC < 0) na validação; −0,35% no teste (IC inclui 0).</td></tr>
+<tr><td data-l="Hipótese">N5 Escala proporcional a 240 minutos melhora minutos</td><td data-l="Veredito"><span class="tag t-c">contrariada</span></td><td data-l="Evidência">Piora 0,36–0,71 minuto de erro.</td></tr>
+<tr><td data-l="Hipótese">N6 A classificação contextual agrega à regra de linha</td><td data-l="Veredito"><span class="tag t-i">inconclusiva</span></td><td data-l="Evidência">+2 a +3 pp em 2024-26; −2 a −5 pp em 2026-27.</td></tr>
+<tr><td data-l="Hipótese">Tracking (oportunidades de rebote, assistências potenciais)</td><td data-l="Veredito"><span class="tag t-n">não avaliável</span></td><td data-l="Evidência">Sem fonte gratuita acessível.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">9</span>
+<h2>Limitações dos dados</h2>
+<ul>
+<li><b>Posição:</b> não há histórico gratuito de posição. O replay usa os elencos ESPN atuais e cai para a função estatística quando não há casamento, como na produção.</li>
+<li><b>Disponibilidade:</b> boletim oficial arquivado só para 2025-26 e 2026-27, na versão das ~17h ET, não na do T-60. Em 2024-25 a disponibilidade pré-jogo não existe; a ausência só é conhecida depois do jogo e está marcada como teto.</li>
+<li><b>Tracking:</b> oportunidades de rebote, assistências potenciais e distância de arremesso não estão em fonte gratuita acessível (stats.nba.com não responde daqui, cdn.nba.com bloqueia).</li>
+<li><b>Cenários do motor:</b> o ajuste condicional de minutos do dia (cenário com jogador em dúvida) não foi reproduzido; quem estava "questionable/doubtful" no boletim vira "condicionado", como na produção.</li>
+<li><b>Amostra:</b> só jogadores que entraram em quadra; teste curto (165 destaques, 2.199 leituras), com poder para detectar só diferenças acima de ~8 pp.</li>
+<li><b>Esperado:</b> é a probabilidade do próprio motor, não do mercado; sem linhas de casas, o Brier usa a média da temporada como linha de referência.</li>
+</ul>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<span class="num">10</span>
+<h2>Recomendações para a próxima evolução</h2>
+<ol class="rec">
+<li><b>Manter V3, V7.1 e a distribuição como estão.</b> Estão calibrados e nenhuma alternativa foi melhor fora da amostra. As duas rodadas não justificam recalibração.</li>
+<li><b>Não tratar Over como problema.</b> O histórico contradiz H1. Seguir com o critério já combinado (≥ 10 rodadas e ≥ 150 seleções) antes de qualquer mudança.</li>
+<li><b>Experimento paralelo A, alerta de retorno:</b> marcar como risco, sem mexer na probabilidade, os destaques de companheiros de um jogador central que volta após 5+ jogos. Confirmar se, em ≥ 60 retornos prospectivos, o resíduo dos companheiros continua negativo com IC excluindo zero.</li>
+<li><b>Experimento paralelo B, redistribuição por desfalques declarados:</b> gravar em sombra a projeção de pontos com o método do motor alimentado pelo boletim do horário da edição. Avaliar após 4 semanas com o critério de ≥ 0,5% de ganho e IC abaixo de zero.</li>
+<li><b>Experimento paralelo C, gatilho defensivo:</b> registrar em sombra o conjunto de destaques sem a defesa medida por função (só posição) e sem Under forte, para comparar com o atual na mesma rodada.</li>
+<li><b>Leitura de tendência:</b> nos textos, dizer que só cerca de um terço de uma alta recente costuma persistir, em vez de apresentar o L5 como direção.</li>
+<li><b>Não adicionar:</b> histórico comparável, potencial coletivo como gatilho e tendência de minutos/volume não melhoraram nada fora da amostra.</li>
+<li><b>Auditoria:</b> adotar o formato em unidades do item 7, com erro do motor e margem da cadeia separados, e medir H5 com o boletim do horário de cada edição.</li>
+<li><b>Promoção:</b> nada vai para a produção sem melhora na validação cronológica, ganho sobre o baseline simples e confirmação prospectiva independente, e sem sua aprovação.</li>
+</ol>
+<p class="foot">Gerado em 02/12/2026 a partir de research/ na branch claude/project-thread-ph9tpd. Base: logs oficiais 2023-24 a 2026-27 (até 01/12) e boletins oficiais históricos. Nenhuma linha ou odd de casa entra em cálculo.</p>
+</div></section>
+
+<script>
+{
+const D = {{DATA}};
+const pct = x => (100*x).toFixed(1).replace('.', ',') + '%';
+const lo = .30, hi = .80, X = v => (100*(v-lo)/(hi-lo)) + '%';
+const ticks = document.getElementById('ticks');
+ticks.innerHTML = [.3,.4,.5,.6,.7,.8].map(t => `<span style="left:${X(t)}">${Math.round(t*100)}%</span>`).join('');
+document.getElementById('hero').innerHTML = D.hero.map((r, i) => `<div class="row${i === D.hero.length-1 ? ' audit' : ''}"><div class="lab">${r.lab}<small>${r.k} de ${r.n}</small></div><div class="track"><div class="ci" style="left:${X(r.lo)};width:calc(${X(r.hi)} - ${X(r.lo)})"></div><div class="exp" style="left:${X(r.exp)}"></div><div class="dot" style="left:${X(r.real)}"></div></div><div class="val">${pct(r.real)}<small>esperado ${pct(r.exp)}</small></div></div>`).join('');
+const el = document.getElementById('cal');
+const cols = {pts: '#0b1f4b', reb: '#2f6fd6', ast: '#e0115f', fg3m: '#0a9a6a'};
+const names = {pts: 'Pontos', reb: 'Rebotes', ast: 'Assistências', fg3m: 'Cestas de 3'};
+const draw = () => {
+  const W = el.clientWidth, H = el.clientHeight, m = {l: 44, r: 12, t: 12, b: 34};
+  const a = .5, b = .97, sx = v => m.l + (v-a)/(b-a)*(W-m.l-m.r), sy = v => H-m.b - (v-a)/(b-a)*(H-m.t-m.b);
+  let s = `<rect x="${sx(.55)}" y="${m.t}" width="${sx(.671)-sx(.55)}" height="${H-m.t-m.b}" fill="#e0115f" opacity=".08"/>`;
+  [.5,.6,.7,.8,.9].forEach(t => { s += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${m.t}" y2="${H-m.b}" stroke="currentColor" opacity=".12"/><line y1="${sy(t)}" y2="${sy(t)}" x1="${m.l}" x2="${W-m.r}" stroke="currentColor" opacity=".12"/><text x="${sx(t)}" y="${H-m.b+18}" text-anchor="middle">${Math.round(t*100)}%</text><text x="${m.l-6}" y="${sy(t)+4}" text-anchor="end">${Math.round(t*100)}%</text>`; });
+  s += `<line x1="${sx(.5)}" y1="${sy(.5)}" x2="${sx(.95)}" y2="${sy(.95)}" stroke="currentColor" opacity=".5" stroke-dasharray="4 4"/>`;
+  D.curve.forEach(p => { s += `<line x1="${sx(p.p_mean)}" x2="${sx(p.p_mean)}" y1="${sy(Math.max(p.lo,.5))}" y2="${sy(Math.min(p.hi,.97))}" stroke="${cols[p.metric]}" opacity=".5"/><circle cx="${sx(p.p_mean)}" cy="${sy(p.freq)}" r="${p.side==='Over'?4:3.2}" fill="${p.side==='Over'?cols[p.metric]:'none'}" stroke="${cols[p.metric]}" stroke-width="1.6"/>`; });
+  let lx = m.l + 8, ly = m.t + 14;
+  Object.keys(cols).forEach((k, i) => { s += `<circle cx="${lx}" cy="${ly + i*18 - 4}" r="4" fill="${cols[k]}"/><text x="${lx+10}" y="${ly + i*18}">${names[k]}</text>`; });
+  s += `<text x="${lx}" y="${ly + 4*18}">cheio = Over, vazado = Under</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)">${s}</svg>`;
+};
+const ro = new ResizeObserver(draw); ro.observe(el);
+}
+</script>
