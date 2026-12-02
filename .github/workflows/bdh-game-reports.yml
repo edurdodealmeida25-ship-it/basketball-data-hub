@@ -207,9 +207,9 @@ jobs:
         run: |
           if [ -z "$GDRIVE_REFRESH_TOKEN" ]; then echo "DRIVE: sem credenciais — relatórios ficam na branch bdh/prospective-records"; exit 0; fi
           F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' -o -name '*.csv' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
-      - name: Experimentos em sombra A, B e C (registro pré-jogo separado; não altera V3/V7.1, seleções nem relatórios)
+      - name: Experimentos em sombra A, B, C e D (registro pré-jogo separado; não altera V3/V7.1, seleções nem relatórios)
         # Eduardo 02/12: A = alerta de retorno de jogador-chave; B = redistribuição por desfalque declarado (pontos);
-        # C = regra sem Under 'forte' e sem gatilho por função. Parâmetros congelados em ops/shadow_experiments.json.
+        # C = regra sem Under 'forte' e sem gatilho por função; D = leitura coletiva (potencial do time × lado da seleção). Parâmetros congelados em ops/shadow_experiments.json.
         # Roda DEPOIS da publicação e do Drive para não atrasar a entrega do T-60; grava com commit próprio.
         if: always() && github.event.inputs.mode != 'T15'
         continue-on-error: true
@@ -221,8 +221,9 @@ jobs:
           R="records/reports/$TARGET"
           SEL=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_SELECOES_*.csv" | sort | tail -1)
           CLS=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_CLASSES_*.csv" | sort | tail -1)
+          POT=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_POTENCIAL_*.csv" | sort | tail -1)
           python ops_src/ops/shadow_experiments.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
-            --rec-dir "$D" --out "$R" --mode "$MODE" ${SEL:+--selections "$SEL"} ${CLS:+--classes "$CLS"}
+            --rec-dir "$D" --out "$R" --mode "$MODE" ${SEL:+--selections "$SEL"} ${CLS:+--classes "$CLS"} ${POT:+--potential "$POT"}
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true

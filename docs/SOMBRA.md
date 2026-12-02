@@ -16,6 +16,19 @@ Eduardo aprovou em 02/12 ("A, B e C em sombra"). O que vale para os três:
 
 As probabilidades em sombra usam a mesma distribuição congelada do V7.1: empírica em pontos e binomial negativa nas demais métricas. Ela é só avaliada na média alternativa. Antes de usar a média refeita, o código confere se ela bate com a registrada; se não bater, aquele jogador fica sem sombra.
 
+## D — leitura coletiva do jogo (aprovado por Eduardo em 02/12, 19h13Z)
+
+O potencial do time no confronto (`ops/potential.py`, já gravado em cada execução) é comparado com o lado da seleção. Pares fixos:
+- **Principais:** pts ↔ posses e cestas de 3 ↔ tentativas de 3. As duas métricas coletivas foram validadas no PR #25.
+- **Secundários:** rebotes ↔ rebotes disponíveis e assistências ↔ assistências do time. São contextuais.
+
+Classificação:
+- **Conflito:** Over com o time "reduzido", ou Under com o time "elevado".
+- **Apoio:** seleção alinhada com a classe do time.
+- **Neutro:** demais casos.
+
+Nada é filtrado. A conferência mede duas coisas: o resíduo do V7.1 por classe do time em todas as leituras, e o acerto das seleções em conflito × apoio. D ainda não tem retrospecto histórico: é confirmação só prospectiva.
+
 Limitações conhecidas:
 
 - A segue a definição do estudo, que conta aparições dentro da temporada. Quem volta depois de perder a temporada anterior inteira e tem menos de 8 jogos na atual não entra. É o caso de Haliburton em 01/12, com 5 jogos em 2026-27.

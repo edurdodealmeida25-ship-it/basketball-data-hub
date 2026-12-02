@@ -60,5 +60,21 @@
  "selecao": {
   "chance_min": 0.55,
   "chance_max": 0.85
+ },
+ "D": {
+  "nome": "Leitura coletiva do jogo (potencial do time × lado da seleção)",
+  "aprovado": "Eduardo, 2026-12-02 19:13Z",
+  "pares": {
+   "pts": "poss",
+   "fg3m": "fg3a",
+   "reb": "reb_avail",
+   "ast": "ast"
+  },
+  "principal": [
+   "pts",
+   "fg3m"
+  ],
+  "regra": "Over com classe 'reduzido' ou Under com 'elevado' = conflito; alinhado = apoio; moderado/conflito interno = neutro",
+  "fonte": "ops/potential.py (classe z ±0,5 contra o desvio entre times; posses e 3PA validados em PR #25)"
  }
 }
