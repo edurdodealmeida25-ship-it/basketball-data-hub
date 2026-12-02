@@ -1,0 +1,244 @@
+name: BDH game reports
+# Relatórios HTML por partida: PRELIMINAR (manhã: projeção + auditoria), T60 (completo, 1 h antes), T30 (atualização), T15 (conferência final). O motor (V3 + V7.1 congelado) roda sempre no SHA fixado abaixo;
+# este branch só acrescenta a camada de relatório (ops/). Registros e relatórios são gravados, só por acréscimo,
+# na branch bdh/prospective-records. Nunca grava na branch principal.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: PRELIMINAR (manhã), T60 (completo), T30 (atualização) ou T15 (conferência final)
+        default: PRELIMINAR
+      window_min:
+        description: só jogos que começam nos próximos N minutos (0 = todos os não iniciados)
+        default: '0'
+  push:
+    branches: [bdh/game-reports]
+    paths: ['ops/**', '.github/workflows/bdh-game-reports.yml']
+permissions:
+  contents: write
+concurrency: bdh-reports-${{ github.event.inputs.mode || 'PRELIMINAR' }}
+env:
+  ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a   # motor V7.1 congelado (tag v7.1-engine-2026-11-29). Trocar exige PR.
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ENGINE_SHA }}
+      - uses: actions/checkout@v4
+        with:
+          path: ops_src
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          fetch-depth: 0   # horário de publicação de cada relatório (auditoria de SLA)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
+      - name: Testes da camada operacional
+        run: python -m pytest ops_src/ops/tests -q
+      - name: Base + boletim + calendário + projeção prospectiva (motor congelado)
+        run: |
+          test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
+          scripts/run_daily.sh records | tee daily.log
+      - name: Relatórios HTML
+        id: rep
+        run: |
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"; WIN="${{ github.event.inputs.window_min || '0' }}"
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          if [ -z "$D" ]; then echo "::error::nenhum registro prospectivo nesta execução (sem jogos futuros?)"; exit 1; fi
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          OUT="records/reports/$TARGET"; mkdir -p "$OUT"
+          python ops_src/ops/report_game.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --injury-dir data/injury_reports --mode "$MODE" --window-min "$WIN" --out "$OUT" \
+            --ops-sha "$(git -C ops_src rev-parse HEAD)" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # boletim bruto da execução (PDF + CSV + manifesto) arquivado junto, só se ainda não existir
+          mkdir -p "records/injury_reports"; cp -rn data/injury_reports/* records/injury_reports/ 2>/dev/null || true
+      - name: Distribuições congeladas do V7.1 (só leitura; empírica em pontos, binomial negativa nas demais)
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          python ops_src/ops/v71_probs.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$D" --out v71_dist.csv
+      - name: Perguntas do confronto (função, posição, ritmo, forma, defesas parecidas) — descritivo, não altera projeções
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
+          SLA=""; [ -f "records/ops/$TARGET/sla_scheduler.csv" ] && SLA="--sla records/ops/$TARGET/sla_scheduler.csv"
+          python ops_src/ops/matchup_report.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --window-min "${{ github.event.inputs.window_min || '0' }}" $DIST $SLA
+      - name: Potencial estatístico do confronto (contexto coletivo independente; registro gravado antes do jogo, não altera projeções)
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/potential.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+      - name: Casas × odd mínima (SportsGameOdds, só T-60) — pós-modelo, nada volta para o motor
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv
+      - name: Odds das casas na vista de decisão (só informação; não entra no motor)
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/matchup_decision.py --fill-odds --out "records/reports/$TARGET" --max-age-min 30
+      - name: Como foi a rodada anterior (manhã; confere seleções gravadas antes do início com o resultado real)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET"
+      - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/routine.py ajuste --records records --rec-dir "$D" --target "$TARGET"
+      - name: SLA da rodada anterior em três etapas (geração, publicação, entrega)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          python ops_src/ops/routine.py entrega --records records --day "$PREV"
+      - name: Conferência das referências externas da véspera (só auditoria; nada entra no motor)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          python ops_src/ops/external_audit.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --date "$PREV" --picks-dir ops_src/external_picks records/external_picks --reports "records/reports/$PREV" --out "records/reports/$PREV"
+      - name: Evidência estruturada dos destaques (potencial ligado à métrica, sustentação, defesa em camadas; não altera V3/V7.1)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          SEL=$(find "records/reports/$TARGET" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_SELECOES_*.csv" | sort | tail -1)
+          if [ -z "$SEL" ]; then echo "EVIDENCIA: nenhuma seleção nesta execução ($MODE)"; exit 0; fi
+          python ops_src/ops/evidence.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "records/reports/$TARGET" --mode "$MODE" --selections "$SEL"
+      - name: Interface v2 (formato visual padrão do BDH; lê o relatório já gerado, não recalcula nada)
+        # Converte o CONFRONTO desta execução (manhã, T-60, T-30) e a auditoria do dia num HTML único e offline.
+        # O formato atual continua sendo gerado ao lado; uma falha aqui nunca bloqueia a entrega.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          SRC=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_CONFRONTO_*.html" | sort | tail -1)
+          if [ -z "$SRC" ]; then echo "INTERFACE v2: nenhum CONFRONTO novo nesta execução ($MODE)"; exit 0; fi
+          AUD=$(ls "$R"/BDH_${TARGET}_AUDITORIA_*_20*Z.html 2>/dev/null | sort | tail -1)
+          OUT="${SRC/_CONFRONTO_/_INTERFACE_}"
+          SEL="${SRC/_CONFRONTO_/_SELECOES_}"; SEL="${SEL%.html}.csv"; [ -f "$SEL" ] || SEL=""
+          EVJ=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_EVIDENCIA_*.json" | sort | tail -1)
+          (cd ops_src && python -m ops.ui.build --report "../$SRC" ${AUD:+--audit "../$AUD"} ${EVJ:+--evidence "../$EVJ"} ${SEL:+--selections "../$SEL"} --out "../$OUT")
+          echo "INTERFACE v2: $OUT"
+      - name: Gravar registros e relatórios (só acrescenta arquivos)
+        if: always()
+        run: |
+          cd records
+          git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          # Execuções simultâneas (ex.: T-30 e T-60 no mesmo minuto) gravam os mesmos arquivos compartilhados.
+          # Em conflito: CSVs de registro = união das linhas (sem duplicar); demais (boletim baixado) = versão já publicada.
+          sync_records() {
+            git pull -q --rebase origin bdh/prospective-records && return 0
+            while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+              for f in $(git diff --name-only --diff-filter=U); do
+                case "$f" in
+                  *.csv) { git show ":2:$f" 2>/dev/null; git show ":3:$f" 2>/dev/null; } | awk '!seen[$0]++' > "$f.u" && mv "$f.u" "$f" ;;
+                  *) git checkout --ours -- "$f" ;;
+                esac
+                git add "$f"
+              done
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; return 1; }
+            done
+          }
+          git add -A
+          if git diff --cached --quiet; then echo "nada a registrar"; exit 0; fi
+          git commit -q -m "Relatórios ${{ github.event.inputs.mode || 'PRELIMINAR' }} $(date -u +%Y-%m-%dT%H:%MZ) run $GITHUB_RUN_ID"
+          OK=0; for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && OK=1 && break; sync_records; sleep 3; done
+          git log -1 --format='PUBLICADO %H %cI'
+          # SLA etapa 2 (publicação): horário em que o push foi aceito, por relatório; registro só por acréscimo
+          if [ "$OK" = 1 ]; then
+            PUB=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            for f in $(git show --name-only --format= HEAD | grep -E '^reports/[0-9-]+/.*\.html$'); do
+              d=$(echo "$f" | cut -d/ -f2); mkdir -p "ops/$d"; L="ops/$d/publicacoes.csv"
+              [ -f "$L" ] || echo "file,mode,run_id,published_utc" > "$L"
+              echo "$(basename "$f"),${{ github.event.inputs.mode || 'PRELIMINAR' }},$GITHUB_RUN_ID,$PUB" >> "$L"
+            done
+            git add ops/ && ! git diff --cached --quiet && git commit -q -m "SLA publicação run $GITHUB_RUN_ID" && \
+              for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; sync_records; sleep 3; done
+          fi
+      - name: Enviar ao Drive (só se as credenciais existirem)
+        if: always()
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$GDRIVE_REFRESH_TOKEN" ]; then echo "DRIVE: sem credenciais — relatórios ficam na branch bdh/prospective-records"; exit 0; fi
+          F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' -o -name '*.csv' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
+      - name: Experimentos em sombra A, B e C (registro pré-jogo separado; não altera V3/V7.1, seleções nem relatórios)
+        # Eduardo 02/12: A = alerta de retorno de jogador-chave; B = redistribuição por desfalque declarado (pontos);
+        # C = regra sem Under 'forte' e sem gatilho por função. Parâmetros congelados em ops/shadow_experiments.json.
+        # Roda DEPOIS da publicação e do Drive para não atrasar a entrega do T-60; grava com commit próprio.
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          SEL=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_SELECOES_*.csv" | sort | tail -1)
+          CLS=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_CLASSES_*.csv" | sort | tail -1)
+          python ops_src/ops/shadow_experiments.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$D" --out "$R" --mode "$MODE" ${SEL:+--selections "$SEL"} ${CLS:+--classes "$CLS"}
+      - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$PREV"
+      - name: Gravar registros da sombra (commit próprio, depois da entrega)
+        if: always() && github.event.inputs.mode != 'T15'
+        continue-on-error: true
+        run: |
+          cd records
+          for f in reports/*/BDH_*_SOMBRA_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
+          git commit -q -m "Sombra A/B/C ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
+          echo "::warning::sombra não gravada (conflito persistente)"

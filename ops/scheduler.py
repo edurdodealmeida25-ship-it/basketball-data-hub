@@ -1,0 +1,127 @@
+"""BDH — fila operacional por partida, baseada no calendário real.
+
+Decide, a cada execução, quais relatórios precisam ser disparados AGORA e evita duplicidade consultando
+os relatórios já publicados em bdh/prospective-records. Não gera relatório: só decide e registra o SLA.
+
+Operação definida pelo Eduardo em 01/12/2026 (item 10):
+  PRELIMINAR (manhã) — primeira verificação a partir das 09h00 de Brasília: projeção do dia + auditoria da rodada anterior.
+  T60 — relatório COMPLETO por horário de jogo, disparado entre T-100 e T-62 (pronto antes de T-60). Requisito principal.
+  T30 — atualização complementar, disparada entre T-45 e T-28.
+  T15 — conferência final, disparada entre T-24 e T-8.
+  Jogos no mesmo horário saem na mesma execução. Janela perdida com o jogo ainda pré-jogo: gera mesmo assim (DISPATCHED_LATE).
+Jogo já iniciado nunca recebe relatório pré-jogo (registrado como MISSED no SLA).
+"""
+import argparse
+import glob
+import json
+import os
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+SP = ZoneInfo("America/Sao_Paulo")
+WIN = dict(T60=(100, 62), T30=(45, 28), T15=(24, 8))
+DUE = dict(T60=60, T30=30, T15=15)
+MORNING_HOUR_SP = 9
+
+
+def fixtures_espn(day):
+    import requests
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    r = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", params={"dates": day.strftime("%Y%m%d"), "limit": 100}, timeout=45)
+    r.raise_for_status()
+    rows = []
+    for g in r.json()["events"]:
+        c = g["competitions"][0]
+        if int(g.get("season", {}).get("type", 0)) != 2:
+            continue
+        rows.append(dict(game_id="espn:" + str(g["id"]), start_utc=c["date"], state=c["status"]["type"]["state"],
+                         matchup="@".join([x["team"]["abbreviation"] for x in sorted(c["competitors"], key=lambda x: x["homeAway"] != "away")])))
+    return pd.DataFrame(rows, columns=["game_id", "start_utc", "state", "matchup"])
+
+
+def published(records, date, game_id, mode):
+    gid = game_id.replace(":", "")
+    return bool(glob.glob(f"{records}/reports/{date}/*_{gid}_{mode}_*.html"))
+
+
+def plan(fx, records, date, now, inflight=frozenset()):
+    """inflight: pares (game_id, modo) já disparados há poucos minutos e ainda sem relatório publicado (evita duplicar no laço)."""
+    fx = fx.copy()
+    fx["start_utc"] = pd.to_datetime(fx.start_utc, utc=True)
+    jobs, sla = [], []
+    for mode, (lo, hi) in WIN.items():
+        due = []
+        for g in fx.itertuples():
+            mins = (g.start_utc - now).total_seconds() / 60
+            done = published(records, date, g.game_id, mode)
+            target = g.start_utc - pd.Timedelta(minutes=DUE[mode])
+            if done or (g.game_id, mode) in inflight:
+                continue
+            if g.state != "pre" or mins <= 0:
+                sla.append(dict(game_id=g.game_id, matchup=g.matchup, mode=mode, due_utc=target.isoformat(), status="MISSED_GAME_STARTED"))
+            elif hi <= mins <= lo:
+                due.append(mins)
+                sla.append(dict(game_id=g.game_id, matchup=g.matchup, mode=mode, due_utc=target.isoformat(), status="DISPATCHED", minutes_before_tip=round(mins, 1)))
+            elif mins < hi:   # janela perdida (atraso do agendador): ainda pré-jogo → gera mesmo assim, marcado como atrasado
+                due.append(mins)
+                sla.append(dict(game_id=g.game_id, matchup=g.matchup, mode=mode, due_utc=target.isoformat(), status="DISPATCHED_LATE", minutes_before_tip=round(mins, 1)))
+        if due:
+            # uma execução cobre todos os jogos da janela (inclusive horários simultâneos)
+            jobs.append(dict(mode=mode, window_min=int(max(due)) + 5))
+    has_pre = bool(glob.glob(f"{records}/reports/{date}/*_PRELIMINAR_INDICE_*.html"))
+    upcoming = fx[(fx.state == "pre") & (fx.start_utc > now)]
+    first = upcoming.start_utc.min() if len(upcoming) else None
+    sp_now = now.tz_convert(SP)
+    if not has_pre and len(upcoming) and (sp_now.hour >= MORNING_HOUR_SP or (first is not None and (first - now).total_seconds() < 4 * 3600)):
+        jobs.insert(0, dict(mode="PRELIMINAR", window_min=0))
+    return jobs, sla
+
+
+INFLIGHT_MIN = 15   # uma geração leva ~3–5 min; dentro deste prazo o mesmo jogo/modo não é disparado de novo
+
+
+def inflight_from(path, now):
+    if not os.path.exists(path):
+        return frozenset()
+    d = pd.read_csv(path)
+    if "checked_at_utc" not in d.columns:
+        return frozenset()
+    d = d[d.status.astype(str).str.startswith("DISPATCHED")]
+    age = (now - pd.to_datetime(d.checked_at_utc, utc=True, format="ISO8601")).dt.total_seconds() / 60
+    d = d[(age >= 0) & (age < INFLIGHT_MIN)]
+    return frozenset(zip(d.game_id, d["mode"]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--records", required=True)
+    ap.add_argument("--fixtures", help="CSV local (teste); padrão: ESPN")
+    ap.add_argument("--now", help="ISO UTC (teste)")
+    ap.add_argument("--jobs-out", required=True)
+    z = ap.parse_args()
+    now = pd.Timestamp(z.now) if z.now else pd.Timestamp.now(tz="UTC")
+    day = now.tz_convert("America/New_York").date()   # rodada = data de Nova York (convenção da base)
+    fx = pd.read_csv(z.fixtures) if z.fixtures else fixtures_espn(day)
+    if "state" not in fx.columns:
+        fx["state"] = "pre"
+    if "matchup" not in fx.columns:
+        fx["matchup"] = fx.game_id
+    path = f"{z.records}/ops/{day}/sla_scheduler.csv"
+    jobs, sla = plan(fx, z.records, str(day), now, inflight_from(path, now))
+    json.dump(jobs, open(z.jobs_out, "w"))
+    os.makedirs(f"{z.records}/ops/{day}", exist_ok=True)
+    if os.path.exists(path):   # MISSED registrado uma única vez por jogo/modo
+        old = pd.read_csv(path)
+        seen = set(zip(old.game_id, old["mode"], old.status))
+        sla = [s for s in sla if not (s["status"].startswith("MISSED") and (s["game_id"], s["mode"], s["status"]) in seen)]
+    if sla:
+        df = pd.DataFrame(sla).assign(checked_at_utc=now.isoformat())
+        df.to_csv(path, mode="a", header=not os.path.exists(path), index=False)
+    print(json.dumps(dict(now_utc=now.isoformat(), round=str(day), games=len(fx), jobs=jobs, sla=sla), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

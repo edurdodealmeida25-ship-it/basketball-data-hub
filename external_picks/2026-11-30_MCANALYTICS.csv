@@ -1,0 +1,43 @@
+target_date,source,captured_at_utc,game,player,team,stance,metric,note
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Nikola Jokić,DEN,watch,,(!!)
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Aaron Gordon,DEN,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,DeMar DeRozan,DEN,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Ausar Thompson,DET,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Duncan Robinson,DET,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Daniss Jenkins,DET,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,*,*,avoid,fg3m,props de 3P (jogo inteiro)
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Jamal Murray,DEN,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,Paul Reed,DET,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,DEN@DET,John Collins,DET,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Trae Young,WAS,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,AJ Dybantsa,WAS,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Anthony Davis,WAS,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Brandon Miller,CHA,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Coby White,CHA,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Moussa Diabaté,CHA,watch,reb,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,*,WAS,avoid,reb,props de rebotes dos Wizards
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,WAS@CHA,Naz Reid,CHA,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,Luka Dončić,LAL,watch,,(!!)
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,Austin Reaves,LAL,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,Fred VanVleet,HOU,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,*,LAL,avoid,reb,props de rebotes dos Lakers
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,Alperen Sengun,HOU,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,LAL@HOU,Collin Sexton,LAL,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Kyrie Irving,DAL,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,P.J. Washington,DAL,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Derrick White,BOS,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Jayson Tatum,BOS,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Mitchell Robinson,BOS,watch,reb,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,*,DAL,avoid,reb,reboteiros de Dallas
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Cooper Flagg,DAL,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Neemias Queta,BOS,avoid,pts,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:46:40Z,BOS@DAL,Mitchell Robinson,BOS,avoid,pts,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Darius Acuff Jr.,SAC,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Domantas Sabonis,SAC,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Zach LaVine,SAC,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Zion Williamson,NOP,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Derik Queen,NOP,watch,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Saddiq Bey,NOP,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Dejounte Murray,NOP,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,De'Andre Hunter,SAC,avoid,,
+2026-11-30,M.C. Analytics (@MCAnalyticsHQ),2026-11-30T23:51:25Z,NOP@SAC,Keegan Murray,SAC,avoid,,

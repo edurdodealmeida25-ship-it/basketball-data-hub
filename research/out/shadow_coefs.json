@@ -1,0 +1,33 @@
+{
+ "A_offsets": {
+  "ast": -0.1173358342335699,
+  "fg3m": -0.06765257003555526,
+  "pts": -0.4665677898872422,
+  "reb": -0.13232369740223865
+ },
+ "A_fonte": "a3_returns.csv: DESENV+VALID, média ponderada por leituras; companheiros nos 5 jogos após retorno",
+ "B": {
+  "pts": {
+   "features": [
+    "redis_min_decl*v71/v3_min",
+    "rel_tsa_decl*v71"
+   ],
+   "mu": [
+    0.9093432752152798,
+    1.3496700819018044
+   ],
+   "sd": [
+    1.491227946021818,
+    2.0164246779639154
+   ],
+   "b": [
+    -0.45107019790017894,
+    1.1508794605890817
+   ],
+   "formula": "v71 + ((Z - mu) / sd) @ b, recortado em 0 (idêntico ao experimento do relatório)",
+   "n_ajuste": 16832,
+   "ajuste": "VALID 2025-26 completa (ridge alpha=10 sobre o resíduo do V7.1)",
+   "rel_col": "rel_tsa"
+  }
+ }
+}

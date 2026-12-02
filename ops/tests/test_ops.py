@@ -1,0 +1,92 @@
+"""Testes da camada operacional (agendador e relatório). Rodar: python -m pytest ops/tests -q"""
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import report_game as rg   # noqa: E402
+import scheduler as sc     # noqa: E402
+
+NOW = pd.Timestamp("2026-11-30T22:30:00Z")
+
+
+def fx(rows):
+    return pd.DataFrame(rows, columns=["game_id", "start_utc", "state", "matchup"])
+
+
+def test_started_game_never_gets_pregame_job(tmp_path):
+    jobs, sla = sc.plan(fx([["espn:1", "2026-11-30T22:00:00Z", "in", "A@B"]]), tmp_path, "2026-11-30", NOW)
+    assert not [j for j in jobs if j["mode"] != "PRELIMINAR"]
+    assert {s["status"] for s in sla} == {"MISSED_GAME_STARTED"}
+
+
+def test_t30_dispatched_inside_window_and_simultaneous_games_together(tmp_path):
+    f = fx([["espn:1", "2026-11-30T23:05:00Z", "pre", "A@B"], ["espn:2", "2026-11-30T23:05:00Z", "pre", "C@D"]])
+    jobs, sla = sc.plan(f, tmp_path, "2026-11-30", NOW)
+    t30 = [j for j in jobs if j["mode"] == "T30"]
+    assert len(t30) == 1 and t30[0]["window_min"] >= 35
+    assert [j["mode"] for j in jobs if j["mode"] != "PRELIMINAR"].count("T60") == 1   # T-60 perdido também sai (atrasado)
+    assert sum(s["status"] == "DISPATCHED" for s in sla) == 2
+
+
+def test_no_duplicate_when_already_published(tmp_path):
+    d = tmp_path / "reports" / "2026-11-30"; d.mkdir(parents=True)
+    (d / "BDH_2026-11-30_A-B_espn1_T30_20261130T222000Z.html").write_text("x")
+    (d / "BDH_2026-11-30_A-B_espn1_T60_20261130T213000Z.html").write_text("x")
+    (d / "BDH_2026-11-30_PRELIMINAR_INDICE_x.html").write_text("x")
+    jobs, _ = sc.plan(fx([["espn:1", "2026-11-30T23:00:00Z", "pre", "A@B"]]), tmp_path, "2026-11-30", NOW)
+    assert jobs == []
+
+
+def test_late_scheduler_still_generates_but_marks_late(tmp_path):
+    jobs, sla = sc.plan(fx([["espn:1", "2026-11-30T22:45:00Z", "pre", "A@B"]]), tmp_path, "2026-11-30", NOW)
+    assert any(j["mode"] == "T30" for j in jobs)
+    assert any(s["status"] == "DISPATCHED_LATE" for s in sla)
+
+
+def test_t60_t30_t15_windows_and_morning_report(tmp_path):
+    f = fx([["espn:1", "2026-12-01T00:00:00Z", "pre", "A@B"]])
+    mode_at = lambda t: [j["mode"] for j in sc.plan(f, tmp_path, "2026-11-30", pd.Timestamp(t))[0] if j["mode"] != "PRELIMINAR"]
+    assert mode_at("2026-11-30T22:25:00Z") == ["T60"]      # T-95
+    assert mode_at("2026-11-30T23:00:00Z") == ["T60"]      # T-60 perdido: ainda gera, atrasado
+    d = tmp_path / "reports" / "2026-11-30"; d.mkdir(parents=True)
+    (d / "BDH_2026-11-30_A-B_espn1_T60_x.html").write_text("x")
+    assert mode_at("2026-11-30T23:20:00Z") == ["T30"]      # T-40
+    (d / "BDH_2026-11-30_A-B_espn1_T30_x.html").write_text("x")
+    assert mode_at("2026-11-30T23:42:00Z") == ["T15"]      # T-18
+    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T11:30:00Z"))   # 08h30 Brasília
+    assert jobs == []
+    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T12:05:00Z"))   # 09h05 Brasília
+    assert [j["mode"] for j in jobs] == ["PRELIMINAR"]
+
+
+def test_convergence_requires_player_volume():
+    team_only = {"Adversário": (1, ""), "Histórico comparável": (1, ""), "Contexto": (1, ""), "Volume": (0, "")}
+    assert rg.verdict(team_only)[0] == "sem conclusão robusta"
+    full = {"Volume": (1, ""), "Adversário": (1, ""), "Histórico comparável": (1, ""), "Disponibilidade": (0, "")}
+    assert rg.verdict(full)[0] == "convergência de alta"
+    conflict = {"Volume": (-1, ""), "Eficiência": (1, "")}
+    assert rg.verdict(conflict)[0] == "sinais em conflito"
+
+
+def test_doubtful_status_is_negative_availability_evidence():
+    ps = dict(min=30, tsa_pm=20, pm_reb=8, pm_ast=5, pm_fg3a=6, ts=0.58, fg3m=2, fg3a=6, pts=20, reb=6, ast=4)
+    ev = rg.evidence(ps, dict(ps, n=5), None, "pts", None, None, "questionable", False)
+    assert ev["Disponibilidade"][0] == -1
+    ev = rg.evidence(ps, dict(ps, n=5), None, "pts", None, None, "unverified", False)
+    assert ev["Disponibilidade"][0] == 0   # ausência no boletim não confirma disponibilidade, mas também não é sinal
+
+
+def test_inflight_dispatch_is_not_repeated_by_the_loop(tmp_path):
+    f = fx([["espn:1", "2026-11-30T22:45:00Z", "pre", "A@B"]])
+    modes = lambda jobs: sorted(j["mode"] for j in jobs if j["mode"] != "PRELIMINAR")
+    now = pd.Timestamp("2026-11-30T22:10:00Z")   # T-35: T-30 na janela, T-60 atrasado
+    jobs, sla = sc.plan(f, tmp_path, "2026-11-30", now)
+    assert modes(jobs) == ["T30", "T60"]
+    p = tmp_path / "sla.csv"
+    pd.DataFrame(sla).assign(checked_at_utc=now.isoformat()).to_csv(p, index=False)
+    later = now + pd.Timedelta(minutes=5)          # laço seguinte: geração ainda em curso → não repete
+    assert modes(sc.plan(f, tmp_path, "2026-11-30", later, sc.inflight_from(str(p), later))[0]) == []
+    much_later = now + pd.Timedelta(minutes=16)    # 15 min sem relatório publicado → tenta de novo
+    assert "T30" in modes(sc.plan(f, tmp_path, "2026-11-30", much_later, sc.inflight_from(str(p), much_later))[0])

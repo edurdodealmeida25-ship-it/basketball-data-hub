@@ -1,0 +1,40 @@
+name: BDH daily operation
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/v7-challengers]
+    paths: ['scripts/run_daily.sh', '.github/workflows/bdh-daily-operation.yml']
+permissions:
+  contents: write        # só para gravar na branch de registros (bdh/prospective-records); nunca na principal
+concurrency: bdh-daily
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4      # nesta branch de teste: o próprio commit que disparou a execução
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pdfplumber
+      - run: scripts/run_daily.sh records
+      - name: Gravar registros (commit com horário; só acrescenta arquivos)
+        run: |
+          cd records
+          git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nada a registrar"; else git commit -q -m "Registro diário $(date -u +%Y-%m-%dT%H:%MZ)"; git push -q origin HEAD:bdh/prospective-records; git log -1 --format='REGISTRADO %h %cI'; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bdh-base-e-boletim
+          path: |
+            data/processed/players_regular.parquet
+            data/processed/teams_regular.parquet
+            data/processed/normalization.json
+            data/injury_reports/
+          retention-days: 90
+          if-no-files-found: warn
