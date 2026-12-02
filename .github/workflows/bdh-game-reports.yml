@@ -162,6 +162,20 @@ jobs:
           EVJ=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_EVIDENCIA_*.json" | sort | tail -1)
           (cd ops_src && python -m ops.ui.build --report "../$SRC" ${AUD:+--audit "../$AUD"} ${EVJ:+--evidence "../$EVJ"} ${SEL:+--selections "../$SEL"} --out "../$OUT")
           echo "INTERFACE v2: $OUT"
+      - name: Relatório enxuto (padrão aprovado em 02/12; guia por jogo + busca de jogadores; lê o INTERFACE, não recalcula nada)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ITF=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_INTERFACE_*.html" | sort | tail -1)
+          if [ -z "$ITF" ]; then echo "ENXUTO: nenhum INTERFACE novo nesta execução ($MODE)"; exit 0; fi
+          EVJ=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_EVIDENCIA_*.json" | sort | tail -1)
+          OUT="${ITF/_INTERFACE_/_ENXUTO_}"
+          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --out "../$OUT")
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |

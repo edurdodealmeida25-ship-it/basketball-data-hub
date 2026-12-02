@@ -1,0 +1,250 @@
+<title>BDH Rodada Enxuta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a betting desk sheet read in one minute
+   IDEA a scoreboard of picks: each row is line vs. model, chance as a filled bar
+   PICTURE the "board": every selection on one shared axis of distance to the line, sorted by chance
+   COLOUR white ground, ink #0b0b10, green #00a862 for "mais de", blue #3557e8 for "menos de", mist #eafaf2
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT title + 4 figures across, board full width; then one compact band per tip time with cards in a grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mu:light-dark(#5b6168,#9fb2a8);--ln:light-dark(#e6e8eb,#1d2c25);--card:light-dark(#ffffff,#0c1b14);--over:light-dark(#00a862,#2fd08a);--under:light-dark(#3557e8,#7d95ff);--mist:light-dark(#eafaf2,#0f2a1d);--warn:light-dark(#b25e00,#f0a54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:700 22px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.lead{color:var(--mu);margin:0;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:20px}
+.fg{background:var(--mist);border-radius:10px;padding:12px 14px}
+.fg b{display:block;font:700 30px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.fg span{font-size:13px;color:var(--mu)}
+.board{margin-top:22px;border-top:1px solid var(--ln)}
+.brow{display:grid;grid-template-columns:minmax(0,20em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ln)}
+.who{font-weight:600;font-size:14px;line-height:1.25}
+.who small{display:block;font-weight:400;color:var(--mu);font-size:13px}
+.axis{position:relative;height:22px}
+.axis .mid{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--ink);opacity:.5}
+.axis .seg{position:absolute;top:8px;height:6px;border-radius:3px}
+.axis .v{position:absolute;top:3px;font-size:12px;font-weight:600;white-space:nowrap;paint-order:stroke}
+.axis .dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid var(--bg)}
+.pct{font:700 18px/1 "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mu);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.slot{border-top:1px solid var(--ln)}
+.slot-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.slot-h .mu{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.gt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-family:"Space Grotesk",sans-serif;font-size:17px}
+.gt span{font:400 13px Inter,sans-serif;color:var(--mu)}
+.pk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--ln)}
+.pk-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.pk-h b{font-size:15px;white-space:nowrap}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap;color:#fff}
+.mk{font-size:14px;margin-top:2px}
+.bar{position:relative;height:8px;border-radius:4px;background:var(--ln);margin:8px 0 4px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.nums{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu);flex-wrap:wrap}
+.nums b{color:var(--ink);font-weight:600}
+.pips{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}
+.pips i{width:6px;height:10px;border-radius:2px;background:var(--ln)}
+.warn{color:var(--warn);font-size:13px;margin-top:4px}
+.outs{font-size:13px;color:var(--mu);margin-top:10px;line-height:1.4}
+.outs b{color:var(--ink);font-weight:600}
+.none{font-size:13px;color:var(--mu);margin-top:8px}
+footer{font-size:13px;color:var(--mu)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;border:1px solid var(--ln);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.tabs a small{font-weight:400;color:var(--mu);margin-left:4px}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs a.on small{color:var(--bg);opacity:.7}
+.brow{cursor:pointer}.brow:hover{background:var(--mist)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tm{background:var(--mist);border-radius:10px;padding:10px 12px}
+.tm b{font:700 20px/1.1 "Space Grotesk",sans-serif}.tm .mu{font-size:13px;color:var(--mu)}
+.l5{display:inline-flex;gap:3px;margin-top:6px}.l5 i{width:16px;height:16px;border-radius:3px;font:600 10px/16px Inter;text-align:center;font-style:normal;color:#fff}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px;font-size:13px}
+.info div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px}.info h3{font:600 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin:0 0 4px}
+.info p{margin:2px 0}
+.sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:16px}
+.mini{display:flex;align-items:flex-end;gap:3px;height:46px;position:relative;margin-top:4px}
+.mini i{flex:1;max-width:22px;border-radius:2px 2px 0 0;position:relative}
+.mini .ln{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink);opacity:.6}
+.sub{font:600 12px Inter;color:var(--mu);margin-top:10px;display:flex;justify-content:space-between;gap:8px}
+.sub em{font-style:normal;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;border-radius:6px;padding:3px 7px;background:var(--mist)}
+.chip b{font-weight:600}
+.why{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.4}.why li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mu);font-size:12px}
+td small{color:var(--mu)}
+.tw{overflow-x:auto}
+.q{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--ink)}
+.res{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.res button{all:unset;cursor:pointer;padding:7px 10px;border-radius:8px;border:1px solid var(--ln);font-size:14px}.res button small{color:var(--mu)}
+.res button:hover,.res button:focus-visible{background:var(--mist)}
+.lad{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.lad span{font-size:12px;border-radius:6px;padding:2px 6px;border:1px solid var(--ln)}
+.pane{display:none}.pane.on{display:block}
+.note{font-size:12px;color:var(--mu)}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.brow .axis{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.teams{grid-template-columns:1fr}.sel{grid-template-columns:1fr}}
+</style>
+
+<nav class="tabs" id="tabs" aria-label="Guias"></nav>
+
+<div class="pane" id="p-geral">
+<section class="band"><div class="wrap">
+  <h1 id="title">Rodada de hoje</h1>
+  <p class="lead" id="lead"></p>
+  <div class="figs" id="figs"></div>
+  <div class="board" id="board" aria-label="Todas as seleções, ordenadas pela chance"></div>
+  <div class="legend"><span><i style="background:var(--over)"></i>Mais de</span><span><i style="background:var(--under)"></i>Menos de</span><span>Traço central = linha · bolinha = projeção · % = chance do modelo · toque na linha para abrir o jogo</span></div>
+</div></section>
+</div>
+
+<div id="gpanes"></div>
+
+<div class="pane" id="p-busca">
+<section class="band"><div class="wrap">
+  <h1>Buscar jogador</h1>
+  <p class="lead" id="blead"></p>
+  <div style="margin-top:16px"><input class="q" id="q" type="search" placeholder="Nome, time ou jogo (ex.: Luka, OKC, MEM @ DET)" autocomplete="off" aria-label="Buscar jogador"></div>
+  <div class="res" id="res"></div>
+  <div id="pl" style="margin-top:16px"></div>
+</div></section>
+</div>
+
+<section class="band"><div class="wrap"><footer id="foot"></footer></div></section>
+
+<script>
+{
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1 = x => x==null?"–":Number(x).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+const odd = x => typeof x==="number"?x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):esc(x);
+const MK = {pts:"pontos",reb:"rebotes",ast:"assistências",fg3m:"cestas de 3"};
+const isOver = p => /^over|^mais/i.test(p.side);
+const col = p => isOver(p) ? "var(--over)" : "var(--under)";
+const sideBR = p => isOver(p) ? "Mais de" : "Menos de";
+const gname = g => `${g.away} @ ${g.home}`;
+const all = D.games.flatMap(g => g.picks.map(p => ({...p, gid:g.id, gn:gname(g), tip:g.tip})));
+const nG = D.games.length;
+
+// guias
+$("tabs").innerHTML = `<a href="#geral" data-k="geral">Visão geral</a>` +
+  D.games.map(g => `<a href="#${g.id}" data-k="${g.id}">${esc(gname(g))}<small>${esc(g.tip)}${g.picks.length?" · "+g.picks.length:""}</small></a>`).join("") +
+  `<a href="#busca" data-k="busca">Buscar jogador</a>`;
+
+// visão geral
+const avg = all.length ? Math.round(all.reduce((a,p)=>a+p.prob,0)/all.length) : 0;
+const strong = all.filter(p=>(p.chips||[]).some(c=>/forte/i.test(c))).length;
+$("title").textContent = `${all.length} seleções em ${D.games.filter(g=>g.picks.length).length} dos ${nG} jogos`;
+$("lead").textContent = `Análise de ${D.meta.date} · ${D.meta.kind} · gerada às ${D.meta.gen} (Brasília)`;
+$("figs").innerHTML = [[all.length,"seleções"],[avg+"%","chance média do modelo"],[all.filter(isOver).length+" / "+all.filter(p=>!isOver(p)).length,"mais de / menos de"],[D.search.length,"jogadores projetados"]]
+  .map(([v,l])=>`<div class="fg"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+const proj = p => p.v3 ?? p.med;
+const rel = p => (proj(p) - p.line) / Math.max(p.line, 1);
+const M = Math.max(0.2, ...all.map(p => Math.abs(rel(p)))) * 1.1;
+const pos = p => 50 + 50 * rel(p) / M;
+$("board").innerHTML = [...all].sort((a,b)=>b.prob-a.prob).map(p => {
+  const c = col(p), x = pos(p), a = Math.min(50,x), w = Math.abs(x-50), o = proj(p) >= p.line;
+  return `<div class="brow" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
+  <div class="axis" title="projeção ${f1(proj(p))} × linha ${f1(p.line)}"><span class="mid"></span><span class="seg" style="left:${a}%;width:${w}%;background:${c};opacity:.35"></span><span class="dot" style="left:${x}%;background:${c}"></span><span class="v" style="${o?`left:calc(${x}% + 10px)`:`right:calc(${100-x}% + 10px)`}">${f1(proj(p))}</span></div>
+  <div class="pct">${p.prob}%</div></div>`;
+}).join("");
+$("board").addEventListener("click", e => { const r = e.target.closest("[data-go]"); if (r) location.hash = r.dataset.go; });
+$("board").addEventListener("keydown", e => { const r = e.target.closest("[data-go]"); if (r && e.key==="Enter") location.hash = r.dataset.go; });
+
+// barras L10 / H2H contra a linha
+function mini(rows, line, c, lbl){
+  if (!rows || !rows.length) return `<div class="note">Sem jogos ${lbl==="h2h"?"contra este adversário":""} na amostra.</div>`;
+  const mx = Math.max(line*1.6, ...rows.map(r=>r[0]), 1);
+  return `<div class="mini" aria-label="${rows.map(r=>`${r[1]}: ${r[0]}`).join(", ")}"><span class="ln" style="bottom:${line/mx*100}%"></span>${rows.map(r=>`<i title="${esc(r[1])}: ${f1(r[0])}" style="height:${Math.max(4,r[0]/mx*100)}%;background:${r[2]?c:"var(--ln)"}"></i>`).join("")}</div>`;
+}
+const sq = r => `<span class="l5">${[...r].map(ch=>`<i style="background:${ch==="V"?"var(--over)":"var(--under)"}">${ch}</i>`).join("")}</span>`;
+
+function pickCard(p){
+  const c = col(p), hits = p.l10.filter(r=>r[2]).length, hh = p.h2h.filter(r=>r[2]).length;
+  const s = p.sim;
+  const simTxt = s && s.n ? `${s.n} jogo${s.n>1?"s":""} · média <b>${f1(s.mean)}</b> · bateu ${s.hits}/${s.n}` : "amostra insuficiente";
+  return `<article class="card">
+    <div class="pk-h"><b style="font-size:17px;font-family:'Space Grotesk',sans-serif">${esc(p.n)}</b><span class="tag" style="background:${c}">${sideBR(p)} ${f1(p.line)}</span></div>
+    <div class="mk">${MK[p.m]||esc(p.m)} · projeção <b>${f1(p.v3)}</b> (mediana ${f1(p.med)}) · ${f1(p.mn)} min</div>
+    <div class="bar" aria-label="chance ${p.prob}%"><i style="width:${p.prob}%;background:${c}"></i></div>
+    <div class="nums"><span>Chance <b>${p.prob}%</b></span><span>Odd mín. <b>${odd(p.odd)}</b></span><span>${esc((p.chips||[])[0]||"")}</span></div>
+    <div class="sub"><span>Últimos 10</span><em>bateu ${hits}/${p.l10.length} · tracejado = linha</em></div>${mini(p.l10, p.line, c)}
+    <div class="sub"><span>H2H contra ${esc(p.o)}</span><em>${p.h2h.length?`bateu ${hh}/${p.h2h.length} · `:""}contexto, fora do modelo</em></div>${mini(p.h2h, p.line, c, "h2h")}
+    <div class="sub"><span>Contra defesas parecidas</span><em>contexto, fora do modelo</em></div><div class="mk" style="font-size:13px">${simTxt}</div>
+    <div class="sub"><span>Ranking da defesa de ${esc(p.o)}</span></div>
+    <div class="chips">${(p.rank||[]).map(r=>`<span class="chip">${esc(r[0])}: <b>${esc(r[1])}</b></span>`).join("") || `<span class="note">sem dado</span>`}</div>
+    <div class="sub"><span>Por que entrou</span></div>
+    <ul class="why">${(p.why||[]).map(w=>`<li>${esc(w.split(" — origem")[0])}</li>`).join("")}</ul>
+  </article>`;
+}
+
+function absLine(team, txt){ return `<p><b>${esc(team)}:</b> ${esc(txt)}</p>`; }
+
+function gamePane(g){
+  const h = g.head || {}, T = h.teams || [];
+  const ps = D.search.filter(s => s.g === gname(g)).sort((a,b)=>(b.mn||0)-(a.mn||0));
+  const pickKey = new Set(g.picks.map(p=>p.n+"|"+p.m));
+  const cell = (s,k) => { const m = s.m[k]; if(!m) return "<td>–</td>"; const hl = pickKey.has(s.n+"|"+k); return `<td${hl?' style="font-weight:700;color:var(--over)"':""}>${f1(m.v3)}<br><small>${f1(m.p10)}–${f1(m.p90)}</small></td>`; };
+  return `<div class="pane" id="p-${g.id}"><section class="band"><div class="wrap">
+    <h1>${esc(gname(g))}</h1>
+    <p class="lead">Início ${esc(g.tip)} (Brasília) · ${g.picks.length} seleç${g.picks.length===1?"ão":"ões"}</p>
+    <div class="teams">${T.map(t=>`<div class="tm" style="border-left:4px solid ${esc(t.color)}"><b>${esc(t.ab)}</b> <span class="mu">${esc(t.venue)} · ${esc(t.record)} · ${esc(t.rank)}</span><div>${sq(t.last5||"")} <span class="mu">${esc(t.streak)}</span></div></div>`).join("")}</div>
+    <div class="info">
+      <div><h3>Confronto direto (H2H)</h3>${(h.h2h||[]).map(x=>`<p>${esc(x)}</p>`).join("")||"<p>Sem jogos recentes.</p>"}</div>
+      <div><h3>Desfalques</h3>${Object.entries(h.absences||{}).map(([k,v])=>absLine(k,v)).join("")}</div>
+      <div><h3>Contexto</h3>${(h.ctx||[]).map(x=>`<p>${esc(x.split(". ")[0].replace(/\.$/,""))}.</p>`).join("")}<p class="note">${esc(h.godds||"")}</p></div>
+    </div>
+    ${g.picks.length?`<div class="sel">${g.picks.map(pickCard).join("")}</div>`:`<p class="none">Sem seleção neste jogo.</p>`}
+    <h2 style="margin-top:26px">Todas as projeções do jogo</h2>
+    <p class="note">${ps.length} jogadores · projeção V3 e faixa de 80% (p10–p90) · em verde, as seleções · ordenado por minutos esperados</p>
+    <div class="tw"><table><thead><tr><th>Jogador</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>3PM</th></tr></thead><tbody>
+    ${ps.map(s=>`<tr><td><a href="#busca" data-pl="${esc(s.n)}" style="color:var(--ink)">${esc(s.n)}</a> <small>${esc(s.t)}${s.st?" · "+esc(s.st):""}</small></td><td>${f1(s.mn)}</td>${["pts","reb","ast","fg3m"].map(k=>cell(s,k)).join("")}</tr>`).join("")}
+    </tbody></table></div>
+  </div></section></div>`;
+}
+$("gpanes").innerHTML = D.games.map(gamePane).join("");
+
+// busca
+$("blead").textContent = `${D.search.length} jogadores com projeção nesta edição. Para cada linha, a chance do modelo de passar ("mais de").`;
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function renderRes(){
+  const q = norm($("q").value.trim());
+  const L = q ? D.search.filter(s => norm(s.n+" "+s.t+" "+s.g).includes(q)) : D.search;
+  $("res").innerHTML = L.slice(0,60).map(s=>`<button data-pl="${esc(s.n)}">${esc(s.n)} <small>${esc(s.t)} · ${esc(s.g)} ${esc(s.h)}${s.st?" · "+esc(s.st):""}</small></button>`).join("") || `<span class="note">Nenhum jogador encontrado.</span>`;
+}
+function showPl(name){
+  const s = D.search.find(x=>x.n===name); if(!s) return;
+  const pk = all.filter(p=>p.n===name);
+  $("pl").innerHTML = `<article class="card"><div class="gt">${esc(s.n)}<span>${esc(s.t)} contra ${esc(s.o)} · ${esc(s.h)} · ${f1(s.mn)} min esperados${s.st?" · "+esc(s.st):""}</span></div>
+  ${pk.length?`<div class="warn" style="color:var(--over)">Seleção: ${pk.map(p=>`${sideBR(p)} ${f1(p.line)} ${MK[p.m]} (${p.prob}%)`).join(" · ")} — <a href="#${pk[0].gid}">ver no jogo</a></div>`:""}
+  ${["pts","reb","ast","fg3m"].filter(k=>s.m[k]).map(k=>{const m=s.m[k];return `<div class="pk"><div class="pk-h"><b>${MK[k]}</b><span class="mu" style="font-size:13px">projeção <b>${f1(m.v3)}</b> · mediana ${f1(m.med)} · faixa ${f1(m.p10)}–${f1(m.p90)}</span></div>
+    <div class="lad">${(m.lad||[]).map(([l,pr])=>{const v=Math.round(pr*100);const c=v>=60?"var(--over)":v<=40?"var(--under)":"var(--ln)";return `<span style="border-color:${c}">${f1(l)}: <b>${v}%</b></span>`}).join("")}</div></div>`}).join("")}
+  <p class="note" style="margin-top:8px">Linha: chance de passar. Verde ≥ 60% (mais de), azul ≤ 40% (menos de tem ≥ 60%).</p></article>`;
+}
+$("q").addEventListener("input", renderRes);
+document.addEventListener("click", e => { const b = e.target.closest("[data-pl]"); if (b){ e.preventDefault(); if(location.hash!=="#busca") location.hash="busca"; showPl(b.dataset.pl); $("pl").scrollIntoView({block:"nearest"}); } });
+renderRes();
+
+// roteamento
+function route(){
+  const k = (location.hash||"#geral").slice(1) || "geral";
+  const id = ["geral","busca"].includes(k) || D.games.some(g=>g.id===k) ? k : "geral";
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", p.id==="p-"+id));
+  document.querySelectorAll("#tabs a").forEach(a=>{const on=a.dataset.k===id;a.classList.toggle("on",on);if(on)a.scrollIntoView({inline:"nearest",block:"nearest"});});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", route); route();
+$("foot").textContent = `Números do motor congelado (V3 + V7.1), sem alteração. Odd mínima = odd teórica de equilíbrio do modelo, não é cotação de casa. H2H e defesas parecidas são só contexto e não entram na projeção. Fonte: ${D.file}.`;
+}
+</script>

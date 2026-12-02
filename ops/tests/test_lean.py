@@ -1,0 +1,34 @@
+import base64, gzip, json
+from ops.ui import lean
+
+
+def _itf(R):
+    b = base64.b64encode(gzip.compress(json.dumps(R).encode())).decode()
+    return f'<script type="application/json" id="bdh-data" data-enc="gzip">{b}</script>'
+
+
+R = {"meta": {"date_br": "02/12/2026", "generated_time": "14h44", "kind": "Manhã"},
+     "search": [{"n": "A B", "t": "MEM", "o": "DET", "g": "MEM @ DET", "h": "21h00", "st": "", "mn": 28,
+                 "m": {"pts": {"v3": 20.8, "med": 21, "p10": 11, "p90": 32, "lad": [[24.5, 0.34]]}}}],
+     "games": [{"id": "mem-det", "away": "MEM", "home": "DET", "tip": "21h00", "head": {"h2h": ["x"]},
+                "picks": [{"name": "A B", "team": "MEM", "opp": "DET", "side": "Under", "line": 24.5, "metric": "pts",
+                           "odd": "1,52", "prob": 66, "proj_v3": 20.8, "v71_med_round": 21, "min_exp": 28,
+                           "l10": [{"v": 21, "o": "OKC", "hit": True}], "h2h": [], "why": ["a", "b", "c", "d"]}]}]}
+EV = {"items": [{"player": "A B", "metric": "pts",
+                 "defense": {"layers": [{"lab": "Concessão coletiva (pts)", "rank": "4º que menos cede"}]},
+                 "similar": {"n": 2, "mean": 19.0, "hits": 1, "rows": [{"d": "06/11", "o": "CLE", "v": 18}]}}]}
+
+
+def test_lean_passes_engine_numbers_unchanged():
+    d = lean.build_data(lean.read_interface(_itf(R)), EV, "f.html")
+    p = d["games"][0]["picks"][0]
+    assert (p["v3"], p["med"], p["prob"], p["odd"], p["line"]) == (20.8, 21, 66, "1,52", 24.5)
+    assert p["rank"] == [["Concessão coletiva", "4º que menos cede"]]
+    assert p["sim"]["n"] == 2 and len(p["why"]) == 3
+    assert d["search"] == R["search"]
+
+
+def test_lean_render_without_evidence_and_escapes_script():
+    R2 = json.loads(json.dumps(R)); R2["games"][0]["head"]["h2h"] = ["</script><b>"]
+    html = lean.render(lean.build_data(lean.read_interface(_itf(R2)), None, "f.html"))
+    assert "__DATA__" not in html and "</script><b>" not in html
