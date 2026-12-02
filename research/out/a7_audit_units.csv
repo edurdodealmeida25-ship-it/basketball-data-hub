@@ -1,0 +1,30 @@
+data,jogador,metrica,lado,linha,prob,real,media_v71,erro_motor,margem_cadeia,min_proj,min_real,c_min,c_vol,c_eff,fator_principal,resultado,erro_motor_maior_que_margem
+2026-11-30,De'Andre Hunter,pts,Over,12.5,0.6433,7,15.38,-8.38,2.88,35.9,35.5,-0.12,-1.56,-6.7,eficiência (pts/arremesso),não bateu,True
+2026-11-30,Keegan Murray,pts,Over,9.5,0.6701,14,12.32,1.68,2.82,32.1,33.9,0.72,1.53,-0.57,—,bateu,False
+2026-11-30,Jordan Poole,pts,Over,10.5,0.6585,10,13.65,-3.65,3.15,24.2,18.9,-2.87,-0.25,-0.53,minutos,não bateu,True
+2026-11-30,Moussa Diabaté,pts,Over,7.5,0.616,7,10.47,-3.47,2.97,33.0,29.8,-0.9,-4.37,1.8,volume (arremessos/min),não bateu,True
+2026-11-30,Moussa Diabaté,reb,Over,10.5,0.5811,7,11.4,-4.4,0.9,33.0,29.8,-0.93,-3.47,0.0,taxa por minuto (proxy de participação: rebotes disponíveis não medidos),não bateu,True
+2026-11-30,Alex Sarr,pts,Under,11.5,0.6636,9,10.0,-1.0,1.5,26.4,21.2,-2.16,-3.47,4.63,—,bateu,False
+2026-11-30,Alex Sarr,reb,Under,6.5,0.6136,5,5.98,-0.98,0.52,26.4,21.2,-1.21,0.23,0.0,—,bateu,False
+2026-11-30,Coby White,ast,Over,3.5,0.567,2,4.48,-2.48,0.98,25.3,31.1,0.7,-3.17,0.0,taxa por minuto (proxy de participação: assistências disponíveis não medidos),não bateu,True
+2026-11-30,Kyshawn George,fg3m,Over,1.5,0.5756,1,2.45,-1.45,0.95,34.6,33.0,-0.08,-0.76,-0.61,volume (3PA/min),não bateu,True
+2026-11-30,Naz Reid,pts,Over,17.5,0.6514,16,21.77,-5.77,4.27,35.7,29.5,-3.58,-4.08,1.89,volume (arremessos/min),não bateu,True
+2026-11-30,Shai Gilgeous-Alexander,ast,Over,4.5,0.5685,6,5.2,0.8,0.7,35.5,35.6,0.02,0.78,0.0,—,bateu,False
+2026-11-30,Michael Porter Jr.,pts,Under,20.5,0.6568,24,18.13,5.87,2.37,33.2,37.9,2.77,0.55,2.56,minutos,não bateu,True
+2026-11-30,Kenrich Williams,pts,Over,6.5,0.6072,9,9.61,-0.61,3.11,24.4,21.2,-1.33,3.28,-2.56,—,bateu,False
+2026-11-30,Luka Dončić,reb,Under,6.5,0.5929,1,6.18,-5.18,0.32,36.5,37.1,0.06,-5.24,0.0,—,bateu,False
+2026-11-30,Austin Reaves,ast,Under,4.5,0.5864,4,4.22,-0.22,0.28,35.0,39.6,0.51,-0.73,0.0,—,bateu,False
+2026-11-30,P.J. Washington,pts,Under,13.5,0.635,11,12.23,-1.23,1.27,26.3,21.3,-2.42,1.47,-0.28,—,bateu,False
+2026-11-30,Payton Pritchard,ast,Over,3.5,0.6653,2,4.55,-2.55,1.05,29.2,27.0,-0.26,-2.29,0.0,taxa por minuto (proxy de participação: assistências disponíveis não medidos),não bateu,True
+2026-11-30,Zaccharie Risacher,reb,Over,4.5,0.6078,2,5.28,-3.28,0.78,24.6,25.1,0.08,-3.36,0.0,taxa por minuto (proxy de participação: rebotes disponíveis não medidos),não bateu,True
+2026-11-30,Daniel Gafford,reb,Over,4.5,0.606,1,5.69,-4.69,1.19,23.6,17.5,-0.9,-3.79,0.0,taxa por minuto (proxy de participação: rebotes disponíveis não medidos),não bateu,True
+2026-12-01,Landry Shamet,pts,Over,8.5,0.6703,7,11.46,-4.46,2.96,30.5,27.7,-0.94,-7.1,3.58,volume (arremessos/min),não bateu,True
+2026-12-01,Mikal Bridges,pts,Over,8.5,0.6348,22,10.9,11.1,2.4,30.5,36.6,2.88,3.08,5.13,—,bateu,False
+2026-12-01,Ivica Zubac,pts,Over,10.5,0.6313,5,12.71,-7.71,2.21,27.3,29.7,0.72,-5.78,-2.65,volume (arremessos/min),não bateu,True
+2026-12-01,VJ Edgecombe,fg3m,Under,1.5,0.5691,1,1.53,-0.53,-0.03,34.2,33.6,-0.02,0.19,-0.7,—,bateu,False
+2026-12-01,Dyson Daniels,ast,Over,5.5,0.5626,5,6.2,-1.2,0.7,33.5,35.4,0.31,-1.51,0.0,taxa por minuto (proxy de participação: assistências disponíveis não medidos),não bateu,True
+2026-12-01,Onyeka Okongwu,fg3m,Over,1.5,0.5755,1,2.02,-1.02,0.52,31.6,34.5,0.13,-0.09,-1.06,eficiência (3P%),não bateu,True
+2026-12-01,Klay Thompson,fg3m,Under,3.5,0.5638,7,3.42,3.58,0.08,25.8,28.0,0.42,2.45,0.71,volume (3PA/min),não bateu,True
+2026-12-01,Scottie Barnes,reb,Under,7.5,0.6488,4,6.61,-2.61,0.89,36.2,38.3,0.3,-2.91,0.0,—,bateu,False
+2026-12-01,Tari Eason,reb,Under,5.5,0.6312,11,4.91,6.09,0.59,21.0,26.0,1.63,4.46,0.0,taxa por minuto (proxy de participação: rebotes disponíveis não medidos),não bateu,True
+2026-12-01,Yaxel Lendeborg,pts,Under,21.5,0.6403,22,19.29,2.71,2.21,32.8,33.7,0.55,0.35,1.8,eficiência (pts/arremesso),não bateu,True
