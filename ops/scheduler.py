@@ -47,7 +47,8 @@ def published(records, date, game_id, mode):
     return bool(glob.glob(f"{records}/reports/{date}/*_{gid}_{mode}_*.html"))
 
 
-def plan(fx, records, date, now):
+def plan(fx, records, date, now, inflight=frozenset()):
+    """inflight: pares (game_id, modo) já disparados há poucos minutos e ainda sem relatório publicado (evita duplicar no laço)."""
     fx = fx.copy()
     fx["start_utc"] = pd.to_datetime(fx.start_utc, utc=True)
     jobs, sla = [], []
@@ -57,7 +58,7 @@ def plan(fx, records, date, now):
             mins = (g.start_utc - now).total_seconds() / 60
             done = published(records, date, g.game_id, mode)
             target = g.start_utc - pd.Timedelta(minutes=DUE[mode])
-            if done:
+            if done or (g.game_id, mode) in inflight:
                 continue
             if g.state != "pre" or mins <= 0:
                 sla.append(dict(game_id=g.game_id, matchup=g.matchup, mode=mode, due_utc=target.isoformat(), status="MISSED_GAME_STARTED"))
@@ -79,6 +80,21 @@ def plan(fx, records, date, now):
     return jobs, sla
 
 
+INFLIGHT_MIN = 15   # uma geração leva ~3–5 min; dentro deste prazo o mesmo jogo/modo não é disparado de novo
+
+
+def inflight_from(path, now):
+    if not os.path.exists(path):
+        return frozenset()
+    d = pd.read_csv(path)
+    if "checked_at_utc" not in d.columns:
+        return frozenset()
+    d = d[d.status.astype(str).str.startswith("DISPATCHED")]
+    age = (now - pd.to_datetime(d.checked_at_utc, utc=True, format="ISO8601")).dt.total_seconds() / 60
+    d = d[(age >= 0) & (age < INFLIGHT_MIN)]
+    return frozenset(zip(d.game_id, d["mode"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", required=True)
@@ -93,10 +109,10 @@ def main():
         fx["state"] = "pre"
     if "matchup" not in fx.columns:
         fx["matchup"] = fx.game_id
-    jobs, sla = plan(fx, z.records, str(day), now)
+    path = f"{z.records}/ops/{day}/sla_scheduler.csv"
+    jobs, sla = plan(fx, z.records, str(day), now, inflight_from(path, now))
     json.dump(jobs, open(z.jobs_out, "w"))
     os.makedirs(f"{z.records}/ops/{day}", exist_ok=True)
-    path = f"{z.records}/ops/{day}/sla_scheduler.csv"
     if os.path.exists(path):   # MISSED registrado uma única vez por jogo/modo
         old = pd.read_csv(path)
         seen = set(zip(old.game_id, old["mode"], old.status))

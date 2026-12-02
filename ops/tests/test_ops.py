@@ -76,3 +76,17 @@ def test_doubtful_status_is_negative_availability_evidence():
     assert ev["Disponibilidade"][0] == -1
     ev = rg.evidence(ps, dict(ps, n=5), None, "pts", None, None, "unverified", False)
     assert ev["Disponibilidade"][0] == 0   # ausência no boletim não confirma disponibilidade, mas também não é sinal
+
+
+def test_inflight_dispatch_is_not_repeated_by_the_loop(tmp_path):
+    f = fx([["espn:1", "2026-11-30T22:45:00Z", "pre", "A@B"]])
+    modes = lambda jobs: sorted(j["mode"] for j in jobs if j["mode"] != "PRELIMINAR")
+    now = pd.Timestamp("2026-11-30T22:10:00Z")   # T-35: T-30 na janela, T-60 atrasado
+    jobs, sla = sc.plan(f, tmp_path, "2026-11-30", now)
+    assert modes(jobs) == ["T30", "T60"]
+    p = tmp_path / "sla.csv"
+    pd.DataFrame(sla).assign(checked_at_utc=now.isoformat()).to_csv(p, index=False)
+    later = now + pd.Timedelta(minutes=5)          # laço seguinte: geração ainda em curso → não repete
+    assert modes(sc.plan(f, tmp_path, "2026-11-30", later, sc.inflight_from(str(p), later))[0]) == []
+    much_later = now + pd.Timedelta(minutes=16)    # 15 min sem relatório publicado → tenta de novo
+    assert "T30" in modes(sc.plan(f, tmp_path, "2026-11-30", much_later, sc.inflight_from(str(p), much_later))[0])
