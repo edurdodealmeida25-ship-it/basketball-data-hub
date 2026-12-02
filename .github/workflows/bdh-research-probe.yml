@@ -1,0 +1,17 @@
+name: BDH research probe (somente branch de pesquisa)
+on:
+  push:
+    branches: [claude/project-thread-ph9tpd]
+    paths: ['research/probe/**']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/probe/espn_pbp_probe.py 401910075 401910074 401910070
+      - run: |
+          git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -f research/probe/espn_pbp_probe.json && git commit -q -m "Sonda ESPN pbp [skip ci]" && git push -q origin HEAD:claude/project-thread-ph9tpd
