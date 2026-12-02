@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-01",
+ "generated_at_utc": "2026-12-02T02:26:40.862158+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "515c4a3450f3910389b18861a2daef407f7db910",
+ "projection_run_id": "20261202T022639Z_c32243b6",
+ "rec_dir": "records/prospective/2026-12-01/20261202T022539Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910075",
+   "matchup": "UTA@GSW",
+   "start_utc": "2026-12-02T03:00:00+00:00",
+   "start_sp": "2026-12-02 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-12-01_UTA-GSW_espn401910075_T30_20261202T022640Z.html",
+   "sha256": "a53affdadd8b540654fd3e3073f952acda92a57bd1761d28956799bc345ced17",
+   "players": 26,
+   "generated_at_utc": "2026-12-02T02:26:41.363023+00:00",
+   "minutes_before_tip": 33.3
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-01 21:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/46794827373"
+}
