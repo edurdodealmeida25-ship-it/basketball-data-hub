@@ -1,0 +1,401 @@
+a,b,r,metric
+"Produção histórica (temporada, L5, 10 anteriores)","Produção histórica (temporada, L5, 10 anteriores)",1.0,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Minutos e volume (tendência),-0.7692472002195819,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão coletiva,-0.00820935888752326,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão por posição/função usada no relatório,0.0007760347877362075,pts
+"Produção histórica (temporada, L5, 10 anteriores)","Concessão por função (motor, encolhida)",-0.023354511694601635,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Potencial coletivo (ritmo esperado),-0.008881287598876535,pts
+"Produção histórica (temporada, L5, 10 anteriores)","Histórico comparável (adversários parecidos, confronto direto)",-0.3179054296540488,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação pré-jogo (desfalques no boletim),-0.08278451844358213,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Classificação contextual (pontuações si/sa),-0.6814885364437369,pts
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação real (teto: usa quem de fato jogou),0.02527318860969762,pts
+Minutos e volume (tendência),"Produção histórica (temporada, L5, 10 anteriores)",-0.7692472002195819,pts
+Minutos e volume (tendência),Minutos e volume (tendência),1.0,pts
+Minutos e volume (tendência),Concessão coletiva,0.006622400071080728,pts
+Minutos e volume (tendência),Concessão por posição/função usada no relatório,0.0037788380344013963,pts
+Minutos e volume (tendência),"Concessão por função (motor, encolhida)",0.02504747233318176,pts
+Minutos e volume (tendência),Potencial coletivo (ritmo esperado),0.011283872479014606,pts
+Minutos e volume (tendência),"Histórico comparável (adversários parecidos, confronto direto)",0.27058426914648304,pts
+Minutos e volume (tendência),Rotação pré-jogo (desfalques no boletim),0.11495128587158557,pts
+Minutos e volume (tendência),Classificação contextual (pontuações si/sa),0.6029583661334879,pts
+Minutos e volume (tendência),Rotação real (teto: usa quem de fato jogou),-0.037436689260752956,pts
+Concessão coletiva,"Produção histórica (temporada, L5, 10 anteriores)",-0.00820935888752326,pts
+Concessão coletiva,Minutos e volume (tendência),0.006622400071080728,pts
+Concessão coletiva,Concessão coletiva,1.0,pts
+Concessão coletiva,Concessão por posição/função usada no relatório,0.5772163063628513,pts
+Concessão coletiva,"Concessão por função (motor, encolhida)",0.5763777796048455,pts
+Concessão coletiva,Potencial coletivo (ritmo esperado),0.103627151014037,pts
+Concessão coletiva,"Histórico comparável (adversários parecidos, confronto direto)",0.07879164093995715,pts
+Concessão coletiva,Rotação pré-jogo (desfalques no boletim),0.010706785486300073,pts
+Concessão coletiva,Classificação contextual (pontuações si/sa),0.003844289764598909,pts
+Concessão coletiva,Rotação real (teto: usa quem de fato jogou),-0.012819818726432225,pts
+Concessão por posição/função usada no relatório,"Produção histórica (temporada, L5, 10 anteriores)",0.0007760347877362075,pts
+Concessão por posição/função usada no relatório,Minutos e volume (tendência),0.0037788380344013963,pts
+Concessão por posição/função usada no relatório,Concessão coletiva,0.5772163063628513,pts
+Concessão por posição/função usada no relatório,Concessão por posição/função usada no relatório,1.0,pts
+Concessão por posição/função usada no relatório,"Concessão por função (motor, encolhida)",0.5906079927793897,pts
+Concessão por posição/função usada no relatório,Potencial coletivo (ritmo esperado),0.41803208112883256,pts
+Concessão por posição/função usada no relatório,"Histórico comparável (adversários parecidos, confronto direto)",0.043339970307829344,pts
+Concessão por posição/função usada no relatório,Rotação pré-jogo (desfalques no boletim),0.005788240354079775,pts
+Concessão por posição/função usada no relatório,Classificação contextual (pontuações si/sa),-0.00043489597497833237,pts
+Concessão por posição/função usada no relatório,Rotação real (teto: usa quem de fato jogou),-0.006466534813406201,pts
+"Concessão por função (motor, encolhida)","Produção histórica (temporada, L5, 10 anteriores)",-0.023354511694601635,pts
+"Concessão por função (motor, encolhida)",Minutos e volume (tendência),0.02504747233318176,pts
+"Concessão por função (motor, encolhida)",Concessão coletiva,0.5763777796048455,pts
+"Concessão por função (motor, encolhida)",Concessão por posição/função usada no relatório,0.5906079927793897,pts
+"Concessão por função (motor, encolhida)","Concessão por função (motor, encolhida)",1.0,pts
+"Concessão por função (motor, encolhida)",Potencial coletivo (ritmo esperado),0.3838615929486855,pts
+"Concessão por função (motor, encolhida)","Histórico comparável (adversários parecidos, confronto direto)",0.05847764437490904,pts
+"Concessão por função (motor, encolhida)",Rotação pré-jogo (desfalques no boletim),-0.046431107002737004,pts
+"Concessão por função (motor, encolhida)",Classificação contextual (pontuações si/sa),0.023011574619544718,pts
+"Concessão por função (motor, encolhida)",Rotação real (teto: usa quem de fato jogou),-0.007100339819399131,pts
+Potencial coletivo (ritmo esperado),"Produção histórica (temporada, L5, 10 anteriores)",-0.008881287598876535,pts
+Potencial coletivo (ritmo esperado),Minutos e volume (tendência),0.011283872479014606,pts
+Potencial coletivo (ritmo esperado),Concessão coletiva,0.103627151014037,pts
+Potencial coletivo (ritmo esperado),Concessão por posição/função usada no relatório,0.41803208112883256,pts
+Potencial coletivo (ritmo esperado),"Concessão por função (motor, encolhida)",0.3838615929486855,pts
+Potencial coletivo (ritmo esperado),Potencial coletivo (ritmo esperado),1.0,pts
+Potencial coletivo (ritmo esperado),"Histórico comparável (adversários parecidos, confronto direto)",0.005857156339966866,pts
+Potencial coletivo (ritmo esperado),Rotação pré-jogo (desfalques no boletim),-0.0067081416056618635,pts
+Potencial coletivo (ritmo esperado),Classificação contextual (pontuações si/sa),0.01049502389798371,pts
+Potencial coletivo (ritmo esperado),Rotação real (teto: usa quem de fato jogou),-0.005442145541564383,pts
+"Histórico comparável (adversários parecidos, confronto direto)","Produção histórica (temporada, L5, 10 anteriores)",-0.3179054296540488,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Minutos e volume (tendência),0.27058426914648304,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão coletiva,0.07879164093995715,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão por posição/função usada no relatório,0.043339970307829344,pts
+"Histórico comparável (adversários parecidos, confronto direto)","Concessão por função (motor, encolhida)",0.05847764437490904,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Potencial coletivo (ritmo esperado),0.005857156339966866,pts
+"Histórico comparável (adversários parecidos, confronto direto)","Histórico comparável (adversários parecidos, confronto direto)",1.0,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação pré-jogo (desfalques no boletim),0.09481612692542975,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Classificação contextual (pontuações si/sa),0.32601426369588943,pts
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação real (teto: usa quem de fato jogou),0.001536635204137278,pts
+Rotação pré-jogo (desfalques no boletim),"Produção histórica (temporada, L5, 10 anteriores)",-0.08278451844358213,pts
+Rotação pré-jogo (desfalques no boletim),Minutos e volume (tendência),0.11495128587158557,pts
+Rotação pré-jogo (desfalques no boletim),Concessão coletiva,0.010706785486300073,pts
+Rotação pré-jogo (desfalques no boletim),Concessão por posição/função usada no relatório,0.005788240354079775,pts
+Rotação pré-jogo (desfalques no boletim),"Concessão por função (motor, encolhida)",-0.046431107002737004,pts
+Rotação pré-jogo (desfalques no boletim),Potencial coletivo (ritmo esperado),-0.0067081416056618635,pts
+Rotação pré-jogo (desfalques no boletim),"Histórico comparável (adversários parecidos, confronto direto)",0.09481612692542975,pts
+Rotação pré-jogo (desfalques no boletim),Rotação pré-jogo (desfalques no boletim),1.0,pts
+Rotação pré-jogo (desfalques no boletim),Classificação contextual (pontuações si/sa),0.1004160417876499,pts
+Rotação pré-jogo (desfalques no boletim),Rotação real (teto: usa quem de fato jogou),0.17446661486479503,pts
+Classificação contextual (pontuações si/sa),"Produção histórica (temporada, L5, 10 anteriores)",-0.6814885364437369,pts
+Classificação contextual (pontuações si/sa),Minutos e volume (tendência),0.6029583661334879,pts
+Classificação contextual (pontuações si/sa),Concessão coletiva,0.003844289764598909,pts
+Classificação contextual (pontuações si/sa),Concessão por posição/função usada no relatório,-0.00043489597497833237,pts
+Classificação contextual (pontuações si/sa),"Concessão por função (motor, encolhida)",0.023011574619544718,pts
+Classificação contextual (pontuações si/sa),Potencial coletivo (ritmo esperado),0.01049502389798371,pts
+Classificação contextual (pontuações si/sa),"Histórico comparável (adversários parecidos, confronto direto)",0.32601426369588943,pts
+Classificação contextual (pontuações si/sa),Rotação pré-jogo (desfalques no boletim),0.1004160417876499,pts
+Classificação contextual (pontuações si/sa),Classificação contextual (pontuações si/sa),1.0,pts
+Classificação contextual (pontuações si/sa),Rotação real (teto: usa quem de fato jogou),-0.025517602741227212,pts
+Rotação real (teto: usa quem de fato jogou),"Produção histórica (temporada, L5, 10 anteriores)",0.02527318860969762,pts
+Rotação real (teto: usa quem de fato jogou),Minutos e volume (tendência),-0.037436689260752956,pts
+Rotação real (teto: usa quem de fato jogou),Concessão coletiva,-0.012819818726432225,pts
+Rotação real (teto: usa quem de fato jogou),Concessão por posição/função usada no relatório,-0.006466534813406201,pts
+Rotação real (teto: usa quem de fato jogou),"Concessão por função (motor, encolhida)",-0.007100339819399131,pts
+Rotação real (teto: usa quem de fato jogou),Potencial coletivo (ritmo esperado),-0.005442145541564383,pts
+Rotação real (teto: usa quem de fato jogou),"Histórico comparável (adversários parecidos, confronto direto)",0.001536635204137278,pts
+Rotação real (teto: usa quem de fato jogou),Rotação pré-jogo (desfalques no boletim),0.17446661486479503,pts
+Rotação real (teto: usa quem de fato jogou),Classificação contextual (pontuações si/sa),-0.025517602741227212,pts
+Rotação real (teto: usa quem de fato jogou),Rotação real (teto: usa quem de fato jogou),1.0,pts
+"Produção histórica (temporada, L5, 10 anteriores)","Produção histórica (temporada, L5, 10 anteriores)",1.0,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Minutos e volume (tendência),-0.7975025528087231,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão coletiva,0.0025462844191040156,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão por posição/função usada no relatório,0.016887931219668882,reb
+"Produção histórica (temporada, L5, 10 anteriores)","Concessão por função (motor, encolhida)",0.00624061152667643,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Potencial coletivo (ritmo esperado),-0.00021307055086409988,reb
+"Produção histórica (temporada, L5, 10 anteriores)","Histórico comparável (adversários parecidos, confronto direto)",-0.3675106480319494,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação pré-jogo (desfalques no boletim),-0.13675876823877486,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Classificação contextual (pontuações si/sa),-0.7351332587166045,reb
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação real (teto: usa quem de fato jogou),0.00528346279807414,reb
+Minutos e volume (tendência),"Produção histórica (temporada, L5, 10 anteriores)",-0.7975025528087231,reb
+Minutos e volume (tendência),Minutos e volume (tendência),1.0,reb
+Minutos e volume (tendência),Concessão coletiva,-0.009049721870155233,reb
+Minutos e volume (tendência),Concessão por posição/função usada no relatório,-0.022550361373573618,reb
+Minutos e volume (tendência),"Concessão por função (motor, encolhida)",-0.02086249835508052,reb
+Minutos e volume (tendência),Potencial coletivo (ritmo esperado),0.007865387241603062,reb
+Minutos e volume (tendência),"Histórico comparável (adversários parecidos, confronto direto)",0.28181944945684245,reb
+Minutos e volume (tendência),Rotação pré-jogo (desfalques no boletim),0.12552927918219695,reb
+Minutos e volume (tendência),Classificação contextual (pontuações si/sa),0.5561792037665052,reb
+Minutos e volume (tendência),Rotação real (teto: usa quem de fato jogou),-0.007662079659955637,reb
+Concessão coletiva,"Produção histórica (temporada, L5, 10 anteriores)",0.0025462844191040156,reb
+Concessão coletiva,Minutos e volume (tendência),-0.009049721870155233,reb
+Concessão coletiva,Concessão coletiva,1.0,reb
+Concessão coletiva,Concessão por posição/função usada no relatório,0.6317591962323523,reb
+Concessão coletiva,"Concessão por função (motor, encolhida)",0.6113454030445316,reb
+Concessão coletiva,Potencial coletivo (ritmo esperado),0.14724758785866,reb
+Concessão coletiva,"Histórico comparável (adversários parecidos, confronto direto)",0.0909321917758456,reb
+Concessão coletiva,Rotação pré-jogo (desfalques no boletim),-0.02763156503850506,reb
+Concessão coletiva,Classificação contextual (pontuações si/sa),-0.006118117650289,reb
+Concessão coletiva,Rotação real (teto: usa quem de fato jogou),-0.005352339511033562,reb
+Concessão por posição/função usada no relatório,"Produção histórica (temporada, L5, 10 anteriores)",0.016887931219668882,reb
+Concessão por posição/função usada no relatório,Minutos e volume (tendência),-0.022550361373573618,reb
+Concessão por posição/função usada no relatório,Concessão coletiva,0.6317591962323523,reb
+Concessão por posição/função usada no relatório,Concessão por posição/função usada no relatório,1.0,reb
+Concessão por posição/função usada no relatório,"Concessão por função (motor, encolhida)",0.6150644726399985,reb
+Concessão por posição/função usada no relatório,Potencial coletivo (ritmo esperado),0.418139175555938,reb
+Concessão por posição/função usada no relatório,"Histórico comparável (adversários parecidos, confronto direto)",0.0348018816602005,reb
+Concessão por posição/função usada no relatório,Rotação pré-jogo (desfalques no boletim),-0.013314365368848299,reb
+Concessão por posição/função usada no relatório,Classificação contextual (pontuações si/sa),-0.021528657800746438,reb
+Concessão por posição/função usada no relatório,Rotação real (teto: usa quem de fato jogou),-0.0067161628957019305,reb
+"Concessão por função (motor, encolhida)","Produção histórica (temporada, L5, 10 anteriores)",0.00624061152667643,reb
+"Concessão por função (motor, encolhida)",Minutos e volume (tendência),-0.02086249835508052,reb
+"Concessão por função (motor, encolhida)",Concessão coletiva,0.6113454030445316,reb
+"Concessão por função (motor, encolhida)",Concessão por posição/função usada no relatório,0.6150644726399985,reb
+"Concessão por função (motor, encolhida)","Concessão por função (motor, encolhida)",1.0,reb
+"Concessão por função (motor, encolhida)",Potencial coletivo (ritmo esperado),0.3901544334846184,reb
+"Concessão por função (motor, encolhida)","Histórico comparável (adversários parecidos, confronto direto)",0.04836288586325676,reb
+"Concessão por função (motor, encolhida)",Rotação pré-jogo (desfalques no boletim),-0.008124082414949543,reb
+"Concessão por função (motor, encolhida)",Classificação contextual (pontuações si/sa),-0.026042340876471302,reb
+"Concessão por função (motor, encolhida)",Rotação real (teto: usa quem de fato jogou),-0.022046217691293134,reb
+Potencial coletivo (ritmo esperado),"Produção histórica (temporada, L5, 10 anteriores)",-0.00021307055086409988,reb
+Potencial coletivo (ritmo esperado),Minutos e volume (tendência),0.007865387241603062,reb
+Potencial coletivo (ritmo esperado),Concessão coletiva,0.14724758785866,reb
+Potencial coletivo (ritmo esperado),Concessão por posição/função usada no relatório,0.418139175555938,reb
+Potencial coletivo (ritmo esperado),"Concessão por função (motor, encolhida)",0.3901544334846184,reb
+Potencial coletivo (ritmo esperado),Potencial coletivo (ritmo esperado),1.0,reb
+Potencial coletivo (ritmo esperado),"Histórico comparável (adversários parecidos, confronto direto)",0.005489956157368983,reb
+Potencial coletivo (ritmo esperado),Rotação pré-jogo (desfalques no boletim),-0.008069417486304915,reb
+Potencial coletivo (ritmo esperado),Classificação contextual (pontuações si/sa),2.4033596628647398e-05,reb
+Potencial coletivo (ritmo esperado),Rotação real (teto: usa quem de fato jogou),-0.016372349808322237,reb
+"Histórico comparável (adversários parecidos, confronto direto)","Produção histórica (temporada, L5, 10 anteriores)",-0.3675106480319494,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Minutos e volume (tendência),0.28181944945684245,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão coletiva,0.0909321917758456,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão por posição/função usada no relatório,0.0348018816602005,reb
+"Histórico comparável (adversários parecidos, confronto direto)","Concessão por função (motor, encolhida)",0.04836288586325676,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Potencial coletivo (ritmo esperado),0.005489956157368983,reb
+"Histórico comparável (adversários parecidos, confronto direto)","Histórico comparável (adversários parecidos, confronto direto)",1.0,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação pré-jogo (desfalques no boletim),0.09786069764057179,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Classificação contextual (pontuações si/sa),0.3472357122403881,reb
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação real (teto: usa quem de fato jogou),0.010177787558115218,reb
+Rotação pré-jogo (desfalques no boletim),"Produção histórica (temporada, L5, 10 anteriores)",-0.13675876823877486,reb
+Rotação pré-jogo (desfalques no boletim),Minutos e volume (tendência),0.12552927918219695,reb
+Rotação pré-jogo (desfalques no boletim),Concessão coletiva,-0.02763156503850506,reb
+Rotação pré-jogo (desfalques no boletim),Concessão por posição/função usada no relatório,-0.013314365368848299,reb
+Rotação pré-jogo (desfalques no boletim),"Concessão por função (motor, encolhida)",-0.008124082414949543,reb
+Rotação pré-jogo (desfalques no boletim),Potencial coletivo (ritmo esperado),-0.008069417486304915,reb
+Rotação pré-jogo (desfalques no boletim),"Histórico comparável (adversários parecidos, confronto direto)",0.09786069764057179,reb
+Rotação pré-jogo (desfalques no boletim),Rotação pré-jogo (desfalques no boletim),1.0,reb
+Rotação pré-jogo (desfalques no boletim),Classificação contextual (pontuações si/sa),0.1223430616598806,reb
+Rotação pré-jogo (desfalques no boletim),Rotação real (teto: usa quem de fato jogou),0.15635350455258726,reb
+Classificação contextual (pontuações si/sa),"Produção histórica (temporada, L5, 10 anteriores)",-0.7351332587166045,reb
+Classificação contextual (pontuações si/sa),Minutos e volume (tendência),0.5561792037665052,reb
+Classificação contextual (pontuações si/sa),Concessão coletiva,-0.006118117650289,reb
+Classificação contextual (pontuações si/sa),Concessão por posição/função usada no relatório,-0.021528657800746438,reb
+Classificação contextual (pontuações si/sa),"Concessão por função (motor, encolhida)",-0.026042340876471302,reb
+Classificação contextual (pontuações si/sa),Potencial coletivo (ritmo esperado),2.4033596628647398e-05,reb
+Classificação contextual (pontuações si/sa),"Histórico comparável (adversários parecidos, confronto direto)",0.3472357122403881,reb
+Classificação contextual (pontuações si/sa),Rotação pré-jogo (desfalques no boletim),0.1223430616598806,reb
+Classificação contextual (pontuações si/sa),Classificação contextual (pontuações si/sa),1.0,reb
+Classificação contextual (pontuações si/sa),Rotação real (teto: usa quem de fato jogou),-0.006688937859856499,reb
+Rotação real (teto: usa quem de fato jogou),"Produção histórica (temporada, L5, 10 anteriores)",0.00528346279807414,reb
+Rotação real (teto: usa quem de fato jogou),Minutos e volume (tendência),-0.007662079659955637,reb
+Rotação real (teto: usa quem de fato jogou),Concessão coletiva,-0.005352339511033562,reb
+Rotação real (teto: usa quem de fato jogou),Concessão por posição/função usada no relatório,-0.0067161628957019305,reb
+Rotação real (teto: usa quem de fato jogou),"Concessão por função (motor, encolhida)",-0.022046217691293134,reb
+Rotação real (teto: usa quem de fato jogou),Potencial coletivo (ritmo esperado),-0.016372349808322237,reb
+Rotação real (teto: usa quem de fato jogou),"Histórico comparável (adversários parecidos, confronto direto)",0.010177787558115218,reb
+Rotação real (teto: usa quem de fato jogou),Rotação pré-jogo (desfalques no boletim),0.15635350455258726,reb
+Rotação real (teto: usa quem de fato jogou),Classificação contextual (pontuações si/sa),-0.006688937859856499,reb
+Rotação real (teto: usa quem de fato jogou),Rotação real (teto: usa quem de fato jogou),1.0,reb
+"Produção histórica (temporada, L5, 10 anteriores)","Produção histórica (temporada, L5, 10 anteriores)",1.0,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Minutos e volume (tendência),-0.691187936505535,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão coletiva,-0.004107709540135801,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão por posição/função usada no relatório,-0.0006284433121720109,ast
+"Produção histórica (temporada, L5, 10 anteriores)","Concessão por função (motor, encolhida)",0.015513579589656977,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Potencial coletivo (ritmo esperado),-0.018667583989191466,ast
+"Produção histórica (temporada, L5, 10 anteriores)","Histórico comparável (adversários parecidos, confronto direto)",-0.35969237941938415,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação pré-jogo (desfalques no boletim),-0.02948143515438337,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Classificação contextual (pontuações si/sa),-0.7190473402650287,ast
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação real (teto: usa quem de fato jogou),0.027997377021075576,ast
+Minutos e volume (tendência),"Produção histórica (temporada, L5, 10 anteriores)",-0.691187936505535,ast
+Minutos e volume (tendência),Minutos e volume (tendência),1.0,ast
+Minutos e volume (tendência),Concessão coletiva,-0.006836760104567521,ast
+Minutos e volume (tendência),Concessão por posição/função usada no relatório,0.0002794420020034974,ast
+Minutos e volume (tendência),"Concessão por função (motor, encolhida)",-0.025526958761594488,ast
+Minutos e volume (tendência),Potencial coletivo (ritmo esperado),0.02954839498937794,ast
+Minutos e volume (tendência),"Histórico comparável (adversários parecidos, confronto direto)",0.20916920347033485,ast
+Minutos e volume (tendência),Rotação pré-jogo (desfalques no boletim),0.044109729658464956,ast
+Minutos e volume (tendência),Classificação contextual (pontuações si/sa),0.39001249830878076,ast
+Minutos e volume (tendência),Rotação real (teto: usa quem de fato jogou),-0.04329672623292075,ast
+Concessão coletiva,"Produção histórica (temporada, L5, 10 anteriores)",-0.004107709540135801,ast
+Concessão coletiva,Minutos e volume (tendência),-0.006836760104567521,ast
+Concessão coletiva,Concessão coletiva,1.0,ast
+Concessão coletiva,Concessão por posição/função usada no relatório,0.6876400145932742,ast
+Concessão coletiva,"Concessão por função (motor, encolhida)",0.6904519403097581,ast
+Concessão coletiva,Potencial coletivo (ritmo esperado),0.10348752796453602,ast
+Concessão coletiva,"Histórico comparável (adversários parecidos, confronto direto)",0.23157448638400802,ast
+Concessão coletiva,Rotação pré-jogo (desfalques no boletim),0.008369724549671014,ast
+Concessão coletiva,Classificação contextual (pontuações si/sa),0.01021378908447187,ast
+Concessão coletiva,Rotação real (teto: usa quem de fato jogou),-0.003600659661776878,ast
+Concessão por posição/função usada no relatório,"Produção histórica (temporada, L5, 10 anteriores)",-0.0006284433121720109,ast
+Concessão por posição/função usada no relatório,Minutos e volume (tendência),0.0002794420020034974,ast
+Concessão por posição/função usada no relatório,Concessão coletiva,0.6876400145932742,ast
+Concessão por posição/função usada no relatório,Concessão por posição/função usada no relatório,1.0,ast
+Concessão por posição/função usada no relatório,"Concessão por função (motor, encolhida)",0.6364810510248412,ast
+Concessão por posição/função usada no relatório,Potencial coletivo (ritmo esperado),0.3450048671776411,ast
+Concessão por posição/função usada no relatório,"Histórico comparável (adversários parecidos, confronto direto)",0.14510428577064177,ast
+Concessão por posição/função usada no relatório,Rotação pré-jogo (desfalques no boletim),0.011860022939628428,ast
+Concessão por posição/função usada no relatório,Classificação contextual (pontuações si/sa),0.002968584973661523,ast
+Concessão por posição/função usada no relatório,Rotação real (teto: usa quem de fato jogou),0.008745565665506098,ast
+"Concessão por função (motor, encolhida)","Produção histórica (temporada, L5, 10 anteriores)",0.015513579589656977,ast
+"Concessão por função (motor, encolhida)",Minutos e volume (tendência),-0.025526958761594488,ast
+"Concessão por função (motor, encolhida)",Concessão coletiva,0.6904519403097581,ast
+"Concessão por função (motor, encolhida)",Concessão por posição/função usada no relatório,0.6364810510248412,ast
+"Concessão por função (motor, encolhida)","Concessão por função (motor, encolhida)",1.0,ast
+"Concessão por função (motor, encolhida)",Potencial coletivo (ritmo esperado),0.35441365218271875,ast
+"Concessão por função (motor, encolhida)","Histórico comparável (adversários parecidos, confronto direto)",0.1535693806699354,ast
+"Concessão por função (motor, encolhida)",Rotação pré-jogo (desfalques no boletim),-0.08182167335862764,ast
+"Concessão por função (motor, encolhida)",Classificação contextual (pontuações si/sa),-0.023261897578987528,ast
+"Concessão por função (motor, encolhida)",Rotação real (teto: usa quem de fato jogou),-0.008313912450847592,ast
+Potencial coletivo (ritmo esperado),"Produção histórica (temporada, L5, 10 anteriores)",-0.018667583989191466,ast
+Potencial coletivo (ritmo esperado),Minutos e volume (tendência),0.02954839498937794,ast
+Potencial coletivo (ritmo esperado),Concessão coletiva,0.10348752796453602,ast
+Potencial coletivo (ritmo esperado),Concessão por posição/função usada no relatório,0.3450048671776411,ast
+Potencial coletivo (ritmo esperado),"Concessão por função (motor, encolhida)",0.35441365218271875,ast
+Potencial coletivo (ritmo esperado),Potencial coletivo (ritmo esperado),1.0,ast
+Potencial coletivo (ritmo esperado),"Histórico comparável (adversários parecidos, confronto direto)",-0.002066300121107757,ast
+Potencial coletivo (ritmo esperado),Rotação pré-jogo (desfalques no boletim),0.0026519818252386104,ast
+Potencial coletivo (ritmo esperado),Classificação contextual (pontuações si/sa),-0.0024642815022427275,ast
+Potencial coletivo (ritmo esperado),Rotação real (teto: usa quem de fato jogou),-0.007820444003897371,ast
+"Histórico comparável (adversários parecidos, confronto direto)","Produção histórica (temporada, L5, 10 anteriores)",-0.35969237941938415,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Minutos e volume (tendência),0.20916920347033485,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão coletiva,0.23157448638400802,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão por posição/função usada no relatório,0.14510428577064177,ast
+"Histórico comparável (adversários parecidos, confronto direto)","Concessão por função (motor, encolhida)",0.1535693806699354,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Potencial coletivo (ritmo esperado),-0.002066300121107757,ast
+"Histórico comparável (adversários parecidos, confronto direto)","Histórico comparável (adversários parecidos, confronto direto)",1.0,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação pré-jogo (desfalques no boletim),0.05334660088802505,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Classificação contextual (pontuações si/sa),0.29931079313351044,ast
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação real (teto: usa quem de fato jogou),-0.010958521396210804,ast
+Rotação pré-jogo (desfalques no boletim),"Produção histórica (temporada, L5, 10 anteriores)",-0.02948143515438337,ast
+Rotação pré-jogo (desfalques no boletim),Minutos e volume (tendência),0.044109729658464956,ast
+Rotação pré-jogo (desfalques no boletim),Concessão coletiva,0.008369724549671014,ast
+Rotação pré-jogo (desfalques no boletim),Concessão por posição/função usada no relatório,0.011860022939628428,ast
+Rotação pré-jogo (desfalques no boletim),"Concessão por função (motor, encolhida)",-0.08182167335862764,ast
+Rotação pré-jogo (desfalques no boletim),Potencial coletivo (ritmo esperado),0.0026519818252386104,ast
+Rotação pré-jogo (desfalques no boletim),"Histórico comparável (adversários parecidos, confronto direto)",0.05334660088802505,ast
+Rotação pré-jogo (desfalques no boletim),Rotação pré-jogo (desfalques no boletim),1.0,ast
+Rotação pré-jogo (desfalques no boletim),Classificação contextual (pontuações si/sa),0.03568600028649356,ast
+Rotação pré-jogo (desfalques no boletim),Rotação real (teto: usa quem de fato jogou),0.15502749237830965,ast
+Classificação contextual (pontuações si/sa),"Produção histórica (temporada, L5, 10 anteriores)",-0.7190473402650287,ast
+Classificação contextual (pontuações si/sa),Minutos e volume (tendência),0.39001249830878076,ast
+Classificação contextual (pontuações si/sa),Concessão coletiva,0.01021378908447187,ast
+Classificação contextual (pontuações si/sa),Concessão por posição/função usada no relatório,0.002968584973661523,ast
+Classificação contextual (pontuações si/sa),"Concessão por função (motor, encolhida)",-0.023261897578987528,ast
+Classificação contextual (pontuações si/sa),Potencial coletivo (ritmo esperado),-0.0024642815022427275,ast
+Classificação contextual (pontuações si/sa),"Histórico comparável (adversários parecidos, confronto direto)",0.29931079313351044,ast
+Classificação contextual (pontuações si/sa),Rotação pré-jogo (desfalques no boletim),0.03568600028649356,ast
+Classificação contextual (pontuações si/sa),Classificação contextual (pontuações si/sa),1.0,ast
+Classificação contextual (pontuações si/sa),Rotação real (teto: usa quem de fato jogou),-0.004842104444484978,ast
+Rotação real (teto: usa quem de fato jogou),"Produção histórica (temporada, L5, 10 anteriores)",0.027997377021075576,ast
+Rotação real (teto: usa quem de fato jogou),Minutos e volume (tendência),-0.04329672623292075,ast
+Rotação real (teto: usa quem de fato jogou),Concessão coletiva,-0.003600659661776878,ast
+Rotação real (teto: usa quem de fato jogou),Concessão por posição/função usada no relatório,0.008745565665506098,ast
+Rotação real (teto: usa quem de fato jogou),"Concessão por função (motor, encolhida)",-0.008313912450847592,ast
+Rotação real (teto: usa quem de fato jogou),Potencial coletivo (ritmo esperado),-0.007820444003897371,ast
+Rotação real (teto: usa quem de fato jogou),"Histórico comparável (adversários parecidos, confronto direto)",-0.010958521396210804,ast
+Rotação real (teto: usa quem de fato jogou),Rotação pré-jogo (desfalques no boletim),0.15502749237830965,ast
+Rotação real (teto: usa quem de fato jogou),Classificação contextual (pontuações si/sa),-0.004842104444484978,ast
+Rotação real (teto: usa quem de fato jogou),Rotação real (teto: usa quem de fato jogou),1.0,ast
+"Produção histórica (temporada, L5, 10 anteriores)","Produção histórica (temporada, L5, 10 anteriores)",1.0,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Minutos e volume (tendência),-0.599249171747642,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão coletiva,-0.012047418830013808,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Concessão por posição/função usada no relatório,-0.0016161771445307946,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)","Concessão por função (motor, encolhida)",-0.0009424614209512286,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Potencial coletivo (ritmo esperado),0.01192785500137817,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)","Histórico comparável (adversários parecidos, confronto direto)",-0.27188229265358876,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação pré-jogo (desfalques no boletim),-0.04959723066736367,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Classificação contextual (pontuações si/sa),-0.4918536197956053,fg3m
+"Produção histórica (temporada, L5, 10 anteriores)",Rotação real (teto: usa quem de fato jogou),0.03585855873109698,fg3m
+Minutos e volume (tendência),"Produção histórica (temporada, L5, 10 anteriores)",-0.599249171747642,fg3m
+Minutos e volume (tendência),Minutos e volume (tendência),1.0,fg3m
+Minutos e volume (tendência),Concessão coletiva,0.0017209278299401371,fg3m
+Minutos e volume (tendência),Concessão por posição/função usada no relatório,-0.00027130930595377643,fg3m
+Minutos e volume (tendência),"Concessão por função (motor, encolhida)",0.003252551478826219,fg3m
+Minutos e volume (tendência),Potencial coletivo (ritmo esperado),0.006702040232285665,fg3m
+Minutos e volume (tendência),"Histórico comparável (adversários parecidos, confronto direto)",0.22464478289418127,fg3m
+Minutos e volume (tendência),Rotação pré-jogo (desfalques no boletim),0.08520111493905,fg3m
+Minutos e volume (tendência),Classificação contextual (pontuações si/sa),0.42294752956070397,fg3m
+Minutos e volume (tendência),Rotação real (teto: usa quem de fato jogou),-0.04859987620083667,fg3m
+Concessão coletiva,"Produção histórica (temporada, L5, 10 anteriores)",-0.012047418830013808,fg3m
+Concessão coletiva,Minutos e volume (tendência),0.0017209278299401371,fg3m
+Concessão coletiva,Concessão coletiva,1.0,fg3m
+Concessão coletiva,Concessão por posição/função usada no relatório,0.6530067409392862,fg3m
+Concessão coletiva,"Concessão por função (motor, encolhida)",0.6549237474964459,fg3m
+Concessão coletiva,Potencial coletivo (ritmo esperado),-0.06659892479834124,fg3m
+Concessão coletiva,"Histórico comparável (adversários parecidos, confronto direto)",0.11121194792756316,fg3m
+Concessão coletiva,Rotação pré-jogo (desfalques no boletim),0.005144486684472453,fg3m
+Concessão coletiva,Classificação contextual (pontuações si/sa),-0.0104794734654493,fg3m
+Concessão coletiva,Rotação real (teto: usa quem de fato jogou),-0.02598589624216393,fg3m
+Concessão por posição/função usada no relatório,"Produção histórica (temporada, L5, 10 anteriores)",-0.0016161771445307946,fg3m
+Concessão por posição/função usada no relatório,Minutos e volume (tendência),-0.00027130930595377643,fg3m
+Concessão por posição/função usada no relatório,Concessão coletiva,0.6530067409392862,fg3m
+Concessão por posição/função usada no relatório,Concessão por posição/função usada no relatório,1.0,fg3m
+Concessão por posição/função usada no relatório,"Concessão por função (motor, encolhida)",0.5528937463211598,fg3m
+Concessão por posição/função usada no relatório,Potencial coletivo (ritmo esperado),0.15081727433054803,fg3m
+Concessão por posição/função usada no relatório,"Histórico comparável (adversários parecidos, confronto direto)",0.049695151715351535,fg3m
+Concessão por posição/função usada no relatório,Rotação pré-jogo (desfalques no boletim),0.006424396247553934,fg3m
+Concessão por posição/função usada no relatório,Classificação contextual (pontuações si/sa),-0.005984034428750057,fg3m
+Concessão por posição/função usada no relatório,Rotação real (teto: usa quem de fato jogou),-0.01001869023159352,fg3m
+"Concessão por função (motor, encolhida)","Produção histórica (temporada, L5, 10 anteriores)",-0.0009424614209512286,fg3m
+"Concessão por função (motor, encolhida)",Minutos e volume (tendência),0.003252551478826219,fg3m
+"Concessão por função (motor, encolhida)",Concessão coletiva,0.6549237474964459,fg3m
+"Concessão por função (motor, encolhida)",Concessão por posição/função usada no relatório,0.5528937463211598,fg3m
+"Concessão por função (motor, encolhida)","Concessão por função (motor, encolhida)",1.0,fg3m
+"Concessão por função (motor, encolhida)",Potencial coletivo (ritmo esperado),0.19420474434242269,fg3m
+"Concessão por função (motor, encolhida)","Histórico comparável (adversários parecidos, confronto direto)",0.06079223576442815,fg3m
+"Concessão por função (motor, encolhida)",Rotação pré-jogo (desfalques no boletim),-0.051041652294313136,fg3m
+"Concessão por função (motor, encolhida)",Classificação contextual (pontuações si/sa),-0.011646504178268416,fg3m
+"Concessão por função (motor, encolhida)",Rotação real (teto: usa quem de fato jogou),-0.009721551885835143,fg3m
+Potencial coletivo (ritmo esperado),"Produção histórica (temporada, L5, 10 anteriores)",0.01192785500137817,fg3m
+Potencial coletivo (ritmo esperado),Minutos e volume (tendência),0.006702040232285665,fg3m
+Potencial coletivo (ritmo esperado),Concessão coletiva,-0.06659892479834124,fg3m
+Potencial coletivo (ritmo esperado),Concessão por posição/função usada no relatório,0.15081727433054803,fg3m
+Potencial coletivo (ritmo esperado),"Concessão por função (motor, encolhida)",0.19420474434242269,fg3m
+Potencial coletivo (ritmo esperado),Potencial coletivo (ritmo esperado),1.0,fg3m
+Potencial coletivo (ritmo esperado),"Histórico comparável (adversários parecidos, confronto direto)",-0.02221413037040302,fg3m
+Potencial coletivo (ritmo esperado),Rotação pré-jogo (desfalques no boletim),-0.008841386030696945,fg3m
+Potencial coletivo (ritmo esperado),Classificação contextual (pontuações si/sa),-0.00699326674027922,fg3m
+Potencial coletivo (ritmo esperado),Rotação real (teto: usa quem de fato jogou),-0.011992645970367085,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)","Produção histórica (temporada, L5, 10 anteriores)",-0.27188229265358876,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Minutos e volume (tendência),0.22464478289418127,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão coletiva,0.11121194792756316,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Concessão por posição/função usada no relatório,0.049695151715351535,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)","Concessão por função (motor, encolhida)",0.06079223576442815,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Potencial coletivo (ritmo esperado),-0.02221413037040302,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)","Histórico comparável (adversários parecidos, confronto direto)",1.0,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação pré-jogo (desfalques no boletim),0.007749541911080431,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Classificação contextual (pontuações si/sa),0.33908504584273486,fg3m
+"Histórico comparável (adversários parecidos, confronto direto)",Rotação real (teto: usa quem de fato jogou),0.003433101488655505,fg3m
+Rotação pré-jogo (desfalques no boletim),"Produção histórica (temporada, L5, 10 anteriores)",-0.04959723066736367,fg3m
+Rotação pré-jogo (desfalques no boletim),Minutos e volume (tendência),0.08520111493905,fg3m
+Rotação pré-jogo (desfalques no boletim),Concessão coletiva,0.005144486684472453,fg3m
+Rotação pré-jogo (desfalques no boletim),Concessão por posição/função usada no relatório,0.006424396247553934,fg3m
+Rotação pré-jogo (desfalques no boletim),"Concessão por função (motor, encolhida)",-0.051041652294313136,fg3m
+Rotação pré-jogo (desfalques no boletim),Potencial coletivo (ritmo esperado),-0.008841386030696945,fg3m
+Rotação pré-jogo (desfalques no boletim),"Histórico comparável (adversários parecidos, confronto direto)",0.007749541911080431,fg3m
+Rotação pré-jogo (desfalques no boletim),Rotação pré-jogo (desfalques no boletim),1.0,fg3m
+Rotação pré-jogo (desfalques no boletim),Classificação contextual (pontuações si/sa),0.08218978054636622,fg3m
+Rotação pré-jogo (desfalques no boletim),Rotação real (teto: usa quem de fato jogou),0.17385820925044215,fg3m
+Classificação contextual (pontuações si/sa),"Produção histórica (temporada, L5, 10 anteriores)",-0.4918536197956053,fg3m
+Classificação contextual (pontuações si/sa),Minutos e volume (tendência),0.42294752956070397,fg3m
+Classificação contextual (pontuações si/sa),Concessão coletiva,-0.0104794734654493,fg3m
+Classificação contextual (pontuações si/sa),Concessão por posição/função usada no relatório,-0.005984034428750057,fg3m
+Classificação contextual (pontuações si/sa),"Concessão por função (motor, encolhida)",-0.011646504178268416,fg3m
+Classificação contextual (pontuações si/sa),Potencial coletivo (ritmo esperado),-0.00699326674027922,fg3m
+Classificação contextual (pontuações si/sa),"Histórico comparável (adversários parecidos, confronto direto)",0.33908504584273486,fg3m
+Classificação contextual (pontuações si/sa),Rotação pré-jogo (desfalques no boletim),0.08218978054636622,fg3m
+Classificação contextual (pontuações si/sa),Classificação contextual (pontuações si/sa),1.0,fg3m
+Classificação contextual (pontuações si/sa),Rotação real (teto: usa quem de fato jogou),-0.01294774897771293,fg3m
+Rotação real (teto: usa quem de fato jogou),"Produção histórica (temporada, L5, 10 anteriores)",0.03585855873109698,fg3m
+Rotação real (teto: usa quem de fato jogou),Minutos e volume (tendência),-0.04859987620083667,fg3m
+Rotação real (teto: usa quem de fato jogou),Concessão coletiva,-0.02598589624216393,fg3m
+Rotação real (teto: usa quem de fato jogou),Concessão por posição/função usada no relatório,-0.01001869023159352,fg3m
+Rotação real (teto: usa quem de fato jogou),"Concessão por função (motor, encolhida)",-0.009721551885835143,fg3m
+Rotação real (teto: usa quem de fato jogou),Potencial coletivo (ritmo esperado),-0.011992645970367085,fg3m
+Rotação real (teto: usa quem de fato jogou),"Histórico comparável (adversários parecidos, confronto direto)",0.003433101488655505,fg3m
+Rotação real (teto: usa quem de fato jogou),Rotação pré-jogo (desfalques no boletim),0.17385820925044215,fg3m
+Rotação real (teto: usa quem de fato jogou),Classificação contextual (pontuações si/sa),-0.01294774897771293,fg3m
+Rotação real (teto: usa quem de fato jogou),Rotação real (teto: usa quem de fato jogou),1.0,fg3m
