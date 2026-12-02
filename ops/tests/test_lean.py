@@ -32,3 +32,25 @@ def test_lean_render_without_evidence_and_escapes_script():
     R2 = json.loads(json.dumps(R)); R2["games"][0]["head"]["h2h"] = ["</script><b>"]
     html = lean.render(lean.build_data(lean.read_interface(_itf(R2)), None, "f.html"))
     assert "__DATA__" not in html and "</script><b>" not in html
+
+
+def test_status_layer_flags_bulletin_change_and_adjusted_minutes(tmp_path):
+    import pandas as pd
+    cur, mor = tmp_path / "cur", tmp_path / "mor"
+    for d, st, cm in ((cur, "out", 20.0), (mor, None, 28.0)):
+        d.mkdir()
+        rows = [dict(player_id=2, team_id=9, status=st)] if st else []
+        pd.DataFrame(rows, columns=["player_id", "team_id", "status"]).to_csv(d / "status_pre_jogo.csv", index=False)
+        pd.DataFrame([dict(player_id=1, team_id=9, cond_min=cm, cond_pts=20.0, cond_reb=5.0, cond_ast=3.0, cond_fg3m=1.0)]).to_csv(
+            d / "shadow_projections.csv", index=False)
+    search = [{"n": "A B", "t": "MEM"}, {"n": "C D", "t": "MEM"}]
+    ch = lean.status_layer(search, cur, mor, {1: "A B", 2: "C D"})
+    assert ch == [dict(n="C D", t="MEM", g=None, de="available", para="out")]
+    a, c = search
+    assert a["s"] == "available" and a["a"][0] == 20.0 and a["a0"][0] == 28.0
+    assert c["s"] == "out" and "a" not in c
+
+
+def test_status_layer_without_records_changes_nothing():
+    search = [{"n": "A B"}]
+    assert lean.status_layer(search, None, None, {1: "A B"}) == [] and search == [{"n": "A B"}]

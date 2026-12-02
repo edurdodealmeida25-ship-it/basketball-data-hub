@@ -37,7 +37,59 @@ def evidence_index(ev: dict | None) -> dict:
     return out
 
 
-def build_data(R: dict, ev: dict | None, source: str) -> dict:
+MET = ("pts", "reb", "ast", "fg3m")
+
+
+def _read(rec, name):
+    import pandas as pd
+    f = Path(rec) / name if rec else None
+    return pd.read_csv(f) if f is not None and f.exists() else None
+
+
+def status_layer(search: list, cur_rec, mor_rec, registry: dict) -> list:
+    """Acrescenta a cada jogador da busca o status no boletim agora (s) e na manhã (s0), e a projeção ajustada aos
+    desfalques (cenário condicionado do motor congelado, cond_*) agora (a) e na manhã (a0).
+    Casa jogador por ID exato do registro (nunca por nome aproximado); quem não está no boletim = available.
+    Só exibe: não altera V3, chances, odds nem seleções. Devolve a lista de mudanças de status desde a manhã."""
+    inv = {}
+    for pid, nm in (registry or {}).items():
+        inv.setdefault(nm, []).append(int(pid))
+    st_now, st_mor = _read(cur_rec, "status_pre_jogo.csv"), _read(mor_rec, "status_pre_jogo.csv")
+    pj_now, pj_mor = _read(cur_rec, "shadow_projections.csv"), _read(mor_rec, "shadow_projections.csv")
+    if st_now is None and pj_now is None:
+        return []
+    smap = lambda d: {} if d is None else {int(r.player_id): str(r.status) for r in d.itertuples()}
+    S, S0 = smap(st_now), smap(st_mor)
+
+    def amap(d):
+        if d is None:
+            return {}
+        out = {}
+        for r in d.itertuples():
+            v = [getattr(r, "cond_min", None)] + [getattr(r, f"cond_{m}", None) for m in MET]
+            if all(x == x and x is not None for x in v):
+                out[int(r.player_id)] = [round(float(x), 1) for x in v]
+        return out
+    A, A0 = amap(pj_now), amap(pj_mor)
+    changes = []
+    for x in search:
+        ids = inv.get(x.get("n"), [])
+        if len(ids) != 1:
+            continue
+        pid = ids[0]
+        x["s"] = S.get(pid, "available")
+        if mor_rec is not None:
+            x["s0"] = S0.get(pid, "available")
+            if x["s0"] != x["s"]:
+                changes.append(dict(n=x["n"], t=x.get("t"), g=x.get("g"), de=x["s0"], para=x["s"]))
+        if pid in A:
+            x["a"] = A[pid]
+        if pid in A0 and A0[pid] != A.get(pid):
+            x["a0"] = A0[pid]
+    return changes
+
+
+def build_data(R: dict, ev: dict | None, source: str, changes: list | None = None) -> dict:
     idx = evidence_index(ev)
     games = []
     for g in R.get("games", []):
@@ -57,7 +109,7 @@ def build_data(R: dict, ev: dict | None, source: str) -> dict:
     M = R.get("meta", {})
     return dict(games=games, search=R.get("search", []),
                 meta=dict(date=M.get("date_br", ""), gen=M.get("generated_time", ""), kind=M.get("kind", "")),
-                file=source)
+                file=source, changes=changes or [])
 
 
 def render(data: dict, tpl: str | None = None) -> str:
@@ -70,13 +122,23 @@ def main(argv=None):
     ap.add_argument("--interface", required=True)
     ap.add_argument("--evidence")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--rec-dir", help="registro desta execução (status_pre_jogo.csv, shadow_projections.csv)")
+    ap.add_argument("--morning-rec", help="registro da análise da manhã, para comparar o boletim")
     a = ap.parse_args(argv)
     R = read_interface(Path(a.interface).read_text(encoding="utf-8"))
     ev = json.loads(Path(a.evidence).read_text(encoding="utf-8")) if a.evidence else None
-    data = build_data(R, ev, Path(a.interface).name)
+    changes = []
+    if a.rec_dir:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import report_game as rg
+        reg, _ = rg.load_registry()
+        changes = status_layer(R.get("search", []), a.rec_dir, a.morning_rec or None, reg)
+    data = build_data(R, ev, Path(a.interface).name, changes)
     Path(a.out).write_text(render(data), encoding="utf-8")
     n = sum(len(g["picks"]) for g in data["games"])
-    print(f"ENXUTO: {a.out} ({len(data['games'])} jogos, {n} seleções, {len(data['search'])} jogadores)")
+    print(f"ENXUTO: {a.out} ({len(data['games'])} jogos, {n} seleções, {len(data['search'])} jogadores, "
+          f"{len(changes)} mudanças no boletim desde a manhã)")
 
 
 if __name__ == "__main__":

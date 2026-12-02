@@ -92,6 +92,15 @@ td small{color:var(--mu)}
 .lad{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.lad span{font-size:12px;border-radius:6px;padding:2px 6px;border:1px solid var(--ln)}
 .pane{display:none}.pane.on{display:block}
 .note{font-size:12px;color:var(--mu)}
+.st{display:inline-block;font:600 11px/1 Inter,sans-serif;border-radius:999px;padding:3px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap;border:1px solid transparent}
+.st.available{color:var(--over);border-color:var(--over)}.st.probable{color:var(--over);background:var(--mist)}
+.st.questionable{color:#fff;background:var(--warn)}.st.doubtful{color:#fff;background:#c2410c}.st.out{color:#fff;background:#b42318}
+.chg{font-size:12px;color:var(--warn);font-weight:600}
+.aj{display:block;font-size:11px;color:var(--warn);font-weight:600}
+tr.isout td{opacity:.45}
+.rg{display:block}
+.bol{margin-top:16px;border:1px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+.bol ul{margin:6px 0 0;padding-left:18px}.bol li{margin:2px 0}
 @media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.brow .axis{grid-column:1/-1;grid-row:2}}
 @media(max-width:600px){.teams{grid-template-columns:1fr}.sel{grid-template-columns:1fr}}
 </style>
@@ -130,6 +139,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const f1 = x => x==null?"–":Number(x).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
 const odd = x => typeof x==="number"?x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):esc(x);
 const MK = {pts:"pontos",reb:"rebotes",ast:"assistências",fg3m:"cestas de 3"};
+const STL = {available:"Disponível",probable:"Provável",questionable:"Em dúvida",doubtful:"Improvável",out:"Fora"};
+const SX = new Map(D.search.map(x=>[x.n,x]));
+const hasMor = D.search.some(x=>"s0" in x);
+const pill = n => { const x = SX.get(n); return x && x.s ? `<span class="st ${esc(x.s)}">${STL[x.s]||esc(x.s)}</span>` : ""; };
+const chg = n => { const x = SX.get(n); return x && x.s0 && x.s0!==x.s ? `<div class="chg">Mudou desde a manhã: ${STL[x.s0]||esc(x.s0)} → ${STL[x.s]||esc(x.s)}</div>` : ""; };
+const AI = {min:0,pts:1,reb:2,ast:3,fg3m:4};
+const adj = (x,k) => x && x.a ? x.a[AI[k]] : null;
 const isOver = p => /^over|^mais/i.test(p.side);
 const col = p => isOver(p) ? "var(--over)" : "var(--under)";
 const sideBR = p => isOver(p) ? "Mais de" : "Menos de";
@@ -147,6 +163,11 @@ const avg = all.length ? Math.round(all.reduce((a,p)=>a+p.prob,0)/all.length) : 
 const strong = all.filter(p=>(p.chips||[]).some(c=>/forte/i.test(c))).length;
 $("title").textContent = `${all.length} seleções em ${D.games.filter(g=>g.picks.length).length} dos ${nG} jogos`;
 $("lead").textContent = `Análise de ${D.meta.date} · ${D.meta.kind} · gerada às ${D.meta.gen} (Brasília)`;
+{ const C = D.changes||[]; const box = document.createElement("div"); box.className="bol";
+  box.innerHTML = !hasMor ? `<b>Boletim:</b> status de cada jogador ao lado do nome. Sem análise da manhã para comparar nesta edição.`
+    : C.length ? `<b>Boletim: ${C.length} mudança${C.length>1?"s":""} desde a manhã.</b> Minutos e projeções ajustadas dos colegas já refletem isso (marcados em laranja nas guias).<ul>${C.map(c=>`<li><b>${esc(c.n)}</b> (${esc(c.t)}, ${esc(c.g)}): ${STL[c.de]||esc(c.de)} → <b>${STL[c.para]||esc(c.para)}</b></li>`).join("")}</ul>`
+    : `<b>Boletim reconfirmado:</b> nenhum status mudou desde a manhã.`;
+  $("figs").after(box); }
 $("figs").innerHTML = [[all.length,"seleções"],[avg+"%","chance média do modelo"],[all.filter(isOver).length+" / "+all.filter(p=>!isOver(p)).length,"mais de / menos de"],[D.search.length,"jogadores projetados"]]
   .map(([v,l])=>`<div class="fg"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 const proj = p => p.v3 ?? p.med;
@@ -155,7 +176,7 @@ const M = Math.max(0.2, ...all.map(p => Math.abs(rel(p)))) * 1.1;
 const pos = p => 50 + 50 * rel(p) / M;
 $("board").innerHTML = [...all].sort((a,b)=>b.prob-a.prob).map(p => {
   const c = col(p), x = pos(p), a = Math.min(50,x), w = Math.abs(x-50), o = proj(p) >= p.line;
-  return `<div class="brow" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
+  return `<div class="brow" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)}${pill(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
   <div class="axis" title="projeção ${f1(proj(p))} × linha ${f1(p.line)}"><span class="mid"></span><span class="seg" style="left:${a}%;width:${w}%;background:${c};opacity:.35"></span><span class="dot" style="left:${x}%;background:${c}"></span><span class="v" style="${o?`left:calc(${x}% + 10px)`:`right:calc(${100-x}% + 10px)`}">${f1(proj(p))}</span></div>
   <div class="pct">${p.prob}%</div></div>`;
 }).join("");
@@ -175,8 +196,9 @@ function pickCard(p){
   const s = p.sim;
   const simTxt = s && s.n ? `${s.n} jogo${s.n>1?"s":""} · média <b>${f1(s.mean)}</b> · bateu ${s.hits}/${s.n}` : "amostra insuficiente";
   return `<article class="card">
-    <div class="pk-h"><b style="font-size:17px;font-family:'Space Grotesk',sans-serif">${esc(p.n)}</b><span class="tag" style="background:${c}">${sideBR(p)} ${f1(p.line)}</span></div>
-    <div class="mk">${MK[p.m]||esc(p.m)} · projeção <b>${f1(p.v3)}</b> (mediana ${f1(p.med)}) · ${f1(p.mn)} min</div>
+    <div class="pk-h"><b style="font-size:17px;font-family:'Space Grotesk',sans-serif">${esc(p.n)}${pill(p.n)}</b><span class="tag" style="background:${c}">${sideBR(p)} ${f1(p.line)}</span></div>
+    ${chg(p.n)}<div class="mk">${MK[p.m]||esc(p.m)} · projeção <b>${f1(p.v3)}</b> (mediana ${f1(p.med)}) · ${f1(p.mn)} min</div>
+    ${(()=>{const x=SX.get(p.n),a=adj(x,p.m),am=adj(x,"min");return a!=null&&Math.abs(a-p.v3)>=0.3?`<div class="aj">Ajustada aos desfalques: ${f1(a)} ${MK[p.m]||""} em ${f1(am)} min${x.a0?` (manhã: ${f1(x.a0[AI[p.m]])})`:""}</div>`:""})()}
     <div class="bar" aria-label="chance ${p.prob}%"><i style="width:${p.prob}%;background:${c}"></i></div>
     <div class="nums"><span>Chance <b>${p.prob}%</b></span><span>Odd mín. <b>${odd(p.odd)}</b></span><span>${esc((p.chips||[])[0]||"")}</span></div>
     <div class="sub"><span>Últimos 10</span><em>bateu ${hits}/${p.l10.length} · tracejado = linha</em></div>${mini(p.l10, p.line, c)}
@@ -195,7 +217,9 @@ function gamePane(g){
   const h = g.head || {}, T = h.teams || [];
   const ps = D.search.filter(s => s.g === gname(g)).sort((a,b)=>(b.mn||0)-(a.mn||0));
   const pickKey = new Set(g.picks.map(p=>p.n+"|"+p.m));
-  const cell = (s,k) => { const m = s.m[k]; if(!m) return "<td>–</td>"; const hl = pickKey.has(s.n+"|"+k); return `<td${hl?' style="font-weight:700;color:var(--over)"':""}>${f1(m.v3)}<br><small>${f1(m.p10)}–${f1(m.p90)}</small></td>`; };
+  const cell = (s,k) => { const m = s.m[k]; if(!m) return "<td>–</td>"; const hl = pickKey.has(s.n+"|"+k); const a = adj(s,k); const aj = a!=null && Math.abs(a-m.v3)>=0.5 ? `<span class="aj">aj. ${s.a0?f1(s.a0[AI[k]])+" → ":""}${f1(a)}</span>` : "";
+    return `<td${hl?' style="font-weight:700;color:var(--over)"':""}>${f1(m.v3)}${aj}<small class="rg">${f1(m.p10)}–${f1(m.p90)}</small></td>`; };
+  const mcell = s => { const a = adj(s,"min"); const aj = a!=null && Math.abs(a-(s.mn||0))>=0.5 ? `<span class="aj">aj. ${s.a0?f1(s.a0[0])+" → ":""}${f1(a)}</span>` : ""; return `<td>${f1(s.mn)}${aj}</td>`; };
   return `<div class="pane" id="p-${g.id}"><section class="band"><div class="wrap">
     <h1>${esc(gname(g))}</h1>
     <p class="lead">Início ${esc(g.tip)} (Brasília) · ${g.picks.length} seleç${g.picks.length===1?"ão":"ões"}</p>
@@ -207,9 +231,9 @@ function gamePane(g){
     </div>
     ${g.picks.length?`<div class="sel">${g.picks.map(pickCard).join("")}</div>`:`<p class="none">Sem seleção neste jogo.</p>`}
     <h2 style="margin-top:26px">Todas as projeções do jogo</h2>
-    <p class="note">${ps.length} jogadores · projeção V3 e faixa de 80% (p10–p90) · em verde, as seleções · ordenado por minutos esperados</p>
+    <p class="note">${ps.length} jogadores · status do boletim ao lado do nome · projeção V3 e faixa de 80% (p10–p90) · em laranja, "aj." = ajustada aos desfalques do boletim atual (manhã → agora quando mudou) · em verde, as seleções</p>
     <div class="tw"><table><thead><tr><th>Jogador</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>3PM</th></tr></thead><tbody>
-    ${ps.map(s=>`<tr><td><a href="#busca" data-pl="${esc(s.n)}" style="color:var(--ink)">${esc(s.n)}</a> <small>${esc(s.t)}${s.st?" · "+esc(s.st):""}</small></td><td>${f1(s.mn)}</td>${["pts","reb","ast","fg3m"].map(k=>cell(s,k)).join("")}</tr>`).join("")}
+    ${ps.map(s=>`<tr${s.s==="out"?' class="isout"':""}><td><a href="#busca" data-pl="${esc(s.n)}" style="color:var(--ink)">${esc(s.n)}</a> <small>${esc(s.t)}</small>${s.s?pill(s.n):(s.st?" <small>· "+esc(s.st)+"</small>":"")}${s.s0&&s.s0!==s.s?`<span class="aj">mudou: ${STL[s.s0]} → ${STL[s.s]}</span>`:""}</td>${mcell(s)}${["pts","reb","ast","fg3m"].map(k=>cell(s,k)).join("")}</tr>`).join("")}
     </tbody></table></div>
   </div></section></div>`;
 }
@@ -221,14 +245,15 @@ const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(
 function renderRes(){
   const q = norm($("q").value.trim());
   const L = q ? D.search.filter(s => norm(s.n+" "+s.t+" "+s.g).includes(q)) : D.search;
-  $("res").innerHTML = L.slice(0,60).map(s=>`<button data-pl="${esc(s.n)}">${esc(s.n)} <small>${esc(s.t)} · ${esc(s.g)} ${esc(s.h)}${s.st?" · "+esc(s.st):""}</small></button>`).join("") || `<span class="note">Nenhum jogador encontrado.</span>`;
+  $("res").innerHTML = L.slice(0,60).map(s=>`<button data-pl="${esc(s.n)}">${esc(s.n)}${pill(s.n)} <small>${esc(s.t)} · ${esc(s.g)} ${esc(s.h)}${s.st?" · "+esc(s.st):""}</small></button>`).join("") || `<span class="note">Nenhum jogador encontrado.</span>`;
 }
 function showPl(name){
   const s = D.search.find(x=>x.n===name); if(!s) return;
   const pk = all.filter(p=>p.n===name);
-  $("pl").innerHTML = `<article class="card"><div class="gt">${esc(s.n)}<span>${esc(s.t)} contra ${esc(s.o)} · ${esc(s.h)} · ${f1(s.mn)} min esperados${s.st?" · "+esc(s.st):""}</span></div>
+  $("pl").innerHTML = `<article class="card"><div class="gt"><span style="font:inherit;color:inherit">${esc(s.n)}${pill(s.n)}</span><span>${esc(s.t)} contra ${esc(s.o)} · ${esc(s.h)} · ${f1(s.mn)} min esperados${s.st?" · "+esc(s.st):""}</span></div>
+  ${chg(s.n)}${adj(s,"min")!=null?`<div class="aj" style="margin-top:4px">Minutos ajustados aos desfalques: ${s.a0?f1(s.a0[0])+" → ":""}${f1(adj(s,"min"))}</div>`:""}
   ${pk.length?`<div class="warn" style="color:var(--over)">Seleção: ${pk.map(p=>`${sideBR(p)} ${f1(p.line)} ${MK[p.m]} (${p.prob}%)`).join(" · ")} — <a href="#${pk[0].gid}">ver no jogo</a></div>`:""}
-  ${["pts","reb","ast","fg3m"].filter(k=>s.m[k]).map(k=>{const m=s.m[k];return `<div class="pk"><div class="pk-h"><b>${MK[k]}</b><span class="mu" style="font-size:13px">projeção <b>${f1(m.v3)}</b> · mediana ${f1(m.med)} · faixa ${f1(m.p10)}–${f1(m.p90)}</span></div>
+  ${["pts","reb","ast","fg3m"].filter(k=>s.m[k]).map(k=>{const m=s.m[k];return `<div class="pk"><div class="pk-h"><b>${MK[k]}</b><span class="mu" style="font-size:13px">projeção <b>${f1(m.v3)}</b>${adj(s,k)!=null&&Math.abs(adj(s,k)-m.v3)>=0.5?` <span style="color:var(--warn)">(aj. ${f1(adj(s,k))})</span>`:""} · mediana ${f1(m.med)} · faixa ${f1(m.p10)}–${f1(m.p90)}</span></div>
     <div class="lad">${(m.lad||[]).map(([l,pr])=>{const v=Math.round(pr*100);const c=v>=60?"var(--over)":v<=40?"var(--under)":"var(--ln)";return `<span style="border-color:${c}">${f1(l)}: <b>${v}%</b></span>`}).join("")}</div></div>`}).join("")}
   <p class="note" style="margin-top:8px">Linha: chance de passar. Verde ≥ 60% (mais de), azul ≤ 40% (menos de tem ≥ 60%).</p></article>`;
 }
@@ -245,6 +270,6 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener("hashchange", route); route();
-$("foot").textContent = `Números do motor congelado (V3 + V7.1), sem alteração. Odd mínima = odd teórica de equilíbrio do modelo, não é cotação de casa. H2H e defesas parecidas são só contexto e não entram na projeção. Fonte: ${D.file}.`;
+$("foot").textContent = `Números do motor congelado (V3 + V7.1), sem alteração. Odd mínima = odd teórica de equilíbrio do modelo, não é cotação de casa. H2H e defesas parecidas são só contexto e não entram na projeção. Status = boletim oficial de lesões da edição (Disponível = fora do boletim). "Aj." = cenário ajustado aos desfalques do próprio motor (minutos redistribuídos), exibido como informação: chance, odd mínima e seleções seguem a projeção principal. Fonte: ${D.file}.`;
 }
 </script>

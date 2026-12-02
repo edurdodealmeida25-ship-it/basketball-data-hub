@@ -175,7 +175,9 @@ jobs:
           if [ -z "$ITF" ]; then echo "ENXUTO: nenhum INTERFACE novo nesta execução ($MODE)"; exit 0; fi
           EVJ=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_EVIDENCIA_*.json" | sort | tail -1)
           OUT="${ITF/_INTERFACE_/_ENXUTO_}"
-          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --out "../$OUT")
+          # Status do boletim por jogador + reconfirmação contra a análise da manhã + minutos/projeção ajustados aos desfalques (só exibição)
+          MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
+          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --out "../$OUT")
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
