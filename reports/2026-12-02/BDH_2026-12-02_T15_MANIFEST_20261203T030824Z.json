@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-02",
+ "generated_at_utc": "2026-12-03T03:08:24.318845+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "fe3cd40cd16f48456b08dd8ca5375d4866591705",
+ "projection_run_id": "20261203T030822Z_c188b338",
+ "rec_dir": "records/prospective/2026-12-02/20261203T030755Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910084",
+   "matchup": "MIN@LAC",
+   "start_utc": "2026-12-03T03:30:00+00:00",
+   "start_sp": "2026-12-03 00:30",
+   "t60_due_sp": "23:30",
+   "file": "BDH_2026-12-02_MIN-LAC_espn401910084_T15_20261203T030824Z.html",
+   "sha256": "c0ca463b9f8a176f116ae11667bb2d2e848e006eab27edd5433966126188bd57",
+   "players": 22,
+   "generated_at_utc": "2026-12-03T03:08:24.523533+00:00",
+   "minutes_before_tip": 21.6
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-02 22:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47025149979"
+}
