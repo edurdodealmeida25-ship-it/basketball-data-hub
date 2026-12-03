@@ -1,0 +1,28 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-03",
+ "generated_at_utc": "2026-12-03T22:56:48.749579+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "55a30b47a60e4c8ceca7884a339803b39714ed75",
+ "projection_run_id": "20261203T225646Z_d4308ac9",
+ "rec_dir": "records/prospective/2026-12-03/20261203T225544Z",
+ "games_in_calendar": 3,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910086",
+   "matchup": "WAS@MIA",
+   "start_utc": "2026-12-04T00:30:00+00:00",
+   "start_sp": "2026-12-03 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-03_WAS-MIA_espn401910086_T60_20261203T225648Z.html",
+   "sha256": "e6aac0b71124bf543195540a46042f253e09c09e05830bbe157c75c3e2ab8448",
+   "players": 24,
+   "generated_at_utc": "2026-12-03T22:56:49.218290+00:00",
+   "minutes_before_tip": 93.2
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-03 17:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47222273394"
+}
