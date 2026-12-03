@@ -176,8 +176,8 @@ CAUSE_RULE = ("Regra: cada componente é comparado com a referência pré-jogo (
               "média das últimas 10 atuações do jogador e do time). Um componente só explica o resultado se desviou pelo menos 10% "
               "no sentido contrário à seleção; o fator associado principal é o maior desvio (associação, não causa comprovada). Pontos: volume = arremessos (FGA + 0,44·FTA) por minuto, "
               "aproveitamento = pontos por arremesso, contexto = ritmo do jogo. Cestas de 3: volume = tentativas de 3 por minuto, "
-              "aproveitamento = % de 3, contexto = ritmo. Rebotes: volume = participação nos rebotes disponíveis enquanto em quadra (REB%), "
-              "contexto = rebotes disponíveis no jogo (arremessos errados dos dois times). Assistências: volume = participação nas cestas "
+              "aproveitamento = % de 3, contexto = ritmo. Rebotes: volume = participação nos rebotes enquanto em quadra (REB%), "
+              "contexto = arremessos errados no jogo pelos dois times (chances de rebote; ‘rebotes disponíveis’ é outra coisa: os rebotes registrados a partir dos erros). Assistências: volume = participação nas cestas "
               "dos companheiros (AST%), contexto = cestas de quadra do time. Nenhum componente ≥ 10% = variância normal.")
 CAUSE_LBL = dict(minutos="Minutos", volume="Volume", aproveitamento="Aproveitamento", contexto="Contexto do jogo / adversário",
                  variancia="Variância normal", nao_jogou="Não jogou")
@@ -234,6 +234,30 @@ def attribute(r, comp, box, gm, tid, oid):
     return main, sec, flags
 
 
+MARGIN_NARROW = dict(pts=2.5, reb=1.0, ast=1.0, fg3m=1.0, pra=2.5)   # folga a favor do lado abaixo disto = margem estreita
+
+
+def margin(proj, line, side, metric):
+    """Folga da projeção a favor do lado da seleção (positiva = a favor), arredondada como é exibida, e o rótulo pelo limiar."""
+    if not np.isfinite(proj):
+        return np.nan, ""
+    s = 1 if side == "Over" else -1
+    gap = round((proj - line) * s, 1)
+    thr = MARGIN_NARROW.get(metric, 1.0)
+    lab = "contra o lado" if gap < 0 else ("margem estreita" if gap < thr else "margem confortável")
+    return gap, lab
+
+
+def margin_txt(proj, line, side, metric):
+    """'0,8 abaixo da linha 6,5' para Under com projeção 5,7; o sentido acompanha o lado, e o rótulo segue o limiar."""
+    gap, lab = margin(proj, line, side, metric)
+    if not np.isfinite(gap):
+        return ""
+    where = "acima" if proj > line else "abaixo" if proj < line else "em cima"
+    thr = n1(MARGIN_NARROW.get(metric, 1.0))
+    return f"Projeção V7.1 {n1(proj)}, {n1(abs(proj - line))} {where} da linha {n1(line)} ({lab}; estreita = folga a favor abaixo de {thr})"
+
+
 def explain(r, comp, main, sec, flags, ref):
     pieces = []
     lab = dict(minutos="minutos", volume="volume", aproveitamento="aproveitamento", contexto="contexto")
@@ -244,8 +268,7 @@ def explain(r, comp, main, sec, flags, ref):
     if r.resultado == "não jogou":
         return "Não entrou em quadra."
     proj = getattr(r, "v71_mean", np.nan)
-    gap = (proj - r.line) * (1 if r.side == "Over" else -1) if np.isfinite(proj) else np.nan
-    head = (f"Projeção V7.1 {n1(proj)} ({sg(gap, 1)} sobre a linha {n1(r.line)}); real {n1(r.real)}. " if np.isfinite(gap) else "")
+    head = (margin_txt(proj, r.line, r.side, r.metric) + f"; real {n1(r.real)}. ") if np.isfinite(proj) else ""
     return head + (txt + "." if txt else "") + (f" Atenção: {', '.join(flags)}." if flags else "")
 
 
@@ -498,7 +521,7 @@ def hyp_html(cur, hist):
     H = pd.concat([hist, cur], ignore_index=True).drop_duplicates(["target_date", "hyp"], keep="first") if hist is not None and len(hist) else cur
     fmt = dict(H1=lambda r: f"Over {pp(r.a_val)} (n={r.a_n}) × Under {pp(r.b_val)} (n={r.b_n})",
                H2=lambda r: f"mediana {sg(100 * r.a_val)}% (n={r.a_n}); tendência sem defesa permissiva {sg(100 * r.b_val)}% (n={r.b_n})",
-               H3=lambda r: f"moderada {pc(r.a_val)} (n={r.a_n}) × forte {pc(r.b_val)} (n={r.b_n})",
+               H3=lambda r: f"secundário {pc(r.a_val)} (n={r.a_n}) × principal {pc(r.b_val)} (n={r.b_n})",
                H4=lambda r: f"minutos em {pc(r.a_val)} dos {r.a_n} erros",
                H5=lambda r: f"{r.a_n} jogador(es), {n1(r.a_val, 0)} min projetados",
                H6=lambda r: f"{pc(r.a_val)} dos {r.a_n} erros em um jogo",
@@ -579,6 +602,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
     hits = int((j.resultado == "bateu").sum())
     exp_h = float(j.chance.sum())
     p_le = poisson_binomial_cdf(list(j.chance), hits) if len(j) else np.nan
+    p_ge = 1 - poisson_binomial_cdf(list(j.chance), hits - 1) if len(j) and hits > 0 else (1.0 if len(j) else np.nan)
     miss = [c for c in causes if c["resultado"] == "não bateu"]
     mc = pd.Series([c["main"] for c in miss]).value_counts() if miss else pd.Series(dtype=int)
 
@@ -594,7 +618,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
         summ.append(f"{hits} de {len(j)} seleções bateram ({pc(hits / len(j))}); o modelo esperava {pc(j.chance.mean())}, ou seja, "
                     f"{n1(exp_h)} acertos. Se as probabilidades estivessem certas e as seleções fossem independentes entre si, acertar {hits} ou menos aconteceria em {pc(p_le)} das rodadas "
                     "(seleções do mesmo jogo ou do mesmo contexto tendem a errar juntas; com essa dependência, rodadas extremas são mais frequentes do que esse número indica) "
-                    + ("— resultado ruim, mas ainda dentro do que uma rodada pode produzir." if p_le >= 0.05 else "— abaixo do que o acaso explica bem; vale acompanhar.") )
+                    + "— " + verdict(hits, exp_h, p_le, p_ge) + ".")
         o, u = j[j.side == "Over"], j[j.side == "Under"]
         if len(o) and len(u):
             summ.append(f"Over: {int((o.resultado == 'bateu').sum())} de {len(o)} (esperado {pc(o.chance.mean())}). "
@@ -608,7 +632,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
     # ---- HTML
     from routine import CSS
     toc = ["Over × Under", "Esperado × realizado", "Projeção × realizado", "Por que cada seleção errou", "Jogo aprofundado",
-           "Tendência de alta × defesa permissiva", "Convergência moderada × forte", "Ausências", "Cobertura dos jogos", "Hipóteses em acompanhamento", "Motor congelado"]
+           "Tendência de alta × defesa permissiva", "Probabilidade média: destaque principal × secundário", "Ausências", "Cobertura dos jogos", "Hipóteses em acompanhamento", "Motor congelado"]
     H = [f"<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
          f"<title>BDH Auditoria {d0:%d/%m}</title><style>{CSS}{CSS_EXTRA}</style></head><body><div class='wrap'>"
          f"<h1>Auditoria da rodada de {d0:%d/%m/%Y}</h1><div class='mu'>gerada às {generated.tz_convert(SP):%d/%m %Hh%M} (Brasília) · "
@@ -707,7 +731,7 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
         H.append("<p class='mu'>Sem leituras de classe gravadas para a rodada.</p>")
 
     # 7 moderada × forte
-    H.append("<h2 id='s7'>7. Por que a convergência moderada saiu com probabilidade média maior que a forte</h2>" + conv_html(j))
+    H.append("<h2 id='s7'>7. Probabilidade média: destaque principal × secundário</h2>" + conv_html(j))
 
     # 8 ausências
     H.append("<h2 id='s8'>8. Ausências: com aviso prévio, aviso tardio e sem aviso</h2>" + abs_html(ab, abbr, g, audit))
@@ -728,12 +752,26 @@ def build(g, day, records, players, teams, names, abbr, hist_hyp, audit, generat
     return "".join(H), cur_hyp
 
 
+def verdict(hits, exp_h, p_le, p_ge):
+    """Texto do resumo escolhido pela diferença real entre acertos e esperado (antes era fixo em 'resultado ruim')."""
+    if np.isfinite(p_le) and p_le < 0.05:
+        return "abaixo do que o acaso explica bem; vale acompanhar"
+    if np.isfinite(p_ge) and p_ge < 0.05:
+        return "acima do que o acaso explica bem; não muda nada sozinho"
+    if hits <= exp_h - 1:
+        return "abaixo do esperado, mas dentro do que uma rodada pode produzir"
+    if hits >= exp_h + 1:
+        return "acima do esperado, dentro do que uma rodada pode produzir"
+    return "dentro do esperado"
+
+
 def engine_line(audit):
     if not audit or audit.get("status") != "ok":
         return ""
     lv = audit.get("livro", {})
     return (f"<p class='mu'>Livro de confirmação do V7.1: {lv.get('n', 0)} de {lv.get('minimo_para_decidir', 3000)} projeções necessárias "
-            f"({lv.get('rodadas', 0)} rodada(s)). A decisão sobre as candidatas só acontece quando o livro completar, sem espiar antes.</p>")
+            f"({lv.get('rodadas', 0)} rodada(s)). " "O livro começou na rodada de 29/11 e as seleções passaram a ser registradas a partir de 30/11; por isso o livro tem uma rodada a mais que o acumulado das seleções. "
+            "A decisão sobre as candidatas só acontece quando o livro completar, sem espiar antes.</p>")
 
 
 def conv_html(j):
@@ -749,14 +787,24 @@ def conv_html(j):
     disc_m = md.metric.isin(["reb", "ast", "fg3m"]).mean() if len(md) else np.nan
     pts_f, pts_m = f[f.metric == "pts"].chance.mean(), md[md.metric == "pts"].chance.mean()
     oth_f, oth_m = f[f.metric != "pts"].chance.mean(), md[md.metric != "pts"].chance.mean()
-    return ("<p><b>O que acontece:</b> a classe (destaque principal/secundário) e a probabilidade vêm de lugares diferentes. A classe mede quantos sinais descritivos "
+    pf, pm = f.chance.mean() if len(f) else np.nan, md.chance.mean() if len(md) else np.nan
+    if not (np.isfinite(pf) and np.isfinite(pm)):
+        cmp = (f"<p><b>Nesta rodada:</b> só houve destaque {'principal' if len(f) else 'secundário'} entre as seleções "
+               f"(probabilidade média {pc(pf if len(f) else pm)}); não há comparação a fazer.</p>")
+    elif round(100 * pm) > round(100 * pf):
+        cmp = f"<p><b>Nesta rodada:</b> o secundário saiu com probabilidade média maior que o principal ({pc(pm)} × {pc(pf)}; n = {len(md)} × {len(f)}).</p>"
+    elif round(100 * pf) > round(100 * pm):
+        cmp = f"<p><b>Nesta rodada:</b> o principal saiu com probabilidade média maior que o secundário ({pc(pf)} × {pc(pm)}; n = {len(f)} × {len(md)}).</p>"
+    else:
+        cmp = f"<p><b>Nesta rodada:</b> principal e secundário saíram com a mesma probabilidade média ({pc(pf)}; n = {len(f)} × {len(md)}).</p>"
+    return (cmp + "<p><b>O que acontece:</b> a classe (destaque principal/secundário) e a probabilidade vêm de lugares diferentes. A classe mede quantos sinais descritivos "
             "concordam (tendência individual e adversário); a probabilidade vem só da distribuição do V7.1 congelado na linha escolhida. "
             "A linha escolhida é a de maior probabilidade dentro da faixa 55%–67% (o teto de 67% é o corte de odd teórica ≥ 1,50). "
             "Por isso a probabilidade não cresce com a força do sinal: ela fica limitada pelo teto e depende de quão perto do teto cai a meia-linha disponível.</p>"
-            f"<p><b>Nesta rodada:</b> {pc(disc_f)} dos destaques principais eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} dos secundários). "
+            f"<p><b>Composição:</b> {pc(disc_f)} dos destaques principais eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} dos secundários). "
             "Nessas métricas de contagem baixa, cada meia-linha muda muito a probabilidade, e a linha que cabe abaixo de 67% costuma ficar perto de 57%–61%; "
             f"em pontos a escada é fina e a linha fica colada no teto (principal {pc(pts_f)}, secundário {pc(pts_m)} em pontos; "
-            f"principal {pc(oth_f)}, secundário {pc(oth_m)} nas demais). A diferença de médias é, em grande parte, composição de métricas, não sinal de que o destaque secundário seja mais seguro.</p>"
+            f"principal {pc(oth_f)}, secundário {pc(oth_m)} nas demais). Qualquer diferença de médias, para um lado ou para o outro, é em grande parte composição de métricas, não sinal de qual classe é mais segura.</p>"
             "<div class='tw'><table><thead><tr><th>Classe</th><th>Métrica</th><th class='n'>n</th><th class='n'>Prob. média</th><th class='n'>Bateram</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div><p class='mu'>Hipótese H3 em acompanhamento. Nada muda no motor nem nas classes.</p>")
 
@@ -854,7 +902,7 @@ def deep_html(gid, causes, g, gm_by, P, T, day, ab, abbr, names, records):
             f"<tr><td>Pontos</td><td class='n'>{n1(r.get('v71_pts', np.nan))} → <b>{int(b.pts)}</b></td><td class='mu'>{int(b.fgm)}/{int(b.fga)} FG ({pc(b.fgm / b.fga if b.fga else np.nan)}; L10 {pc(rf['fg_pct'] if rf else np.nan)}), "
             f"{int(b.fg3m)}/{int(b.fg3a)} de 3, {int(b.ftm)}/{int(b.fta)} LL · L10: {n1(rf['fga'] if rf else np.nan)} FGA, {n1(rf['fta'] if rf else np.nan)} FTA</td></tr>"
             f"<tr><td>Rebotes</td><td class='n'>{n1(r.get('v71_reb', np.nan))} → <b>{int(b.reb)}</b></td><td class='mu'>{int(b.oreb)} of. + {int(b.dreb)} def. · REB% {pc(b.reb_pct)} (L10 {pc(rf['reb_pct'] if rf else np.nan)})"
-            + (f" · rebotes disponíveis no jogo {int(c['gm'][c['tid']].reb_chances)} (média do time {n1(c['tref']['reb_chances'])})" if c['tid'] in c['gm'] and c['tref'] else "") + "</td></tr>"
+            + (f" · arremessos errados no jogo (chances de rebote) {int(c['gm'][c['tid']].reb_chances)} (média do time {n1(c['tref']['reb_chances'])})" if c['tid'] in c['gm'] and c['tref'] else "") + "</td></tr>"
             f"<tr><td>Assistências</td><td class='n'>{n1(r.get('v71_ast', np.nan))} → <b>{int(b.ast)}</b></td><td class='mu'>AST% {pc(b.ast_pct)} (L10 {pc(rf['ast_pct'] if rf else np.nan)}) · "
             + (f"cestas do time {int(c['gm'][c['tid']].fgm)} (média {n1(c['tref']['fgm'])})" if c['tid'] in c['gm'] and c['tref'] else "") + f" · {int(b.tov)} erros</td></tr>"
             f"<tr><td>Uso</td><td class='n'>{pc(b.usg_pct)}</td><td class='mu'>L10 {pc(rf['usg'] if rf else np.nan)}</td></tr>"
@@ -916,7 +964,7 @@ def hints(c):
     if c["metric"] == "reb" and c["side"] == "Over" and c["tid"] in c["gm"] and c["tref"]:
         T = c["gm"][c["tid"]]
         if T.reb_chances < 0.92 * c["tref"]["reb_chances"]:
-            out.append(f"jogo com menos rebotes disponíveis ({int(T.reb_chances)} × média {n1(c['tref']['reb_chances'])}): o adversário errou menos")
+            out.append(f"jogo com menos arremessos errados ({int(T.reb_chances)} chances de rebote × média {n1(c['tref']['reb_chances'])}): os dois times erraram menos")
     return out
 
 
@@ -930,11 +978,11 @@ def narrative(c, r):
     bad = [f"{names[k]} {sg(100 * (v - 1))}%" for h, k, v in parts if h >= TOL]
     good = [f"{names[k]} {sg(100 * (v - 1))}%" for h, k, v in parts if h <= -TOL]
     proj = r.get("v71_mean", np.nan)
-    gap = (proj - c["line"]) * s if np.isfinite(proj) else np.nan
+    gap, lab = margin(proj, c["line"], c["side"], c["metric"])
     t = []
     if np.isfinite(gap):
-        t.append(f"A projeção do V7.1 estava {n1(abs(gap))} {'acima' if (proj - c['line']) > 0 else 'abaixo'} da linha ({n1(proj)} × {n1(c['line'])}), margem "
-                 + ("estreita" if abs(gap) < (2.5 if c['metric'] == 'pts' else 1.0) else "confortável") + ".")
+        t.append(f"A projeção do V7.1 estava {n1(abs(proj - c['line']))} {'acima' if (proj - c['line']) > 0 else 'abaixo'} da linha ({n1(proj)} × {n1(c['line'])}), {lab} "
+                 f"(estreita = folga a favor abaixo de {n1(MARGIN_NARROW.get(c['metric'], 1.0))}).")
     if c["resultado"] == "não bateu":
         t.append(("Contra a seleção: " + ", ".join(bad) + ".") if bad else "Nenhum componente desviou 10% ou mais contra a seleção: variância normal.")
         if good:

@@ -240,6 +240,25 @@ jobs:
           POT=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_POTENCIAL_*.csv" | sort | tail -1)
           python ops_src/ops/shadow_experiments.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
             --rec-dir "$D" --out "$R" --mode "$MODE" ${SEL:+--selections "$SEL"} ${CLS:+--classes "$CLS"} ${POT:+--potential "$POT"}
+      - name: Sombras M1–M4 e alerta 'casa precifica, BDH não projeta' (pré-registradas em 03/12; não mudam cartão, limiar nem motor)
+        # Eduardo 03/12: M1 trava de discordância (pontos), M2 bloqueio por métrica e lado, M3 sem a porta da convergência,
+        # M4 assistências contra a casa (+ controle pela média da temporada). Limiares congelados em ops/shadow_m.json.
+        # Só roda com odds coletadas nesta execução (T-60/T-30); grava antes do jogo, depois da entrega.
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode }}"
+          R="records/reports/$TARGET"
+          RAW=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ODDS_RAW_*.json" | sort | tail -1)
+          if [ -z "$RAW" ]; then echo "SOMBRA M: sem odds coletadas nesta execução"; exit 0; fi
+          SEL=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_SELECOES_*.csv" | sort | tail -1)
+          CLS=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_CLASSES_*.csv" | sort | tail -1)
+          DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
+          python ops_src/ops/shadow_m.py record --rec-dir "$D" --out "$R" --mode "$MODE" --players data/processed/players_regular.parquet \
+            --raw "$RAW" $DIST ${SEL:+--selections "$SEL"} ${CLS:+--classes "$CLS"}
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -254,8 +273,8 @@ jobs:
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
-          git commit -q -m "Sombra A/B/C ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
+          git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
           echo "::warning::sombra não gravada (conflito persistente)"

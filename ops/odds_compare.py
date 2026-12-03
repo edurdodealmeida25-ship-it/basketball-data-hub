@@ -59,6 +59,20 @@ def norm_name(s):
     return " ".join(w for w in s.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
 
 
+# Apelidos: o mesmo jogador com nomes diferentes na casa e na base (Eduardo, 03/12). Chave e valor já normalizados;
+# os dois lados viram o nome da base. Acrescentar aqui quando a auditoria mostrar 'sem_jogador' por diferença de nome.
+ALIASES = {
+    "herb jones": "herbert jones",
+    "alexandre sarr": "alex sarr",
+}
+
+
+def name_key(s):
+    """Nome normalizado + tabela de apelidos: é a chave da junção entre casa e base."""
+    k = norm_name(s)
+    return ALIASES.get(k, k)
+
+
 # ------------------------------------------------------------------ orçamento (livro-caixa só por acréscimo)
 def budget(ledger, now):
     if not ledger.exists():
@@ -100,14 +114,14 @@ def fetch_events(key, starts_after, starts_before, limit):
 # ------------------------------------------------------------------ comparação
 def find_player(events, start_utc, player):
     """Evento que começa até 45 min do horário do nosso jogo e tem um jogador com o mesmo nome normalizado."""
-    target = norm_name(player)
+    target = name_key(player)
     for ev in events:
         st = (ev.get("status") or {}).get("startsAt")
         if st and abs((pd.Timestamp(st) - pd.Timestamp(start_utc)).total_seconds()) > 45 * 60:
             continue
         for pid, p in (ev.get("players") or {}).items():
             nm = p.get("name") or f"{p.get('firstName', '')} {p.get('lastName', '')}"
-            if norm_name(nm) == target:
+            if name_key(nm) == target:
                 return ev, pid
     return None, None
 

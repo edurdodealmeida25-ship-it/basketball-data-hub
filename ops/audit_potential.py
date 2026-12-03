@@ -225,7 +225,12 @@ def judge(r, contrib, flags, interval):
     bad = [f for f in factors if f["against"] and f["size"] != "desprezível"]
     if r.resultado == "bateu":
         clean = ctx_moved < 0.5 * thr and not [f for f in bad if f["size"] == "relevante"] and not flags
-        q = "Acerto com cenário previsto confirmado" if clean else "Acerto apesar de cenário diferente"
+        if clean:
+            q = "Acerto com cenário previsto confirmado"
+        elif ctx_against < 0.5 * thr and not [f for f in bad if f["size"] == "relevante"] and not flags:
+            q = "Acerto com cenário diferente a favor"      # o cenário mudou, mas a favor da seleção (ex.: Poeltl, 02/12)
+        else:
+            q = "Acerto com cenário diferente contra"       # bateu mesmo com fatores relevantes contra
     elif r.resultado == "não bateu":
         if ctx_against >= 0.5 * thr or flags:
             q = "Erro associado à mudança de contexto"
@@ -353,6 +358,7 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
 
     # ---------- bloco 3: produção × concessão
     b3 = ["<h2 id='p3'>Bloco 3 · Produção × concessão: o cenário lido antes do jogo aconteceu?</h2>"]
+    b3_cmp, b3_in = [], []
     for gid, info in sorted(fx.items(), key=lambda kv: kv[1]["start"]):
         if gid not in E or "total" not in R.get(gid, {}):
             continue
@@ -368,11 +374,25 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
                 sd = lg.game_sd.get(k, np.nan)
                 if not (np.isfinite(x) and np.isfinite(y)):
                     continue
-                verdict = "confirmado" if abs(y - x) <= sd else ("acima do esperado" if y > x else "abaixo do esperado")
-                hab = f"{ABBR[tid]} produz {fmt(own.get(kk, np.nan))}, {ABBR[oid]} cede {fmt(al.get(kk, np.nan))} · " if kk else ""
-                lis.append(f"<li><b>{e(ABBR[tid])} · {e(lab)}</b>: {e(hab)}esperado {fmt(x)} · real {fmt(y)} → <b>{e(verdict)}</b></li>")
+                verdict = "dentro de 1 desvio" if abs(y - x) <= sd else ("acima de 1 desvio" if y > x else "abaixo de 1 desvio")
+                base = own.get(kk, np.nan) if kk else np.nan
+                hab = f"{ABBR[tid]} produz {fmt(base)}, {ABBR[oid]} cede {fmt(al.get(kk, np.nan))} · " if kk else ""
+                cmp_ = ""
+                if np.isfinite(base):
+                    closer = abs(y - x) < abs(y - base)
+                    b3_cmp.append(closer)
+                    cmp_ = f" · {'esperado do BDH mais perto do real' if closer else 'média do time mais perto do real'} (média do time {fmt(base)})"
+                b3_in.append(abs(y - x) <= sd)
+                lis.append(f"<li><b>{e(ABBR[tid])} · {e(lab)}</b>: {e(hab)}esperado {fmt(x)} · real {fmt(y)} → <b>{e(verdict)}</b>{e(cmp_)}</li>")
         b3.append(f"<h3>{e(ABBR[a])} @ {e(ABBR[h])}</h3><ul class='mu'>{''.join(lis)}</ul>")
-    b3.append("<p class='mu'>‘Confirmado’ = realizado a menos de um desvio padrão jogo a jogo do esperado. Médias por jogo da temporada até a véspera.</p>")
+    if b3_in:
+        b3.insert(1, f"<p><b>Resumo:</b> {sum(b3_in)} de {len(b3_in)} indicadores ({fmt(100 * sum(b3_in) / len(b3_in), 0)}%) ficaram dentro de 1 desvio do esperado. "
+                     "Isso não é acerto de leitura: dentro de 1 desvio cabe cerca de 68% dos jogos por construção. "
+                     + (f"O teste útil é contra a média da temporada do time: o esperado do BDH ficou mais perto do real em {sum(b3_cmp)} de {len(b3_cmp)} "
+                        f"({fmt(100 * sum(b3_cmp) / len(b3_cmp), 0)}%)." if b3_cmp else "") + "</p>")
+    b3.append("<p class='mu'>‘Dentro de 1 desvio’ = realizado a menos de um desvio padrão jogo a jogo do esperado; não é acerto de leitura. "
+              "A comparação com a média da temporada do time (até a véspera) mostra se o esperado do BDH acrescentou algo. "
+              "‘Rebotes disponíveis’ = rebotes registrados a partir dos erros (não o total de arremessos errados).</p>")
 
     # ---------- blocos 4–6: distribuição, projeção individual e diagnóstico por seleção
     b4 = ["<h2 id='p4'>Bloco 4 · Distribuição das oportunidades</h2>"]
@@ -668,29 +688,42 @@ def ops_table(records, day, fx, shadow_cache):
         except Exception:
             continue
         eds.append(dict(mode=parts[2], stamp=pd.Timestamp(parts[-1]).tz_localize("UTC") if pd.Timestamp(parts[-1]).tzinfo is None else pd.Timestamp(parts[-1]), m=m))
+    try:
+        import audit_deep as AD
+        FC = AD.final_classes(records, day)
+    except Exception:   # noqa: BLE001
+        FC = pd.DataFrame()
     trs = []
     for gid, info in sorted(fx.items(), key=lambda kv: kv[1]["start"]):
         tip = info["start"]
-        before = [x for x in eds if x["stamp"] < tip]
+        # só edições que de fato trouxeram este jogo (o manifesto lista os jogos de cada edição)
+        has = lambda x: not x["m"].get("reports") or any(str(r.get("game_id")) == str(gid) for r in x["m"].get("reports", []))   # noqa: E731
+        before = [x for x in eds if x["stamp"] < tip and has(x)]
         val = [x for x in before if x["mode"] in ("T30", "T60", "T15")]
         t60 = [x for x in val if x["mode"] == "T60" and tip - pd.Timedelta(minutes=100) <= x["stamp"] <= tip - pd.Timedelta(minutes=50)]
         win = t60 or [x for x in val if tip - pd.Timedelta(minutes=40) <= x["stamp"] <= tip - pd.Timedelta(minutes=12)]
-        last = max(before, key=lambda x: x["stamp"]) if before else None
         rd = shadow_cache.get(gid)
         bol = "—"
         if rd is not None and (Path(rd) / "status_pre_jogo.csv").exists():
             st = pd.read_csv(Path(rd) / "status_pre_jogo.csv")
             if len(st):
                 bol = pd.Timestamp(st.observed_at.max()).tz_convert(SP).strftime("%Hh%M")
-        status = ("T-60 no prazo" if t60 else "só atualização T-30/T-15 no prazo (T-60 ausente)" if win else ("registro pré-jogo sem validação no prazo" if before else "sem registro pré-jogo"))
+        if t60:
+            first = min(t60, key=lambda x: x["stamp"])
+            status = f"T-60 no prazo: {first['stamp'].tz_convert(SP):%Hh%M} ({int((tip - first['stamp']).total_seconds() // 60)} min antes)"
+        else:
+            status = "só atualização T-30/T-15 no prazo (T-60 ausente)" if win else ("registro pré-jogo sem validação no prazo" if before else "sem registro pré-jogo")
+        fc = FC[FC.game_id.astype(str) == str(gid)] if len(FC) else FC
+        valeu = (f"{pd.Timestamp(fc.generated_at_utc.iloc[0]).tz_convert(SP):%Hh%M} ({e(fc['mode'].iloc[0])})" if len(fc) else "—")
         trs.append(f"<tr><td>{e(ABBR[info['away']])}@{e(ABBR[info['home']])}</td><td>{tip.tz_convert(SP):%Hh%M}</td><td>{(tip - pd.Timedelta(minutes=60)).tz_convert(SP):%Hh%M}</td>"
                    f"<td>{', '.join(sorted(set(x['mode'] for x in before))) or '—'}</td>"
-                   f"<td>{last['stamp'].tz_convert(SP):%Hh%M} ({e(last['mode'])})</td>" if last else "<td>—</td>")
+                   f"<td>{valeu}</td>")
         trs[-1] += f"<td>{e(bol)}</td><td>{e(status)}</td></tr>"
-    return ("<div class='ptw'><table class='pt'><tr><th>Jogo</th><th>Início</th><th>T-60 previsto</th><th>Edições antes do início</th><th>Último registro válido</th>"
+    return ("<div class='ptw'><table class='pt'><tr><th>Jogo</th><th>Início</th><th>T-60 previsto</th><th>Edições antes do início</th><th>Edição que valeu</th>"
             "<th>Boletim (coleta)</th><th>Status</th></tr>" + "".join(trs) + "</table></div>"
             "<p class='mu'>Horários de Brasília. Registro pré-jogo ≠ entrega no prazo: o requisito é o T-60 completo, gerado entre 100 e 50 minutos "
-            "antes do início; T-30 e T-15 são complementares. Todas as versões ficam preservadas em reports/&lt;data&gt;/. Avaliação operacional independente da estatística.</p>")
+            "antes do início; T-30 e T-15 são complementares. ‘Edição que valeu’ segue a mesma regra e o mesmo registro da seção 9: a última T-60/T-30 "
+            "gravada antes do início (a T-15 é só conferência e não gera seleção). Todas as versões ficam preservadas em reports/&lt;data&gt;/. Avaliação operacional independente da estatística.</p>")
 
 
 # ------------------------------------------------------------------ registro por rodada (uma vez)
