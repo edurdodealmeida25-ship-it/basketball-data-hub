@@ -1,0 +1,19 @@
+game,player,metric,side,line,odd_teorica,prob,mode,result,actual
+TOR@SAS,Scottie Barnes,reb,Under,6.5,1.79,0.5592,PRELIMINAR,não jogou,
+SAC@PHX,Jalen Green,pts,Over,11.5,1.61,0.6249,PRELIMINAR,não jogou,
+MIN@LAC,Rudy Gobert,pts,Over,8.5,1.59,0.6306,PRELIMINAR,não jogou,
+DEN@PHI,Dean Wade,pts,Over,3.5,1.56,0.6427,PRELIMINAR,não jogou,
+NYK@MIL,Karl-Anthony Towns,ast,Over,3.5,1.55,0.6492,T60,não jogou,
+MEM@DET,Ty Jerome,pts,Under,24.5,1.52,0.6623,T30,acerto,17.0
+IND@ATL,Dyson Daniels,ast,Over,5.5,1.82,0.552,T60,acerto,6.0
+IND@ATL,Dyson Daniels,reb,Over,7.5,1.72,0.5832,T60,erro,7.0
+BKN@OKC,Aday Mara,pts,Over,8.5,1.5,0.6684,T60,acerto,12.0
+LAL@NOP,Luka Dončić,reb,Under,6.5,1.56,0.6438,T60,erro,12.0
+NYK@MIL,Mikal Bridges,pts,Over,9.5,1.59,0.6304,T60,acerto,16.0
+CHA@BOS,Paul George,reb,Under,5.5,1.63,0.6165,T60,acerto,1.0
+ORL@DAL,P.J. Washington,reb,Under,6.5,1.54,0.6505,T60,erro,8.0
+IND@ATL,Ivica Zubac,reb,Over,9.5,1.66,0.6057,T60,erro,4.0
+ORL@DAL,Zaccharie Risacher,pts,Over,7.5,1.59,0.629,T60,erro,6.0
+TOR@SAS,Jakob Poeltl,pts,Over,8.5,1.54,0.6533,T60,acerto,16.0
+SAC@PHX,Devin Booker,fg3m,Over,1.5,1.64,0.6108,T60,acerto,3.0
+MIN@LAC,Max Strus,pts,Under,10.5,1.62,0.6209,T30,acerto,3.0

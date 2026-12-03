@@ -15,3 +15,11 @@ target_date,hyp,reading,n,value
 2026-12-01,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
 2026-12-01,H15,em 0 de 10 seleções o ambiente desviou no mesmo sentido do resultado,10,0.0
 2026-12-01,H16,4 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),4,0.25
+2026-12-02,H9,5 dessas com alta apoiada em mais minutos (função/rotação); 3 acerto(s),5,0.6
+2026-12-02,H10,"ambiente explica 19% do desvio absoluto (minutos 27%, participação 55%)",5,0.1850549557148706
+2026-12-02,H11,volume e conversão do time explicam 51% do desvio; participação (proxy) 34%,1,0.5141759268981471
+2026-12-02,H12,1 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos: Paul George rebotes,13,0.07692307692307693
+2026-12-02,H13,"8 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Tacko Fall (PHI), Aday Mara (OKC), Jay Huff (IND), Dylan Harper (SAS), Kyle Anderson (TOR), Malachi Smith (TOR), Jaden Bradley (TOR), Gradey Dick (LAC); efeito nos companheiros no bloco 4",8,8.0
+2026-12-02,H14,3 seleção(ões) de alta em ambiente reduzido; 2 acerto(s),3,0.6666666666666666
+2026-12-02,H15,em 2 de 13 seleções o ambiente desviou no mesmo sentido do resultado,13,0.15384615384615385
+2026-12-02,H16,8 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 5 acerto(s),8,0.625
