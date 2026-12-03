@@ -1,0 +1,25 @@
+target_date,source,captured_at_utc,game,player,team,stance,metric,note,line,proj,book_american
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Jalen Smith,CHI,over,pts,grade A; best matchup; odds O -122 U -108,15.5,,-122
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,Kyshawn George,WAS,over,pts,grade A; best matchup; odds O -114 U -114,15.5,,-114
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Donovan Mitchell,CLE,over,pts,grade A; best matchup; odds O -125 U -106,27.5,,-125
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Brice Sensabaugh,UTA,under,pts,grade D; worst matchup; odds O -128 U -104,15.5,,-104
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Sidy Cissoko,POR,under,pts,grade C-; worst matchup; odds O -112 U -118,7.5,,-118
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,Ryan Conwell,MIA,under,pts,grade C+; worst matchup; odds O -112 U -118,7.5,,-118
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Josh Giddey,CHI,over,ast,grade A+; best matchup; odds O -142 U 110,9.5,,-142
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Peyton Watson,CLE,over,ast,grade A+; best matchup; odds O -194 U 152,1.5,,-194
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,AJ Dybantsa,WAS,over,ast,grade A; best matchup; odds O 130 U -174,3.5,,130
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Darryn Peterson,UTA,under,ast,grade F; worst matchup; odds O -128 U -102,3.5,,-102
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Ja Morant,POR,under,ast,grade D-; worst matchup; odds O -114 U -114,6.5,,-114
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Ace Bailey,UTA,under,ast,grade D-; worst matchup; odds O -156 U 118,1.5,,118
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,Giannis Antetokounmpo,MIA,over,reb,grade A; best matchup; odds O -122 U -108,12.5,,-122
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Sam Merrill,CLE,over,reb,grade A-; best matchup; odds O -102 U -130,2.5,,-102
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Scoot Henderson,POR,over,reb,grade B+; best matchup; odds O -128 U -104,2.5,,-128
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Brice Sensabaugh,UTA,under,reb,grade D+; worst matchup; odds O 122 U -162,4.5,,-162
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Jordan Hawkins,CHI,under,reb,grade C; worst matchup; odds O 108 U -170,2.5,,-170
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,Alex Sarr,WAS,under,reb,grade C+; worst matchup; odds O -128 U -102,5.5,,-102
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,Trae Young,WAS,over,fg3m,grade A; best matchup; odds O 162 U -215,2.5,,162
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Buddy Hield,CHI,over,fg3m,grade A-; best matchup; odds O -132 U 102,2.5,,-132
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,WAS@MIA,AJ Dybantsa,WAS,over,fg3m,grade B; best matchup; odds O 126 U -166,1.5,,126
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Jrue Holiday,POR,under,fg3m,grade D-; worst matchup; odds O 130 U -172,2.5,,-172
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,UTA@POR,Brice Sensabaugh,UTA,under,fg3m,grade D; worst matchup; odds O 114 U -152,2.5,,-152
+2026-12-03,PropsMadness (melhores/piores confrontos),2026-12-03T22:54:09Z,CLE@CHI,Donovan Mitchell,CLE,under,fg3m,grade C; worst matchup; odds O -113 U -114,2.5,,-114
