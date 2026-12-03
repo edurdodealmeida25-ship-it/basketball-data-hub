@@ -93,6 +93,19 @@ jobs:
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv
+      - name: Múltipla da manhã e coleta de odds cedo (07h30; pós-modelo, registrada antes do jogo; nada volta para o motor)
+        # Eduardo 03/12: múltipla cedo, só pernas com preço real e vantagem sobre a casa (A1/A2), uma por jogo, mesma casa.
+        # Regra congelada em ops/multipla.json. No máximo 2 coletas por dia, com reserva mensal para o T-60/T-30.
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
+          python ops_src/ops/multipla.py manha --rec-dir "$D" --out "records/reports/$TARGET" --ledger records/ops/odds_usage.csv $DIST
       - name: Odds das casas na vista de decisão (só informação; não entra no motor)
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
@@ -177,7 +190,9 @@ jobs:
           OUT="${ITF/_INTERFACE_/_ENXUTO_}"
           # Status do boletim por jogador + reconfirmação contra a análise da manhã + minutos/projeção ajustados aos desfalques (só exibição)
           MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
-          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --day-dir "../$R" --out "../$OUT")
+          # Múltipla da manhã (a primeira gravada no dia com pernas; mostrada em todas as edições do dia)
+          MUL=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import multipla as m;f=m.official_json('$R');print(f or '')" 2>/dev/null || true)
+          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --day-dir "../$R" ${MUL:+--multipla "../$MUL"} --out "../$OUT")
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
