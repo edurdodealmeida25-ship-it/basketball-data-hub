@@ -744,6 +744,9 @@ def wilson(k, n, z=1.645):
     return (c - h, c + h)
 
 
+A1_START = "2026-12-03"   # mesma data de ops/book_audit.py (regra A1: cartão só com preço real)
+
+
 def cumulative_html(ledger):
     """Desempenho acumulado das seleções registradas antes do jogo (records/ops/selecoes_resultado.csv): geral, calibração,
     por métrica, classe e direção, com IC 90% (Wilson). Descritivo; nada aqui altera modelo, critério ou registro."""
@@ -772,12 +775,17 @@ def cumulative_html(ledger):
     dr = "".join(row("Mais de (Over)" if d == "Over" else "Menos de (Under)", v) for d, v in L.groupby("side"))
     brier = float(((L.chance - L.ok) ** 2).mean())
     days = L.target_date.nunique()
+    a1 = str(A1_START)
+    era = "".join(row(lab, v) for lab, v in (("Antes da regra A1 (sem exigir preço real)", L[L.target_date.astype(str) < a1]),
+                                             ("Com a regra A1 (só preço real ‘vale’)", L[L.target_date.astype(str) >= a1])) if len(v))
     tb = lambda t, body: f"<h3>{t}</h3><div class='tw'><table>{head}{body}</table></div>"   # noqa: E731
     return ("<div class='card'><h2>Desempenho acumulado das seleções (registro prospectivo)</h2>"
             f"<p class='mu'>{len(L)} seleções únicas em {days} rodada(s) (a última edição antes do jogo vale; duplicatas entre edições não contam duas vezes). "
+            "As seleções passaram a ser registradas a partir de 30/11; o livro de confirmação do V7.1 começou em 29/11, por isso tem uma rodada a mais. "
+            f"Desde {pd.Timestamp(a1):%d/%m}, só entra seleção com preço real na última coleta antes do jogo (regra A1); as rodadas anteriores ficam como foram gravadas. "
             f"Brier {f(brier, 3)} (0 = perfeito; 0,25 = chutar 50%). IC 90% de Wilson. Com amostra deste tamanho os intervalos são largos: "
             "nada aqui permite concluir que o método funciona ou falha, e nenhum modelo ou critério é ajustado por estes números.</p>"
-            + tb("Geral", "".join(parts)) + tb("Calibração das probabilidades (faixas da probabilidade experimental)", cal)
+            + tb("Geral", "".join(parts)) + (tb("Por regra de seleção", era) if era else "") + tb("Calibração das probabilidades (faixas da probabilidade experimental)", cal)
             + tb("Por métrica", met) + tb("Por classificação", kl) + tb("Por direção", dr)
             + "<p class='mu'>Qualidade das leituras contextuais: ver os blocos do potencial (decomposição do erro e hipóteses H9–H16), "
               "que separam erro de ambiente, minutos, participação e eficiência.</p></div>")

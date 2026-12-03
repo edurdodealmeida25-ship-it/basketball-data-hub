@@ -124,7 +124,10 @@ def test_decompose_reb_and_ast_chains_reproduce_the_box_score():
 def test_judge_separates_hit_quality_and_miss_context():
     r = NS(metric="pts", side="Under", line=11.5, real=9.0, resultado="bateu")
     j = AP.judge(r, dict(ambiente=-0.8, minutos=-2.2, participacao=-1.8, eficiencia=3.4), [], (5, 18))
-    assert j["quality"] == "Acerto apesar de cenário diferente"            # caso Alex Sarr (§16)
+    assert j["quality"] == "Acerto com cenário diferente contra"           # caso Alex Sarr (§16): eficiência contra o Under
+    # 03/12: cenário diferente mas todo a favor do lado (caso Poeltl, 02/12) não é 'apesar de'
+    jf = AP.judge(NS(metric="pts", side="Over", line=8.5, real=16.0, resultado="bateu"), dict(ambiente=1.5, minutos=3.0, participacao=2.0, eficiencia=1.0), [], (5, 15))
+    assert jf["quality"] == "Acerto com cenário diferente a favor"
     r2 = NS(metric="reb", side="Over", line=10.5, real=10.0, resultado="não bateu")
     j2 = AP.judge(r2, dict(ambiente=-0.3, minutos=-0.2, participacao=-0.4), [], (6, 15))
     assert j2["cause"] == "Variabilidade compatível com a projeção"

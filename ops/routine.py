@@ -25,6 +25,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from labels import disp  # noqa: E402  rótulos de exibição
+import book_audit as BA  # noqa: E402  A1/A2: preço real e auditoria contra a casa (03/12)
 
 SP = ZoneInfo("America/Sao_Paulo")
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3", pra="pontos + rebotes + assistências")
@@ -193,7 +194,8 @@ def engine_block(audit):
             f"<p>{audit['nao_jogaram']} dos {audit['projetados']} jogadores projetados não entraram em quadra ({audit['taxa_dnp']:.0%}); "
             f"{audit.get('dnp_marcados_fora', 0)} estavam marcados como fora no boletim e {audit.get('dnp_sem_aviso', 0)} não tinham aviso.</p>"
             f"<p class='mu'>Livro de confirmação do V7.1: {lv.get('n', 0)} de {lv.get('minimo_para_decidir', 3000)} projeções necessárias "
-            f"({lv.get('rodadas', 0)} rodada(s)). A decisão sobre as candidatas só acontece quando o livro completar, sem espiar antes.</p>")
+            f"({lv.get('rodadas', 0)} rodada(s)). " "O livro começou na rodada de 29/11 e as seleções passaram a ser registradas a partir de 30/11; por isso o livro tem uma rodada a mais que o acumulado das seleções. "
+            "A decisão sobre as candidatas só acontece quando o livro completar, sem espiar antes.</p>")
 
 
 def audit_page(g, day, hist, audit, generated):
@@ -225,15 +227,41 @@ def cmd_como_foi(z):
     act = actuals(pd.read_parquet(z.players), day)
     ledger = Path(z.records) / "ops" / "selecoes_resultado.csv"
     g, hist = None, None
+    no_ledger = getattr(z, "no_ledger", False)
+    x_all, price_ok = None, False
     if not act.empty:
         g = grade(sel, act)
         hist = pd.read_csv(ledger, dtype={"game_id": str}) if ledger.exists() else pd.DataFrame()
-        if len(g) and not getattr(z, "no_ledger", False) and (hist.empty or day not in set(hist.target_date.astype(str))):   # grava uma única vez por rodada
+        # A1/A2 (Eduardo, 03/12): status do preço real e linha da casa de cada leitura final; contabilidade, nada volta ao motor
+        if len(g):
+            try:
+                x_all = BA.annotate(g, Path(z.records) / "reports" / day)
+                price_ok = True
+            except Exception as ex:   # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                print(f"::warning::status de preço (A1) indisponível ({ex!r})")
+        a1 = str(day) >= BA.A1_START
+        if a1 and len(g) and not price_ok:
+            print("::warning::A1 exige o status de preço: selecoes_resultado.csv não gravado nesta rodada (reprocessar quando o preço estiver disponível)")
+            g_off = g.iloc[0:0]
+        else:
+            g_off = BA.official(x_all, day) if (a1 and price_ok) else g
+        if len(g) and not no_ledger and (hist.empty or day not in set(hist.target_date.astype(str))) and (price_ok or not a1):   # uma única vez por rodada
             ledger.parent.mkdir(parents=True, exist_ok=True)
             cols = ["target_date", "mode", "generated_at_utc", "game_id", "game", "tip", "start_utc", "player_id", "player", "team",
                     "metric", "side", "line", "chance", "odd_min", "klass", "real", "resultado"]
-            g[cols].to_csv(ledger, mode="a", header=not ledger.exists(), index=False)
-            hist = pd.read_csv(ledger, dtype={"game_id": str})
+            if len(g_off):
+                g_off[cols].to_csv(ledger, mode="a", header=not ledger.exists(), index=False)
+            hist = pd.read_csv(ledger, dtype={"game_id": str}) if ledger.exists() else pd.DataFrame()
+        if not no_ledger:
+            try:
+                BA.backfill_prices(z.records, ledger, skip={day})
+                if price_ok:
+                    BA.record_prices(z.records, day, x_all)
+            except Exception as ex:   # noqa: BLE001
+                print(f"::warning::registro de preços falhou ({ex!r})")
+        g = g_off
     af = Path(z.records) / "audits" / f"{day}.json"
     audit = json.loads(af.read_text()) if af.exists() else None
     now = pd.Timestamp.now(tz="UTC")
@@ -241,9 +269,72 @@ def cmd_como_foi(z):
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"BDH_{z.target}_AUDITORIA_{day}_{now:%Y%m%dT%H%M%SZ}.html"   # relatório separado (pedido do Eduardo, 01/12)
     page = deep_page(z, g, day, audit, now)
-    f.write_text(disp(page if page else audit_page(g, day, hist, audit, now)), encoding="utf-8")   # rótulos de exibição
+    page = page if page else audit_page(g, day, hist, audit, now)
+    page = book_blocks(z, day, x_all, act, page)
+    f.write_text(disp(page), encoding="utf-8")   # rótulos de exibição
     print(json.dumps(dict(como_foi="ok", day=day, file=f.name, n=0 if g is None else len(g),
-                          bateu=0 if g is None else int((g.resultado == "bateu").sum()))))
+                          bateu=0 if g is None else int((g.resultado == "bateu").sum()),
+                          leituras=0 if x_all is None else len(x_all),
+                          com_preco=0 if x_all is None else int((x_all.status_preco == "vale").sum()))))
+
+
+def _insert(page, blk, where="top"):
+    """Acrescenta um bloco: 'top' = logo depois do sumário (ou antes da primeira seção); 'end' = antes do fim da página."""
+    if not blk:
+        return page
+    if where == "top":
+        i = page.find("</ol>")
+        i = i + len("</ol>") if i >= 0 and "class='toc'" in page[:i] else page.find("<h2")
+    else:
+        i = page.rfind("</div></body></html>")
+    return page[:i] + blk + page[i:] if i >= 0 else page + blk
+
+
+def book_blocks(z, day, x_all, act, page):
+    """Blocos novos de 03/12: preço real e resultado contra a casa (A1/A2), disponibilidade e sombras M1–M4.
+    Cada um falha sozinho, sem derrubar a auditoria."""
+    rec = Path(z.records)
+    try:
+        pf = rec.joinpath(*BA.PRICE_LEDGER)
+        hist = pd.read_csv(pf, dtype={"game_id": str}) if pf.exists() else pd.DataFrame()
+        if getattr(z, "no_ledger", False) and x_all is not None and len(x_all):
+            hist = pd.concat([hist[hist.target_date.astype(str) != day] if len(hist) else hist, x_all.reindex(columns=BA.PRICE_COLS)], ignore_index=True)
+        page = _insert(page, BA.block_html(x_all, hist, day), "top")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::bloco contra a casa falhou ({ex!r})")
+    try:
+        blk = ["<h2 id='disponibilidade'>Minutos e disponibilidade</h2>", BA.minutes_html(BA.minutes_by_band(rec / "ledger", day), day)]
+        names = getattr(z, "_names", None)
+        if names is None:
+            names = {}
+            if not getattr(z, "no_names", False):
+                import report_game as rg
+                names = rg.load_registry()[0]
+        if names:
+            proj = set()
+            for sp in (rec / "prospective" / day).glob("*/shadow_projections.csv"):
+                x = pd.read_csv(sp)
+                proj |= set(x[x.valid_projection.astype(str).str.lower() == "true"].player_id.astype(int))
+            keys = {BA.name_key(names[p]) for p in proj if p in names}
+            a = act[act.minutes_numeric.notna()] if act is not None and len(act) else pd.DataFrame(columns=["player_id", "minutes_numeric"])
+            mins = {BA.name_key(names[int(p)]): float(m) for p, m in zip(a.player_id, a.minutes_numeric) if int(p) in names}
+            blk.append(BA.unprojected_html(BA.unprojected(BA.load_market(rec / "reports" / day), keys, mins)))
+        page = _insert(page, "".join(blk), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::bloco de disponibilidade falhou ({ex!r})")
+    try:
+        import shadow_m as SMm
+        if act is not None and len(act):
+            page = _insert(page, SMm.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombras M falharam ({ex!r})")
+    return page
 
 
 HYP_LEDGER = ("ops", "auditoria_hipoteses.csv")
@@ -259,7 +350,10 @@ def deep_page(z, g, day, audit, now):
         import audit_deep as AD
         import report_game as rg
         from matchup_report import ABBR
-        names = {} if getattr(z, "no_names", False) else rg.load_registry()[0]
+        names = getattr(z, "_names", None)
+        if names is None:
+            names = {} if getattr(z, "no_names", False) else rg.load_registry()[0]
+            z._names = names
         led = Path(z.records).joinpath(*HYP_LEDGER)
         hist = pd.read_csv(led) if led.exists() else pd.DataFrame()
         done = set() if hist.empty else set(hist.target_date.astype(str))

@@ -1,0 +1,36 @@
+{
+ "versao": "sombra-M-2026-12-03",
+ "registrado_em": "2026-12-03",
+ "origem": "Especificação do Eduardo de 03/12/2026 (validação contra a casa, rodadas 29/11 a 02/12, registros da branch bdh/prospective-records no commit 154ab78, motor c75efdd). Limiares saíram dos mesmos dados que os testaram: só valem como sombra.",
+ "regra_de_revisao": "padrão em pelo menos 70% de 10 ou mais rodadas e 150 ou mais casos; antes disso nenhuma sombra vira regra; limiares não são reajustados com os mesmos dados",
+ "lado_do_modelo": "Over quando a média do V7.1 está acima da linha da casa; Under quando está abaixo; igual = sem lado",
+ "medida": "acerto contra prob_casa (sem margem) e retorno por unidade na odd de consenso gravada, IC 90% por reamostragem de jogos (2.000)",
+ "M1": {
+  "nome": "Trava de discordância (pontos)",
+  "metricas": ["pts"],
+  "distancia": "(linha da casa − mediana do V7.1) ÷ max(mediana do V7.1, 3)",
+  "piso_denominador": 3.0,
+  "limiar_abs": 0.10,
+  "efeito": "sem cartão quando |distância| ≥ limiar",
+  "aberto": "rebotes: correlação com minutos existe (0,35), mas o limiar de 10% só foi testado em pontos; fica fora da sombra"
+ },
+ "M2": {
+  "nome": "Bloqueio por métrica e lado (lado do modelo contra a linha da casa)",
+  "bloqueios": [["pts", "Over"], ["pts", "Under"], ["reb", "Over"], ["fg3m", "Over"]],
+  "efeito": "sem cartão quando o lado do modelo contra a linha da casa é um dos bloqueios"
+ },
+ "M3": {
+  "nome": "Sem a porta da convergência",
+  "min_v3_min": 20.0,
+  "faixa_prob": [0.55, 0.67],
+  "linha": "a de maior probabilidade dentro da faixa, uma por jogador, métrica e lado (distribuição congelada do V7.1)",
+  "efeito": "universo inteiro, comparado com as convergências (destaque principal ou secundário na mesma direção)"
+ },
+ "M4": {
+  "nome": "Assistências contra a casa",
+  "metricas": ["ast"],
+  "unidade": 1.0,
+  "controle": "mesma regra com a média da temporada (até a véspera) no lugar da média do V7.1",
+  "condicao_candidata": "retorno segue positivo e o controle não explica tudo"
+ }
+}
