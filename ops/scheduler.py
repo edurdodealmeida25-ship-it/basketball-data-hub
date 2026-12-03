@@ -4,7 +4,7 @@ Decide, a cada execução, quais relatórios precisam ser disparados AGORA e evi
 os relatórios já publicados em bdh/prospective-records. Não gera relatório: só decide e registra o SLA.
 
 Operação definida pelo Eduardo em 01/12/2026 (item 10):
-  PRELIMINAR (manhã) — primeira verificação a partir das 09h00 de Brasília: projeção do dia + auditoria da rodada anterior.
+  PRELIMINAR (manhã) — primeira verificação a partir das 07h30 de Brasília (pedido de Eduardo, 03/12): projeção do dia + auditoria da rodada anterior.
   T60 — relatório COMPLETO por horário de jogo, disparado entre T-100 e T-62 (pronto antes de T-60). Requisito principal.
   T30 — atualização complementar, disparada entre T-45 e T-28.
   T15 — conferência final, disparada entre T-24 e T-8.
@@ -23,7 +23,8 @@ import pandas as pd
 SP = ZoneInfo("America/Sao_Paulo")
 WIN = dict(T60=(100, 62), T30=(45, 28), T15=(24, 8))
 DUE = dict(T60=60, T30=30, T15=15)
-MORNING_HOUR_SP = 9
+MORNING_HOUR_SP = 7
+MORNING_MIN_SP = 30   # 07h30 de Brasília
 
 
 def fixtures_espn(day):
@@ -75,7 +76,7 @@ def plan(fx, records, date, now, inflight=frozenset()):
     upcoming = fx[(fx.state == "pre") & (fx.start_utc > now)]
     first = upcoming.start_utc.min() if len(upcoming) else None
     sp_now = now.tz_convert(SP)
-    if not has_pre and len(upcoming) and (sp_now.hour >= MORNING_HOUR_SP or (first is not None and (first - now).total_seconds() < 4 * 3600)):
+    if not has_pre and len(upcoming) and ((sp_now.hour, sp_now.minute) >= (MORNING_HOUR_SP, MORNING_MIN_SP) or (first is not None and (first - now).total_seconds() < 4 * 3600)):
         jobs.insert(0, dict(mode="PRELIMINAR", window_min=0))
     return jobs, sla
 

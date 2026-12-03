@@ -177,7 +177,7 @@ jobs:
           OUT="${ITF/_INTERFACE_/_ENXUTO_}"
           # Status do boletim por jogador + reconfirmação contra a análise da manhã + minutos/projeção ajustados aos desfalques (só exibição)
           MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
-          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --out "../$OUT")
+          (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --day-dir "../$R" --out "../$OUT")
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |

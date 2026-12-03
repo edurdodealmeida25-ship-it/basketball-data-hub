@@ -99,6 +99,10 @@ td small{color:var(--mu)}
 .aj{display:block;font-size:11px;color:var(--warn);font-weight:600}
 tr.isout td{opacity:.45}
 .rg{display:block}
+.tabs a.done{opacity:.5}.tabs a.done small::after{content:" · iniciado"}
+.brow.done{opacity:.45}
+.pane.done .sel,.pane.done .teams,.pane.done .info,.pane.done .tw{opacity:.55}
+.started{margin-top:12px;border-radius:10px;padding:10px 12px;background:var(--ln);font-size:14px}
 .bol{margin-top:16px;border:1px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
 .bol ul{margin:6px 0 0;padding-left:18px}.bol li{margin:2px 0}
 @media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 3.6em;row-gap:4px}.brow .axis{grid-column:1/-1;grid-row:2}}
@@ -150,33 +154,35 @@ const isOver = p => /^over|^mais/i.test(p.side);
 const col = p => isOver(p) ? "var(--over)" : "var(--under)";
 const sideBR = p => isOver(p) ? "Mais de" : "Menos de";
 const gname = g => `${g.away} @ ${g.home}`;
-const all = D.games.flatMap(g => g.picks.map(p => ({...p, gid:g.id, gn:gname(g), tip:g.tip})));
+const all = D.games.flatMap(g => g.picks.map(p => ({...p, gid:g.id, gn:gname(g), tip:g.tip, done:!!g.started})));
+const live = all.filter(p=>!p.done), nDone = D.games.filter(g=>g.started).length;
 const nG = D.games.length;
 
 // guias
 $("tabs").innerHTML = `<a href="#geral" data-k="geral">Visão geral</a>` +
-  D.games.map(g => `<a href="#${g.id}" data-k="${g.id}">${esc(gname(g))}<small>${esc(g.tip)}${g.picks.length?" · "+g.picks.length:""}</small></a>`).join("") +
+  D.games.map(g => `<a href="#${g.id}" data-k="${g.id}"${g.started?' class="done"':""}>${esc(gname(g))}<small>${esc(g.tip)}${g.picks.length?" · "+g.picks.length:""}</small></a>`).join("") +
   `<a href="#busca" data-k="busca">Buscar jogador</a>`;
 
 // visão geral
-const avg = all.length ? Math.round(all.reduce((a,p)=>a+p.prob,0)/all.length) : 0;
+const base = nDone ? live : all;
+const avg = base.length ? Math.round(base.reduce((a,p)=>a+p.prob,0)/base.length) : 0;
 const strong = all.filter(p=>(p.chips||[]).some(c=>/forte/i.test(c))).length;
-$("title").textContent = `${all.length} seleções em ${D.games.filter(g=>g.picks.length).length} dos ${nG} jogos`;
-$("lead").textContent = `Análise de ${D.meta.date} · ${D.meta.kind} · gerada às ${D.meta.gen} (Brasília)`;
+$("title").textContent = nDone ? `${live.length} seleç${live.length===1?"ão":"ões"} ${nG-nDone===1?"no jogo que falta":`nos ${nG-nDone} jogos que faltam`}` : `${all.length} seleções em ${D.games.filter(g=>g.picks.length).length} dos ${nG} jogos`;
+$("lead").textContent = `Análise de ${D.meta.date} · ${D.meta.kind} · gerada às ${D.meta.gen} (Brasília)` + (nDone ? ` · ${nDone} de ${nG} jogos já iniciados (apagados, com o retrato da última edição antes do início)` : "");
 { const C = D.changes||[]; const box = document.createElement("div"); box.className="bol";
   box.innerHTML = !hasMor ? `<b>Boletim:</b> status de cada jogador ao lado do nome. Sem análise da manhã para comparar nesta edição.`
     : C.length ? `<b>Boletim: ${C.length} mudança${C.length>1?"s":""} desde a manhã.</b> Minutos e projeções ajustadas dos colegas já refletem isso (marcados em laranja nas guias).<ul>${C.map(c=>`<li><b>${esc(c.n)}</b> (${esc(c.t)}, ${esc(c.g)}): ${STL[c.de]||esc(c.de)} → <b>${STL[c.para]||esc(c.para)}</b></li>`).join("")}</ul>`
     : `<b>Boletim reconfirmado:</b> nenhum status mudou desde a manhã.`;
   $("figs").after(box); }
-$("figs").innerHTML = [[all.length,"seleções"],[avg+"%","chance média do modelo"],[all.filter(isOver).length+" / "+all.filter(p=>!isOver(p)).length,"mais de / menos de"],[D.search.length,"jogadores projetados"]]
+$("figs").innerHTML = [[base.length,nDone?"seleções nos jogos que faltam":"seleções"],[avg+"%","chance média do modelo"],[base.filter(isOver).length+" / "+base.filter(p=>!isOver(p)).length,"mais de / menos de"],[D.search.length,"jogadores projetados"]]
   .map(([v,l])=>`<div class="fg"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 const proj = p => p.v3 ?? p.med;
 const rel = p => (proj(p) - p.line) / Math.max(p.line, 1);
 const M = Math.max(0.2, ...all.map(p => Math.abs(rel(p)))) * 1.1;
 const pos = p => 50 + 50 * rel(p) / M;
-$("board").innerHTML = [...all].sort((a,b)=>b.prob-a.prob).map(p => {
+$("board").innerHTML = [...all].sort((a,b)=>(a.done-b.done)||(b.prob-a.prob)).map(p => {
   const c = col(p), x = pos(p), a = Math.min(50,x), w = Math.abs(x-50), o = proj(p) >= p.line;
-  return `<div class="brow" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)}${pill(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
+  return `<div class="brow${p.done?" done":""}" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)}${pill(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
   <div class="axis" title="projeção ${f1(proj(p))} × linha ${f1(p.line)}"><span class="mid"></span><span class="seg" style="left:${a}%;width:${w}%;background:${c};opacity:.35"></span><span class="dot" style="left:${x}%;background:${c}"></span><span class="v" style="${o?`left:calc(${x}% + 10px)`:`right:calc(${100-x}% + 10px)`}">${f1(proj(p))}</span></div>
   <div class="pct">${p.prob}%</div></div>`;
 }).join("");
@@ -220,9 +226,10 @@ function gamePane(g){
   const cell = (s,k) => { const m = s.m[k]; if(!m) return "<td>–</td>"; const hl = pickKey.has(s.n+"|"+k); const a = adj(s,k); const aj = a!=null && Math.abs(a-m.v3)>=0.5 ? `<span class="aj">aj. ${s.a0?f1(s.a0[AI[k]])+" → ":""}${f1(a)}</span>` : "";
     return `<td${hl?' style="font-weight:700;color:var(--over)"':""}>${f1(m.v3)}${aj}<small class="rg">${f1(m.p10)}–${f1(m.p90)}</small></td>`; };
   const mcell = s => { const a = adj(s,"min"); const aj = a!=null && Math.abs(a-(s.mn||0))>=0.5 ? `<span class="aj">aj. ${s.a0?f1(s.a0[0])+" → ":""}${f1(a)}</span>` : ""; return `<td>${f1(s.mn)}${aj}</td>`; };
-  return `<div class="pane" id="p-${g.id}"><section class="band"><div class="wrap">
+  return `<div class="pane${g.started?" done":""}" id="p-${g.id}"><section class="band"><div class="wrap">
     <h1>${esc(gname(g))}</h1>
-    <p class="lead">Início ${esc(g.tip)} (Brasília) · ${g.picks.length} seleç${g.picks.length===1?"ão":"ões"}</p>
+    <p class="lead">Início ${esc(g.tip)} (Brasília) · ${g.picks.length} seleç${g.picks.length===1?"ão":"ões"}${g.ed?` · edição: ${esc(g.ed)}`:""}</p>
+    ${g.started?`<div class="started"><b>Jogo já iniciado.</b> Fica aqui apagado, com o retrato da última edição antes do início${g.ed?` (${esc(g.ed)})`:""}. Os números não mudam depois do início.</div>`:""}
     <div class="teams">${T.map(t=>`<div class="tm" style="border-left:4px solid ${esc(t.color)}"><b>${esc(t.ab)}</b> <span class="mu">${esc(t.venue)} · ${esc(t.record)} · ${esc(t.rank)}</span><div>${sq(t.last5||"")} <span class="mu">${esc(t.streak)}</span></div></div>`).join("")}</div>
     <div class="info">
       <div><h3>Confronto direto (H2H)</h3>${(h.h2h||[]).map(x=>`<p>${esc(x)}</p>`).join("")||"<p>Sem jogos recentes.</p>"}</div>

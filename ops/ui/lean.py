@@ -46,11 +46,13 @@ def _read(rec, name):
     return pd.read_csv(f) if f is not None and f.exists() else None
 
 
-def status_layer(search: list, cur_rec, mor_rec, registry: dict) -> list:
+def status_layer(search: list, cur_rec, mor_rec, registry: dict, skip_games=frozenset()) -> list:
     """Acrescenta a cada jogador da busca o status no boletim agora (s) e na manhã (s0), e a projeção ajustada aos
     desfalques (cenário condicionado do motor congelado, cond_*) agora (a) e na manhã (a0).
     Casa jogador por ID exato do registro (nunca por nome aproximado); quem não está no boletim = available.
-    Só exibe: não altera V3, chances, odds nem seleções. Devolve a lista de mudanças de status desde a manhã."""
+    Só exibe: não altera V3, chances, odds nem seleções. Devolve a lista de mudanças de status desde a manhã.
+    Jogos já iniciados (skip_games) ficam de fora: o boletim seguinte não lista mais os jogadores deles, e o retrato
+    desses jogos é o da última edição antes do início."""
     inv = {}
     for pid, nm in (registry or {}).items():
         inv.setdefault(nm, []).append(int(pid))
@@ -73,6 +75,8 @@ def status_layer(search: list, cur_rec, mor_rec, registry: dict) -> list:
     A, A0 = amap(pj_now), amap(pj_mor)
     changes = []
     for x in search:
+        if x.get("g") in skip_games:
+            continue
         ids = inv.get(x.get("n"), [])
         if len(ids) != 1:
             continue
@@ -112,6 +116,53 @@ def build_data(R: dict, ev: dict | None, source: str, changes: list | None = Non
                 file=source, changes=changes or [])
 
 
+_STAMP = re.compile(r"_(\d{8}T\d{6}Z)\.(?:html|json)$")
+
+
+def stamp_of(path) -> str:
+    m = _STAMP.search(str(path))
+    return m.group(1) if m else ""
+
+
+def tip_utc(date_iso: str, tip: str):
+    """Início do jogo em UTC a partir do horário de Brasília ("21h00") e da data da rodada (data de Nova York).
+    Jogos com horário antes do meio-dia em Brasília (00h30, 01h00) caem no dia seguinte."""
+    from datetime import datetime, timedelta, timezone
+    m = re.match(r"(\d{1,2})h(\d{2})", tip or "")
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2))
+    d = datetime.fromisoformat(date_iso) + timedelta(days=1 if h < 12 else 0)
+    return d.replace(hour=h, minute=mi, tzinfo=timezone(timedelta(hours=-3))).astimezone(timezone.utc)
+
+
+def merge_editions(editions: list, date_iso: str) -> dict:
+    """editions = [(stamp, data)] em ordem cronológica, a última é a edição atual.
+    Mantém TODOS os jogos do dia: cada jogo vem da edição mais recente que o trouxe; jogos já iniciados no momento
+    da edição atual ficam marcados (started) e mostram de qual edição é o retrato."""
+    from datetime import datetime, timezone
+    cur_stamp, cur = editions[-1]
+    now = datetime.strptime(cur_stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc) if cur_stamp else None
+    latest, by_game_search = {}, {}
+    for st, d in editions:
+        ed = f"{d['meta'].get('kind', '')} · {d['meta'].get('gen', '')}".strip(" ·")
+        for g in d["games"]:
+            gn = f"{g['away']} @ {g['home']}"
+            latest[g["id"]] = dict(g, ed=ed)
+            by_game_search[gn] = [x for x in d["search"] if x.get("g") == gn]
+    games = []
+    for g in latest.values():
+        t = tip_utc(date_iso, g.get("tip", ""))
+        g["started"] = bool(now and t and t <= now)
+        g["_t"] = t.isoformat() if t else "9"
+        games.append(g)
+    games.sort(key=lambda g: (g["_t"], g["id"]))
+    for g in games:
+        g.pop("_t")
+    search = [x for g in games for x in by_game_search.get(f"{g['away']} @ {g['home']}", [])]
+    return dict(cur, games=games, search=search)
+
+
 def render(data: dict, tpl: str | None = None) -> str:
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (tpl or TPL.read_text(encoding="utf-8")).replace("__DATA__", js)
@@ -124,17 +175,39 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--rec-dir", help="registro desta execução (status_pre_jogo.csv, shadow_projections.csv)")
     ap.add_argument("--morning-rec", help="registro da análise da manhã, para comparar o boletim")
+    ap.add_argument("--day-dir", help="pasta reports/<data>: junta as edições anteriores do dia para manter todos os jogos")
     a = ap.parse_args(argv)
     R = read_interface(Path(a.interface).read_text(encoding="utf-8"))
     ev = json.loads(Path(a.evidence).read_text(encoding="utf-8")) if a.evidence else None
+    data = build_data(R, ev, Path(a.interface).name)
+    if a.day_dir:
+        cur = Path(a.interface)
+        m = re.search(r"BDH_(\d{4}-\d{2}-\d{2})_", cur.name)
+        day = m.group(1) if m else ""
+        eds = []
+        for p in sorted(Path(a.day_dir).glob(f"BDH_{day}_*_INTERFACE_*.html"), key=stamp_of):
+            if p.resolve() == cur.resolve() or stamp_of(p) >= stamp_of(cur):
+                continue
+            mode = p.name.split(f"BDH_{day}_")[1].split("_")[0]
+            evs = sorted(Path(a.day_dir).glob(f"BDH_{day}_{mode}_EVIDENCIA_*.json"), key=stamp_of)
+            evp = next((e for e in evs if stamp_of(e) >= stamp_of(p)), evs[-1] if evs else None)
+            try:
+                d = build_data(read_interface(p.read_text(encoding="utf-8")),
+                               json.loads(evp.read_text(encoding="utf-8")) if evp else None, p.name)
+            except Exception as exc:  # uma edição antiga ilegível não derruba a atual
+                print(f"::warning::ENXUTO: edição ignorada {p.name}: {exc!r}")
+                continue
+            eds.append((stamp_of(p), d))
+        data = merge_editions(eds + [(stamp_of(cur), data)], day)
     changes = []
     if a.rec_dir:
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import report_game as rg
         reg, _ = rg.load_registry()
-        changes = status_layer(R.get("search", []), a.rec_dir, a.morning_rec or None, reg)
-    data = build_data(R, ev, Path(a.interface).name, changes)
+        started = {f"{g['away']} @ {g['home']}" for g in data["games"] if g.get("started")}
+        changes = status_layer(data["search"], a.rec_dir, a.morning_rec or None, reg, started)
+    data["changes"] = changes
     Path(a.out).write_text(render(data), encoding="utf-8")
     n = sum(len(g["picks"]) for g in data["games"])
     print(f"ENXUTO: {a.out} ({len(data['games'])} jogos, {n} seleções, {len(data['search'])} jogadores, "

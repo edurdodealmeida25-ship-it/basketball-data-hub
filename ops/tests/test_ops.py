@@ -55,9 +55,9 @@ def test_t60_t30_t15_windows_and_morning_report(tmp_path):
     assert mode_at("2026-11-30T23:20:00Z") == ["T30"]      # T-40
     (d / "BDH_2026-11-30_A-B_espn1_T30_x.html").write_text("x")
     assert mode_at("2026-11-30T23:42:00Z") == ["T15"]      # T-18
-    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T11:30:00Z"))   # 08h30 Brasília
+    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T10:00:00Z"))   # 07h00 Brasília: ainda não
     assert jobs == []
-    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T12:05:00Z"))   # 09h05 Brasília
+    jobs, _ = sc.plan(f, tmp_path / "x", "2026-11-30", pd.Timestamp("2026-11-30T10:35:00Z"))   # 07h35 Brasília: relatório da manhã
     assert [j["mode"] for j in jobs] == ["PRELIMINAR"]
 
 
