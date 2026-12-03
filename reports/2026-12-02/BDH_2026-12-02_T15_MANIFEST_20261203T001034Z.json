@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-02",
+ "generated_at_utc": "2026-12-03T00:10:34.831081+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "fe3cd40cd16f48456b08dd8ca5375d4866591705",
+ "projection_run_id": "20261203T001033Z_36982afa",
+ "rec_dir": "records/prospective/2026-12-02/20261203T000953Z",
+ "games_in_calendar": 9,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910078",
+   "matchup": "CHA@BOS",
+   "start_utc": "2026-12-03T00:30:00+00:00",
+   "start_sp": "2026-12-02 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-02_CHA-BOS_espn401910078_T15_20261203T001034Z.html",
+   "sha256": "b9d89e75e8543642e23da6498b75c6212111bec461b6eed9dd21ddc994f55dda",
+   "players": 24,
+   "generated_at_utc": "2026-12-03T00:10:35.110279+00:00",
+   "minutes_before_tip": 19.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-02 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47000846511"
+}
