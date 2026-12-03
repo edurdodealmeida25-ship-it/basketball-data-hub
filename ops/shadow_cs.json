@@ -1,0 +1,15 @@
+{
+ "versao": "sombra-M5-2026-12-03",
+ "registrado_em": "2026-12-03",
+ "origem": "Pedido do Eduardo de 03/12/2026 a partir do gráfico 'Catch & Shoot Matchups' da M.C. Analytics (02/12). A ideia vem de fora; os números são do BDH (play-by-play da ESPN). O estudo histórico (docs/SOMBRA_CS.md) não achou ganho sobre a concessão de 3 que o motor já usa: por isso só sombra.",
+ "regra_de_revisao": "padrão em pelo menos 70% de 10 ou mais rodadas e 150 ou mais casos; limiares não são reajustados com os mesmos dados; nada entra no motor (V3 e V7.1 congelados em c75efdd)",
+ "inicio_temporada": "2026-10-20",
+ "arremesso_de_recepcao": "tentativa de 3 que a ESPN classifica como 'Jump Shot' (sem 'Pullup', 'Step Back', 'Fade Away'); 98% das cestas desse tipo têm assistência",
+ "elegivel": {"min_jogos": 5, "min_3pa_por_jogo": 3.0},
+ "volume": "C&S 3PA por jogo do jogador ≥ média dos elegíveis da temporada (até a véspera)",
+ "defesa_fraca": "C&S 3PA cedidas por jogo pelo adversário, encolhidas para a liga com K jogos, ÷ média da liga > 1",
+ "K": 10,
+ "lado_do_sinal": {"UR": "Over", "UL": "Under", "LR": "Over", "LL": "Over"},
+ "leitura": "UR (volume + defesa fraca) é o lado 'Over' do gráfico; UL (volume + defesa forte) é o 'Under'. LR e LL ficam como controle (Over).",
+ "medida": "acerto do lado do sinal na linha de consenso da casa contra a probabilidade da casa sem margem; retorno por unidade; IC 90% por reamostragem de jogos"
+}

@@ -334,6 +334,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::sombras M falharam ({ex!r})")
+    try:
+        import shadow_cs as SCS
+        if act is not None and len(act):
+            page = _insert(page, SCS.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombra M5 (recepção) falhou ({ex!r})")
     return page
 
 
