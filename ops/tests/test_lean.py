@@ -54,3 +54,25 @@ def test_status_layer_flags_bulletin_change_and_adjusted_minutes(tmp_path):
 def test_status_layer_without_records_changes_nothing():
     search = [{"n": "A B"}]
     assert lean.status_layer(search, None, None, {1: "A B"}) == [] and search == [{"n": "A B"}]
+
+
+def test_merge_keeps_all_games_and_marks_started():
+    def ed(kind, gen, ids):
+        games = [dict(id=i, away=i[:3].upper(), home=i[4:].upper(), tip=t, head={}, picks=[]) for i, t in ids]
+        search = [dict(n=f"P {i}", g=f"{i[:3].upper()} @ {i[4:].upper()}") for i, _ in ids]
+        return dict(games=games, search=search, meta=dict(kind=kind, gen=gen, date="02/12/2026"), file="f", changes=[])
+    morning = ed("Manhã", "07h30", [("mem-det", "21h00"), ("min-lac", "00h30")])
+    t60 = ed("T-60", "20h00", [("mem-det", "21h00")])
+    late = ed("T-60", "23h30", [("min-lac", "00h30")])
+    d = lean.merge_editions([("20261202T103000Z", morning), ("20261202T230000Z", t60), ("20261203T023000Z", late)], "2026-12-02")
+    g = {x["id"]: x for x in d["games"]}
+    assert list(g) == ["mem-det", "min-lac"]          # ordem pelo início; nenhum jogo some
+    assert g["mem-det"]["started"] and g["mem-det"]["ed"] == "T-60 · 20h00"
+    assert not g["min-lac"]["started"] and g["min-lac"]["ed"] == "T-60 · 23h30"
+    assert [x["n"] for x in d["search"]] == ["P mem-det", "P min-lac"]
+    assert d["meta"]["gen"] == "23h30"
+
+
+def test_tip_after_midnight_is_next_day():
+    assert lean.tip_utc("2026-12-02", "00h30").isoformat() == "2026-12-03T03:30:00+00:00"
+    assert lean.tip_utc("2026-12-02", "21h00").isoformat() == "2026-12-03T00:00:00+00:00"

@@ -325,15 +325,15 @@ def cumulative_block(z, page):
 
 # ------------------------------------------------------------------ ajuste aos desfalques (T-30)
 def morning_first(paths):
-    """Entre arquivos PRELIMINAR do dia (ordenados), o primeiro gerado a partir das 09h de Brasília (o relatório da manhã);
+    """Entre arquivos PRELIMINAR do dia (ordenados), o primeiro gerado a partir das 07h30 de Brasília (o relatório da manhã);
     regerações posteriores (por exemplo, após mudança de código) não substituem a base de comparação."""
     paths = sorted(paths, key=lambda p: Path(p).stem.rsplit("_", 1)[-1])
-    am = [p for p in paths if _ts(Path(p).stem).tz_convert(SP).hour >= 9]
+    am = [p for p in paths if (lambda t: (t.hour, t.minute) >= (7, 30))(_ts(Path(p).stem).tz_convert(SP))]
     return am + [p for p in paths if p not in am]
 
 
 def morning_rec(records, target, cur_rec):
-    """Registro usado pela análise da manhã (primeiro PRELIMINAR a partir das 09h); sem ele, o primeiro registro do dia."""
+    """Registro usado pela análise da manhã (primeiro PRELIMINAR a partir das 07h30); sem ele, o primeiro registro do dia."""
     day = Path(records) / "prospective" / target
     mans = morning_first((Path(records) / "reports" / target).glob(f"BDH_{target}_PRELIMINAR_MANIFEST_*.json"))
     for m in mans:
