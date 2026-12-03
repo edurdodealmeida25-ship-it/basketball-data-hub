@@ -1,0 +1,40 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-02",
+ "generated_at_utc": "2026-12-03T01:55:02.454965+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "fe3cd40cd16f48456b08dd8ca5375d4866591705",
+ "projection_run_id": "20261203T015500Z_6f7e937a",
+ "rec_dir": "records/prospective/2026-12-02/20261203T015427Z",
+ "games_in_calendar": 2,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910083",
+   "matchup": "SAC@PHX",
+   "start_utc": "2026-12-03T02:00:00+00:00",
+   "start_sp": "2026-12-02 23:00",
+   "t60_due_sp": "22:00",
+   "file": "BDH_2026-12-02_SAC-PHX_espn401910083_T60_20261203T015502Z.html",
+   "sha256": "af79bf08e2ba5e26ac08a77ac3c7b729e339ba4d4797ad14d1b761abbb2eec12",
+   "players": 22,
+   "generated_at_utc": "2026-12-03T01:55:02.686757+00:00",
+   "minutes_before_tip": 5.0
+  },
+  {
+   "game_id": "espn:401910084",
+   "matchup": "MIN@LAC",
+   "start_utc": "2026-12-03T03:30:00+00:00",
+   "start_sp": "2026-12-03 00:30",
+   "t60_due_sp": "23:30",
+   "file": "BDH_2026-12-02_MIN-LAC_espn401910084_T60_20261203T015502Z.html",
+   "sha256": "7cb74b7324ffd8b199b9bcb2420c833a3d0bae90aa6ea746d615a2d9db934962",
+   "players": 22,
+   "generated_at_utc": "2026-12-03T01:55:02.916347+00:00",
+   "minutes_before_tip": 95.0
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-02 20:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47015298430"
+}
