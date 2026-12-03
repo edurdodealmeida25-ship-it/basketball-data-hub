@@ -1,0 +1,52 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-12-03",
+ "generated_at_utc": "2026-12-03T15:54:27.682346+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "0b9e457d2b1ca6dc5faec3399b9ac3c29b1913aa",
+ "projection_run_id": "20261203T155426Z_771fc517",
+ "rec_dir": "records/prospective/2026-12-03/20261203T155355Z",
+ "games_in_calendar": 3,
+ "games_selected": 3,
+ "reports": [
+  {
+   "game_id": "espn:401910086",
+   "matchup": "WAS@MIA",
+   "start_utc": "2026-12-04T00:30:00+00:00",
+   "start_sp": "2026-12-03 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-03_WAS-MIA_espn401910086_PRELIMINAR_20261203T155427Z.html",
+   "sha256": "9d7f8b003aa7005b0c918ed2be1e4494eb862fe1afb181a4a70a31c5ad7b7920",
+   "players": 24,
+   "generated_at_utc": "2026-12-03T15:54:27.916317+00:00",
+   "minutes_before_tip": 515.5
+  },
+  {
+   "game_id": "espn:401910087",
+   "matchup": "CLE@CHI",
+   "start_utc": "2026-12-04T01:00:00+00:00",
+   "start_sp": "2026-12-03 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-03_CLE-CHI_espn401910087_PRELIMINAR_20261203T155427Z.html",
+   "sha256": "cbf921c0952623f424743701b8c1d664a9d2ada3bb75d9a2f5a390caacf6141b",
+   "players": 25,
+   "generated_at_utc": "2026-12-03T15:54:28.158625+00:00",
+   "minutes_before_tip": 545.5
+  },
+  {
+   "game_id": "espn:401910089",
+   "matchup": "UTA@POR",
+   "start_utc": "2026-12-04T03:00:00+00:00",
+   "start_sp": "2026-12-04 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-12-03_UTA-POR_espn401910089_PRELIMINAR_20261203T155427Z.html",
+   "sha256": "c0d47080b59e0565e03efa69dcf4cc7b49a6c50f9d42b1bccbfde265acef0060",
+   "players": 23,
+   "generated_at_utc": "2026-12-03T15:54:28.378892+00:00",
+   "minutes_before_tip": 665.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-03 10:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47143960945"
+}
