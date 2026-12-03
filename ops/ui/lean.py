@@ -176,6 +176,7 @@ def main(argv=None):
     ap.add_argument("--rec-dir", help="registro desta execução (status_pre_jogo.csv, shadow_projections.csv)")
     ap.add_argument("--morning-rec", help="registro da análise da manhã, para comparar o boletim")
     ap.add_argument("--day-dir", help="pasta reports/<data>: junta as edições anteriores do dia para manter todos os jogos")
+    ap.add_argument("--multipla", help="JSON da múltipla da manhã (ops/multipla.py), mostrado na guia Múltipla")
     a = ap.parse_args(argv)
     R = read_interface(Path(a.interface).read_text(encoding="utf-8"))
     ev = json.loads(Path(a.evidence).read_text(encoding="utf-8")) if a.evidence else None
@@ -208,6 +209,8 @@ def main(argv=None):
         started = {f"{g['away']} @ {g['home']}" for g in data["games"] if g.get("started")}
         changes = status_layer(data["search"], a.rec_dir, a.morning_rec or None, reg, started)
     data["changes"] = changes
+    if a.multipla and Path(a.multipla).exists():
+        data["multi"] = json.loads(Path(a.multipla).read_text(encoding="utf-8"))
     Path(a.out).write_text(render(data), encoding="utf-8")
     n = sum(len(g["picks"]) for g in data["games"])
     print(f"ENXUTO: {a.out} ({len(data['games'])} jogos, {n} seleções, {len(data['search'])} jogadores, "

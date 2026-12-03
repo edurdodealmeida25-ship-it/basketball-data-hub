@@ -1,0 +1,32 @@
+{
+  "versao": "2026-12-03",
+  "nota": "Regra da múltipla da manhã (Eduardo, 03/12). Registrada antes da primeira rodada com ela; não muda com os mesmos dados. Só seleção pós-modelo: nada entra no V3/V7.1.",
+  "perna": {
+    "chance_min": 0.55,
+    "odd_min_casa": 1.30,
+    "exige_vale": true,
+    "vantagem_min_pp": 0.0,
+    "metricas": ["pts", "reb", "ast", "fg3m"],
+    "so_linhas_meias": true
+  },
+  "disponibilidade": {
+    "status_ok": ["available", "unverified"],
+    "status_aviso": ["probable"],
+    "colega_v3_min": 24,
+    "colega_status_risco": ["questionable", "doubtful", "out"]
+  },
+  "multipla": {
+    "tamanhos": [2, 3],
+    "uma_perna_por_jogo": true,
+    "mesma_casa": true
+  },
+  "orcamento": {
+    "reserva_mensal_objetos": 150,
+    "max_coletas_manha": 2,
+    "cobertura_min_refazer": 0.5
+  },
+  "clv": {
+    "revisao_min_rodadas": 10,
+    "revisao_min_casos": 150
+  }
+}

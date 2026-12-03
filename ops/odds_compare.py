@@ -34,7 +34,7 @@ STAT = dict(pts="points", reb="rebounds", ast="assists", fg3m="threePointersMade
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
 BOOK = dict(fanduel="FanDuel", draftkings="DraftKings", betmgm="BetMGM", caesars="Caesars", espnbet="ESPN BET", bovada="Bovada",
             unibet="Unibet", pointsbet="PointsBet", williamhill="William Hill")
-DAY_CAP = int(os.environ.get("SGO_DAY_CAP_OBJECTS", "40"))       # ~8 jogos/dia em T-60 → folga grande
+DAY_CAP = int(os.environ.get("SGO_DAY_CAP_OBJECTS", "60"))       # T-60/T-30 ~30/dia + coleta da manhã ~12 (03/12: era 40)
 MONTH_CAP = int(os.environ.get("SGO_MONTH_CAP_OBJECTS", "2000"))  # plano gratuito: 2.500/mês; reserva de 500 para testes manuais
 
 
