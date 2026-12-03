@@ -1,0 +1,26 @@
+{
+  "run_id": "20261203T234628Z_cedeaaff",
+  "model": "BDH_V7_experimental_challengers",
+  "mode": "prospective_shadow_candidate",
+  "generated_at_utc": "2026-12-03T23:46:28.333643+00:00",
+  "git_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+  "inputs": {
+    "players": "039d06b45b4060130e445eb315799414aa2202207094e79f65e26506f95380a8",
+    "teams": "da2a807149362cffb2f55b44fc33065a3b0ab9e3365a7c23750e362c594f74ca",
+    "fixtures": "226f11414a0bea38a144aa6c0afd9e8b124809c7800c07dddcf61da920b876a7",
+    "status": "090da4030bb95a9674aca547148f9d15871950cb3162fe7c62023a09bb0435ce"
+  },
+  "outputs": {
+    "shadow_projections.csv": "4521114f9c908765a3dccc60f0301ec3fb427e1ddf166fdb1029b7f73960a173",
+    "shadow_scenarios.csv": "757903ead240456ce4b72ad679b84000b912687d7bdb398640ed784be7d3f0c4"
+  },
+  "baseline": "V3 preservado em models/bdh_motor_v3.py; nenhum ajuste aplicado automaticamente",
+  "spec_version": "V7.1-candidatas-2026-11-29",
+  "target_date": "2026-12-03",
+  "history_max_date": "2026-12-02",
+  "projections": 72,
+  "games_started_at_run": 0,
+  "status_rows": 30,
+  "scenarios": 1,
+  "automatic_redistribution": "disabled"
+}
