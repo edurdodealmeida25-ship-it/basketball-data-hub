@@ -11,7 +11,7 @@ on:
     branches: [bdh/game-reports]
     paths: ['ops/scheduler.py', '.github/workflows/bdh-scheduler.yml']
   schedule:
-    - cron: '5,20,35,50 12-23 * * *'   # 12h UTC = 09h Brasília: relatório da manhã
+    - cron: '5,20,35,50 10-23 * * *'   # 10h30 UTC = 07h30 Brasília: relatório da manhã (laço de 5 em 5 min cobre o horário exato)
     - cron: '5,20,35,50 0-5 * * *'
 permissions:
   contents: write
