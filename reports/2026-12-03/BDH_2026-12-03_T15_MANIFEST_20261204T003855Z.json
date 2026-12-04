@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-03",
+ "generated_at_utc": "2026-12-04T00:38:55.160927+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "ffe7c7aee9f722d9c89b4fc66651c75c875508a6",
+ "projection_run_id": "20261204T003853Z_d9c0242c",
+ "rec_dir": "records/prospective/2026-12-03/20261204T003805Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910087",
+   "matchup": "CLE@CHI",
+   "start_utc": "2026-12-04T01:00:00+00:00",
+   "start_sp": "2026-12-03 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-03_CLE-CHI_espn401910087_T15_20261204T003855Z.html",
+   "sha256": "1c270c219b599c6673a9fafa86da91636270837df3a840b3b111be639afe9cad",
+   "players": 25,
+   "generated_at_utc": "2026-12-04T00:38:55.564411+00:00",
+   "minutes_before_tip": 21.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-03 19:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47237546958"
+}
