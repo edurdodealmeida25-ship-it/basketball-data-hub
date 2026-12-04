@@ -143,11 +143,16 @@ def merge_editions(editions: list, date_iso: str) -> dict:
     from datetime import datetime, timezone
     cur_stamp, cur = editions[-1]
     now = datetime.strptime(cur_stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc) if cur_stamp else None
-    latest, by_game_search = {}, {}
+    latest, by_game_search, pre_tip = {}, {}, set()
     for st, d in editions:
         ed = f"{d['meta'].get('kind', '')} · {d['meta'].get('gen', '')}".strip(" ·")
+        prelim = "_PRELIMINAR_" in str(d.get("file", ""))
         for g in d["games"]:
             gn = f"{g['away']} @ {g['home']}"
+            if prelim and g["id"] in pre_tip:   # prévia tardia (ex.: rodada disparada por merge) não apaga o T-60/T-30
+                continue
+            if not prelim:
+                pre_tip.add(g["id"])
             latest[g["id"]] = dict(g, ed=ed)
             by_game_search[gn] = [x for x in d["search"] if x.get("g") == gn]
     games = []
