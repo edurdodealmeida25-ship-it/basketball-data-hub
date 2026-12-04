@@ -345,7 +345,15 @@ def book_blocks(z, day, x_all, act, page):
     try:
         import multipla as MP   # múltipla da manhã e linha cedo × fechamento (Eduardo, 03/12); contabilidade pós-modelo
         if act is not None and len(act):
-            page = _insert(page, MP.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "top")
+            blk = MP.audit_block(rec, day, act, getattr(z, "no_ledger", False))
+            try:   # agente de mercado (Eduardo, 04/12; experimental): CLV da entrada e ROI com × sem a banca, na mesma seção do CLV
+                import mercado_agente as AGM
+                blk += AGM.audit_block(rec, day, act, getattr(z, "no_ledger", False))
+            except Exception as ex2:   # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                print(f"::warning::agente de mercado na auditoria falhou ({ex2!r})")
+            page = _insert(page, blk, "top")
     except Exception as ex:   # noqa: BLE001
         import traceback
         traceback.print_exc()
