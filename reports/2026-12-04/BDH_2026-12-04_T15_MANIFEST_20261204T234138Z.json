@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-04",
+ "generated_at_utc": "2026-12-04T23:41:38.939958+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "eb8c36b19919880f8a1f14902f565e1b91d9226b",
+ "projection_run_id": "20261204T234138Z_0655c550",
+ "rec_dir": "records/prospective/2026-12-04/20261204T234101Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401909450",
+   "matchup": "PHI@ATL",
+   "start_utc": "2026-12-05T00:00:00+00:00",
+   "start_sp": "2026-12-04 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-04_PHI-ATL_espn401909450_T15_20261204T234138Z.html",
+   "sha256": "2e94e37d441916842663f43405de4686d4e2d39fb39e87f81e79be744c43ec8d",
+   "players": 22,
+   "generated_at_utc": "2026-12-04T23:41:39.208389+00:00",
+   "minutes_before_tip": 18.3
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-04 18:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47448581036"
+}
