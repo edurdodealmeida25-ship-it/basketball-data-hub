@@ -151,11 +151,15 @@ def _compares(day_dir):
     return out
 
 
-def price_status(sel, day_dir):
+def price_status(sel, day_dir, book=None):
     """Para cada seleção: status do preço na última coleta antes do início que trouxe o mesmo jogador, métrica e lado.
     'vale' só quando alguma casa paga a odd mínima NA MESMA LINHA da seleção (regra A1); quando o 'vale' é de outro degrau
-    da escada, fica 'outra_linha'. Grava a casa de maior odd, a linha, a odd e o horário da coleta."""
+    da escada, fica 'outra_linha'. Grava a casa de maior odd, a linha, a odd e o horário da coleta.
+    book: olha só as linhas dessa casa (medição da casa-alvo, ops/casa_alvo.py). Sem ele, a regra A1 segue igual: qualquer casa."""
     comps = _compares(day_dir)
+    if book:
+        comps = [c[c.bookmaker == book] for c in comps if "bookmaker" in c.columns]
+        comps = [c for c in comps if len(c)]
     rows = []
     for r in sel.itertuples():
         st = _utc(r.start_utc)
