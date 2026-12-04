@@ -23,3 +23,11 @@ target_date,hyp,reading,n,value
 2026-12-02,H14,3 seleção(ões) de alta em ambiente reduzido; 2 acerto(s),3,0.6666666666666666
 2026-12-02,H15,em 2 de 13 seleções o ambiente desviou no mesmo sentido do resultado,13,0.15384615384615385
 2026-12-02,H16,8 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 5 acerto(s),8,0.625
+2026-12-03,H9,sem tendências de alta para separar por minutos,0,
+2026-12-03,H10,"ambiente explica 22% do desvio absoluto (minutos 18%, participação 60%)",1,0.2218283146136864
+2026-12-03,H11,sem seleções de assistências,0,
+2026-12-03,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,1,0.0
+2026-12-03,H13,0 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5); efeito nos companheiros no bloco 4,0,0.0
+2026-12-03,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
+2026-12-03,H15,em 1 de 1 seleções o ambiente desviou no mesmo sentido do resultado,1,1.0
+2026-12-03,H16,nenhuma seleção de alta com tendência recente ≥ 15%,0,

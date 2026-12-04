@@ -1,0 +1,7 @@
+game,player,metric,side,line,odd_teorica,prob,mode,actual,result
+CLE@CHI,Tre Jones,ast,Over,4.5,1.59,0.6323,T30,1.0,erro
+CLE@CHI,Matas Buzelis,fg3m,Over,1.5,1.58,0.6339,T30,1.0,erro
+CLE@CHI,Josh Giddey,ast,Over,8.5,1.65,0.6091,T30,5.0,erro
+CLE@CHI,Jalen Smith,reb,Under,7.5,1.79,0.5599,T30,10.0,erro
+CLE@CHI,Jalen Smith,fg3m,Over,1.5,1.58,0.6343,T30,2.0,acerto
+UTA@POR,Ace Bailey,reb,Under,6.5,1.54,0.6525,T30,8.0,erro
