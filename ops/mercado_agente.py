@@ -252,12 +252,29 @@ CSS = ("<style>.ag .selo{font-size:12px;font-weight:600;border-radius:999px;padd
        "border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:4px}</style>")
 
 
+def banca_dados(BN):
+    """Decisão da banca por linha, para o relatório enxuto mostrar em cada jogador a stake e a odd "vale a partir de".
+    Só exibição: lê o que B.selecionar já decidiu, não recalcula nada."""
+    out = []
+    for x in BN.get("apostas") or []:
+        a = x.get("aposta") or {}
+        if a.get("linha") is None:
+            continue
+        out.append(dict(n=a.get("jogador_bdh") or a.get("jogador"), m=a.get("metric"), s=a.get("selecao"), l=a.get("linha"),
+                        dec=x.get("decisao"), u=x.get("stake_u"), om=x.get("odd_entrada_min"), odd=a.get("odd"),
+                        casa=BOOK.get(a.get("casa"), a.get("casa")), mot=x.get("motivo"), orig=a.get("origem"),
+                        g=a.get("jogo"), tip=a.get("tip"), multi=a.get("multi_id")))
+    js = json.dumps(dict(apostas=out, stake_max=BC["STAKE_MAX_U"], kelly=BC["KELLY_FRACAO"], peso=BC["PESO_MODELO"],
+                         valor_min=BC["VALOR_MIN"]), ensure_ascii=False).replace("</", "<\\/")
+    return f"<script type='application/json' id='bdh-banca'>{js}</script>"
+
+
 def html_blocos(L, BN, now):
     itens = L["itens"]
     ini = {i["chave"]: N.t(i["aposta"].get("inicio_utc")) for i in itens}
     done = lambda k: ini.get(k) is not None and ini[k] <= now   # noqa: E731
     sel = L["resumo"]["selos"]
-    H = [CSS, "<section class='band ag' id='mercado' style='border-top:1px solid var(--ln)'><div class='wrap'>",
+    H = [CSS, "<section class='band ag' id='mercado' style='border-top:1px solid var(--ln)'>" + banca_dados(BN) + "<div class='wrap'>",
          "<h2>Leitura do mercado<span class='exp'>experimental</span></h2>",
          "<p class='lead' style='margin-top:6px'>Para cada seleção e perna da múltipla: a odd que a casa paga na nossa linha, a odd justa "
          "do mercado (consenso das casas americanas sem margem; o plano da SportsGameOdds não traz Pinnacle nem Betfair), o valor da nossa "

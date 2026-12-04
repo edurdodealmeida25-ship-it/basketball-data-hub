@@ -1,3 +1,4 @@
+import re
 """Ponte com o agente de mercado (ops/mercado_agente.py; Eduardo, 04/12). Sem rede: coletas sintéticas no formato da SportsGameOdds."""
 import json
 import sys
@@ -75,6 +76,9 @@ def test_pre_injeta_blocos_e_auditoria(tmp_path):
     assert out["apostas_lidas"] == 1 and out["com_preco"] == 1
     h = page.read_text()
     assert "Leitura do mercado" in h and "Banca e seleção" in h and h.index("id='mercado'") < h.index('id="gpanes"')
+    bj = json.loads(re.search(r"id='bdh-banca'>(.*?)</script>", h).group(1))   # decisão por linha para os cartões do enxuto
+    assert bj["stake_max"] == M.BC["STAKE_MAX_U"] and bj["apostas"][0]["n"] == "Jalen Johnson"
+    assert {"dec", "u", "om", "odd", "l", "s", "m"} <= set(bj["apostas"][0])
     M.cmd_pre(z, N.t("2026-12-04T10:41:00Z"))                    # reaplicar não duplica o bloco
     assert page.read_text().count("id='mercado'") == 1
     # fechamento T-30: o mercado foi para o nosso lado (under mais curto) -> CLV positivo
