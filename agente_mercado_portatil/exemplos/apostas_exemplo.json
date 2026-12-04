@@ -1,0 +1,65 @@
+[
+ {
+  "id": "a1",
+  "mandante": "Hawks",
+  "visitante": "76ers",
+  "inicio_utc": "2026-12-05T00:00:00Z",
+  "mercado": "total",
+  "selecao": "mais",
+  "linha": 227.5,
+  "odd": 1.95,
+  "casa": "draftkings",
+  "registrado_em_utc": "2026-12-04T14:20:00Z",
+  "chance_modelo": 0.56
+ },
+ {
+  "id": "a2",
+  "mandante": "Atlanta Hawks",
+  "visitante": "Philadelphia 76ers",
+  "inicio_utc": "2026-12-05T00:10:00Z",
+  "mercado": "moneyline",
+  "selecao": "Atlanta Hawks",
+  "odd": 2.02,
+  "casa": "draftkings",
+  "registrado_em_utc": "2026-12-04T14:20:00Z",
+  "chance_modelo": 0.53
+ },
+ {
+  "id": "a3",
+  "mandante": "Atlanta Hawks",
+  "visitante": "Philadelphia 76ers",
+  "inicio_utc": "2026-12-05T00:10:00Z",
+  "mercado": "spread",
+  "selecao": "away",
+  "linha": -1.5,
+  "odd": 1.91,
+  "casa": "draftkings",
+  "registrado_em_utc": "2026-12-04T14:20:00Z",
+  "chance_modelo": 0.5
+ },
+ {
+  "id": "p1",
+  "mandante": "Atlanta Hawks",
+  "visitante": "Philadelphia 76ers",
+  "inicio_utc": "2026-12-05T00:10:00Z",
+  "mercado": "prop:pontos",
+  "jogador": "Joel Embiid",
+  "selecao": "over",
+  "linha": 23.5,
+  "odd": 1.97,
+  "casa": "draftkings",
+  "registrado_em_utc": "2026-12-04T14:20:00Z",
+  "chance_modelo": 0.55
+ },
+ {
+  "id": "e1",
+  "mandante": "Detroit Pistons",
+  "visitante": "Boston Celtics",
+  "inicio_utc": "2026-12-06T00:40:00Z",
+  "mercado": "total",
+  "selecao": "under",
+  "linha": 230.5,
+  "estimada": true,
+  "chance_modelo": 0.58
+ }
+]
