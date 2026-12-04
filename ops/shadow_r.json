@@ -1,0 +1,64 @@
+{
+ "versao": "sombra-R-2026-12-04",
+ "registrado_em": "2026-12-04",
+ "origem": "Pedido do Eduardo de 04/12/2026: camada experimental para investigar regressão à média, possível supervalorização da fase recente pelo mercado e por que as convergências do BDH perdem. A exploração das 4 rodadas de 30/11 a 03/12 (1.312 mercados com fase medida) não apoiou a premissa de mercado: a linha da casa absorveu cerca de 7% da distância entre L5 e temporada, e o Under em jogador em alta acertou 48,2% contra 51,1% esperado. Por isso as hipóteses são neutras. Essa exploração está dentro da amostra e não entra no acumulado.",
+ "regra_de_revisao": "padrão em pelo menos 70% de 10 ou mais rodadas e 150 ou mais casos; antes disso nada vira regra; definições e limiares não mudam durante a confirmação; só simulação; nada entra no motor (V3 e V7.1 congelados em c75efdd)",
+ "escopo": "todo mercado da casa (pontos, rebotes, assistências, cestas de 3) casado com uma projeção válida, no último registro T-60/T-30 gravado antes do jogo; um registro por jogador, métrica e jogo",
+ "medida": "acerto do lado testado na linha de consenso da casa contra a probabilidade da casa sem margem; retorno por unidade na odd de consenso gravada; IC 90% por reamostragem de jogos, exibido só com o mínimo de jogos abaixo",
+ "ic_min_jogos": 10,
+ "controle": "Under generalizado: Under em todos os mercados do escopo, na mesma linha, odd e horário de corte",
+ "referencias": {
+  "temporada": "média da temporada até a véspera (só jogos com minutos)",
+  "janelas": {"l20": 20, "l10": 10, "l5": 5},
+  "por_minuto": "produção ÷ minutos, na temporada e no L5",
+  "contextual": "média e mediana do V7.1 congelado; o V3 não é comparado aqui (o livro de confirmação decide V7.1 × V3)"
+ },
+ "fase": {
+  "definicao": "(L5 − temporada) ÷ max(temporada, piso da métrica)",
+  "limiar": 0.15,
+  "piso": {"pts": 3.0, "reb": 1.5, "ast": 1.0, "fg3m": 0.5},
+  "min_jogos_temporada": 10,
+  "min_minutos_temporada": 15.0,
+  "rotulos": "em alta ≥ +limiar; em baixa ≤ −limiar; neutro entre os dois; sem os mínimos, sem fase"
+ },
+ "fonte": {
+  "definicao": "decomposição log-média da variação L5 − temporada (a mesma de ops/matchup.decompose); a fonte é a parcela de maior valor absoluto, só para quem está em alta ou em baixa",
+  "partes": {"pts": ["minutos", "volume", "eficiência"], "fg3m": ["minutos", "volume", "eficiência"], "reb": ["minutos", "participação"], "ast": ["minutos", "participação"]},
+  "limiar_funcao": 0.20,
+  "funcao_mudou": "minutos do L5 a 20% ou mais de distância dos minutos da temporada",
+  "leitura": "minutos ou função mudada = mudança estrutural; eficiência = tendência temporária; volume e participação ficam no meio"
+ },
+ "linhas": {
+  "abertura": "openBookOverUnder e openBookOdds do mesmo registro (informados pela fonte)",
+  "manha": "primeira coleta ODDSMANHA do dia, quando existir",
+  "fechamento": "bookOverUnder e bookOdds do último registro T-60/T-30 antes do jogo",
+  "movimento": "fechamento − abertura: subiu, igual ou caiu"
+ },
+ "R1": {
+  "nome": "A convergência perde pela combinação?",
+  "pergunta": "deficiência da metodologia de seleção",
+  "grupos": {"convergência": ["Convergência forte", "Convergência moderada"], "só tendência": ["Sinal individual isolado"], "só defesa": ["Sinal defensivo isolado"]},
+  "lado": "direção da leitura do BDH na mesma execução: alta = Over, baixa = Under",
+  "apoio": "diferença (acerto − prob. da casa) da convergência abaixo da de cada sinal isolado"
+ },
+ "R2": {
+  "nome": "O mercado supervaloriza a fase recente?",
+  "pergunta": "tendência individual temporária e reação do mercado",
+  "grupos": ["em alta", "neutro", "em baixa"],
+  "lado": "Under nos três grupos",
+  "apoio": "Under em jogador em alta com diferença acima do controle e Under em jogador em baixa abaixo do controle; no recorte por fonte, Under em alta por eficiência acima de Under em alta por minutos"
+ },
+ "R3": {
+  "nome": "O movimento da linha explica o resultado?",
+  "pergunta": "mudança nas linhas do mercado",
+  "grupos": ["linha subiu", "linha igual", "linha caiu"],
+  "lado": "Under nos três grupos",
+  "apoio": "diferença do Under distinta do controle quando a linha se move, na mesma direção em pelo menos 70% das rodadas"
+ },
+ "secundarias": {
+  "S1": "contrário da convergência de alta: Under na linha da casa (4 rodadas iniciais: 22 de 30)",
+  "S2": "lado da média da temporada em assistências e em cestas de 3: Over se a média está acima da linha da casa, Under se abaixo (4 rodadas iniciais: 63,1% e 60,2%)",
+  "nota": "achados depois do fato nas 4 rodadas iniciais; aqui são só validação prospectiva e não contam como hipótese primária"
+ },
+ "preditiva": "erro absoluto médio de temporada, L20, L10, L5 e V7.1 nos mesmos casos, no geral e por fase; mede capacidade preditiva, separada do resultado contra a casa"
+}

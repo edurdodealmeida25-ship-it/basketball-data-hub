@@ -549,7 +549,26 @@ def clv_summary(H, n_boot=2000):
     return out
 
 
-def clv_html(S, fontes, day):
+EARLY_MIN_LEAD_H = 3.0   # só exibição: coleta "cedo" a menos disso do primeiro jogo ganha aviso (não muda regra nem registro)
+
+
+def early_note(R):
+    """Horário de Brasília da coleta usada como linha cedo na rodada e a antecedência até o primeiro jogo (texto do relatório)."""
+    if R is None or len(R) == 0 or "coleta_cedo_utc" not in R or "fonte_cedo" not in R:
+        return ""
+    m = R[R.fonte_cedo == "manha"]
+    if m.empty:
+        return ""
+    t = pd.to_datetime(m.coleta_cedo_utc, utc=True, format="mixed").min()
+    lead = (pd.to_datetime(m.start_utc, utc=True, format="mixed").min() - t).total_seconds() / 3600
+    txt = f"Coleta feita às {t.tz_convert(SP):%Hh%M} de Brasília, {BA.n1(lead)} h antes do primeiro jogo."
+    if lead < EARLY_MIN_LEAD_H:
+        txt += (f" <b>Atenção:</b> a coleta saiu a menos de {EARLY_MIN_LEAD_H:.0f} h do primeiro jogo; nesta rodada o quadro não compara "
+                "manhã com fechamento.")
+    return txt
+
+
+def clv_html(S, fontes, day, nota=""):
     C = CFG["clv"]
     H = ["<h2 id='clv'>Linha cedo × linha de fechamento</h2>",
          "<p class='mu'>Pergunta do Eduardo (03/12): vale pegar a linha cedo? Para cada grupo, comparamos a linha e a odd da manhã com a última coleta antes "
@@ -557,7 +576,7 @@ def clv_html(S, fontes, day):
          "<b>CLV de preço</b> (só quando a linha não mudou) = odd da manhã × probabilidade de fechamento sem margem − 1: positivo quer dizer que a odd da manhã "
          "valia mais do que o mercado acabou pagando. Sem coleta da manhã na rodada, a comparação usa a abertura que a própria fonte informa (marcado).</p>"]
     if fontes:
-        H.append(f"<p class='mu'>Rodada de {pd.Timestamp(day):%d/%m}: linha cedo = {e(fontes)}.</p>")
+        H.append(f"<p class='mu'>Rodada de {pd.Timestamp(day):%d/%m}: linha cedo = {e(fontes)}.{' ' + nota if nota else ''}</p>")
     if not S:
         H.append("<p>Sem casos conferidos ainda.</p>")
         return "".join(H)
@@ -590,6 +609,9 @@ def multi_html(G, hist, day):
          "<p class='mu'>Registrada antes do primeiro jogo com a regra congelada (ops/multipla.json). Chance da múltipla = produto das chances das pernas; "
          "a margem da casa se acumula em cada perna. Perna de quem não jogou fica anulada e sai do produto. Retorno em 1 unidade, na odd gravada da casa indicada.</p>"]
     if G is not None and len(G):
+        if "generated_at_utc" in G:
+            t = pd.to_datetime(G.generated_at_utc, utc=True, format="mixed").min()
+            H.append(f"<p class='mu'>Rodada de {pd.Timestamp(day):%d/%m}: registrada às {t.tz_convert(SP):%Hh%M} de Brasília.</p>")
         for r in G.itertuples():
             H.append(f"<p><b>{e(r.multi_id)} · {e(OC.BOOK.get(r.book, r.book))}</b> — {e(r.resultado)} · odd {BA.n1(r.odd, 2)} · chance BDH {BA.pc(r.chance)} "
                      f"· casa sem margem {BA.pc(r.prob_casa)}<br><span class='mu'>{e(r.detalhe)}</span></p>")
@@ -630,7 +652,7 @@ def audit_block(records, day, act, no_ledger=False, n_boot=2000):
             H = _append_once(rec, CLV_LEDGER, day, R)
         else:
             H = pd.concat([H[H.target_date.astype(str) != day] if len(H) else H, R], ignore_index=True)
-    return multi_html(G, hist, day) + clv_html(clv_summary(H, n_boot) if len(H) else [], fonte, day)
+    return multi_html(G, hist, day) + clv_html(clv_summary(H, n_boot) if len(H) else [], fonte, day, early_note(R))
 
 
 # ------------------------------------------------------------------ CLI

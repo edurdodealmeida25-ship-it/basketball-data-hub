@@ -393,6 +393,27 @@ def absences(records, day, ledger, names):
     return pd.DataFrame(rows)
 
 
+A1_START = "2026-12-03"   # igual a book_audit.A1_START (conferido em teste): a partir daí, leitura sem preço real não é seleção
+
+
+def no_selection_reason(has_sel, has_edition, ncls, nconv, nfin, day):
+    """Seção 9: por que um jogo ficou sem seleção. `nfin` = leituras com linha na edição final (T-60/T-30). Com a regra A1,
+    essas leituras existem, mas não viram seleção sem preço real na última coleta."""
+    if has_sel:
+        return ""
+    if not has_edition:
+        return "nenhuma edição gravada antes do início"
+    if ncls == 0:
+        return "a edição final não registrou leituras para este jogo"
+    if nconv == 0:
+        return f"nenhuma das {ncls} leituras chegou a convergência (forte ou moderada) na edição final"
+    if nfin and str(day) >= A1_START:
+        return (f"{nfin} leitura(s) na edição final, nenhuma com preço real na última coleta de odds (regra A1); "
+                "ficaram registradas como leitura sem preço")
+    return (f"{nconv} convergência(s) na edição final, mas nenhuma linha com probabilidade experimental entre 55% e 67% "
+            "(faixa que respeita a odd teórica ≥ 1,50), ou abaixo de 20 min recentes")
+
+
 def coverage(records, day, g, gm_by_game, names_abbr):
     """Item 9: todos os jogos do calendário, com ou sem seleção, e por que um jogo ficou sem seleção."""
     rep = Path(records) / "reports" / day
@@ -430,29 +451,23 @@ def coverage(records, day, g, gm_by_game, names_abbr):
         gg = g[g.game_id == gid] if len(g) else g
         prel = S[(S.game_id == gid) & (S["mode"] == "PRELIMINAR") & S.best.astype(bool)] if len(S) else S
         prel_max = int(prel.groupby("generated_at_utc").size().max()) if len(prel) else 0
-        if len(gg):
-            why = ""
-        elif not eds:
-            why = "nenhuma edição gravada antes do início"
-        elif ncls == 0:
-            why = "a edição final não registrou leituras para este jogo"
-        elif nconv == 0:
-            why = f"nenhuma das {ncls} leituras chegou a convergência (forte ou moderada) na edição final"
-        else:
-            why = (f"{nconv} convergência(s) na edição final, mas nenhuma linha com probabilidade experimental entre 55% e 67% "
-                   "(faixa que respeita a odd teórica ≥ 1,50), ou abaixo de 20 min recentes")
+        fin = S[(S.game_id == gid) & S["mode"].isin(["T30", "T60"]) & S.best.astype(bool)] if len(S) else S
+        nfin = int((fin.generated_at_utc == fin.generated_at_utc.max()).sum()) if len(fin) else 0
+        why = no_selection_reason(bool(len(gg)), bool(eds), ncls, nconv, nfin, day)
         gmr = gm_by_game.get(gid)
         score = f"{gmr[0]}" if gmr else "—"
         fg = pd.Timestamp(cl.generated_at_utc.iloc[0]) if ncls else None
         out.append(dict(final_gen=fg, final_mode_name=str(cl["mode"].iloc[0]) if ncls else "", gid=gid, game=lab, start=start, modes=modes, final=final_mode, final_st=final_st, ncls=ncls, nconv=nconv,
                         nconv_dir=nconv_dir, nsel=len(gg), hits=int((gg.resultado == "bateu").sum()) if len(gg) else 0,
-                        nplayed=int((gg.resultado != "não jogou").sum()) if len(gg) else 0, why=why, prel_max=prel_max, score=score))
+                        nplayed=int((gg.resultado != "não jogou").sum()) if len(gg) else 0, why=why, prel_max=prel_max, score=score,
+                        nfin=nfin if str(day) >= A1_START else 0))
     return out, S
 
 
-def prelim_shadow(S, gid, act):
-    """Cartões que a preliminar mostrou para um jogo que terminou sem seleção: só informação (não entram na conta)."""
-    p = S[(S.game_id == gid) & (S["mode"] == "PRELIMINAR") & S.best.astype(bool)]
+def prelim_shadow(S, gid, act, modes=("PRELIMINAR",)):
+    """Cartões que a preliminar mostrou para um jogo que terminou sem seleção: só informação (não entram na conta).
+    Com modes=("T30", "T60") devolve as leituras da edição final (caso da regra A1: leitura sem preço)."""
+    p = S[(S.game_id == gid) & S["mode"].isin(list(modes)) & S.best.astype(bool)]
     if p.empty:
         return []
     last = p[p.generated_at_utc == p.generated_at_utc.max()]
@@ -801,10 +816,13 @@ def conv_html(j):
             "concordam (tendência individual e adversário); a probabilidade vem só da distribuição do V7.1 congelado na linha escolhida. "
             "A linha escolhida é a de maior probabilidade dentro da faixa 55%–67% (o teto de 67% é o corte de odd teórica ≥ 1,50). "
             "Por isso a probabilidade não cresce com a força do sinal: ela fica limitada pelo teto e depende de quão perto do teto cai a meia-linha disponível.</p>"
-            f"<p><b>Composição:</b> {pc(disc_f)} dos destaques principais eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} dos secundários). "
-            "Nessas métricas de contagem baixa, cada meia-linha muda muito a probabilidade, e a linha que cabe abaixo de 67% costuma ficar perto de 57%–61%; "
-            f"em pontos a escada é fina e a linha fica colada no teto (principal {pc(pts_f)}, secundário {pc(pts_m)} em pontos; "
-            f"principal {pc(oth_f)}, secundário {pc(oth_m)} nas demais). Qualquer diferença de médias, para um lado ou para o outro, é em grande parte composição de métricas, não sinal de qual classe é mais segura.</p>"
+            + (f"<p><b>Composição:</b> {pc(disc_f)} dos destaques principais eram rebotes, assistências ou cestas de 3 (contra {pc(disc_m)} dos secundários). "
+               "Nessas métricas de contagem baixa, cada meia-linha muda muito a probabilidade, e a linha que cabe abaixo de 67% costuma ficar perto de 57%–61%; "
+               f"em pontos a escada é fina e a linha fica colada no teto (principal {pc(pts_f)}, secundário {pc(pts_m)} em pontos; "
+               f"principal {pc(oth_f)}, secundário {pc(oth_m)} nas demais). Qualquer diferença de médias, para um lado ou para o outro, é em grande parte composição de métricas, não sinal de qual classe é mais segura.</p>"
+               if len(f) and len(md) else
+               "<p><b>Composição:</b> com uma classe só na rodada não há composição a comparar. Em rebotes, assistências e cestas de 3 cada meia-linha muda "
+               "muito a probabilidade, e a linha que cabe abaixo de 67% costuma ficar perto de 57%–61%; em pontos a escada é fina e a linha fica colada no teto.</p>") +
             "<div class='tw'><table><thead><tr><th>Classe</th><th>Métrica</th><th class='n'>n</th><th class='n'>Prob. média</th><th class='n'>Bateram</th></tr></thead>"
             f"<tbody>{''.join(rows)}</tbody></table></div><p class='mu'>Hipótese H3 em acompanhamento. Nada muda no motor nem nas classes.</p>")
 
@@ -850,12 +868,14 @@ def cov_html(cov, S, act, g):
         if c["nsel"]:
             continue
         txt = f"<p><b>{e(c['game'])}</b>: sem seleção porque {e(c['why'])}."
-        sh = prelim_shadow(S, c["gid"], act) if len(S) else []
+        final = bool(c.get("nfin"))   # regra A1: a edição final tinha leitura, mas sem preço real
+        sh = prelim_shadow(S, c["gid"], act, ("T30", "T60") if final else ("PRELIMINAR",)) if len(S) else []
         if sh:
             n_ok = sum(1 for _, _, r in sh if r == "bateria")
             n_pl = sum(1 for _, _, r in sh if r != "não jogou")
-            txt += (f" A última preliminar mostrava {len(sh)} cartão(ões), retirados na validação; só como informação (não contam): "
-                    f"{n_ok} de {n_pl} bateriam.</p><ul>"
+            intro = (" Leituras da edição final, só como informação (não contam): " if final else
+                     f" A última preliminar mostrava {len(sh)} cartão(ões), retirados na validação; só como informação (não contam): ")
+            txt += (f"{intro}{n_ok} de {n_pl} bateriam.</p><ul>"
                     + "".join(f"<li>{e(r.player)} · {e(r.side)} {n1(r.line)} {e(ML.get(r.metric))} ({pc(r.chance)}): real {n1(v) if v is not None else '—'} → {e(res)}</li>"
                               for r, v, res in sh) + "</ul>")
         else:
