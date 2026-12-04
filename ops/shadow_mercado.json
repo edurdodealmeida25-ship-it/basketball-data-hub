@@ -1,0 +1,22 @@
+{
+ "versao": "sombra-M6-mercado-2026-12-04",
+ "registrado_em": "2026-12-04",
+ "origem": "Pedido do Eduardo de 04/12/2026 a partir do guia de NBA Player Props de @nuncafoisorte_ (OddsNotifier, temporada 2025/26: 3.101 entradas, ROI declarado de 7,42%, sem auditoria). O método segue o mercado e não tem modelo de jogador: a vantagem vem do preço. Aqui ele roda só como sombra, com os dados de odds que o BDH já coleta.",
+ "regra_de_revisao": "padrão em pelo menos 70% de 10 ou mais rodadas e 150 ou mais casos; limiares não são reajustados com os mesmos dados; nada entra no motor (V3 e V7.1 congelados em c75efdd) nem nas seleções",
+ "lado": "under",
+ "estatisticas": {"points": "pts", "rebounds": "reb", "assists": "ast", "threePointersMade": "fg3m", "points+rebounds+assists": "pra"},
+ "casas_referencia": ["pinnacle", "fanduel", "draftkings"],
+ "nota_referencia": "O plano gratuito da SportsGameOdds não traz a Pinnacle; na prática as referências são FanDuel e DraftKings. A chance justa é o consenso sem margem das referências que cotam a mesma linha (o mesmo critério do agente de mercado); sem nenhuma referência na linha, vale o consenso sem margem de todas as casas que cotam os dois lados dela.",
+ "janela_horas_antes": 6,
+ "queda_minima_odd": 0.03,
+ "queda_de_linha_conta": true,
+ "ignora_acima_da_abertura": true,
+ "ev_minimo": 1.07,
+ "odd_minima": 1.25,
+ "diferenca_minima_linha": 0.5,
+ "ignora_indisponivel": true,
+ "liquidez_minima": "não aplicável: a SportsGameOdds não informa limite de aposta",
+ "banca": {"banca_u": 100.0, "kelly_fracao": 0.25, "stake_min_simples_u": 1.25, "stake_max_u": 2.0, "passo_u": 0.25},
+ "uma_entrada_por": "jogo × jogador × estatística: vale a primeira coleta que passa na regra (a de maior EV dentro dela)",
+ "medida": "acerto do Under contra a chance justa da entrada; lucro e ROI em unidades com a stake da regra; ROI por unidade lisa; CLV contra o fechamento justo (última coleta antes do jogo) e CLV em pontos de linha"
+}
