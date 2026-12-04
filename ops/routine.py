@@ -350,6 +350,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::sombra M5 (recepção) falhou ({ex!r})")
+    try:   # sombra M6 (Eduardo, 04/12): método de mercado de @nuncafoisorte_ — Under, EV ≥ +7%, queda de odd nas referências
+        import shadow_mercado as SMK
+        if act is not None and len(act):
+            page = _insert(page, SMK.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombra M6 (método de mercado) falhou ({ex!r})")
     try:
         import multipla as MP   # múltipla da manhã e linha cedo × fechamento (Eduardo, 03/12); contabilidade pós-modelo
         if act is not None and len(act):
