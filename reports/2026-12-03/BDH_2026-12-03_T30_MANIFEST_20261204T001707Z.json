@@ -1,0 +1,40 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-03",
+ "generated_at_utc": "2026-12-04T00:17:07.091974+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "ffe7c7aee9f722d9c89b4fc66651c75c875508a6",
+ "projection_run_id": "20261204T001705Z_3595722b",
+ "rec_dir": "records/prospective/2026-12-03/20261204T001603Z",
+ "games_in_calendar": 3,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910086",
+   "matchup": "WAS@MIA",
+   "start_utc": "2026-12-04T00:30:00+00:00",
+   "start_sp": "2026-12-03 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-03_WAS-MIA_espn401910086_T30_20261204T001707Z.html",
+   "sha256": "3bd489d0251288c955dbdf4e2f9a50e6c589ae1211695a90e7efd1ecbec80bb8",
+   "players": 24,
+   "generated_at_utc": "2026-12-04T00:17:07.551816+00:00",
+   "minutes_before_tip": 12.9
+  },
+  {
+   "game_id": "espn:401910087",
+   "matchup": "CLE@CHI",
+   "start_utc": "2026-12-04T01:00:00+00:00",
+   "start_sp": "2026-12-03 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-03_CLE-CHI_espn401910087_T30_20261204T001707Z.html",
+   "sha256": "f57cc5d642a06fbe2f6a03794cc76fa2056388c5a31b3e464be79f6f6997e8fe",
+   "players": 25,
+   "generated_at_utc": "2026-12-04T00:17:08.036983+00:00",
+   "minutes_before_tip": 42.9
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-03 19:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47234669046"
+}
