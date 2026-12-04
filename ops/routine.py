@@ -326,6 +326,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::bloco de disponibilidade falhou ({ex!r})")
+    try:   # agente de disponibilidade (Eduardo, 04/12; sinal e sombra): marcações antes do jogo × resultado
+        import disponibilidade as DSP
+        if act is not None and len(act):
+            page = _insert(page, DSP.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::agente de disponibilidade na auditoria falhou ({ex!r})")
     try:
         import shadow_m as SMm
         if act is not None and len(act):

@@ -195,6 +195,20 @@ jobs:
           # Múltipla da manhã (a primeira gravada no dia com pernas; mostrada em todas as edições do dia)
           MUL=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import multipla as m;f=m.official_json('$R');print(f or '')" 2>/dev/null || true)
           (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --day-dir "../$R" ${MUL:+--multipla "../$MUL"} --out "../$OUT")
+      - name: Agente de disponibilidade (04/12; boletim oficial + escalações da NBA; só marca seleções e pernas da múltipla, não muda motor nem seleções)
+        # Marca ok / atenção / rebaixar / retirar e grava a marcação para a auditoria da manhã. Falha aqui nunca bloqueia a entrega.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
+          python ops_src/ops/disponibilidade.py pre --day-dir "$R" --mode "$MODE" --rec-dir "$D" --injury-dir data/injury_reports \
+            --players data/processed/players_regular.parquet ${MOR:+--morning-rec "$MOR"} ${ENX:+--page "$ENX"}
       - name: Agente de mercado e banca (experimental, 04/12; converte as coletas já gravadas, 0 objetos a mais; não muda motor nem seleções)
         # Leitura do mercado + banca sobre as seleções e a múltipla, encaixadas no ENXUTO da edição. CLV e ROI saem na auditoria da manhã.
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') != 'T15'
