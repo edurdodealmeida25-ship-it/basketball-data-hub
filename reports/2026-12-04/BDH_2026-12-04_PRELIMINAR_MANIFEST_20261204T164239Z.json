@@ -1,0 +1,40 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-12-04",
+ "generated_at_utc": "2026-12-04T16:42:39.417258+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "f5b7005562afc32be8a8edaddc4d61c4ae786094",
+ "projection_run_id": "20261204T164237Z_4bd5acc8",
+ "rec_dir": "records/prospective/2026-12-04/20261204T164137Z",
+ "games_in_calendar": 2,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401909450",
+   "matchup": "PHI@ATL",
+   "start_utc": "2026-12-05T00:00:00+00:00",
+   "start_sp": "2026-12-04 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-04_PHI-ATL_espn401909450_PRELIMINAR_20261204T164239Z.html",
+   "sha256": "e3fdebd81ed4e14b32b66af2b625761c8b2953342616a5a3e15fb44479d5677c",
+   "players": 22,
+   "generated_at_utc": "2026-12-04T16:42:39.856823+00:00",
+   "minutes_before_tip": 437.3
+  },
+  {
+   "game_id": "espn:401909451",
+   "matchup": "SAS@DAL",
+   "start_utc": "2026-12-05T02:30:00+00:00",
+   "start_sp": "2026-12-04 23:30",
+   "t60_due_sp": "22:30",
+   "file": "BDH_2026-12-04_SAS-DAL_espn401909451_PRELIMINAR_20261204T164239Z.html",
+   "sha256": "63e5539a8b3d00cfbd3b8103c3921c7ba7a6cd55fc6b5038e5cdab6914b4d5c2",
+   "players": 25,
+   "generated_at_utc": "2026-12-04T16:42:40.351767+00:00",
+   "minutes_before_tip": 587.3
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-04 11:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47378658472"
+}
