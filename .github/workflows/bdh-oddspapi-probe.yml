@@ -1,0 +1,25 @@
+name: BDH sonda OddsPapi (Pinnacle em props da NBA)
+# Pedido do Eduardo (04/12): validar a sombra M6 pela Pinnacle. Só diagnóstico: lê a API e guarda o resultado como artefato.
+# Não grava registros, não muda motor, seleções nem sombras. Teto de 30 requisições por execução.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['research/probe/oddspapi_probe.py', '.github/workflows/bdh-oddspapi-probe.yml']
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Sonda
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: python research/probe/oddspapi_probe.py oddspapi_probe.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: oddspapi_probe, path: oddspapi_probe.json, retention-days: 30}
