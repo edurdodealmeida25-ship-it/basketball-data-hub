@@ -13,7 +13,7 @@ on:
         default: '0'
   push:
     branches: [bdh/game-reports]
-    paths: ['ops/**', '.github/workflows/bdh-game-reports.yml']
+    paths: ['ops/**', 'agente_mercado_portatil/**', '.github/workflows/bdh-game-reports.yml']
 permissions:
   contents: write
 concurrency: bdh-reports-${{ github.event.inputs.mode || 'PRELIMINAR' }}
@@ -40,7 +40,9 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
       - name: Testes da camada operacional
-        run: python -m pytest ops_src/ops/tests -q
+        run: |
+          python -m pytest ops_src/ops/tests -q
+          python -m unittest discover -s ops_src/agente_mercado_portatil/testes -q
       - name: Base + boletim + calendário + projeção prospectiva (motor congelado)
         run: |
           test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
@@ -193,6 +195,32 @@ jobs:
           # Múltipla da manhã (a primeira gravada no dia com pernas; mostrada em todas as edições do dia)
           MUL=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import multipla as m;f=m.official_json('$R');print(f or '')" 2>/dev/null || true)
           (cd ops_src && python -m ops.ui.lean --interface "../$ITF" ${EVJ:+--evidence "../$EVJ"} --rec-dir "../$D" ${MOR:+--morning-rec "../$MOR"} --day-dir "../$R" ${MUL:+--multipla "../$MUL"} --out "../$OUT")
+      - name: Agente de disponibilidade (04/12; boletim oficial + escalações da NBA; só marca seleções e pernas da múltipla, não muda motor nem seleções)
+        # Marca ok / atenção / rebaixar / retirar e grava a marcação para a auditoria da manhã. Falha aqui nunca bloqueia a entrega.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
+          python ops_src/ops/disponibilidade.py pre --day-dir "$R" --mode "$MODE" --rec-dir "$D" --injury-dir data/injury_reports \
+            --players data/processed/players_regular.parquet ${MOR:+--morning-rec "$MOR"} ${ENX:+--page "$ENX"}
+      - name: Agente de mercado e banca (experimental, 04/12; converte as coletas já gravadas, 0 objetos a mais; não muda motor nem seleções)
+        # Leitura do mercado + banca sobre as seleções e a múltipla, encaixadas no ENXUTO da edição. CLV e ROI saem na auditoria da manhã.
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') != 'T15'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          python ops_src/ops/mercado_agente.py pre --day-dir "$R" --mode "$MODE" ${ENX:+--page "$ENX"}
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
@@ -305,6 +333,20 @@ jobs:
           CLS=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_CLASSES_*.csv" | sort | tail -1)
           python ops_src/ops/shadow_r.py record --rec-dir "$D" --out "$R" --mode "$MODE" --players data/processed/players_regular.parquet \
             --raw "$RAW" ${CLS:+--classes "$CLS"}
+      - name: Sombra M6 método de mercado (pré-registrada em 04/12; Under com EV ≥ +7% após queda de odd; não muda cartão, seleção nem motor)
+        # Eduardo 04/12: guia de @nuncafoisorte_. Só lê a coleta de odds desta execução e as anteriores do dia (0 objetos a mais na SGO).
+        # Regras congeladas em ops/shadow_mercado.json. A janela de 6 h faz o T-60 e o T-30 contarem; a coleta da manhã serve de "antes".
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') != 'T15'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          RAW=$(find "$R" -maxdepth 1 -newer daily.log \( -name "BDH_${TARGET}_${MODE}_ODDS_RAW_*.json" -o -name "BDH_${TARGET}_${MODE}_ODDSMANHA_*.json" \) | sort | tail -1)
+          if [ -z "$RAW" ]; then echo "SOMBRA M6: sem odds coletadas nesta execução"; exit 0; fi
+          python ops_src/ops/shadow_mercado.py record --day-dir "$R" --mode "$MODE" --raw "$RAW" --target "$TARGET"
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -319,7 +361,7 @@ jobs:
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv ops/sombra_r_avaliacao.csv ops/casa_alvo_avaliacao.csv ops/casa_alvo_leituras.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv ops/sombra_r_avaliacao.csv ops/casa_alvo_avaliacao.csv ops/casa_alvo_leituras.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

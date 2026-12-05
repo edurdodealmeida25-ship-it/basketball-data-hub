@@ -1,0 +1,12 @@
+{
+  "versao": "0.1 (04/12/2026)",
+  "_nota": "Limiares congelados na criação (Eduardo, 04/12). Não mudam com os mesmos dados; revisão só depois de ~2 semanas de auditoria.",
+  "fonte_escalacao": "https://stats.nba.com/js/data/leaders/00_daily_lineups_{yyyymmdd}.json",
+  "timeout_s": 20,
+  "tentativas": 3,
+  "colega_min_v3": 24.0,
+  "titular_min_v3": 28.0,
+  "retirar_status": ["out", "doubtful", "inativo"],
+  "rebaixar_status": ["questionable"],
+  "atencao_status": ["probable"]
+}

@@ -326,6 +326,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::bloco de disponibilidade falhou ({ex!r})")
+    try:   # agente de disponibilidade (Eduardo, 04/12; sinal e sombra): marcações antes do jogo × resultado
+        import disponibilidade as DSP
+        if act is not None and len(act):
+            page = _insert(page, DSP.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::agente de disponibilidade na auditoria falhou ({ex!r})")
     try:
         import shadow_m as SMm
         if act is not None and len(act):
@@ -342,6 +350,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::sombra M5 (recepção) falhou ({ex!r})")
+    try:   # sombra M6 (Eduardo, 04/12): método de mercado de @nuncafoisorte_ — Under, EV ≥ +7%, queda de odd nas referências
+        import shadow_mercado as SMK
+        if act is not None and len(act):
+            page = _insert(page, SMK.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombra M6 (método de mercado) falhou ({ex!r})")
     try:
         import shadow_r as SRr   # regressão à média e fase recente × linha da casa (Eduardo, 04/12); só simulação
         if act is not None and len(act):
@@ -361,7 +377,15 @@ def book_blocks(z, day, x_all, act, page):
     try:
         import multipla as MP   # múltipla da manhã e linha cedo × fechamento (Eduardo, 03/12); contabilidade pós-modelo
         if act is not None and len(act):
-            page = _insert(page, MP.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "top")
+            blk = MP.audit_block(rec, day, act, getattr(z, "no_ledger", False))
+            try:   # agente de mercado (Eduardo, 04/12; experimental): CLV da entrada e ROI com × sem a banca, na mesma seção do CLV
+                import mercado_agente as AGM
+                blk += AGM.audit_block(rec, day, act, getattr(z, "no_ledger", False))
+            except Exception as ex2:   # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                print(f"::warning::agente de mercado na auditoria falhou ({ex2!r})")
+            page = _insert(page, blk, "top")
     except Exception as ex:   # noqa: BLE001
         import traceback
         traceback.print_exc()
