@@ -47,6 +47,11 @@ BACKTEST = dict(poss=(0.46, 0.30), fga=(0.32, 0.25), fgm=(0.34, 0.31), miss=(0.2
 
 
 # ------------------------------------------------------------------ esperado registrado ou reconstruído
+
+def pname(names, pid):
+    """Nome do jogador; quem ainda não está no registro de nomes aparece identificado, não como um número solto."""
+    return names.get(int(pid)) or f"jogador sem nome no registro (id {int(pid)})"
+
 def fixtures(records, day):
     fx = {}
     for f in sorted((Path(records) / "prospective" / day).glob("*/fixtures.csv")):
@@ -435,17 +440,17 @@ def build_blocks(g, day, records, players, teams, names, now=None, case_game=Non
                 real_sh = dict(fga=r.fga / tr["fga"], reb=r.reb / tr["reb"] if tr.get("reb") else np.nan, ast=r.ast / tr["fgm"], fg3a=r.fg3a / tr["fg3a"] if tr["fg3a"] else np.nan)
                 cells = "".join(f"<td>{fmt(100 * s[f'sh_{k}'], 0) if s is not None else '—'}→{fmt(100 * real_sh[k], 0)}</td>" for k in ("fga", "fg3a", "reb", "ast"))
                 tag = "" if int(r.player_id) in proj_ids else " <span class='pc pc-conflito'>sem projeção</span>"
-                trs.append(f"<tr><td>{e(names.get(int(r.player_id), r.player_id))}{tag}</td><td>{fmt(v3, 0)}→{fmt(r.mins, 0)}</td>{cells}</tr>")
+                trs.append(f"<tr><td>{e(pname(names, r.player_id))}{tag}</td><td>{fmt(v3, 0)}→{fmt(r.mins, 0)}</td>{cells}</tr>")
                 if int(r.player_id) not in proj_ids and r.mins >= 10:
-                    lis.append(f"{names.get(int(r.player_id), r.player_id)} ({ABBR[tid]}) jogou {fmt(r.mins, 1)} min sem minutos projetados.")
+                    lis.append(f"{pname(names, r.player_id)} ({ABBR[tid]}) jogou {fmt(r.mins, 1)} min sem minutos projetados.")
             played = set(team_act[team_act.mins > 0].player_id.astype(int))
             known = []
             for r in (sp[(sp.team_id == tid)].itertuples() if len(sp) else []):
                 if int(r.player_id) not in played and r.v3_min >= 10:
                     if r.status == "out":
-                        known.append(names.get(int(r.player_id), str(r.player_id)))
+                        known.append(pname(names, r.player_id))
                     else:
-                        lis.append(f"{names.get(int(r.player_id), r.player_id)} ({ABBR[tid]}) tinha {fmt(r.v3_min, 0)} min projetados e não jogou sem aviso de ‘fora’ no registro (status: {STATUS.get(r.status, r.status)}).")
+                        lis.append(f"{pname(names, r.player_id)} ({ABBR[tid]}) tinha {fmt(r.v3_min, 0)} min projetados e não jogou sem aviso de ‘fora’ no registro (status: {STATUS.get(r.status, r.status)}).")
             if known:
                 lis.append(f"Ausências conhecidas de {ABBR[tid]} (fora no boletim; projeção original preservada): {', '.join(known)}.")
             b4.append(f"<details><summary>{e(gname)} · {e(ABBR[tid])}: participação esperada (L10) → realizada</summary><div class='ptw'><table class='pt'>"

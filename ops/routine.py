@@ -359,6 +359,22 @@ def book_blocks(z, day, x_all, act, page):
         traceback.print_exc()
         print(f"::warning::sombra M6 (método de mercado) falhou ({ex!r})")
     try:
+        import shadow_r as SRr   # regressão à média e fase recente × linha da casa (Eduardo, 04/12); só simulação
+        if act is not None and len(act):
+            page = _insert(page, SRr.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombra R (regressão à média) falhou ({ex!r})")
+    try:
+        import casa_alvo as CAv   # preço da casa em que o Eduardo aposta (Stake), 04/12; só contabilidade, sem requisição
+        if act is not None and len(act):
+            page = _insert(page, CAv.audit_block(rec, day, act, x_all, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::casa-alvo (preço da Stake) falhou ({ex!r})")
+    try:
         import multipla as MP   # múltipla da manhã e linha cedo × fechamento (Eduardo, 03/12); contabilidade pós-modelo
         if act is not None and len(act):
             blk = MP.audit_block(rec, day, act, getattr(z, "no_ledger", False))

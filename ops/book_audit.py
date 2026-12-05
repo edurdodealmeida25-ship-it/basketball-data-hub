@@ -151,11 +151,15 @@ def _compares(day_dir):
     return out
 
 
-def price_status(sel, day_dir):
+def price_status(sel, day_dir, book=None):
     """Para cada seleção: status do preço na última coleta antes do início que trouxe o mesmo jogador, métrica e lado.
     'vale' só quando alguma casa paga a odd mínima NA MESMA LINHA da seleção (regra A1); quando o 'vale' é de outro degrau
-    da escada, fica 'outra_linha'. Grava a casa de maior odd, a linha, a odd e o horário da coleta."""
+    da escada, fica 'outra_linha'. Grava a casa de maior odd, a linha, a odd e o horário da coleta.
+    book: olha só as linhas dessa casa (medição da casa-alvo, ops/casa_alvo.py). Sem ele, a regra A1 segue igual: qualquer casa."""
     comps = _compares(day_dir)
+    if book:
+        comps = [c[c.bookmaker == book] for c in comps if "bookmaker" in c.columns]
+        comps = [c for c in comps if len(c)]
     rows = []
     for r in sel.itertuples():
         st = _utc(r.start_utc)
@@ -244,16 +248,26 @@ def backfill_prices(records, sel_ledger, skip=()):
 
 
 # ------------------------------------------------------------------ estatística
+MIN_GAMES_CI = 10   # abaixo disso a reamostragem de jogos não dá intervalo que preste (3 jogos geram faixas falsamente estreitas)
+
+
+def ci_txt(ci, mul=100.0, suf=""):
+    """Intervalo para exibição: ' (a a b)' em cinza, ou vazio quando não há jogos suficientes para um intervalo."""
+    if ci is None or not (np.isfinite(ci[0]) and np.isfinite(ci[1])):
+        return ""
+    return f" <span class='mu'>({sg(mul * ci[0])}{suf} a {sg(mul * ci[1])}{suf})</span>"
+
+
 def boot_games(df, col, minus=None, n=2000, seed=7, game_col="game_id"):
     """IC de 90% por reamostragem de jogos (o jogo inteiro entra ou sai junto) para média(col) − média(minus).
-    Vetorizado: soma por jogo e sorteio de jogos com reposição."""
+    Vetorizado: soma por jogo e sorteio de jogos com reposição. Com menos de MIN_GAMES_CI jogos não devolve intervalo."""
     d = df[pd.to_numeric(df[col], errors="coerce").notna()]
     if d.empty:
         return np.nan, np.nan
     key = d[game_col].astype(str) + "|" + (d["target_date"].astype(str) if "target_date" in d else "")
     a = pd.to_numeric(d[col]).astype(float) - (pd.to_numeric(d[minus]).astype(float) if minus else 0.0)
     g = pd.DataFrame(dict(k=key.to_numpy(), a=a.to_numpy())).groupby("k").a.agg(["sum", "count"])
-    if len(g) < 2:
+    if len(g) < MIN_GAMES_CI:
         return np.nan, np.nan
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(g), (n, len(g)))
@@ -301,11 +315,9 @@ def _quadro(groups):
             continue
         mc = f"<td class='n'>{m['n']}</td><td class='n'>{pc(m['hit'], 1)}</td><td class='n'>{pc(m['exp'], 1)}</td>" if m else "<td>—</td><td>—</td><td>—</td>"
         if b:
-            lo, hi = b["diff_ci"]
-            rl, rh = b["ret_ci"]
             bc = (f"<td class='n'>{b['n']}</td><td class='n'>{pc(b['hit'], 1)}</td><td class='n'>{pc(b['exp'], 1)}</td>"
-                  f"<td class='n'>{sg(100 * b['diff'])} <span class='mu'>({sg(100 * lo)} a {sg(100 * hi)})</span></td>"
-                  f"<td class='n'>{sg(100 * b['ret'])}% <span class='mu'>({sg(100 * rl)}% a {sg(100 * rh)}%)</span></td>")
+                  f"<td class='n'>{sg(100 * b['diff'])}{ci_txt(b['diff_ci'])}</td>"
+                  f"<td class='n'>{sg(100 * b['ret'])}%{ci_txt(b['ret_ci'], suf='%')}</td>")
         else:
             bc = "<td colspan='5' class='mu'>sem linha da casa</td>"
         trs.append(f"<tr><td>{e(lab)}</td>{mc}{bc}</tr>")

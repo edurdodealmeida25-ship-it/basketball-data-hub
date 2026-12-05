@@ -1,0 +1,25 @@
+{
+  "versao": "casa-alvo-2026-12-04",
+  "registrado_em": "2026-12-04",
+  "origem": "Eduardo, 04/12/2026: aposta só na Stake (internacional). As odds gravadas até aqui são de casas americanas, em que ele não consegue apostar.",
+  "regra_de_revisao": "Definições fixas enquanto a medição acumula. Só contabilidade depois do modelo: não muda cartão, limiar, regra A1, V3 nem V7.1, e nenhuma linha ou odd entra no motor.",
+  "casa": "stake",
+  "nome": "Stake",
+  "fonte": "Os mesmos *_ODDS_RAW_* e *_ODDS_COMPARA_* já gravados antes do jogo (campo byBookmaker). Este módulo não faz requisição.",
+  "preco": {
+    "linha": "overUnder da casa-alvo no mercado principal do jogador",
+    "exige": "Over e Under disponíveis na mesma linha, na última coleta antes do início do jogo",
+    "prob_sem_margem": "(1 ÷ odd do over) ÷ (1 ÷ odd do over + 1 ÷ odd do under)",
+    "margem": "1 ÷ odd do over + 1 ÷ odd do under − 1"
+  },
+  "universo": "Mercados do último registro da sombra R antes de cada jogo que também têm preço na casa-alvo. Mesmos casos e mesmo horário de corte para os dois preços.",
+  "lados": {
+    "modelo": "Over se a média do V7.1 está acima da linha, Under se abaixo; igual à linha fica fora",
+    "temporada": "Over se a média da temporada está acima da linha, Under se abaixo; igual à linha fica fora",
+    "under": "Under em todos os mercados (controle)",
+    "leitura": "direção da leitura do BDH na mesma execução (alta = Over, baixa = Under)"
+  },
+  "medida": "Cada lado é definido na linha de cada preço (casa-alvo e consenso). Acerto contra a probabilidade sem margem daquele preço e retorno por unidade na odd dele.",
+  "leituras_finais": "Status de cada leitura final só com as linhas da casa-alvo no ODDS_COMPARA, pela mesma conta da regra A1. vale = linha da casa-alvo igual à da leitura ou mais fácil, com odd igual ou acima da odd mínima da leitura (mínima conservadora); nao_vale = idem, com odd abaixo da mínima; linha_dificil = a casa-alvo só tem linha mais difícil que a da leitura; sem_preco = a casa-alvo não tem o mercado. O acerto é conferido na linha da casa-alvo.",
+  "ic_min_jogos": 10
+}

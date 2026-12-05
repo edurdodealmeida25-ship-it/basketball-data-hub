@@ -24,7 +24,7 @@ EAST = {"ATL", "BOS", "BKN", "CHA", "CHI", "CLE", "DET", "IND", "MIA", "MIL", "N
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
 ALIAS = dict(GSW="GS", NOP="NO", NYK="NY", SAS="SA", UTA="UTAH", WAS="WSH", PHX="PHO")
 BOOK = dict(fanduel="FanDuel", draftkings="DraftKings", betmgm="BetMGM", caesars="Caesars", espnbet="ESPN BET", bovada="Bovada",
-            unibet="Unibet", pointsbet="PointsBet", williamhill="William Hill")
+            unibet="Unibet", pointsbet="PointsBet", williamhill="William Hill", stake="Stake")
 
 
 def e(x):

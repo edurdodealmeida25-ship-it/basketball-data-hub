@@ -336,7 +336,8 @@ def summary_html(S, G):
                 "seleção oficial desde a primeira rodada com odds coletadas depois do registro; nenhuma muda cartão.</p>")
     rounds = G.target_date.nunique() if G is not None and len(G) else 0
     H = [f"<h2 id='sombra-m'>Sombras M1 a M4 (pré-registradas em 03/12)</h2><p class='mu'>Acumulado de {rounds} rodada(s). Nada aqui muda a seleção oficial nem "
-         "os limiares (ops/shadow_m.json, hash em cada registro). Revisão só quando o padrão aparecer em pelo menos 70% de 10 ou mais rodadas com 150 ou mais casos.</p>"]
+         "os limiares (ops/shadow_m.json, hash em cada registro). O intervalo de 90% só aparece com 10 ou mais jogos. "
+         "Revisão só quando o padrão aparecer em pelo menos 70% de 10 ou mais rodadas com 150 ou mais casos.</p>"]
     names = {k: CFG[k]["nome"] for k in ("M1", "M2", "M3", "M4")}
     for k in ("M1", "M2", "M3", "M4"):
         rows = S.get(k)
@@ -347,12 +348,13 @@ def summary_html(S, G):
             if not r.get("n"):
                 trs.append(f"<tr><td>{_h.escape(r['grupo'])}</td><td class='n'>0</td><td colspan='4' class='mu'>sem casos</td></tr>")
                 continue
-            dif = (f"{sg(100 * r['dif'])} <span class='mu'>({sg(100 * r['dif_ci'][0])} a {sg(100 * r['dif_ci'][1])})</span>" if np.isfinite(r.get("dif", np.nan)) else "—")
-            ret = (f"{sg(100 * r['ret'])}% <span class='mu'>({sg(100 * r['ret_ci'][0])}% a {sg(100 * r['ret_ci'][1])}%)</span>" if np.isfinite(r.get("ret", np.nan)) else "—")
+            dif = f"{sg(100 * r['dif'])}{BA.ci_txt(r.get('dif_ci'))}" if np.isfinite(r.get("dif", np.nan)) else "—"
+            ret = f"{sg(100 * r['ret'])}%{BA.ci_txt(r.get('ret_ci'), suf='%')}" if np.isfinite(r.get("ret", np.nan)) else "—"
             extra = (f"<div class='mu'>minutos {sg(r['min_vs_v3'])} vs V3 · pontos {sg(r['pts_vs_modelo'])} vs modelo</div>" if "min_vs_v3" in r else "")
             trs.append(f"<tr><td>{_h.escape(r['grupo'])}{extra}</td><td class='n'>{r['n']}</td><td class='n'>{pc(r['acerto'], 1)}</td><td class='n'>{pc(r['esperado'], 1)}</td>"
                        f"<td class='n'>{dif}</td><td class='n'>{ret}</td></tr>")
-        ref = "esperado = prob. da casa sem margem" if k in ("M1", "M2", "M4") else "esperado = prob. do modelo na nossa linha"
+        ref = ("acerto = lado do modelo na linha da casa; esperado = prob. da casa sem margem" if k in ("M1", "M2", "M4")
+               else "esperado = prob. do modelo na nossa linha")
         H.append(f"<h3>{k}. {_h.escape(names[k])}</h3><div class='tw'><table><thead><tr><th>Grupo</th><th class='n'>n</th><th class='n'>Acerto</th>"
                  f"<th class='n'>Esperado</th><th class='n'>Diferença p.p. (IC 90%)</th><th class='n'>Retorno/unid. (IC 90%)</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>"
                  f"<p class='mu'>{_h.escape(ref)}. Nos cartões, o acerto é na nossa linha.</p>")

@@ -302,8 +302,8 @@ def summary_html(rows, G):
         if not r.get("n"):
             trs.append(f"<tr><td>{_h.escape(r['grupo'])}</td><td class='n'>0</td><td colspan='4' class='mu'>sem casos</td></tr>")
             continue
-        dif = f"{sg(100 * r['dif'])} <span class='mu'>({sg(100 * r['dif_ci'][0])} a {sg(100 * r['dif_ci'][1])})</span>"
-        ret = f"{sg(100 * r['ret'])}% <span class='mu'>({sg(100 * r['ret_ci'][0])}% a {sg(100 * r['ret_ci'][1])}%)</span>"
+        dif = f"{sg(100 * r['dif'])}{BA.ci_txt(r.get('dif_ci'))}"
+        ret = f"{sg(100 * r['ret'])}%{BA.ci_txt(r.get('ret_ci'), suf='%')}"
         trs.append(f"<tr><td>{_h.escape(r['grupo'])}</td><td class='n'>{r['n']}</td><td class='n'>{pc(r['acerto'], 1)}</td><td class='n'>{pc(r['esperado'], 1)}</td>"
                    f"<td class='n'>{dif}</td><td class='n'>{ret}</td></tr>")
     return (head + f"<p class='mu'>Acumulado de {rounds} rodada(s). Ideia do gráfico da M.C. Analytics, com números próprios (play-by-play da ESPN). "
