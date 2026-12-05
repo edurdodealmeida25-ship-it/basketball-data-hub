@@ -1,0 +1,143 @@
+{
+ "smoke": false,
+ "escolha_valid": "TIT+AUS",
+ "minutos_da_escolha": "TIT+AUS",
+ "veredito": {
+  "VALID": {
+   "minutos": {
+    "pct": -7.277009340082564,
+    "ic": [
+     -8.225069840410784,
+     -6.406450276378671
+    ],
+    "passa": true
+   },
+   "pontos": {
+    "pct": -2.1968702826758304,
+    "ic": [
+     -2.625612403042584,
+     -1.774198724530187
+    ],
+    "passa": true
+   },
+   "alem_ausencia_pp": {
+    "valor": 3.2370241689146173,
+    "passa": true
+   },
+   "placebo": {
+    "pct": 0.3814307734000406,
+    "fracao_do_ganho": -0.05241586970337912,
+    "passa": true
+   },
+   "n": 21124
+  },
+  "TESTE": {
+   "minutos": {
+    "pct": -5.647710412785962,
+    "ic": [
+     -7.265160890373861,
+     -4.223893996277783
+    ],
+    "passa": true
+   },
+   "pontos": {
+    "pct": -1.9609531504084714,
+    "ic": [
+     -2.807794885609866,
+     -1.0758919650598784
+    ],
+    "passa": true
+   },
+   "alem_ausencia_pp": {
+    "valor": 3.6452518257184288,
+    "passa": true
+   },
+   "placebo": {
+    "pct": 0.7834233319787643,
+    "fracao_do_ganho": -0.13871520930059675,
+    "passa": true
+   },
+   "n": 2199
+  }
+ },
+ "rejeicoes": {
+  "ic_minutos_teste_cruza_zero": false,
+  "so_com_ausencia": false,
+  "placebo_ge_50pct": false,
+  "cobertura_casamento_lt_99pct": true
+ },
+ "sucesso_retrospectivo": false,
+ "cobertura_titularidade_elegiveis": 0.9953125711078412,
+ "cobertura_casamento": {
+  "2023-24": {
+   "jogos_espn": 1231,
+   "atletas_mapeados": 569,
+   "linhas_box": 26399,
+   "cobertura": 0.9998484791090572,
+   "time_jogos_com_5_titulares": 1.0,
+   "concordancia_vetor": 1.0
+  },
+  "2024-25": {
+   "jogos_espn": 1231,
+   "atletas_mapeados": 567,
+   "linhas_box": 26303,
+   "cobertura": 0.9998479260920807,
+   "time_jogos_com_5_titulares": 1.0,
+   "concordancia_vetor": 1.0
+  },
+  "2025-26": {
+   "jogos_espn": 1231,
+   "atletas_mapeados": 582,
+   "linhas_box": 26649,
+   "cobertura": 0.9991744530751623,
+   "time_jogos_com_5_titulares": 1.0,
+   "concordancia_vetor": 0.9998782022654379
+  },
+  "2026-27": {
+   "jogos_espn": 311,
+   "atletas_mapeados": 482,
+   "linhas_box": 7219,
+   "cobertura": 0.9535946807036986,
+   "time_jogos_com_5_titulares": 0.9510703363914373,
+   "concordancia_vetor": 1.0
+  }
+ },
+ "n": {
+  "DESENV": 41832,
+  "VALID": 21124,
+  "TESTE": 2199
+ },
+ "taxa_mudanca_titularidade": {
+  "VALID": 0.10750804771823519,
+  "TESTE": 0.0964074579354252
+ },
+ "coeficientes_minutos": {
+  "AUS": {
+   "b0": 23.55718401383311,
+   "v3_min": 0.9279236275833318,
+   "redis_min_or": 0.6229189216049431
+  },
+  "TIT": {
+   "b0": 23.55718401383311,
+   "v3_min": 0.9406173516758406,
+   "big_dst": 1.5714261014265387,
+   "sm_dst": 4.337512100792898,
+   "dst": 3.898810021411209
+  },
+  "TIT+AUS": {
+   "b0": 23.55718401383311,
+   "v3_min": 0.9357071661450794,
+   "big_dst": 1.0307332429307827,
+   "sm_dst": 3.7005163628231785,
+   "dst": 3.2773166668073617,
+   "redis_min_or": 0.4876468796191892
+  },
+  "PLACEBO": {
+   "b0": 23.55718401383311,
+   "v3_min": 0.9443667339985092,
+   "big_dstp": 0.1996279820763604,
+   "sm_dstp": 0.1289718159233814,
+   "dstp": 0.13765741437356036
+  }
+ }
+}
