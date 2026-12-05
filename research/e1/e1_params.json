@@ -1,0 +1,31 @@
+{
+  "experimento": "E1 — minutos pela escalação confirmada (retrospectivo)",
+  "congelado_em": "2026-12-05",
+  "autorizado_por": "Eduardo, 05/12/2026 22:22Z (cartão: Autorizar o E1 retrospectivo)",
+  "periodos": {"DESENV": ["2023-24", "2024-25"], "VALID": ["2025-26"], "TESTE": ["2026-27"], "TESTE_ate": "2026-11-28"},
+  "elegibilidade": "mesma do V7.1: prior_games >= 10, mesmo time do jogo anterior, v3_pts presente, minutos > 0",
+  "titularidade": {"janela_recente": 5, "min_periods": 3, "fallback": "titularidade do jogo anterior", "papel_grande_v3_min": 28, "mudou_abs_dst": 0.6},
+  "variantes_minutos": {
+    "BASE": ["v3_min"],
+    "AUS": ["v3_min", "redis_min_or"],
+    "TIT": ["v3_min", "big_dst", "sm_dst", "dst"],
+    "TIT+AUS": ["v3_min", "big_dst", "sm_dst", "dst", "redis_min_or"],
+    "PLACEBO": ["v3_min", "big_dstp", "sm_dstp", "dstp"]
+  },
+  "variante_taxa": "TIT+TAXA = minutos do TIT + coluna decomp × promovido (dst >= 0,6) na regressão de produção do V7.1",
+  "ajuste": "minutos: ridge alpha=1 (challengers.model.fit_lin) só no DESENV; produção: candidate V7.1 (v3 + decomp) reajustada como o baseline (VALID: DESENV; TESTE: DESENV+VALID)",
+  "bootstrap": {"unidade": "data", "reps": 1000, "ic": 0.95, "seed": 7},
+  "criterios_sucesso": {
+    "minutos_pct_max": -3.0, "minutos_ic_abaixo_de_zero": true,
+    "pts_pct_max": -0.5, "pts_ic_abaixo_de_zero": true,
+    "ganho_alem_ausencia_pp_min": 2.0,
+    "em": ["VALID", "TESTE"]
+  },
+  "criterios_rejeicao": [
+    "IC dos minutos no TESTE cruza zero",
+    "o ganho só aparece junto com a ausência (TIT sozinho não passa no VALID)",
+    "o placebo reproduz >= 50% do ganho em minutos",
+    "cobertura do casamento de titulares < 99% em alguma temporada"
+  ],
+  "escolha": "o VALID escolhe entre TIT, TIT+AUS e TIT+TAXA pelo menor erro de pontos; o TESTE é consultado uma vez, só para a variante escolhida (as demais aparecem como informação)"
+}
