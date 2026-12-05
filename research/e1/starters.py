@@ -70,9 +70,12 @@ def main():
         S = S.drop_duplicates(["date", "tid", "player_id"])
         cov = Bs.merge(S[["date", "tid", "player_id", "starter"]], on=["date", "tid", "player_id"], how="left")
         st5 = cov.groupby(["date", "tid"]).starter.sum()
+        win = cov.date <= A.date.max()   # informativo: só os dias que o play-by-play cobre
         rep[s] = dict(jogos_espn=int(ng), atletas_mapeados=int(len(mp)), linhas_box=int(len(Bs)),
                       cobertura=float(cov.starter.notna().mean()),
                       time_jogos_com_5_titulares=float((st5 == 5).mean()),
+                      ultimo_dia_pbp=str(A.date.max().date()), linhas_box_apos_pbp=int((~win).sum()),
+                      cobertura_na_janela_pbp=float(cov[win].starter.notna().mean()),
                       concordancia_vetor=float((M.athlete.map(mp) == M.player_id).mean()))
         outs.append(S[["date", "tid", "player_id", "starter", "game_id"]]
                     .rename(columns={"date": "game_date", "tid": "team_id", "game_id": "espn_id"}))
