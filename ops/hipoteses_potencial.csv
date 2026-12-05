@@ -31,3 +31,11 @@ target_date,hyp,reading,n,value
 2026-12-03,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
 2026-12-03,H15,em 1 de 1 seleções o ambiente desviou no mesmo sentido do resultado,1,1.0
 2026-12-03,H16,nenhuma seleção de alta com tendência recente ≥ 15%,0,
+2026-12-04,H9,1 dessas com alta apoiada em mais minutos (função/rotação); 0 acerto(s),1,0.0
+2026-12-04,H10,sem seleções de rebotes,0,
+2026-12-04,H11,volume e conversão do time explicam 18% do desvio; participação (proxy) 79%,1,0.18384884948718716
+2026-12-04,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,1,0.0
+2026-12-04,H13,1 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Joel Embiid (PHI); efeito nos companheiros no bloco 4,1,1.0
+2026-12-04,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
+2026-12-04,H15,em 0 de 1 seleções o ambiente desviou no mesmo sentido do resultado,1,0.0
+2026-12-04,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 0 acerto(s),1,0.0

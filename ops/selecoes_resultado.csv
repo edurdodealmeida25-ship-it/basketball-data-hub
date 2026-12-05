@@ -42,3 +42,4 @@ target_date,mode,generated_at_utc,game_id,game,tip,start_utc,player_id,player,te
 2026-12-02,T60,2026-12-03T00:26:03.323785+00:00,espn:401910088,TOR@SAS,22h00,2026-12-03T01:00:00+00:00,1627751,Jakob Poeltl,TOR,pts,Over,8.5,0.6533,1.54,Convergência moderada,16.0,bateu
 2026-12-02,T60,2026-12-03T01:55:17.691834+00:00,espn:401910083,SAC@PHX,23h00,2026-12-03T02:00:00+00:00,1626164,Devin Booker,PHX,fg3m,Over,1.5,0.6108,1.64,Convergência moderada,3.0,bateu
 2026-12-03,T30,2026-12-04T00:17:34.320886+00:00,espn:401910087,CLE@CHI,22h00,2026-12-04T01:00:00+00:00,1630188,Jalen Smith,CHI,reb,Under,7.5,0.5599,1.79,Convergência moderada,10.0,não bateu
+2026-12-04,T30,2026-12-05T01:48:16.714399+00:00,espn:401909451,SAS@DAL,23h30,2026-12-05T02:30:00+00:00,1642264,Stephon Castle,SAS,ast,Over,6.5,0.5967,1.68,Convergência moderada,4.0,não bateu
