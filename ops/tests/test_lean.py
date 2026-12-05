@@ -73,6 +73,18 @@ def test_merge_keeps_all_games_and_marks_started():
     assert d["meta"]["gen"] == "23h30"
 
 
+def test_late_preliminar_does_not_replace_pre_tip_edition():
+    def ed(kind, gen, f, ids):
+        games = [dict(id=i, away=i[:3].upper(), home=i[4:].upper(), tip="22h00", head={}, picks=[]) for i in ids]
+        return dict(games=games, search=[], meta=dict(kind=kind, gen=gen, date="03/12/2026"), file=f, changes=[])
+    t60 = ed("T-60", "20h26", "BDH_2026-12-03_T60_INTERFACE_x.html", ["cle-chi"])
+    pre = ed("Manhã · prévia", "20h42", "BDH_2026-12-03_PRELIMINAR_INTERFACE_y.html", ["cle-chi", "uta-por"])
+    t30 = ed("T-30", "20h46", "BDH_2026-12-03_T30_INTERFACE_z.html", ["was-mia"])
+    d = lean.merge_editions([("20261203T232641Z", t60), ("20261203T234208Z", pre), ("20261203T234646Z", t30)], "2026-12-03")
+    g = {x["id"]: x["ed"] for x in d["games"]}
+    assert g == {"cle-chi": "T-60 · 20h26", "uta-por": "Manhã · prévia · 20h42", "was-mia": "T-30 · 20h46"}
+
+
 def test_tip_after_midnight_is_next_day():
     assert lean.tip_utc("2026-12-02", "00h30").isoformat() == "2026-12-03T03:30:00+00:00"
     assert lean.tip_utc("2026-12-02", "21h00").isoformat() == "2026-12-03T00:00:00+00:00"
