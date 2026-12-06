@@ -1,0 +1,148 @@
+{
+ "versao": "mercado-portatil-0.1",
+ "gerado_em_utc": "2026-12-06T10:35:17Z",
+ "apostas": [
+  {
+   "chave": "2026-12-05|BOS@DET|prop:rebotes|Isaiah Joe|under|3.5",
+   "aposta": {
+    "id": "2026-12-05|BOS@DET|prop:rebotes|Isaiah Joe|under|3.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Detroit Pistons",
+    "visitante": "Boston Celtics",
+    "evento_id": "GdVTtHIA7rFGkKsvK3WC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-06T00:30:00Z",
+    "jogo": "BOS@DET",
+    "tip": "21h30",
+    "mercado": "prop:rebotes",
+    "jogador": "Isaiah Joe",
+    "jogador_bdh": "Isaiah Joe",
+    "player_id": 1630198,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 3.5,
+    "chance_modelo": 0.687,
+    "odd_min_bdh": 1.46,
+    "odd": 1.73,
+    "casa": "caesars",
+    "preco_coleta_utc": "2026-12-05T10:35:33Z",
+    "registrado_em_utc": "2026-12-05T10:35:33Z",
+    "multi_id": "D"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "GdVTtHIA7rFGkKsvK3WC",
+    "mandante": "Detroit Pistons",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-06T00:30:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 834
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-05|MEM@POR|prop:rebotes|Kris Murray|under|4.5",
+   "aposta": {
+    "id": "2026-12-05|MEM@POR|prop:rebotes|Kris Murray|under|4.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Memphis Grizzlies",
+    "evento_id": "dr4s5dR6Ke7iV0qTu0rW",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-06T03:00:00Z",
+    "jogo": "MEM@POR",
+    "tip": "00h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Kris Murray",
+    "jogador_bdh": "Kris Murray",
+    "player_id": 1631200,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 4.5,
+    "chance_modelo": 0.6814,
+    "odd_min_bdh": 1.47,
+    "odd": 1.8,
+    "casa": "caesars",
+    "preco_coleta_utc": "2026-12-05T10:35:33Z",
+    "registrado_em_utc": "2026-12-05T10:35:33Z",
+    "multi_id": "D"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "dr4s5dR6Ke7iV0qTu0rW",
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Memphis Grizzlies",
+    "inicio_utc": "2026-12-06T03:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 984
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-05|BOS@DET|prop:rebotes|Neemias Queta|over|6.5",
+   "aposta": {
+    "id": "2026-12-05|BOS@DET|prop:rebotes|Neemias Queta|over|6.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Detroit Pistons",
+    "visitante": "Boston Celtics",
+    "evento_id": "GdVTtHIA7rFGkKsvK3WC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-06T00:30:00Z",
+    "jogo": "BOS@DET",
+    "tip": "21h30",
+    "mercado": "prop:rebotes",
+    "jogador": "Neemias Queta",
+    "jogador_bdh": "Neemias Queta",
+    "player_id": 1629674,
+    "metric": "reb",
+    "selecao": "over",
+    "linha": 6.5,
+    "chance_modelo": 0.6106,
+    "odd_min_bdh": 1.64,
+    "odd": 2.02,
+    "casa": "fanduel",
+    "preco_coleta_utc": "2026-12-05T10:35:33Z",
+    "registrado_em_utc": "2026-12-05T10:35:33Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "GdVTtHIA7rFGkKsvK3WC",
+    "mandante": "Detroit Pistons",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-06T00:30:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 834
+   },
+   "situacao": "sem captura de fechamento"
+  }
+ ],
+ "resumo": {
+  "todas": {
+   "n": 0
+  },
+  "por_mercado": {
+   "prop": {
+    "n": 0
+   }
+  },
+  "clv_em_pontos": {
+   "n": 0
+  },
+  "situacoes": {
+   "sem captura de fechamento": 3
+  }
+ },
+ "data": "2026-12-05"
+}
