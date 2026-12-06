@@ -88,3 +88,23 @@ def test_late_preliminar_does_not_replace_pre_tip_edition():
 def test_tip_after_midnight_is_next_day():
     assert lean.tip_utc("2026-12-02", "00h30").isoformat() == "2026-12-03T03:30:00+00:00"
     assert lean.tip_utc("2026-12-02", "21h00").isoformat() == "2026-12-03T00:00:00+00:00"
+
+
+def test_linhas_que_valem_vem_do_selecoes_da_mesma_edicao(tmp_path):
+    itf = tmp_path / "BDH_2026-12-04_PRELIMINAR_INTERFACE_20261204T171935Z.html"
+    itf.write_text(_itf(R))
+    (tmp_path / "BDH_2026-12-04_PRELIMINAR_SELECOES_20261204T171935Z.csv").write_text(
+        "player,metric,side,line,chance,odd_min,best\nA B,pts,Under,24.5,0.66,1.52,True\nA B,pts,Under,23.5,0.58,1.72,False\n"
+        "C D,reb,Over,7.5,0.57,1.75,True\n")
+    sp = lean.selecoes_path(itf)
+    assert sp and sp.name.endswith("_SELECOES_20261204T171935Z.csv")
+    d = lean.build_data(lean.read_interface(itf.read_text()), None, itf.name, lines=lean.selection_lines(sp))
+    p = d["games"][0]["picks"][0]
+    assert p["ln"] == [[23.5, 58.0, 1.72, False], [24.5, 66.0, 1.52, True]]
+    assert (p["prob"], p["odd"], p["line"]) == (66, "1,52", 24.5)          # números do motor sem alteração
+
+
+def test_sem_selecoes_a_leitura_fica_so_com_a_melhor_linha(tmp_path):
+    assert lean.selection_lines(None) == {} and lean.selecoes_path(tmp_path / "x_INTERFACE_1.html") is None
+    d = lean.build_data(lean.read_interface(_itf(R)), None, "f.html")
+    assert d["games"][0]["picks"][0]["ln"] == []

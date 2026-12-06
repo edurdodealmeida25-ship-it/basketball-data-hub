@@ -93,8 +93,36 @@ def status_layer(search: list, cur_rec, mor_rec, registry: dict, skip_games=froz
     return changes
 
 
-def build_data(R: dict, ev: dict | None, source: str, changes: list | None = None) -> dict:
+def selecoes_path(interface) -> Path | None:
+    """SELECOES da mesma edição do INTERFACE (mesma pasta, mesmo modo e mesmo carimbo)."""
+    p = Path(interface)
+    f = p.with_name(p.name.replace("_INTERFACE_", "_SELECOES_").replace(".html", ".csv"))
+    return f if f.exists() else None
+
+
+def selection_lines(path) -> dict:
+    """Todas as linhas que passaram no critério do motor, por (jogador, métrica, lado): [[linha, chance %, odd mín., melhor]].
+    O INTERFACE só traz a melhor linha de cada leitura; o SELECOES traz também as vizinhas que ainda valem."""
+    import csv
+    out = {}
+    if not path or not Path(path).exists():
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            try:
+                row = [float(r["line"]), round(100 * float(r["chance"]), 1), float(r["odd_min"]),
+                       str(r.get("best", "")).strip().lower() == "true"]
+            except (KeyError, TypeError, ValueError):
+                continue
+            out.setdefault((r.get("player"), r.get("metric"), str(r.get("side", "")).lower()), []).append(row)
+    for v in out.values():
+        v.sort(key=lambda x: x[0])
+    return out
+
+
+def build_data(R: dict, ev: dict | None, source: str, changes: list | None = None, lines: dict | None = None) -> dict:
     idx = evidence_index(ev)
+    lines = lines or {}
     games = []
     for g in R.get("games", []):
         picks = []
@@ -107,7 +135,8 @@ def build_data(R: dict, ev: dict | None, source: str, changes: list | None = Non
                 l10=[[x.get("v"), x.get("o"), bool(x.get("hit"))] for x in p.get("l10", [])],
                 h2h=[[x.get("v"), x.get("o"), bool(x.get("hit"))] for x in p.get("h2h", [])],
                 why=(p.get("why") or [])[:3], chips=p.get("chips", []),
-                rank=e.get("rank", []), sim=e.get("sim")))
+                rank=e.get("rank", []), sim=e.get("sim"),
+                ln=lines.get((p.get("name"), p.get("metric"), str(p.get("side", "")).lower()), [])))
         games.append(dict(id=g["id"], away=g["away"], home=g["home"], tip=g.get("tip", ""),
                           head=g.get("head", {}), picks=picks))
     M = R.get("meta", {})
@@ -185,7 +214,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     R = read_interface(Path(a.interface).read_text(encoding="utf-8"))
     ev = json.loads(Path(a.evidence).read_text(encoding="utf-8")) if a.evidence else None
-    data = build_data(R, ev, Path(a.interface).name)
+    data = build_data(R, ev, Path(a.interface).name, lines=selection_lines(selecoes_path(a.interface)))
     if a.day_dir:
         cur = Path(a.interface)
         m = re.search(r"BDH_(\d{4}-\d{2}-\d{2})_", cur.name)
@@ -199,7 +228,8 @@ def main(argv=None):
             evp = next((e for e in evs if stamp_of(e) >= stamp_of(p)), evs[-1] if evs else None)
             try:
                 d = build_data(read_interface(p.read_text(encoding="utf-8")),
-                               json.loads(evp.read_text(encoding="utf-8")) if evp else None, p.name)
+                               json.loads(evp.read_text(encoding="utf-8")) if evp else None, p.name,
+                               lines=selection_lines(selecoes_path(p)))
             except Exception as exc:  # uma edição antiga ilegível não derruba a atual
                 print(f"::warning::ENXUTO: edição ignorada {p.name}: {exc!r}")
                 continue
