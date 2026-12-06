@@ -17,7 +17,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for q in (ROOT / "ops", HERE.parent / "e1b" / "vendor"):
+for q in (ROOT / "ops",):
     sys.path.insert(0, str(q))
 import book_audit as BA  # noqa: E402
 import disponibilidade as DSP  # noqa: E402
@@ -37,9 +37,18 @@ def ts(stamp):
     return pd.to_datetime(stamp, format="%Y%m%dT%H%M%SZ", utc=True)
 
 
+# nome do time -> team_id da NBA (cópia de research/e1b/vendor/injury_ids.py, para não depender de nba_api dentro da operação)
+TEAMS = {"Atlanta Hawks": 1610612737, "Boston Celtics": 1610612738, "Cleveland Cavaliers": 1610612739, "New Orleans Pelicans": 1610612740,
+ "Chicago Bulls": 1610612741, "Dallas Mavericks": 1610612742, "Denver Nuggets": 1610612743, "Golden State Warriors": 1610612744, "Houston Rockets": 1610612745,
+ "LA Clippers": 1610612746, "Los Angeles Lakers": 1610612747, "Miami Heat": 1610612748, "Milwaukee Bucks": 1610612749, "Minnesota Timberwolves": 1610612750,
+ "Brooklyn Nets": 1610612751, "New York Knicks": 1610612752, "Orlando Magic": 1610612753, "Indiana Pacers": 1610612754, "Philadelphia 76ers": 1610612755,
+ "Phoenix Suns": 1610612756, "Portland Trail Blazers": 1610612757, "Sacramento Kings": 1610612758, "San Antonio Spurs": 1610612759,
+ "Oklahoma City Thunder": 1610612760, "Toronto Raptors": 1610612761, "Utah Jazz": 1610612762, "Memphis Grizzlies": 1610612763,
+ "Washington Wizards": 1610612764, "Detroit Pistons": 1610612765, "Charlotte Hornets": 1610612766}
+
+
 def team_map():
-    import injury_ids as I
-    return {k.upper().replace(" ", "_") + "_NBA": v for k, v in I.TEAMS.items()}
+    return {k.upper().replace(" ", "_") + "_NBA": v for k, v in TEAMS.items()}
 
 
 def group(st, st_rec):
@@ -389,8 +398,7 @@ def card(g, mk, teams):
 
 
 def panel(Bk, Mk, cnt, out, name="painel.html"):
-    import injury_ids as I
-    teams = {v: k for k, v in I.TEAMS.items()}
+    teams = {v: k for k, v in TEAMS.items()}
     days = sorted(Bk.data.unique(), reverse=True)[:3] if len(Bk) else []
     body = ""
     for d in days:
