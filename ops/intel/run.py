@@ -110,6 +110,12 @@ def cmd_pre(z, kind=None):
     pk = PK.build(doc)
     pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_{stamp}.json"
     pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+    # versão curta para colar no Claude/ChatGPT: só os casos prioritários de cada jogo (mesmo pack_id, mesma importação)
+    pri = set(pk["priority"])
+    pf2 = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_IA_{stamp}.json"
+    pf2.write_text(json.dumps(clean(dict(pk, items=[i for i in pk["items"] if i["key"] in pri], n_items=len(pri),
+                                         note="Versão curta: só os casos prioritários. O pacote completo tem o universo inteiro.")),
+                              ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
     audit_prev = latest_audit(z.book_dir, target)
     page = None
     src = z.page or UI.find_page(out, target, z.mode, now)
