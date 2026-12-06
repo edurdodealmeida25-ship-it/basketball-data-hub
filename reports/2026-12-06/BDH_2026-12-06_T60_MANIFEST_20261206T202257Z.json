@@ -1,0 +1,40 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-06",
+ "generated_at_utc": "2026-12-06T20:22:57.674843+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "d1ddb6585e0320157ef31e5b57f57c90f523ab4c",
+ "projection_run_id": "20261206T202256Z_8d24a318",
+ "rec_dir": "records/prospective/2026-12-06/20261206T202223Z",
+ "games_in_calendar": 7,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401937096",
+   "matchup": "PHX@HOU",
+   "start_utc": "2026-12-06T20:30:00+00:00",
+   "start_sp": "2026-12-06 17:30",
+   "t60_due_sp": "16:30",
+   "file": "BDH_2026-12-06_PHX-HOU_espn401937096_T60_20261206T202257Z.html",
+   "sha256": "8c9baed09b938d62c755cc825d274633bcd7c47b3f52cc3335ebe0a9b0f776f8",
+   "players": 24,
+   "generated_at_utc": "2026-12-06T20:22:57.920447+00:00",
+   "minutes_before_tip": 7.0
+  },
+  {
+   "game_id": "espn:401937097",
+   "matchup": "MIL@UTA",
+   "start_utc": "2026-12-06T22:00:00+00:00",
+   "start_sp": "2026-12-06 19:00",
+   "t60_due_sp": "18:00",
+   "file": "BDH_2026-12-06_MIL-UTA_espn401937097_T60_20261206T202257Z.html",
+   "sha256": "032b10f253b42a89f639d96ca17d61aa7900d163d5db5d76d6625289423fd3ba",
+   "players": 24,
+   "generated_at_utc": "2026-12-06T20:22:58.147644+00:00",
+   "minutes_before_tip": 97.0
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-06 15:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47697156895"
+}
