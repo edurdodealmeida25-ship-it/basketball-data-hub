@@ -129,7 +129,7 @@ def season(z, sn, NBA_P, NBA_T, out):
     esp_team_abbr = {}
     for _, r in games.iterrows():
         esp_team_abbr[(r.game_id, r.home_id)] = r.home; esp_team_abbr[(r.game_id, r.away_id)] = r.away
-    plg["nba_team"] = [IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(plg.game_id, plg.team_id)]
+    plg["nba_team"] = pd.Series([IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(plg.game_id, plg.team_id)], index=plg.index, dtype=float)
     jj = plg.merge(np_, left_on=["nba_game_id", "nba_team", "k"], right_on=["game_id", "team_id", "k"], how="left", suffixes=("", "_nba"))
     jj = jj.drop_duplicates(["game_id", "athlete"])
     nome_ok = jj.player_id.notna()
@@ -182,7 +182,7 @@ def season(z, sn, NBA_P, NBA_T, out):
         x["team_id"] = x.game_id.map(games.set_index("game_id")[tcol]); poss.append(x)
     poss = pd.concat(poss)
     poss["nba_game_id"] = poss.game_id.map(gnba)
-    poss["nba_team"] = [IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(poss.game_id, poss.team_id)]
+    poss["nba_team"] = pd.Series([IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(poss.game_id, poss.team_id)], index=poss.index, dtype=float)
     nt2 = NBA_T.assign(poss_nba=NBA_T.fga + 0.44 * NBA_T.fta - NBA_T.oreb + NBA_T.tov)[["game_id", "team_id", "poss_nba"]]
     pq = poss.merge(nt2, left_on=["nba_game_id", "nba_team"], right_on=["game_id", "team_id"], how="inner", suffixes=("", "_n"))
     d6 = (pq.poss - pq.poss_nba).abs()
@@ -268,6 +268,8 @@ def main():
     NP = pd.read_parquet(z.players); NT = pd.read_parquet(z.teams)
     for d in (NP, NT):
         d["game_date"] = pd.to_datetime(d.game_date).dt.normalize()
+        d["team_id"] = pd.to_numeric(d.team_id).astype(float)
+        d["game_id"] = d.game_id.astype(str)
     NP = NP.rename(columns={c: c + "_nba" for c in STATS + ["reb"]})
     NP["minutes_numeric"] = pd.to_numeric(NP.minutes_numeric)
     out = Path(z.out); out.mkdir(parents=True, exist_ok=True)
