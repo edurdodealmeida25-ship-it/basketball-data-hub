@@ -13,9 +13,9 @@ def box():
     return pd.DataFrame(rows)
 
 
-def pl(seq, per, clock, typ, team, p1=None, p2=None, text="", scoring=0, shooting=0, hs=None, as_=None, x=25, y=5):
+def pl(seq, per, clock, typ, team, p1=None, p2=None, text="", scoring=0, shooting=0, hs=None, as_=None, x=25, y=5, value=None):
     return dict(game_id="g", play_id=str(seq), seq=seq, period=per, clock=clock, clock_value=None, type=typ, team_id=team,
-                p1=p1, p2=p2, p3=None, scoring=scoring, shooting=shooting, home_score=hs, away_score=as_, x=x, y=y, text=text)
+                p1=p1, p2=p2, p3=None, scoring=scoring, shooting=shooting, home_score=hs, away_score=as_, x=x, y=y, text=text, value=value)
 
 
 def run(plays):
@@ -25,7 +25,7 @@ def run(plays):
 
 def test_basico_troca_e_minutos():
     ps = [pl(1, 1, "12:00", "Jumpball", H, "h5", "a5"),
-          pl(2, 1, "11:00", "Jump Shot", H, "h1", "h2", "h1 makes jumper (h2 assists)", 1, 1, 2, 0),
+          pl(2, 1, "11:00", "Jump Shot", H, "h1", "h2", "h1 makes jumper (h2 assists)", 1, 1, 2, 0, value=2),
           pl(3, 1, "6:00", "Substitution", H, "h6", "h1", "h6 enters the game for h1"),
           pl(4, 1, "5:00", "Defensive Rebound", A, "a1"),
           pl(5, 1, "0:00", "End Period", None)]
@@ -69,9 +69,9 @@ def test_tres_pela_coordenada():
 
 def test_troca_no_mesmo_relogio_lance_livre():
     ps = [pl(1, 1, "6:00", "Shooting Foul", A, "a1"),
-          pl(2, 1, "6:00", "Free Throw - 1 of 2", H, "h1", text="h1 makes free throw 1 of 2", scoring=1, shooting=1, hs=1),
+          pl(2, 1, "6:00", "Free Throw - 1 of 2", H, "h1", text="h1 makes free throw 1 of 2", scoring=1, shooting=1, hs=1, value=1),
           pl(3, 1, "6:00", "Substitution", H, "h6", "h2", "h6 enters the game for h2"),
-          pl(4, 1, "6:00", "Free Throw - 2 of 2", H, "h1", text="h1 makes free throw 2 of 2", scoring=1, shooting=1, hs=2),
+          pl(4, 1, "6:00", "Free Throw - 2 of 2", H, "h1", text="h1 makes free throw 2 of 2", scoring=1, shooting=1, hs=2, value=1),
           pl(5, 1, "0:00", "End Period", None)]
     tp, st, plr, att, gs = run(ps)
     assert att == []

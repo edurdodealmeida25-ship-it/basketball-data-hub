@@ -99,6 +99,8 @@ def season(z, sn, NBA_P, NBA_T, out):
     res["G3_placar_final"] = dict(frac=frac(ok3.sum(), len(j)), n=int(len(j)), pbp_eq_espn=frac(((j.pts_pbp_h == j.home_final) & (j.pts_pbp_a == j.away_final)).sum(), len(j)),
                                   espn_eq_nba=frac(((j.nba_h == j.home_final) & (j.nba_a == j.away_final)).sum(), len(j)),
                                   falhas=j[~ok3][["game_id", "pts_pbp_h", "home_final", "nba_h", "pts_pbp_a", "away_final", "nba_a"]].astype(str).to_dict("records")[:30])
+    res["G3_placar_final"]["alternativa_valor_evento"] = frac(((j.ptsv_h == j.home_final) & (j.ptsv_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final)).sum(), len(j))
+    res["G3_placar_final"]["algum_metodo"] = frac((ok3 | ((j.ptsv_h == j.home_final) & (j.ptsv_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final))).sum(), len(j))
     res["G3_placar_final"]["passa"] = res["G3_placar_final"]["frac"] >= G["G3_placar_final"]["min_frac_jogos"]
 
     # ---------- G7 pontos por período × parcial ESPN
@@ -113,6 +115,7 @@ def season(z, sn, NBA_P, NBA_T, out):
     tp["parcial"] = [lines.get((g_, t_, p_)) for g_, t_, p_ in zip(tp.game_id, tp.team_id, tp.period)]
     ok7 = tp.parcial.notna() & (tp.pts_pbp == tp.parcial)
     res["G7_pontos_por_periodo"] = dict(frac=frac(ok7.sum(), len(tp)), n=int(len(tp)), sem_parcial=int(tp.parcial.isna().sum()))
+    res["G7_pontos_por_periodo"]["alternativa_valor_evento"] = frac((tp.parcial.notna() & (tp.pts_valor == tp.parcial)).sum(), len(tp))
     res["G7_pontos_por_periodo"]["passa"] = res["G7_pontos_por_periodo"]["frac"] >= G["G7_pontos_por_periodo"]["min_frac_time_periodo"]
 
     # ---------- casamento de jogadores ESPN → NBA (nome; reserva: vetor de estatísticas)
@@ -147,7 +150,12 @@ def season(z, sn, NBA_P, NBA_T, out):
         cn = c + "_nba"
         if cn in jj:
             g6b[c] = frac((jj[c] == jj[cn]).sum(), len(jj))
-    res["G6b_estatisticas_individuais"] = dict(frac_exato=g6b, n=int(len(jj)))
+    diag = {}
+    if "heave" in jj:
+        diag["fga_sem_heave"] = frac(((jj.fga - jj.heave) == jj.fga_nba).sum(), len(jj))
+        if "fg3a_nba" in jj:
+            diag["fg3a_sem_heave"] = frac(((jj.fg3a - jj.heave) == jj.fg3a_nba).sum(), len(jj))
+    res["G6b_estatisticas_individuais"] = dict(frac_exato=g6b, n=int(len(jj)), diagnostico=diag)
     res["G6b_estatisticas_individuais"]["passa"] = bool(all(x >= G["G6b_estatisticas_individuais"]["min_frac_exato"] for x in g6b.values()))
 
     # ---------- G6 posses × box oficial NBA
@@ -203,7 +211,7 @@ def season(z, sn, NBA_P, NBA_T, out):
         per = int(t[t.valid == 0].period.min()) if (t.valid == 0).any() else int(t[t.status == "completado"].period.min()) if (t.status == "completado").any() else (5 if nmc == "prorrogacao" else 2)
         s_ = stn[(stn.game_id == gid) & (stn.period == per)]
         pp = plays[(plays.game_id == gid) & (plays.period == str(per))].copy()
-        pp["seq_i"] = pd.to_numeric(pp.seq); pp = pp.sort_values("seq_i")
+        pp = pp.sort_index()
         L = 720 if per <= 4 else 300
         lines_ = [f"# {sn} · {nmc} · jogo {gid} · período {per}", "", "Status: " + "; ".join(f"{r.team_id}={r.status} (válido={r.valid}, anomalias={r.anomalias})" for r in t[t.period == per].itertuples()), ""]
         for r in s_.itertuples():

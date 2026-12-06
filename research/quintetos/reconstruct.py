@@ -10,8 +10,8 @@ import pandas as pd
 
 P = json.loads(Path(__file__).with_name("params.json").read_text())
 EXC = tuple(P["excluir_da_inferencia"])
-SIDE_STATS = ["fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "oreb_team", "dreb_team", "tov", "stl", "pf"]
-PL_STATS = ["pts", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "tov", "stl"]
+SIDE_STATS = ["heave", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "oreb_team", "dreb_team", "tov", "stl", "pf"]
+PL_STATS = ["pts", "heave", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "tov", "stl"]
 
 
 def s(x):
@@ -35,8 +35,11 @@ def clock_rem(value, disp):
         pass
     d = str(disp or "")
     if ":" in d:
-        m, sec = d.split(":", 1)
-        return int(m) * 60 + float(sec)
+        parts = d.split(":")
+        try:
+            return int(parts[0]) * 60 + float(parts[1])
+        except ValueError:
+            return float("nan")
     try:
         return float(d)
     except ValueError:
@@ -44,6 +47,10 @@ def clock_rem(value, disp):
 
 
 def is_three(play):
+    if str(play.get("scoring")) == "1":
+        v = pd.to_numeric(play.get("value"), errors="coerce")
+        if v in (2, 3):
+            return v == 3
     t = str(play["text"] or "").lower()
     if "three point" in t or "3-pt" in t:
         return True
@@ -51,7 +58,7 @@ def is_three(play):
         x, y = float(play["x"]), float(play["y"])
     except (TypeError, ValueError):
         return False
-    if math.isnan(x) or math.isnan(y) or x < 0 or y < 0:
+    if math.isnan(x) or math.isnan(y) or x < 0 or y < -5:
         return False
     return (y <= 9 and abs(x - 25) >= 21.5) or math.hypot(x - 25, y) >= 23.5
 
@@ -60,7 +67,7 @@ def classify(play):
     ty = str(play["type"] or "").lower(); tx = str(play["text"] or "").lower()
     k = dict(sub=ty == "substitution" or "enters the game for" in tx,
              exc=any(e in ty or e in tx for e in EXC),
-             ft="free throw" in ty, reb="rebound" in ty, tov="turnover" in ty,
+             ft="free throw" in ty, reb="rebound" in ty, tov=("turnover" in ty and ty != "no turnover") or ty == "traveling",
              foul="foul" in ty and "technical" not in ty and "technical" not in tx)
     k["fg"] = bool(play["shooting"]) and not k["ft"]
     return k
@@ -102,7 +109,8 @@ def game_rows(gid, gp, gbox, ginfo):
     gp = gp.copy()
     ndup = int(gp.duplicated("play_id").sum())
     gp = gp.drop_duplicates("play_id")
-    gp["seq_i"] = pd.to_numeric(gp.seq, errors="coerce")
+    # ordem = ordem do arquivo da ESPN (cronológica); o sequenceNumber não é monotônico no tempo
+    gp["seq_i"] = gp["_ord"] if "_ord" in gp else pd.to_numeric(gp.seq, errors="coerce")
     gp = gp.dropna(subset=["seq_i", "period"]).sort_values("seq_i", kind="mergesort")
     recs = gp.to_dict("records")
     for r in recs:
@@ -116,7 +124,12 @@ def game_rows(gid, gp, gbox, ginfo):
     for r in recs:
         h = pd.to_numeric(r["home_score"], errors="coerce"); a = pd.to_numeric(r["away_score"], errors="coerce")
         h = ph if pd.isna(h) else int(h); a = pa if pd.isna(a) else int(a)
-        r["_dh"], r["_da"] = h - ph, a - pa; ph, pa = h, a
+        r["_dh"], r["_da"] = h - ph, a - pa; ph, pa = h, a  # pré-registrado: variação do placar corrido
+        v = pd.to_numeric(r.get("value"), errors="coerce")
+        v = 0 if (pd.isna(v) or r["scoring"] != 1) else int(v)
+        tm = roster.get(r["p1"]) if r["p1"] else None
+        tm = tm or r["team_id"]
+        r["_vh"], r["_va"] = (v if tm == home else 0), (v if tm == away else 0)  # alternativa: valor do evento
     maxp = max([r["period"] for r in recs], default=0)
     tp_rows, stints, psec, pst, attrib = [], [], {}, [], []
     prev_end = {t: None for t in teams}
@@ -180,9 +193,9 @@ def game_rows(gid, gp, gbox, ginfo):
                        home5="-".join(sg["on"][home]), away5="-".join(sg["on"][away]),
                        valid=int(valid[home] and valid[away]))
             side = {t: dict.fromkeys(SIDE_STATS, 0) for t in teams}
-            pts = {home: 0, away: 0}
+            pts = {home: 0, away: 0}; ptsv = {home: 0, away: 0}
             for r in sg["plays"]:
-                pts[home] += r["_dh"]; pts[away] += r["_da"]
+                pts[home] += r["_dh"]; pts[away] += r["_da"]; ptsv[home] += r["_vh"]; ptsv[away] += r["_va"]
                 k = r["_k"]
                 if k["sub"]:
                     continue
@@ -190,7 +203,7 @@ def game_rows(gid, gp, gbox, ginfo):
                 t = actor_team or r["team_id"]
                 checks = []
                 if k["fg"] and t in side:
-                    side[t]["fga"] += 1; side[t]["fgm"] += int(r["scoring"] == 1)
+                    side[t]["fga"] += 1; side[t]["fgm"] += int(r["scoring"] == 1); side[t]["heave"] += int("heave" in str(r["type"]).lower())
                     th = is_three(r); side[t]["fg3a"] += int(th); side[t]["fg3m"] += int(th and r["scoring"] == 1)
                     checks.append(r["p1"])
                     if r["scoring"] == 1 and r["p2"] and "assist" in str(r["text"]).lower():
@@ -221,17 +234,18 @@ def game_rows(gid, gp, gbox, ginfo):
             for t, suf in ((home, "_h"), (away, "_a")):
                 for c in SIDE_STATS:
                     row[c + suf] = side[t][c]
-                row["pts" + suf] = pts[t]
-                row["poss" + suf] = round(side[t]["fga"] + 0.44 * side[t]["fta"] - side[t]["oreb"] - side[t]["oreb_team"] + side[t]["tov"], 2)
+                row["pts" + suf] = pts[t]; row["ptsv" + suf] = ptsv[t]
+                row["poss" + suf] = round(side[t]["fga"] + 0.44 * side[t]["fta"] - side[t]["oreb"] + side[t]["tov"], 2)
                 for a in sg["on"][t]:
                     psec[(t, a)] = psec.get((t, a), 0.0) + dur
                 tot_sec[t] += dur * len(sg["on"][t])
             stints.append(row)
         pts_p = {home: sum(r["_dh"] for r in pp), away: sum(r["_da"] for r in pp)}
+        ptsv_p = {home: sum(r["_vh"] for r in pp), away: sum(r["_va"] for r in pp)}
         for t in teams:
             tp_rows.append(dict(game_id=gid, period=p, team_id=t, status=status[t], n_inicio=len(start[t]), anomalias=anom[t],
                                 relogio_volta=back, valid=int(valid[t]), seg_tam_ok=int(all(len(sg["on"][t]) == 5 for sg in segs)),
-                                sec_coletivo=round(tot_sec[t], 1), pts_pbp=pts_p[t], att_ok=att[t][0], att_n=att[t][1],
+                                sec_coletivo=round(tot_sec[t], 1), pts_pbp=pts_p[t], pts_valor=ptsv_p[t], att_ok=att[t][0], att_n=att[t][1],
                                 n_subs=sum(1 for r in pp if r["_k"]["sub"] and (roster.get(r["p1"]) or r["team_id"]) == t),
                                 n_stints=len(merged)))
     # estatísticas individuais do pbp (independentes do quinteto)
@@ -244,7 +258,7 @@ def game_rows(gid, gp, gbox, ginfo):
             if a and roster.get(a):
                 acc.setdefault((roster[a], a), dict.fromkeys(PL_STATS, 0))[c] += v
         if k["fg"]:
-            add(r["p1"], "fga"); th = is_three(r); add(r["p1"], "fg3a", int(th))
+            add(r["p1"], "fga"); add(r["p1"], "heave", int("heave" in str(r["type"]).lower())); th = is_three(r); add(r["p1"], "fg3a", int(th))
             if r["scoring"] == 1:
                 add(r["p1"], "fgm"); add(r["p1"], "fg3m", int(th)); add(r["p1"], "pts", 3 if th else 2)
                 if r["p2"] and "assist" in str(r["text"]).lower():
@@ -262,13 +276,15 @@ def game_rows(gid, gp, gbox, ginfo):
     pl = [dict(game_id=gid, team_id=t, athlete=a, sec=round(psec.get((t, a), 0.0), 1), **acc.get((t, a), dict.fromkeys(PL_STATS, 0)))
           for (t, a) in set(psec) | set(acc)]
     fin_h = sum(r["_dh"] for r in recs); fin_a = sum(r["_da"] for r in recs)
-    gsum = dict(game_id=gid, n_periodos=maxp, duplicados=ndup, pts_pbp_h=fin_h, pts_pbp_a=fin_a, n_eventos=len(recs))
+    gsum = dict(game_id=gid, n_periodos=maxp, duplicados=ndup, pts_pbp_h=fin_h, pts_pbp_a=fin_a, n_eventos=len(recs),
+                ptsv_h=sum(r["_vh"] for r in recs), ptsv_a=sum(r["_va"] for r in recs))
     return tp_rows, stints, pl, attrib, gsum
 
 
 def run_season(data, out, sn):
     rd = lambda n: pd.read_csv(Path(data) / n, dtype=str, keep_default_na=False, na_values=[""])
     plays, box, games = rd(f"plays_{sn}.csv.gz"), rd(f"box_{sn}.csv.gz"), rd(f"games_{sn}.csv")
+    plays["_ord"] = np.arange(len(plays))
     for c in ("scoring", "shooting"):
         plays[c] = pd.to_numeric(plays[c], errors="coerce").fillna(0).astype(int)
     for c in ("starter", "dnp"):
@@ -283,7 +299,8 @@ def run_season(data, out, sn):
         a, b, c, d, e = game_rows(gid, bp[gid], bb[gid], g)
         TP += a; ST += b; PL += c; AT += d; GS.append(e)
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    w = lambda df, n: df.to_csv(out / n, index=False, float_format="%.4g")
+    w = lambda df, n: df.to_csv(out / n, index=False, float_format="%.4g",
+                                compression={"method": "gzip", "mtime": 0} if n.endswith(".gz") else None)
     srt = lambda rows, keys: pd.DataFrame(rows).sort_values(keys, kind="mergesort") if rows else pd.DataFrame(rows)
     w(srt(TP, ["game_id", "period", "team_id"]), f"team_periods_{sn}.csv")
     w(srt(ST, ["game_id", "period", "stint"]), f"stints_{sn}.csv.gz")

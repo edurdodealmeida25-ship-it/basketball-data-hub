@@ -55,4 +55,18 @@ Amostra estratificada (temporada × {limpo, completado, falha/anomalia, prorroga
 Para cada jogo sorteado, linha do tempo de um período com o quinteto de cada evento, revisada à mão contra o texto da ESPN.
 
 ## Registro de alterações
-- (vazio na criação)
+- 06/12 13:2x (1ª execução, run 47653848382): coleta completa e sem falhas; reconstrução parou num relógio malformado
+  ("1:39:00", 9 eventos). Correção: relógio inválido vira ausente.
+- Ordem dos eventos: o pré-registro dizia "ordem da sequência ESPN". O `sequenceNumber` NÃO é cronológico (a ESPN
+  insere jogadas tardias): pelo `sequenceNumber`, 52% dos times-período tinham relógio voltando; pela ordem do arquivo
+  da ESPN, 0%. Passa a valer a ordem do arquivo. (Bug de código, detectado antes de calcular qualquer portão.)
+- Perda de posse: tipos sem a palavra "turnover" ("Traveling") passam a contar; "No Turnover" deixa de contar.
+- Bola de 3: arremesso convertido usa o valor observado (2 ou 3); coordenada com y entre −5 e 0 (atrás da linha da
+  cesta, canto) deixava de ser classificada — corrigido.
+- Posses: OREB = rebote ofensivo individual (o mesmo conceito do box oficial); rebote de equipe fica em coluna própria.
+- Pontos: mantido o método pré-registrado (variação do placar corrido). Como diagnóstico, também é gravada a soma do
+  valor de cada cesta (`ptsv`, `pts_valor`); os portões G3/G7 reportam as duas, mas passam/falham pela pré-registrada.
+- Arremesso de desespero ("Heave"): continua contado como FGA (é observado como arremesso); coluna `heave` separada e
+  diagnóstico de FGA/3PA sem heave nos portões. Limiar de G6b não muda.
+- .gz gravado com mtime 0 (o carimbo de horário do gzip quebrava a comparação de sha256 do G9 sem mudar o conteúdo).
+- Testes locais desses ajustes usaram o box da ESPN (não o oficial da NBA) só para achar bugs de código.
