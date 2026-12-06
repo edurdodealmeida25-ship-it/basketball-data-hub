@@ -330,6 +330,27 @@ jobs:
           RAW=$(find "$R" -maxdepth 1 -newer daily.log \( -name "BDH_${TARGET}_${MODE}_ODDS_RAW_*.json" -o -name "BDH_${TARGET}_${MODE}_ODDSMANHA_*.json" \) | sort | tail -1)
           if [ -z "$RAW" ]; then echo "SOMBRA M6: sem odds coletadas nesta execução"; exit 0; fi
           python ops_src/ops/shadow_mercado.py record --day-dir "$R" --mode "$MODE" --raw "$RAW" --target "$TARGET"
+      - name: Sombra E1 — titulares recentes (ESPN) e base do dia (manhã; pré-registrada em 05/12, autorizada em 06/12; não muda nada publicado)
+        # Cache records/ops/e1_tit/<data>.csv (uma vez por data, nunca reescreve) + taxas por minuto do V7.1 do dia (BDH_<d>_E1BASE.csv).
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/e1_sombra.py cache --records records --target "$TARGET" || true
+          python ops_src/ops/e1_sombra.py base --rec-dir "$D" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --out "records/reports/$TARGET"
+      - name: Sombra E1 — minutos pela escalação confirmada (T-30 e T-15; registro pré-jogo; não muda cartão, seleção nem motor)
+        # Modelo congelado em ops/e1_sombra.json (research/e1). Lê a escalação gravada nesta execução pelo agente de disponibilidade.
+        if: always() && (github.event.inputs.mode == 'T30' || github.event.inputs.mode == 'T15')
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/e1_sombra.py record --day-dir "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --records records \
+            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$D"
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -340,11 +361,11 @@ jobs:
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
           python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$PREV"
       - name: Gravar registros da sombra (commit próprio, depois da entrega)
-        if: always() && github.event.inputs.mode != 'T15'
+        if: always()
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

@@ -358,6 +358,14 @@ def book_blocks(z, day, x_all, act, page):
         import traceback
         traceback.print_exc()
         print(f"::warning::sombra M6 (método de mercado) falhou ({ex!r})")
+    try:   # sombra E1 (Eduardo, 06/12): minutos pela escalação confirmada, modelo congelado do retrospectivo (research/e1)
+        import e1_sombra as SE1
+        if act is not None and len(act):
+            page = _insert(page, SE1.audit_block(rec, day, act, getattr(z, "no_ledger", False)), "end")
+    except Exception as ex:   # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        print(f"::warning::sombra E1 (escalação confirmada) falhou ({ex!r})")
     try:
         import multipla as MP   # múltipla da manhã e linha cedo × fechamento (Eduardo, 03/12); contabilidade pós-modelo
         if act is not None and len(act):
