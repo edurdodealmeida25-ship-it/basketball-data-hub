@@ -74,6 +74,7 @@ def season(z, sn, NBA_P, NBA_T, out):
                                      status=tp.status.value_counts().to_dict(),
                                      invalidos_por_status=tp[tp.valid == 0].status.value_counts().to_dict(),
                                      com_anomalia=int((tp.anomalias > 0).sum()), relogio_volta=int((tp.relogio_volta > 0).sum()))
+    res["G1_cinco_em_quadra"]["n_invalidos"] = int((tp.valid == 0).sum())
     res["G1_cinco_em_quadra"]["passa"] = res["G1_cinco_em_quadra"]["frac"] >= G["G1_cinco_em_quadra"]["min_frac_time_periodo"]
     tg_valid = tp.groupby(["game_id", "team_id"]).valid.min().rename("tg_valid").reset_index()
 
@@ -81,14 +82,19 @@ def season(z, sn, NBA_P, NBA_T, out):
     v = tp[tp.valid == 1]
     res["G4_atribuicao"] = dict(frac=frac(v.att_ok.sum(), v.att_n.sum()), n=int(v.att_n.sum()),
                                 frac_todos=frac(tp.att_ok.sum(), tp.att_n.sum()))
+    res["G4_atribuicao"]["n_excluidos_periodos_invalidos"] = int(tp.att_n.sum() - v.att_n.sum())
     res["G4_atribuicao"]["passa"] = res["G4_atribuicao"]["frac"] >= G["G4_atribuicao"]["min_frac_eventos"]
 
     # ---------- G5 minutos coletivos (todos os times-jogo, inclusive inválidos)
     gs2 = gs.set_index("game_id")
     tg = tp.groupby(["game_id", "team_id"]).agg(sec=("sec_coletivo", "sum"), nper=("period", "max")).reset_index()
     tg["alvo"] = 5 * (2880 + 300 * (tg.nper - 4).clip(lower=0))
+    tg = tg.merge(tg_valid, on=["game_id", "team_id"], how="left")
     ok5 = (tg.sec - tg.alvo).abs() <= G["G5_minutos_coletivos"]["tol_s"]
-    res["G5_minutos_coletivos"] = dict(frac=frac(ok5.sum(), len(tg)), n=int(len(tg)))
+    tgv = tg
+    res["G5_minutos_coletivos"] = dict(frac=frac(ok5.sum(), len(tg)), n=int(len(tg)), n_falhas=int((~ok5).sum()),
+                                       falhas_em_time_jogo_invalido=int(((~ok5.to_numpy()) & (tgv.tg_valid.to_numpy() == 0)).sum()),
+                                       frac_condicionado_validos=frac(((tgv.sec - tgv.alvo).abs() <= 5)[tgv.tg_valid == 1].sum(), int((tgv.tg_valid == 1).sum())))
     res["G5_minutos_coletivos"]["passa"] = res["G5_minutos_coletivos"]["frac"] >= G["G5_minutos_coletivos"]["min_frac_time_jogo"]
 
     # ---------- G3 placar final (pbp = ESPN = NBA)
@@ -100,11 +106,17 @@ def season(z, sn, NBA_P, NBA_T, out):
         return nbapts.get((k, IDS.get(abbr))) if k else np.nan
     j["nba_h"] = [nba_pts(e, h) for e, h in zip(j.game_id, j.home)]; j["nba_a"] = [nba_pts(e, w) for e, w in zip(j.game_id, j.away)]
     ok3 = (j.pts_pbp_h == j.home_final) & (j.pts_pbp_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final)
+    ok3v = (j.ptsv_h == j.home_final) & (j.ptsv_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final)
+    if z.revisao:
+        ok3 = ok3v
     res["G3_placar_final"] = dict(frac=frac(ok3.sum(), len(j)), n=int(len(j)), pbp_eq_espn=frac(((j.pts_pbp_h == j.home_final) & (j.pts_pbp_a == j.away_final)).sum(), len(j)),
                                   espn_eq_nba=frac(((j.nba_h == j.home_final) & (j.nba_a == j.away_final)).sum(), len(j)),
                                   falhas=j[~ok3][["game_id", "pts_pbp_h", "home_final", "nba_h", "pts_pbp_a", "away_final", "nba_a"]].astype(str).to_dict("records")[:30])
     res["G3_placar_final"]["alternativa_valor_evento"] = frac(((j.ptsv_h == j.home_final) & (j.ptsv_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final)).sum(), len(j))
     res["G3_placar_final"]["algum_metodo"] = frac((ok3 | ((j.ptsv_h == j.home_final) & (j.ptsv_a == j.away_final) & (j.nba_h == j.home_final) & (j.nba_a == j.away_final))).sum(), len(j))
+    res["G3_placar_final"]["metodo"] = "valor de cada evento de pontuação" if z.revisao else "placar corrido (pré-registrado)"
+    res["G3_placar_final"]["n_falhas"] = int((~ok3).sum())
+    res["G3_placar_final"]["falhas"] = j[~ok3][["game_id", "pts_pbp_h", "ptsv_h", "home_final", "nba_h", "pts_pbp_a", "ptsv_a", "away_final", "nba_a"]].astype(str).to_dict("records")[:40]
     res["G3_placar_final"]["passa"] = res["G3_placar_final"]["frac"] >= G["G3_placar_final"]["min_frac_jogos"]
 
     # ---------- G7 pontos por período × parcial ESPN
@@ -117,9 +129,10 @@ def season(z, sn, NBA_P, NBA_T, out):
             except Exception:  # noqa: BLE001
                 pass
     tp["parcial"] = [lines.get((g_, t_, p_)) for g_, t_, p_ in zip(tp.game_id, tp.team_id, tp.period)]
-    ok7 = tp.parcial.notna() & (tp.pts_pbp == tp.parcial)
+    ok7 = tp.parcial.notna() & ((tp.pts_valor if z.revisao else tp.pts_pbp) == tp.parcial)
     res["G7_pontos_por_periodo"] = dict(frac=frac(ok7.sum(), len(tp)), n=int(len(tp)), sem_parcial=int(tp.parcial.isna().sum()))
     res["G7_pontos_por_periodo"]["alternativa_valor_evento"] = frac((tp.parcial.notna() & (tp.pts_valor == tp.parcial)).sum(), len(tp))
+    res["G7_pontos_por_periodo"]["n_falhas"] = int((~ok7).sum())
     res["G7_pontos_por_periodo"]["passa"] = res["G7_pontos_por_periodo"]["frac"] >= G["G7_pontos_por_periodo"]["min_frac_time_periodo"]
 
     # ---------- casamento de jogadores ESPN → NBA, sem circularidade:
@@ -164,11 +177,16 @@ def season(z, sn, NBA_P, NBA_T, out):
     jj = jj.merge(tg_valid, on=["game_id", "team_id"], how="left")
 
     # ---------- G2 minutos individuais (times-jogo com todos os períodos válidos)
+    if z.revisao and "heave_regra" in jj:
+        jj["fga"] = jj.fga - jj.heave_regra; jj["fg3a"] = jj.fg3a - jj.heave_regra
+    ja = jj[jj.minutes_numeric > 0]
+    ea = (ja.sec / 60 - ja.minutes_numeric).abs()
     jv = jj[(jj.tg_valid == 1) & (jj.minutes_numeric > 0)]
     err = (jv.sec / 60 - jv.minutes_numeric).abs()
     res["G2_minutos_individuais"] = dict(frac=frac((err <= G["G2_minutos_individuais"]["tol_min"]).sum(), len(err)),
                                          mediana_erro=float(err.median()) if len(err) else None, n=int(len(err)),
-                                         p95_erro=float(err.quantile(.95)) if len(err) else None)
+                                         p95_erro=float(err.quantile(.95)) if len(err) else None,
+                                         n_excluidos=int(len(ja) - len(jv)), frac_todos=frac((ea <= 1).sum(), len(ea)), n_todos=int(len(ea)))
     g2 = res["G2_minutos_individuais"]
     g2["passa"] = bool(g2["frac"] >= G["G2_minutos_individuais"]["min_frac"] and g2["mediana_erro"] <= G["G2_minutos_individuais"]["max_mediana_erro_min"])
 
@@ -179,7 +197,7 @@ def season(z, sn, NBA_P, NBA_T, out):
         if cn in jj:
             g6b[c] = frac((jj[c] == jj[cn]).sum(), len(jj))
     diag = {}
-    if "heave" in jj:
+    if "heave" in jj and not z.revisao:
         diag["fga_sem_heave"] = frac(((jj.fga - jj.heave) == jj.fga_nba).sum(), len(jj))
         if "fg3a_nba" in jj:
             diag["fg3a_sem_heave"] = frac(((jj.fg3a - jj.heave) == jj.fg3a_nba).sum(), len(jj))
@@ -217,6 +235,23 @@ def season(z, sn, NBA_P, NBA_T, out):
     prob["times_jogo_todos_validos"] = frac(tg_valid.tg_valid.sum(), len(tg_valid))
     prob["rebotes_equipe_frac"] = frac(stn[["oreb_team_h", "dreb_team_h", "oreb_team_a", "dreb_team_a"]].sum().sum(),
                                        stn[["oreb_h", "dreb_h", "oreb_team_h", "dreb_team_h", "oreb_a", "dreb_a", "oreb_team_a", "dreb_team_a"]].sum().sum())
+    if z.revisao:
+        gm = games[["game_id", "date", "home", "away", "home_id", "away_id", "home_final", "away_final"]].copy()
+        gm["margem"] = (pd.to_numeric(gm.home_final) - pd.to_numeric(gm.away_final)).abs()
+        gm = gm.merge(gs[["game_id", "n_periodos"]], on="game_id")
+        tv = tg_valid.merge(gm, on="game_id")
+        tv["mandante"] = tv.team_id == tv.home_id.astype(str)
+        tv["prorrogacao"] = tv.n_periodos > 4
+        tv["mes"] = tv.date.str[:7]
+        vies = dict(n_validos=int(tv.tg_valid.sum()), n_excluidos=int((tv.tg_valid == 0).sum()))
+        for nmv, grp in (("validos", tv[tv.tg_valid == 1]), ("excluidos", tv[tv.tg_valid == 0])):
+            vies[nmv] = dict(prorrogacao=frac(grp.prorrogacao.sum(), len(grp)), margem_media=float(grp.margem.mean()) if len(grp) else None,
+                             margem_ate_5=frac((grp.margem <= 5).sum(), len(grp)), mandante=frac(grp.mandante.sum(), len(grp)))
+        vies["excluidos_por_mes"] = tv[tv.tg_valid == 0].groupby("mes").size().to_dict()
+        vies["excluidos_por_time"] = tv[tv.tg_valid == 0].assign(t=np.where(tv[tv.tg_valid == 0].mandante, tv[tv.tg_valid == 0].home, tv[tv.tg_valid == 0].away)).groupby("t").size().sort_values(ascending=False).head(10).to_dict()
+        res["vies_exclusoes"] = vies
+        bad = tp[tp.valid == 0].merge(gm[["game_id", "date", "home", "away", "n_periodos"]], on="game_id")
+        bad[["game_id", "date", "home", "away", "period", "team_id", "status", "n_inicio", "anomalias", "n_subs"]].to_csv(Path(out) / f"problemas_{sn}.csv", index=False)
     nec = ["G1_cinco_em_quadra", "G2_minutos_individuais", "G3_placar_final", "G4_atribuicao", "G5_minutos_coletivos",
            "G7_pontos_por_periodo", "G8_cobertura", "G9_reprodutibilidade"]
     res["fase3_viavel"] = bool(all(res.get(k, {}).get("passa") for k in nec))
@@ -275,6 +310,7 @@ def main():
     for k in ("data", "rec", "players", "teams", "out"):
         ap.add_argument("--" + k, required=True)
     ap.add_argument("--rec2", default="")
+    ap.add_argument("--revisao", action="store_true", help="revisão 1: pontos pelo valor do evento e FGA/3PA pela regra oficial de heaves")
     z = ap.parse_args()
     NP = pd.read_parquet(z.players); NT = pd.read_parquet(z.teams)
     for d in (NP, NT):

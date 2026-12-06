@@ -10,8 +10,8 @@ import pandas as pd
 
 P = json.loads(Path(__file__).with_name("params.json").read_text())
 EXC = tuple(P["excluir_da_inferencia"])
-SIDE_STATS = ["heave", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "oreb_team", "dreb_team", "tov", "stl", "pf"]
-PL_STATS = ["pts", "heave", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "tov", "stl"]
+SIDE_STATS = ["heave", "heave_regra", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "oreb_team", "dreb_team", "tov", "stl", "pf"]
+PL_STATS = ["pts", "heave", "heave_regra", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "ast", "oreb", "dreb", "tov", "stl"]
 
 
 def s(x):
@@ -101,7 +101,19 @@ def infer_starters(pp, team, roster, prev_end):
     return seen, "falha_menos"
 
 
-def game_rows(gid, gp, gbox, ginfo):
+def heave_rule(r):
+    """Regra oficial da NBA desde 2025-26 (revisão 1): arremesso ERRADO nos 3 s finais do 1º ao 3º período, de ≥ 36 pés,
+    conta como tentativa do time, não do jogador. 'Início da jogada na quadra de defesa' não é observável (fica de fora)."""
+    if r["scoring"] == 1 or r["period"] > 3 or not (r["_rem"] <= 3.0):
+        return False
+    try:
+        x, y = float(r["x"]), float(r["y"])
+    except (TypeError, ValueError):
+        return False
+    return not (math.isnan(x) or math.isnan(y)) and math.hypot(x - 25, y) >= 36
+
+
+def game_rows(gid, gp, gbox, ginfo, regra_heave=False):
     roster = {a: t for a, t in zip(gbox.athlete, gbox.team_id) if a}
     home, away = s(ginfo["home_id"]), s(ginfo["away_id"])
     teams = (home, away)
@@ -207,6 +219,7 @@ def game_rows(gid, gp, gbox, ginfo):
                 checks = []
                 if k["fg"] and t in side:
                     side[t]["fga"] += 1; side[t]["fgm"] += int(r["scoring"] == 1); side[t]["heave"] += int("heave" in str(r["type"]).lower())
+                    side[t]["heave_regra"] += int(regra_heave and heave_rule(r))
                     th = is_three(r); side[t]["fg3a"] += int(th); side[t]["fg3m"] += int(th and r["scoring"] == 1)
                     checks.append(r["p1"])
                     if r["scoring"] == 1 and r["p2"] and "assist" in str(r["text"]).lower():
@@ -261,7 +274,8 @@ def game_rows(gid, gp, gbox, ginfo):
             if a and roster.get(a):
                 acc.setdefault((roster[a], a), dict.fromkeys(PL_STATS, 0))[c] += v
         if k["fg"]:
-            add(r["p1"], "fga"); add(r["p1"], "heave", int("heave" in str(r["type"]).lower())); th = is_three(r); add(r["p1"], "fg3a", int(th))
+            add(r["p1"], "fga"); add(r["p1"], "heave", int("heave" in str(r["type"]).lower()))
+            add(r["p1"], "heave_regra", int(regra_heave and heave_rule(r))); th = is_three(r); add(r["p1"], "fg3a", int(th))
             if r["scoring"] == 1:
                 add(r["p1"], "fgm"); add(r["p1"], "fg3m", int(th)); add(r["p1"], "pts", 3 if th else 2)
                 if r["p2"] and "assist" in str(r["text"]).lower():
@@ -299,7 +313,7 @@ def run_season(data, out, sn):
         gid = g["game_id"]
         if gid not in bp or gid not in bb:
             GS.append(dict(game_id=gid, n_periodos=0, erro="sem eventos ou box")); continue
-        a, b, c, d, e, f = game_rows(gid, bp[gid], bb[gid], g)
+        a, b, c, d, e, f = game_rows(gid, bp[gid], bb[gid], g, regra_heave=sn >= "2025-26")
         TP += a; ST += b; PL += c; AT += d; GS.append(e); PM += f
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     w = lambda df, n: df.to_csv(out / n, index=False, float_format="%.4g",

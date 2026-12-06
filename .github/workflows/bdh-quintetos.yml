@@ -7,6 +7,7 @@ on:
     paths: ['research/quintetos/*.py', 'research/quintetos/params.json', '.github/workflows/bdh-quintetos.yml']
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: bdh-quintetos
   cancel-in-progress: true
@@ -31,11 +32,35 @@ jobs:
         run: |
           python research/quintetos/reconstruct.py --data research/quintetos/data --out research/quintetos/out/rec
           python research/quintetos/reconstruct.py --data research/quintetos/data --out /tmp/rec2
-      - name: Portões de qualidade
+      - name: Portões — critérios originais e revisão 1
         run: |
-          python research/quintetos/gates.py --data research/quintetos/data --rec research/quintetos/out/rec --rec2 /tmp/rec2 \
-            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out research/quintetos/out
-          (cd research/quintetos && sha256sum data/* out/rec/* > out/SHA256SUMS)
+          Q=research/quintetos
+          python $Q/gates.py --data $Q/data --rec $Q/out/rec --rec2 /tmp/rec2 \
+            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out $Q/out/original
+          python $Q/gates.py --data $Q/data --rec $Q/out/rec --rec2 /tmp/rec2 --revisao \
+            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out $Q/out/revisado
+          python - <<'PY'
+          import json
+          a = json.load(open("research/quintetos/out/original_1a_rodada/portoes.json"))
+          b = json.load(open("research/quintetos/out/original/portoes.json"))
+          keys = ["G1_cinco_em_quadra","G2_minutos_individuais","G3_placar_final","G4_atribuicao","G5_minutos_coletivos","G6_posses","G6b_estatisticas_individuais","G7_pontos_por_periodo","G8_cobertura"]
+          for s in a:
+              for k in keys:
+                  va, vb = a[s][k].get("frac", a[s][k].get("frac_exato")), b[s][k].get("frac", b[s][k].get("frac_exato"))
+                  print("ORIGINAL", s, k, "igual" if va == vb else f"DIFERENTE {va} -> {vb}")
+          PY
+          (cd $Q && sha256sum data/* out/rec/* > out/SHA256SUMS)
+      - name: Preserva o bruto no repositório (fora do prazo do Actions)
+        if: hashFiles('research/quintetos/raw/SHA256SUMS') == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: espn-bruto-quintetos
+          run-id: 47653848382
+          github-token: ${{ github.token }}
+          path: research/quintetos/raw
+      - name: Somas do bruto
+        run: |
+          [ -f research/quintetos/raw/SHA256SUMS ] || (cd research/quintetos/raw && ls -la && sha256sum raw_*.jsonl.gz > SHA256SUMS)
       - name: Bruto da ESPN (JSON comprimido, 90 dias)
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,6 +73,6 @@ jobs:
         if: always()
         run: |
           git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
-          git add -f research/quintetos/data research/quintetos/out || true
+          git add -f research/quintetos/data research/quintetos/out research/quintetos/raw || true
           git commit -q -m "Quintetos: coleta/reconstrução/portões [skip ci]" || exit 0
           for i in 1 2 3 4; do git push -q origin HEAD:claude/project-thread-fz1cs3 && exit 0; git pull -q --no-rebase origin claude/project-thread-fz1cs3; sleep 5; done; exit 1
