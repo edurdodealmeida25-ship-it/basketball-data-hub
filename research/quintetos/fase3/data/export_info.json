@@ -1,0 +1,38 @@
+{
+ "2023-24": {
+  "jogos": 1230,
+  "atletas_mapeados": 561,
+  "jogador_jogos": 26399,
+  "com_atleta": 0.9994696768817001,
+  "elegiveis": 20971,
+  "elegiveis_com_e1": 20971,
+  "elegiveis_com_v71": 20971
+ },
+ "2024-25": {
+  "jogos": 1230,
+  "atletas_mapeados": 558,
+  "jogador_jogos": 26303,
+  "com_atleta": 0.999391704368323,
+  "elegiveis": 20861,
+  "elegiveis_com_e1": 20861,
+  "elegiveis_com_v71": 20861
+ },
+ "2025-26": {
+  "jogos": 1230,
+  "atletas_mapeados": 578,
+  "jogador_jogos": 26649,
+  "com_atleta": 0.9998499005591204,
+  "elegiveis": 21136,
+  "elegiveis_com_e1": 21124,
+  "elegiveis_com_v71": 21124
+ },
+ "2026-27": {
+  "jogos": 329,
+  "atletas_mapeados": 474,
+  "jogador_jogos": 7268,
+  "com_atleta": 0.9976609796367639,
+  "elegiveis": 2997,
+  "elegiveis_com_e1": 2656,
+  "elegiveis_com_v71": 2656
+ }
+}
