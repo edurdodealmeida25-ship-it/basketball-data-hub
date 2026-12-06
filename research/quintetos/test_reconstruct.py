@@ -34,7 +34,7 @@ def test_basico_troca_e_minutos():
         ps.append(pl(10 + i, 2, "11:00", "Personal Foul", H, a))
     for i, a in enumerate(AP[:5]):
         ps.append(pl(20 + i, 2, "11:00", "Personal Foul", A, a))
-    tp, st, plr, att, gs = run(ps)
+    tp, st, plr, att, gs, _ = run(ps)
     tp = pd.DataFrame(tp)
     assert (tp.valid == 1).all(), tp
     assert set(tp.status) == {"box", "inferido"}
@@ -73,7 +73,7 @@ def test_troca_no_mesmo_relogio_lance_livre():
           pl(3, 1, "6:00", "Substitution", H, "h6", "h2", "h6 enters the game for h2"),
           pl(4, 1, "6:00", "Free Throw - 2 of 2", H, "h1", text="h1 makes free throw 2 of 2", scoring=1, shooting=1, hs=2, value=1),
           pl(5, 1, "0:00", "End Period", None)]
-    tp, st, plr, att, gs = run(ps)
+    tp, st, plr, att, gs, _ = run(ps)
     assert att == []
     st = pd.DataFrame(st)
     assert st.pts_h.sum() == 2 and st.fta_h.sum() == 2

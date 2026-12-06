@@ -131,7 +131,7 @@ def game_rows(gid, gp, gbox, ginfo):
         tm = tm or r["team_id"]
         r["_vh"], r["_va"] = (v if tm == home else 0), (v if tm == away else 0)  # alternativa: valor do evento
     maxp = max([r["period"] for r in recs], default=0)
-    tp_rows, stints, psec, pst, attrib = [], [], {}, [], []
+    tp_rows, stints, psec, pst, attrib, pmap = [], [], {}, [], [], []
     prev_end = {t: None for t in teams}
     for p in range(1, maxp + 1):
         pp = [r for r in recs if r["period"] == p]
@@ -189,6 +189,9 @@ def game_rows(gid, gp, gbox, ginfo):
         att = {t: [0, 0] for t in teams}
         for n, sg in enumerate(merged, 1):
             dur = sg["end"] - sg["start"]
+            for r in sg["plays"]:
+                if "_ord" in r:
+                    pmap.append((int(r["_ord"]), p, n))
             row = dict(game_id=gid, period=p, stint=n, start=round(sg["start"], 1), end=round(sg["end"], 1), dur=round(dur, 1),
                        home5="-".join(sg["on"][home]), away5="-".join(sg["on"][away]),
                        valid=int(valid[home] and valid[away]))
@@ -278,7 +281,7 @@ def game_rows(gid, gp, gbox, ginfo):
     fin_h = sum(r["_dh"] for r in recs); fin_a = sum(r["_da"] for r in recs)
     gsum = dict(game_id=gid, n_periodos=maxp, duplicados=ndup, pts_pbp_h=fin_h, pts_pbp_a=fin_a, n_eventos=len(recs),
                 ptsv_h=sum(r["_vh"] for r in recs), ptsv_a=sum(r["_va"] for r in recs))
-    return tp_rows, stints, pl, attrib, gsum
+    return tp_rows, stints, pl, attrib, gsum, pmap
 
 
 def run_season(data, out, sn):
@@ -291,13 +294,13 @@ def run_season(data, out, sn):
         box[c] = box[c].astype(str) == "True"
     box["athlete"] = box.athlete.map(s); box["team_id"] = box.team_id.map(s)
     bp = dict(tuple(plays.groupby("game_id", sort=False))); bb = dict(tuple(box.groupby("game_id", sort=False)))
-    TP, ST, PL, AT, GS = [], [], [], [], []
+    TP, ST, PL, AT, GS, PM = [], [], [], [], [], []
     for _, g in games.sort_values("game_id").iterrows():
         gid = g["game_id"]
         if gid not in bp or gid not in bb:
             GS.append(dict(game_id=gid, n_periodos=0, erro="sem eventos ou box")); continue
-        a, b, c, d, e = game_rows(gid, bp[gid], bb[gid], g)
-        TP += a; ST += b; PL += c; AT += d; GS.append(e)
+        a, b, c, d, e, f = game_rows(gid, bp[gid], bb[gid], g)
+        TP += a; ST += b; PL += c; AT += d; GS.append(e); PM += f
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     w = lambda df, n: df.to_csv(out / n, index=False, float_format="%.4g",
                                 compression={"method": "gzip", "mtime": 0} if n.endswith(".gz") else None)
@@ -307,6 +310,9 @@ def run_season(data, out, sn):
     w(srt(PL, ["game_id", "team_id", "athlete"]), f"player_game_{sn}.csv.gz")
     w(srt(AT, ["game_id", "period", "seq", "athlete"]) if AT else pd.DataFrame(columns=["game_id"]), f"attrib_falhas_{sn}.csv")
     w(srt(GS, ["game_id"]), f"game_summary_{sn}.csv")
+    pm = pd.DataFrame(PM, columns=["ord", "period", "stint"]).sort_values("ord")
+    pm.insert(0, "game_id", plays.game_id.to_numpy()[pm.ord.to_numpy()])
+    w(pm, f"play_stint_{sn}.csv.gz")
     print(sn, "jogos", len(GS), "times-período", len(TP), "stints", len(ST), flush=True)
 
 

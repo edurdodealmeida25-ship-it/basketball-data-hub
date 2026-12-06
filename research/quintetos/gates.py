@@ -204,6 +204,7 @@ def season(z, sn, NBA_P, NBA_T, out):
         if pool:
             cat[nmc] = pool[int(rng.integers(len(pool)))]
     plays = pd.read_csv(D / f"plays_{sn}.csv.gz", dtype=str)
+    PM = pd.read_csv(R / f"play_stint_{sn}.csv.gz", dtype={"game_id": str})
     names = dict(zip(box.athlete, box.name))
     adir = Path(out) / "auditoria_amostra"; adir.mkdir(parents=True, exist_ok=True)
     for nmc, gid in cat.items():
@@ -214,12 +215,12 @@ def season(z, sn, NBA_P, NBA_T, out):
         pp = pp.sort_index()
         L = 720 if per <= 4 else 300
         lines_ = [f"# {sn} · {nmc} · jogo {gid} · período {per}", "", "Status: " + "; ".join(f"{r.team_id}={r.status} (válido={r.valid}, anomalias={r.anomalias})" for r in t[t.period == per].itertuples()), ""]
+        pm = PM[(PM.game_id == gid) & (PM.period == per)]
         for r in s_.itertuples():
             lines_.append(f"## stint {r.stint}: {r.start:.0f}s–{r.end:.0f}s · casa: " + ", ".join(names.get(x, x) for x in str(r.home5).split("-")) +
                           " · visitante: " + ", ".join(names.get(x, x) for x in str(r.away5).split("-")))
-            seg = pp[[(L - _rem(cv, c)) >= r.start - 1e-6 and (L - _rem(cv, c)) <= r.end + 1e-6 for cv, c in zip(pp.clock_value, pp.clock)]]
-            for q in seg.itertuples():
-                lines_.append(f"- {q.seq} · {q.clock} · {q.type} · {q.text}")
+            for q in plays.loc[pm[pm.stint == r.stint].ord.to_numpy()].itertuples():
+                lines_.append(f"- {q.seq} · {q.clock} · {str(q.type).replace(chr(10), ' ')} · {str(q.text).replace(chr(10), ' ')}")
         (adir / f"{sn}_{nmc}_{gid}_P{per}.md").write_text("\n".join(lines_))
     res["auditoria_amostra"] = cat
     return res
