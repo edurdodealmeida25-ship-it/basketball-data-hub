@@ -137,3 +137,12 @@ Recomendação de validação prospectiva: só para componentes aprovados, ou in
 8. **Q0 < 1% não arquiva perfis e contextos; multiplicidade respeitada:** família de 12 com Holm.
 9. **Sensibilidade a jogos apertados, prorrogação e exclusões:** S1–S6.
 10. **Retrospectivo × capacidade pré-jogo demonstrada:** camadas A/B/C.
+
+## Registro de alterações (antes de abrir o VALID)
+**Alteração 1 (06/12/2026, só com dados do DESENV 2023-24, antes de qualquer cálculo no VALID ou em 2026-27).**
+A taxa dos stints exclui o garbage time, mas é multiplicada pelos minutos totais do jogo. No DESENV 2023-24, isso deixou o nível
+do C0 3,8% acima do R1 em FGA (0,362 × 0,349 por minuto), um viés de nível que não tem relação com os companheiros.
+- Variante C1× (e C1-aditivo×): o efeito dos companheiros entra como multiplicador sobre a taxa do R1, isto é, taxa R1 × (C1 ÷ C0).
+  Assim o nível é o mesmo do R1 e só a informação de formação muda a previsão. C0× = R1 por construção.
+- O C1 original, como pré-registrado, continua calculado e reportado lado a lado, com o mesmo critério. O veredito mostra os dois.
+- Nenhum outro parâmetro (k, companheiros, sobreposição, garbage, critérios, contextos, perfis) mudou.
