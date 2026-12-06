@@ -1,5 +1,5 @@
 {
- "gerado_utc": "2026-12-06T13:02:03.694308+00:00",
+ "gerado_utc": "2026-12-06T13:06:32.485945+00:00",
  "rodadas_no_livro": 1,
  "regua": {
   "promovidos_identificados": 0,
@@ -34,11 +34,11 @@
  "ausencias": 0,
  "sem_linha": 0,
  "mercados": {
-  "total": 12,
+  "total": 22,
   "validos": 0,
   "invalidos_por_motivo": {
-   "odd anterior à escalação ou às projeções": 12,
-   "sem mercado para o jogador": 10
+   "odd anterior à escalação ou às projeções": 22,
+   "sem mercado para o jogador": 7
   }
  }
 }
