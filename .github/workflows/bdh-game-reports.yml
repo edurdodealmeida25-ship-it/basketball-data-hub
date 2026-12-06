@@ -351,6 +351,18 @@ jobs:
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/e1_sombra.py record --day-dir "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --records records \
             --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$D"
+      - name: Odds no T-15 depois da escalação (experimental, só registro; cede o orçamento às rotinas; ninguém mais lê)
+        # Eduardo 06/12: comparação temporalmente justa do E1 com a casa. Ordem: escalação -> projeções V7.1/E1 (passo acima) -> odds.
+        # Arquivo BDH_<d>_T15_ODDSE1_*.json (não é ODDS_RAW): comparação com casas, CLV, sombras de mercado e múltipla não o enxergam.
+        if: always() && github.event.inputs.mode == 'T15'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/odds_t15.py --day-dir "records/reports/$TARGET" --ledger records/ops/odds_usage.csv
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -365,7 +377,7 @@ jobs:
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json ops/odds_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

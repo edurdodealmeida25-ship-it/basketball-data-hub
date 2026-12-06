@@ -1,0 +1,58 @@
+name: BDH pesquisa E1 corrigido (titularidade, disponibilidade, E2, cobertura)
+# Só pesquisa: roda na branch de pesquisa e grava em research/e1b. Não toca na operação, nos motores nem nos registros.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ulpfyc]
+    paths: ['research/e1b/*.py', 'research/e1b/vendor/*.py', '.github/workflows/bdh-e1b.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-e1b
+  cancel-in-progress: true
+jobs:
+  e1b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: reports
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber nba_api pytest
+      - name: Testes de reprodutibilidade
+        run: python -m pytest research/e1b/test_e1b.py -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Play-by-play da ESPN (branch de pesquisa, só leitura) e titulares casados
+        run: |
+          git fetch --depth=1 origin claude/project-thread-ph9tpd
+          git checkout FETCH_HEAD -- research/data/pbp && git reset -q research/data/pbp
+          python research/e1/starters.py --players data/processed/players_regular.parquet --pbp research/data/pbp --out /tmp/st
+      - name: Titulares realizados depois do play-by-play (ESPN)
+        continue-on-error: true
+        run: |
+          Y=$(TZ=America/New_York date -d yesterday +%F)
+          [ -f research/e1b/data/espn_recent.csv ] || python research/e1b/fetch_recent.py 2026-12-02 "$Y" research/e1b/data/espn_recent.csv
+      - name: Boletim de lesões histórico (≈17h ET), 2025-26 e 2026-27
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          [ -f research/e1b/data/injury_history.csv ] && exit 0
+          D=$(python -c "import pandas as pd;p=pd.read_parquet('data/processed/players_regular.parquet');print(','.join(sorted(p[p.season_label.isin(['2025-26','2026-27'])].game_date.dt.strftime('%Y-%m-%d').unique())))")
+          python research/e1b/vendor/fetch_injury_history.py "$D" research/e1b/data
+      - name: E1 corrigido
+        run: |
+          python research/e1b/e1b.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --starters /tmp/st/starters.parquet --recent research/e1b/data/espn_recent.csv --injury research/e1b/data/injury_history.csv \
+            --records records --out research/e1b/out
+          cp /tmp/st/starters_cobertura.json research/e1b/out/
+          sha256sum research/e1b/out/* > research/e1b/out/SHA256SUMS
+      - name: Grava resultado na branch de pesquisa
+        run: |
+          git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
+          git add -f research/e1b/out research/e1b/data
+          git commit -m "E1 corrigido: resultado [skip ci]" && git push origin HEAD:claude/project-thread-ulpfyc

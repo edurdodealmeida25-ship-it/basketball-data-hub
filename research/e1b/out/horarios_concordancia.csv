@@ -1,0 +1,5 @@
+data,horario,status,n,titulares_previstos,titulares_errados,concordancia
+2026-12-04,PRELIMINAR,Expected,36,20,2,0.9167
+2026-12-04,T60,Expected,36,20,2,0.9167
+2026-12-04,T30,Confirmed,36,20,2,0.9167
+2026-12-04,T15,Confirmed,36,19,0,1.0000

@@ -1,0 +1,15 @@
+periodo,tipo,n,proj_media,real_media,erro_abs_medio,candidatos_por_time,mae,mae_V3,mae_sem_escala,pct_vs_sem_escala,lo,hi
+VALID,soma do time antes da escala (candidatos),2460,230.6815,241.2004,13.8165,15.2459,,,,,,
+EXPLORADA,soma do time antes da escala (candidatos),654,225.3521,241.0518,16.4543,14.7309,,,,,,
+VALID,expoente 0.0 · elegíveis que jogaram,10076,,,,,4.7596,5.0388,4.7596,0.0000,0.0000,0.0000
+VALID,"expoente 0.0 · todos os candidatos, minutos esperados",15853,,,,,6.6877,7.0935,6.6877,0.0000,0.0000,0.0000
+EXPLORADA,expoente 0.0 · elegíveis que jogaram,2950,,,,,4.2053,4.4072,4.2053,0.0000,0.0000,0.0000
+EXPLORADA,"expoente 0.0 · todos os candidatos, minutos esperados",9634,,,,,5.8720,5.9982,5.8720,0.0000,0.0000,0.0000
+VALID,expoente 0.5 · elegíveis que jogaram,10076,,,,,4.7649,5.0388,4.7596,0.1120,-0.2880,0.5294
+VALID,"expoente 0.5 · todos os candidatos, minutos esperados",15853,,,,,6.6215,7.0935,6.6877,-0.9904,-1.1415,-0.8539
+EXPLORADA,expoente 0.5 · elegíveis que jogaram,2950,,,,,4.1872,4.4072,4.2053,-0.4294,-1.4072,0.5516
+EXPLORADA,"expoente 0.5 · todos os candidatos, minutos esperados",9634,,,,,5.6987,5.9982,5.8720,-2.9529,-3.4092,-2.5809
+VALID,expoente 1.0 · elegíveis que jogaram,10076,,,,,4.8513,5.0388,4.7596,1.9275,1.1126,2.8611
+VALID,"expoente 1.0 · todos os candidatos, minutos esperados",15853,,,,,6.5799,7.0935,6.6877,-1.6123,-1.8790,-1.3495
+EXPLORADA,expoente 1.0 · elegíveis que jogaram,2950,,,,,4.3211,4.4072,4.2053,2.7536,1.0103,4.5796
+EXPLORADA,"expoente 1.0 · todos os candidatos, minutos esperados",9634,,,,,5.5883,5.9982,5.8720,-4.8327,-5.5201,-4.2855

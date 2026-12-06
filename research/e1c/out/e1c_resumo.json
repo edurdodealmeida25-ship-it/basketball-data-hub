@@ -1,0 +1,149 @@
+{
+ "e3_coef": {
+  "E1 (titularidade)": {
+   "v3_min": 0.9406173516758406,
+   "big_dst": 1.5714261014265387,
+   "sm_dst": 4.337512100792898,
+   "dst": 3.898810021411209
+  },
+  "E3a: + minutos habituais no papel de hoje": {
+   "v3_min": 0.9503710565560227,
+   "big_dst": 1.0969816232156717,
+   "sm_dst": 3.766131415976255,
+   "dst": 3.343000818141316,
+   "gap_role": 0.21321451652535392
+  },
+  "E3b: + temporada anterior no papel": {
+   "v3_min": 0.9510837024753618,
+   "big_dst": 1.064278978123849,
+   "sm_dst": 3.6824543101553173,
+   "dst": 3.267410039221321,
+   "gap_role": 0.21626974886903244,
+   "gap_prev": 0.13628158576547902,
+   "has_prev": 0.12440068765166247
+  },
+  "E3c: + frequência, continuidade e vagas": {
+   "v3_min": 0.956392069038574,
+   "big_dst": 1.3396398120887205,
+   "sm_dst": 3.118018444138771,
+   "dst": 2.8358120594411713,
+   "gap_role": 0.22285195487271528,
+   "gap_prev": 0.12610705473914227,
+   "has_prev": -0.8973381740116473,
+   "prom_freq": -4.410360740378608,
+   "prom_vagas": 1.2215819821971283,
+   "prom_seq0": 0.9597813580008189,
+   "dem_freq": 1.6240738324539548,
+   "sexto": -0.5619404220161003
+  },
+  "Só minutos habituais no papel (sem dst)": {
+   "v3_min": 0.9604745818080753,
+   "gap_role": 0.5458786811621138
+  }
+ },
+ "amostra_minima_pontos_promovidos": {
+  "efeito_retro_pts": -0.5090904685904255,
+  "desvio": 2.4680274236161557,
+  "efeito_de_desenho": 1.4695528055031062,
+  "promovidos_por_rodada_valid": 11.328125,
+  "base_mae": 5.728984963839638,
+  "n_para_efeito_inteiro": 271,
+  "n_para_metade_do_efeito": 1084,
+  "n_para_um_terco": 2437,
+  "promovidos_por_rodada_2026_27": 6.518518518518518,
+  "rodadas_2026_27": 27
+ },
+ "mercado_auditoria": {
+  "dias": [
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05"
+  ],
+  "mercados": 1682,
+  "casados": 1452,
+  "sem_jogador_na_base": 188,
+  "time_diferente": 0,
+  "nome_duplicado_no_dia": 0,
+  "mercado_duplicado": 0,
+  "linha_inteira": 0,
+  "sem_odd_dos_dois_lados": 42,
+  "devolucoes": 0,
+  "promovidos": {
+   "mercados": 94,
+   "jogadores": 28,
+   "jogador_jogos": 29,
+   "rodadas": 4,
+   "over_real": 0.5638297872340425,
+   "p_casa": 0.48450674940244964,
+   "com_coleta_depois_da_confirmacao": 0,
+   "por_metrica": {
+    "ast": 16,
+    "fg3m": 23,
+    "pts": 29,
+    "reb": 26
+   },
+   "por_rodada": {
+    "2026-11-30": 25,
+    "2026-12-01": 12,
+    "2026-12-02": 53,
+    "2026-12-03": 4
+   }
+  }
+ },
+ "amostra_minima_brier_promovidos": {
+  "efeito_retro": -0.01780828845929736,
+  "desvio_por_jogador_jogo": 0.09132348890154532,
+  "jogador_jogos_obs": 29,
+  "mercados_por_jogador_jogo": 3.2413793103448274,
+  "jogador_jogos_para_efeito_inteiro": 207,
+  "jogador_jogos_para_metade_do_efeito": 825
+ },
+ "v71_reconstruido_x_registrado": {
+  "jogador_jogos_comparados": 751,
+  "dias": 6,
+  "no_ledger_fora_da_base_retro": 3,
+  "v3_min_max_dif_abs": 7.105427357601002e-15,
+  "v3_min_dif_media_abs": 6.214883615877707e-16,
+  "pts": {
+   "dif_media": -0.001394135228863649,
+   "dif_abs_media": 0.00274547454280527,
+   "dif_abs_p95": 0.007780811568720125,
+   "correlacao": 0.9999999449234184,
+   "mae_registrado": 4.7744455902062475,
+   "mae_reconstruido": 4.774345405557425
+  },
+  "reb": {
+   "dif_media": 0.0010468638730133542,
+   "dif_abs_media": 0.001490588265972889,
+   "dif_abs_p95": 0.0042667890357313,
+   "correlacao": 0.999999692058706,
+   "mae_registrado": 1.9458979407027994,
+   "mae_reconstruido": 1.9459335397178843
+  },
+  "ast": {
+   "dif_media": 7.608241556291728e-05,
+   "dif_abs_media": 0.0013537378200636177,
+   "dif_abs_p95": 0.003616905374061119,
+   "correlacao": 0.9999999699729867,
+   "mae_registrado": 1.325864876206921,
+   "mae_reconstruido": 1.3257400548547054
+  },
+  "fg3m": {
+   "dif_media": -0.0006257070105285948,
+   "dif_abs_media": 0.002947213478054724,
+   "dif_abs_p95": 0.00648894449522186,
+   "correlacao": 0.999994829879214,
+   "mae_registrado": 0.9262023320708439,
+   "mae_reconstruido": 0.9256669331156937
+  }
+ },
+ "painel_exemplo": {
+  "dias": [
+   "2026-12-04"
+  ],
+  "cartoes": 3
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "2023-24": {
+  "jogos_espn": 1231,
+  "atletas_mapeados": 569,
+  "linhas_box": 26399,
+  "cobertura": 0.9998484791090572,
+  "time_jogos_com_5_titulares": 1.0,
+  "ultimo_dia_pbp": "2024-04-14",
+  "linhas_box_apos_pbp": 0,
+  "cobertura_na_janela_pbp": 0.9998484791090572,
+  "concordancia_vetor": 1.0
+ },
+ "2024-25": {
+  "jogos_espn": 1231,
+  "atletas_mapeados": 567,
+  "linhas_box": 26303,
+  "cobertura": 0.9998479260920807,
+  "time_jogos_com_5_titulares": 1.0,
+  "ultimo_dia_pbp": "2025-04-13",
+  "linhas_box_apos_pbp": 0,
+  "cobertura_na_janela_pbp": 0.9998479260920807,
+  "concordancia_vetor": 1.0
+ },
+ "2025-26": {
+  "jogos_espn": 1231,
+  "atletas_mapeados": 582,
+  "linhas_box": 26649,
+  "cobertura": 0.9991744530751623,
+  "time_jogos_com_5_titulares": 1.0,
+  "ultimo_dia_pbp": "2026-04-12",
+  "linhas_box_apos_pbp": 0,
+  "cobertura_na_janela_pbp": 0.9991744530751623,
+  "concordancia_vetor": 0.9998782022654379
+ },
+ "2026-27": {
+  "jogos_espn": 311,
+  "atletas_mapeados": 482,
+  "linhas_box": 7219,
+  "cobertura": 0.9535946807036986,
+  "time_jogos_com_5_titulares": 0.9510703363914373,
+  "ultimo_dia_pbp": "2026-12-01",
+  "linhas_box_apos_pbp": 332,
+  "cobertura_na_janela_pbp": 0.9995643966894149,
+  "concordancia_vetor": 1.0
+ }
+}

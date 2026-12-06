@@ -1,0 +1,328 @@
+[
+ {
+  "data": "2026-12-04",
+  "jogador": "Kentavious Caldwell-Pope",
+  "team_id": 1610612755,
+  "opp_team_id": 1610612737,
+  "grupo_realizado": "reserva_estavel",
+  "titular_ult5": 0.4,
+  "jogos_titular_temporada": 5,
+  "jogos_reserva_temporada": 18,
+  "visto_como_titular": {
+   "horario": "PRELIMINAR",
+   "coleta_utc": "20261204T172002Z",
+   "status": "Expected"
+  },
+  "escalacoes": [
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T172002Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T191916Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T213745Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "T15",
+    "coleta_utc": "20261204T234139Z",
+    "status": "Confirmed",
+    "titular": false
+   },
+   {
+    "horario": "T30",
+    "coleta_utc": "20261204T232227Z",
+    "status": "Confirmed",
+    "titular": true
+   },
+   {
+    "horario": "T60",
+    "coleta_utc": "20261204T222421Z",
+    "status": "Expected",
+    "titular": true
+   }
+  ],
+  "v3_min": 26.203925096865724,
+  "e1_min": 22.88163911037388,
+  "real_min": 23.635,
+  "producao": {
+   "pts": {
+    "v71": 6.810781784658498,
+    "e1": 5.826008031947922,
+    "real": 4.0
+   },
+   "reb": {
+    "v71": 3.0382722627154037,
+    "e1": 2.645794321413077,
+    "real": 0.0
+   },
+   "ast": {
+    "v71": 1.7821754652653818,
+    "e1": 1.53367569580133,
+    "real": 0.0
+   },
+   "fg3m": {
+    "v71": 1.296840228483862,
+    "e1": 1.1313619304155669,
+    "real": 1.0
+   }
+  },
+  "mercado": [
+   {
+    "metrica": "pts",
+    "linha": 4.5,
+    "odd_over": 1.813,
+    "odd_under": 1.952,
+    "coleta_utc": "2026-12-04 23:22:19.357507+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.5184594953519257,
+    "p_v71": 0.6363636363636364,
+    "p_e1": 0.5416666666666667
+   },
+   {
+    "metrica": "reb",
+    "linha": 2.5,
+    "odd_over": 2.02,
+    "odd_under": 1.719,
+    "coleta_utc": "2026-12-04 23:22:19.357507+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.45974859588125166,
+    "p_v71": 0.5328513175012037,
+    "p_e1": 0.45980023876563414
+   },
+   {
+    "metrica": "fg3m",
+    "linha": 0.5,
+    "odd_over": 1.444,
+    "odd_under": 2.65,
+    "coleta_utc": "2026-12-04 23:22:19.357507+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.6472887151929654,
+    "p_v71": 0.678865600454178,
+    "p_e1": 0.6398018021113451
+   }
+  ]
+ },
+ {
+  "data": "2026-12-04",
+  "jogador": "Julian Champagnie",
+  "team_id": 1610612759,
+  "opp_team_id": 1610612742,
+  "grupo_realizado": "rebaixado",
+  "titular_ult5": 1.0,
+  "jogos_titular_temporada": 11,
+  "jogos_reserva_temporada": 12,
+  "visto_como_titular": null,
+  "escalacoes": [
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T172002Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T191916Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T213745Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "T15",
+    "coleta_utc": "20261204T234139Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "T15",
+    "coleta_utc": "20261205T020823Z",
+    "status": "Confirmed",
+    "titular": false
+   },
+   {
+    "horario": "T30",
+    "coleta_utc": "20261204T232227Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "T30",
+    "coleta_utc": "20261205T014839Z",
+    "status": "Confirmed",
+    "titular": true
+   },
+   {
+    "horario": "T60",
+    "coleta_utc": "20261204T222421Z",
+    "status": "Expected",
+    "titular": true
+   },
+   {
+    "horario": "T60",
+    "coleta_utc": "20261205T005632Z",
+    "status": "Expected",
+    "titular": true
+   }
+  ],
+  "v3_min": 30.22371898518573,
+  "e1_min": 24.487019717932068,
+  "real_min": 20.755,
+  "producao": {
+   "pts": {
+    "v71": 12.09552889748841,
+    "e1": 9.963787112503102,
+    "real": 6.0
+   },
+   "reb": {
+    "v71": 5.133240437580984,
+    "e1": 4.253084477476405,
+    "real": 2.0
+   },
+   "ast": {
+    "v71": 1.978667817264241,
+    "e1": 1.5865658963864115,
+    "real": 2.0
+   },
+   "fg3m": {
+    "v71": 2.777788343598158,
+    "e1": 2.3092749397302357,
+    "real": 2.0
+   }
+  },
+  "mercado": [
+   {
+    "metrica": "pts",
+    "linha": 9.5,
+    "odd_over": 1.99,
+    "odd_under": 1.8,
+    "coleta_utc": "2026-12-05 01:48:32.211781+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.47493403693931396,
+    "p_v71": 0.6535731187884524,
+    "p_e1": 0.4867424242424242
+   },
+   {
+    "metrica": "reb",
+    "linha": 4.5,
+    "odd_over": 1.962,
+    "odd_under": 1.806,
+    "coleta_utc": "2026-12-05 01:48:32.211781+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.4792993630573248,
+    "p_v71": 0.5544261205169395,
+    "p_e1": 0.41005311971659
+   },
+   {
+    "metrica": "ast",
+    "linha": 1.5,
+    "odd_over": 2.07,
+    "odd_under": 1.719,
+    "coleta_utc": "2026-12-05 01:48:32.211781+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.4536817102137767,
+    "p_v71": 0.5433026176132294,
+    "p_e1": 0.45035742960272884
+   },
+   {
+    "metrica": "fg3m",
+    "linha": 2.5,
+    "odd_over": 2.25,
+    "odd_under": 1.61,
+    "coleta_utc": "2026-12-05 01:48:32.211781+00:00",
+    "depois_da_confirmacao": false,
+    "p_casa": 0.4170984455958549,
+    "p_v71": 0.5128742497667644,
+    "p_e1": 0.3979385478072497
+   }
+  ]
+ },
+ {
+  "data": "2026-12-04",
+  "jogador": "Jabari Walker",
+  "team_id": 1610612755,
+  "opp_team_id": 1610612737,
+  "grupo_realizado": "rebaixado",
+  "titular_ult5": 0.6,
+  "jogos_titular_temporada": 5,
+  "jogos_reserva_temporada": 14,
+  "visto_como_titular": null,
+  "escalacoes": [
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T172002Z",
+    "status": "Expected",
+    "titular": false
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T191916Z",
+    "status": "Expected",
+    "titular": false
+   },
+   {
+    "horario": "PRELIMINAR",
+    "coleta_utc": "20261204T213745Z",
+    "status": "Expected",
+    "titular": false
+   },
+   {
+    "horario": "T15",
+    "coleta_utc": "20261204T234139Z",
+    "status": "Confirmed",
+    "titular": false
+   },
+   {
+    "horario": "T30",
+    "coleta_utc": "20261204T232227Z",
+    "status": "Confirmed",
+    "titular": false
+   },
+   {
+    "horario": "T60",
+    "coleta_utc": "20261204T222421Z",
+    "status": "Expected",
+    "titular": false
+   }
+  ],
+  "v3_min": 18.77599846949568,
+  "e1_min": 14.247538013253788,
+  "real_min": 12.166666666666666,
+  "producao": {
+   "pts": {
+    "v71": 8.127148287319908,
+    "e1": 6.259366968812671,
+    "real": 4.0
+   },
+   "reb": {
+    "v71": 5.253480277718197,
+    "e1": 4.1160378170375225,
+    "real": 4.0
+   },
+   "ast": {
+    "v71": 1.2184766232766293,
+    "e1": 0.9051029089081144,
+    "real": 0.0
+   },
+   "fg3m": {
+    "v71": 0.8280598678818328,
+    "e1": 0.6384109371236587,
+    "real": 0.0
+   }
+  },
+  "mercado": []
+ }
+]
