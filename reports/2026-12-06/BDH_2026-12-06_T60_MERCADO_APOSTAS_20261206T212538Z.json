@@ -1,0 +1,27 @@
+[
+ {
+  "id": "2026-12-06|WAS@NYK|prop:rebotes|Alex Sarr|under|6.5",
+  "origem": "selecao",
+  "modo": "T60",
+  "mandante": "New York Knicks",
+  "visitante": "Washington Wizards",
+  "evento_id": "YoYzr93dzI3mphgT9PlN",
+  "fonte": "sportsgameodds",
+  "inicio_utc": "2026-12-06T23:00:00Z",
+  "jogo": "WAS@NYK",
+  "tip": "20h00",
+  "mercado": "prop:rebotes",
+  "jogador": "Alexandre Sarr",
+  "jogador_bdh": "Alex Sarr",
+  "player_id": 1642259,
+  "metric": "reb",
+  "selecao": "under",
+  "linha": 6.5,
+  "chance_modelo": 0.6251,
+  "odd_min_bdh": 1.6,
+  "odd": null,
+  "casa": null,
+  "estimada": true,
+  "registrado_em_utc": "2026-12-06T21:24:54Z"
+ }
+]
