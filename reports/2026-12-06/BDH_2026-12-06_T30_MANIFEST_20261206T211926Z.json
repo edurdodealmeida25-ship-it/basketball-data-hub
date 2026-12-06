@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-06",
+ "generated_at_utc": "2026-12-06T21:19:26.230611+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "d1ddb6585e0320157ef31e5b57f57c90f523ab4c",
+ "projection_run_id": "20261206T211924Z_16e2f215",
+ "rec_dir": "records/prospective/2026-12-06/20261206T211817Z",
+ "games_in_calendar": 6,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401937097",
+   "matchup": "MIL@UTA",
+   "start_utc": "2026-12-06T22:00:00+00:00",
+   "start_sp": "2026-12-06 19:00",
+   "t60_due_sp": "18:00",
+   "file": "BDH_2026-12-06_MIL-UTA_espn401937097_T30_20261206T211926Z.html",
+   "sha256": "4b4eecef5bcf6bc44cd6801ed5fc5167655fabe7188a56cbda9d0f8d5c68556e",
+   "players": 24,
+   "generated_at_utc": "2026-12-06T21:19:26.689214+00:00",
+   "minutes_before_tip": 40.6
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-06 16:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47702932666"
+}

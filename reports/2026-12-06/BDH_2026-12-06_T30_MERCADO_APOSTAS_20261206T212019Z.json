@@ -1,0 +1,27 @@
+[
+ {
+  "id": "2026-12-06|PHX@HOU|prop:rebotes|Miles Bridges|under|7.5",
+  "origem": "selecao",
+  "modo": "T30",
+  "mandante": "Houston Rockets",
+  "visitante": "Phoenix Suns",
+  "evento_id": "yGInJyTNebpL1hZx4PyL",
+  "fonte": "sportsgameodds",
+  "inicio_utc": "2026-12-06T20:30:00Z",
+  "jogo": "PHX@HOU",
+  "tip": "17h30",
+  "mercado": "prop:rebotes",
+  "jogador": "Miles Bridges",
+  "jogador_bdh": "Miles Bridges",
+  "player_id": 1628970,
+  "metric": "reb",
+  "selecao": "under",
+  "linha": 7.5,
+  "chance_modelo": 0.6341,
+  "odd_min_bdh": 1.58,
+  "odd": null,
+  "casa": null,
+  "estimada": true,
+  "registrado_em_utc": "2026-12-06T19:50:46Z"
+ }
+]
