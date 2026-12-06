@@ -608,7 +608,13 @@ def market(records, E, DIST, regimes, NAME, out):
                                           p_v71=P["V3"], p_tit=P["TIT"], p_tit_decl=P["TIT+AUS_D"])))
     pd.DataFrame(res).to_csv(out / "mercado.csv", index=False, float_format="%.4f")
     if out_rows:
-        pd.concat(out_rows).to_csv(out / "mercado_casos.csv", index=False, float_format="%.4f")
+        C = pd.concat(out_rows)
+        C.to_csv(out / "mercado_casos.csv", index=False, float_format="%.4f")
+        C["y"] = (C.real > C.linha).astype(float)
+        bg = []
+        for gname, g in C.groupby("grupo"):
+            bg.append(dict(grupo=gname, n=len(g), over_real=float(g.y.mean()), **{f"brier_{k}": float(((g[k] - g.y) ** 2).mean()) for k in ("p_casa", "p_v71", "p_tit", "p_tit_decl")}))
+        pd.DataFrame(bg).to_csv(out / "mercado_por_grupo.csv", index=False, float_format="%.4f")
     OUT["mercado_dias"] = days
     log("mercado pronto", len(res))
 
