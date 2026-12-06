@@ -163,7 +163,7 @@ def cmd_pagina(z):
     if z.ia:
         doc = PK.merge_ai(doc, json.loads(Path(z.ia).read_text(encoding="utf-8")))
     aud = json.loads(Path(z.audit).read_text(encoding="utf-8")) if z.audit else None
-    out = UI.inject_file(z.page, doc, aud, z.out)
+    out = UI.inject_file(z.page, doc, aud, z.out, open_tab=z.abrir)
     print(json.dumps(dict(pagina=str(out)), ensure_ascii=False))
 
 
@@ -190,6 +190,7 @@ def main(argv=None):
     a.add_argument("--pack", required=True); a.add_argument("--resposta", required=True); a.add_argument("--out", required=True)
     a = sub.add_parser("pagina")
     a.add_argument("--intel", required=True); a.add_argument("--page"); a.add_argument("--audit"); a.add_argument("--ia"); a.add_argument("--out", required=True)
+    a.add_argument("--abrir", action="store_true", help="página abre direto na aba Inteligência")
     z = ap.parse_args(argv)
     if z.cmd == "pre":
         cmd_pre(z)

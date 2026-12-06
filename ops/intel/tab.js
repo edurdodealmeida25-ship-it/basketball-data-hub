@@ -206,5 +206,6 @@ function render(){ if (S.v==="jogo") jogo(); else if (S.v==="ficha") ficha(); el
 const tabs = document.getElementById("tabs");
 if (tabs && !tabs.querySelector('[data-k="intel"]')) { const a = document.createElement("a"); a.href = "#intel"; a.dataset.k = "intel"; a.innerHTML = `Inteligência<small>${sides().filter(z=>z.t.integrated===ORDER[0]).length} fund.</small>`; tabs.appendChild(a); }
 render();
-if (location.hash==="#intel") dispatchEvent(new HashChangeEvent("hashchange"));
+if (!location.hash && document.getElementById("bdh-intel").dataset.open === "1") location.hash = "#intel";
+else if (location.hash==="#intel") dispatchEvent(new HashChangeEvent("hashchange"));
 })();

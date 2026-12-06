@@ -81,23 +81,24 @@ def compact(doc, audit=None):
     return dict(meta=meta, games=games, logcols=logcols, q=QUESTIONS, audit=audit)
 
 
-def block(doc, audit=None):
+def block(doc, audit=None, open_tab=False):
     # dados comprimidos (gzip + base64): o navegador abre com DecompressionStream; a página fica ~8× menor
     raw = json.dumps(clean(compact(doc, audit)), ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")
     data = base64.b64encode(gzip.compress(raw, 9)).decode("ascii")
+    op = ' data-open="1"' if open_tab else ""
     css = (HERE / "tab.css").read_text(encoding="utf-8")
     js = (HERE / "tab.js").read_text(encoding="utf-8")
     return (f"<!-- BDH:INTEL inicio -->\n<style>{css}</style>\n<div class=\"pane\" id=\"p-intel\"><section class=\"band\"><div class=\"wrap\" id=\"intel\"></div></section></div>\n"
-            f"<script type=\"text/plain\" id=\"bdh-intel\" data-enc=\"gzip-b64\">{data}</script>\n<script>{js}</script>\n<!-- BDH:INTEL fim -->\n")
+            f"<script type=\"text/plain\" id=\"bdh-intel\" data-enc=\"gzip-b64\"{op}>{data}</script>\n<script>{js}</script>\n<!-- BDH:INTEL fim -->\n")
 
 
-def inject(html, doc, audit=None):
+def inject(html, doc, audit=None, open_tab=False):
     if "<!-- BDH:INTEL inicio -->" in html:
         a = html.index("<!-- BDH:INTEL inicio -->")
         b = html.index("<!-- BDH:INTEL fim -->") + len("<!-- BDH:INTEL fim -->\n")
         html = html[:a] + html[b:]
     html = html.replace(ROUTE_OLD, ROUTE_NEW)
-    blk = block(doc, audit)
+    blk = block(doc, audit, open_tab)
     # o script do ENXUTO precisa enxergar o painel: o bloco entra antes do rodapé e o script da aba roda depois do da página
     if ANCHOR in html:
         i = html.index(ANCHOR)
@@ -131,9 +132,9 @@ def standalone(doc, audit=None):
     return inject(html, doc, audit)
 
 
-def inject_file(src, doc, audit, out):
+def inject_file(src, doc, audit, out, open_tab=False):
     html = Path(src).read_text(encoding="utf-8") if src else None
-    res = inject(html, doc, audit) if html else standalone(doc, audit)
+    res = inject(html, doc, audit, open_tab) if html else standalone(doc, audit)
     out = Path(out)
     if out.exists():
         raise SystemExit(f"{out} já existe; nada foi sobrescrito")
