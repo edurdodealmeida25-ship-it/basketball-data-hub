@@ -40,6 +40,8 @@ jobs:
               print(n,len(d),d.game_date.max())
           PY
           cp data/processed/normalization.json out/
+          tar czf base.tgz -C out players_regular.parquet teams_regular.parquet normalization.json
+          echo "B64BEGIN"; base64 -w 20000 base.tgz | sed 's/^/B64:/'; echo "B64END"
       - name: Camada de inteligência (se existir)
         continue-on-error: true
         run: |
