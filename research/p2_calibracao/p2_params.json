@@ -1,0 +1,15 @@
+{
+  "versao": "2026-12-06",
+  "nota": "P2 congelada antes das rodadas elegíveis (Eduardo, 06/12). Não muda com os dados avaliados.",
+  "k": 0.21,
+  "k_origem": "estimado em 03-05/12 (176 pernas candidatas, IC 90% -0,56 a 1,02); não é correção confiável, só objeto de teste",
+  "primeira_rodada": "2026-12-07",
+  "min_rodadas": 10,
+  "min_pernas": 150,
+  "regra_hash": "50ef1e83db12",
+  "metricas": ["pts", "reb", "ast", "fg3m"],
+  "sec_ev": 0.15,
+  "sec_vant_pp": 10,
+  "bootstrap": 2000,
+  "seed": 20261206
+}
