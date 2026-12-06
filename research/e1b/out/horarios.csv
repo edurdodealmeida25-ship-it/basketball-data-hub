@@ -1,0 +1,5 @@
+data,horario,n,confirmados,mae_V3,mae_tit_horario,mae_tit_realizada,titular_horario_igual_realizado,mudancas_previstas,mudancas_realizadas
+2026-12-04,PRELIMINAR,36,0.0000,5.6249,5.6812,5.1904,0.9167,3,2
+2026-12-04,T60,36,0.0000,5.6249,5.6812,5.1904,0.9167,3,2
+2026-12-04,T30,36,1.0000,5.6249,5.6812,5.1904,0.9167,3,2
+2026-12-04,T15,36,1.0000,5.6249,5.1904,5.1904,1.0000,2,2

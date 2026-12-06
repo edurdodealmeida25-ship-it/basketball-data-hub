@@ -1,0 +1,328 @@
+{
+ "dados": {
+  "linhas": 86570,
+  "ultima_data": "2026-12-04",
+  "boletim": {
+   "dias_boletim": 208,
+   "nomes_casados": 0.9713852156947756,
+   "outs": 11713
+  },
+  "cobertura_titular_recente": 0.9728915662650602,
+  "titular_conhecido": {
+   "2023-24": 0.9998484791090572,
+   "2024-25": 0.9998479260920807,
+   "2025-26": 0.9991744530751623,
+   "2026-27": 0.9983377199058041
+  }
+ },
+ "periodos": {
+  "DESENV": "2023-24 e 2024-25 (ajuste)",
+  "AJUSTE_DECLARADA": "2025-26 até 31/01 (só o coeficiente da disponibilidade declarada)",
+  "VALID": "2025-26 de 01/02 em diante (escolha)",
+  "EXPLORADA": "2026-27 (já consultada em 05/12; não confirma)",
+  "n": {
+   "DESENV": 41832,
+   "AJUSTE_DECLARADA": 11048,
+   "VALID": 10076,
+   "EXPLORADA": 2950
+  }
+ },
+ "coef_minutos": {
+  "TIT": {
+   "intercepto": 23.55718401383311,
+   "v3_min": 0.9406173516758399,
+   "big_dst": 1.5714261019040168,
+   "sm_dst": 4.337512101270376,
+   "dst": 3.898810020933717
+  },
+  "AUS_R": {
+   "intercepto": 23.55718401383311,
+   "v3_min": 0.9279236275833316,
+   "redis_min_or": 0.6229189216049431
+  },
+  "TIT+AUS_R": {
+   "intercepto": 23.55718401383311,
+   "v3_min": 0.9357071661450787,
+   "big_dst": 1.030733243329405,
+   "sm_dst": 3.7005163632218037,
+   "dst": 3.2773166664087263,
+   "redis_min_or": 0.48764687961918934
+  },
+  "PLACEBO": {
+   "intercepto": 23.55718401383311,
+   "v3_min": 0.9443667339985083,
+   "big_dstp": 0.19962798212569163,
+   "sm_dstp": 0.12897181597271792,
+   "dstp": 0.1376574143242206
+  },
+  "AUS_D": {
+   "intercepto": 23.341882995413947,
+   "v3_min": 0.9200992707576592,
+   "redis_min_decl": 0.3637333193979013
+  },
+  "TIT+AUS_D": {
+   "intercepto": 23.341882995413947,
+   "v3_min": 0.9304439388113198,
+   "big_dst": 2.490766639950536,
+   "sm_dst": 3.149882779980217,
+   "dst": 3.050250484745475,
+   "redis_min_decl": 0.24724134546479842
+  }
+ },
+ "beneficiados": {
+  "VALID": {
+   "jogadores": 398,
+   "melhoram": 0.5678391959798995,
+   "pioram": 0.34673366834170855,
+   "top": [
+    {
+     "nome": "Jaylon Tyson",
+     "n": 21,
+     "ganho_pts": 1.1776083097293346,
+     "mudancas": 12
+    },
+    {
+     "nome": "Rui Hachimura",
+     "n": 31,
+     "ganho_pts": 0.9652305018010521,
+     "mudancas": 15
+    },
+    {
+     "nome": "Tyson Etienne",
+     "n": 14,
+     "ganho_pts": 0.9208742410699331,
+     "mudancas": 2
+    },
+    {
+     "nome": "Joan Beringer",
+     "n": 16,
+     "ganho_pts": 0.8868641709127583,
+     "mudancas": 3
+    },
+    {
+     "nome": "Brice Sensabaugh",
+     "n": 29,
+     "ganho_pts": 0.765544800219993,
+     "mudancas": 6
+    },
+    {
+     "nome": "Taurean Prince",
+     "n": 16,
+     "ganho_pts": 0.7446627392931608,
+     "mudancas": 8
+    },
+    {
+     "nome": "Jalen Smith",
+     "n": 12,
+     "ganho_pts": 0.7186942516130786,
+     "mudancas": 1
+    },
+    {
+     "nome": "Aaron Wiggins",
+     "n": 31,
+     "ganho_pts": 0.7047201906860177,
+     "mudancas": 10
+    },
+    {
+     "nome": "Luka Garza",
+     "n": 30,
+     "ganho_pts": 0.6619380280779761,
+     "mudancas": 8
+    },
+    {
+     "nome": "Julian Strawther",
+     "n": 31,
+     "ganho_pts": 0.6524620912727757,
+     "mudancas": 8
+    }
+   ],
+   "piores": [
+    {
+     "nome": "Norman Powell",
+     "n": 15,
+     "ganho_pts": -0.9663953878365106,
+     "mudancas": 6
+    },
+    {
+     "nome": "Collin Sexton",
+     "n": 26,
+     "ganho_pts": -0.8818691947066974,
+     "mudancas": 7
+    },
+    {
+     "nome": "Taylor Hendricks",
+     "n": 25,
+     "ganho_pts": -0.8211399664935908,
+     "mudancas": 7
+    },
+    {
+     "nome": "T.J. McConnell",
+     "n": 20,
+     "ganho_pts": -0.7333213648424153,
+     "mudancas": 7
+    },
+    {
+     "nome": "Scoot Henderson",
+     "n": 20,
+     "ganho_pts": -0.44336259551762536,
+     "mudancas": 6
+    }
+   ]
+  },
+  "EXPLORADA": {
+   "jogadores": 165,
+   "melhoram": 0.5393939393939394,
+   "pioram": 0.4,
+   "top": [
+    {
+     "nome": "Quentin Grimes",
+     "n": 10,
+     "ganho_pts": 1.0720809934827031,
+     "mudancas": 6
+    },
+    {
+     "nome": "Quenton Jackson",
+     "n": 11,
+     "ganho_pts": 0.6935811102052764,
+     "mudancas": 2
+    },
+    {
+     "nome": "Mario Hezonja",
+     "n": 11,
+     "ganho_pts": 0.641006502725348,
+     "mudancas": 2
+    },
+    {
+     "nome": "Karlo Matković",
+     "n": 10,
+     "ganho_pts": 0.5715085615711295,
+     "mudancas": 3
+    },
+    {
+     "nome": "Tyrese Proctor",
+     "n": 11,
+     "ganho_pts": 0.5210879788484445,
+     "mudancas": 6
+    },
+    {
+     "nome": "Jared McCain",
+     "n": 12,
+     "ganho_pts": 0.48785442027854603,
+     "mudancas": 5
+    },
+    {
+     "nome": "Zaccharie Risacher",
+     "n": 12,
+     "ganho_pts": 0.47761417549683277,
+     "mudancas": 3
+    },
+    {
+     "nome": "Emanuel Sharp",
+     "n": 11,
+     "ganho_pts": 0.47096328668381654,
+     "mudancas": 3
+    },
+    {
+     "nome": "Javonte Green",
+     "n": 11,
+     "ganho_pts": 0.4680146654070463,
+     "mudancas": 3
+    },
+    {
+     "nome": "Baylor Scheierman",
+     "n": 12,
+     "ganho_pts": 0.4663535113347456,
+     "mudancas": 2
+    }
+   ],
+   "piores": [
+    {
+     "nome": "Jaime Jaquez Jr.",
+     "n": 11,
+     "ganho_pts": -0.6462179770977421,
+     "mudancas": 6
+    },
+    {
+     "nome": "Bennett Stirtz",
+     "n": 12,
+     "ganho_pts": -0.5723556578208164,
+     "mudancas": 3
+    },
+    {
+     "nome": "Luka Garza",
+     "n": 12,
+     "ganho_pts": -0.5324880797766062,
+     "mudancas": 2
+    },
+    {
+     "nome": "Nickeil Alexander-Walker",
+     "n": 12,
+     "ganho_pts": -0.514782026825408,
+     "mudancas": 0
+    },
+    {
+     "nome": "Saddiq Bey",
+     "n": 13,
+     "ganho_pts": -0.5018075559982669,
+     "mudancas": 6
+    }
+   ]
+  }
+ },
+ "cobertura": {
+  "prior_taxas": {
+   "pts": 0.4535798980663572,
+   "reb": 0.18348432109934487,
+   "ast": 0.1040642559635995,
+   "fg3m": 0.051705255675803294
+  },
+  "linhas_aux": 20622
+ },
+ "chance_de_jogar_por_jogos_perdidos": {
+  "0": 0.8710370089680435,
+  "1": 0.4881773399014778,
+  "2": 0.37058261700095513,
+  "3": 0.24210526315789474,
+  "4": 0.21341463414634146,
+  "5": 0.23926767676767677
+ },
+ "coerencia_expoente_escolhido_no_VALID": 0.0,
+ "horarios": {
+  "PRELIMINAR": {
+   "n": 36,
+   "mae_V3": 5.62488628110941,
+   "mae_tit": 5.6812462119078795,
+   "mae_tit_realizada": 5.1904108622237874,
+   "igual_realizado": 0.9166666666666666
+  },
+  "T15": {
+   "n": 36,
+   "mae_V3": 5.62488628110941,
+   "mae_tit": 5.1904108622237874,
+   "mae_tit_realizada": 5.1904108622237874,
+   "igual_realizado": 1.0
+  },
+  "T30": {
+   "n": 36,
+   "mae_V3": 5.62488628110941,
+   "mae_tit": 5.6812462119078795,
+   "mae_tit_realizada": 5.1904108622237874,
+   "igual_realizado": 0.9166666666666666
+  },
+  "T60": {
+   "n": 36,
+   "mae_V3": 5.62488628110941,
+   "mae_tit": 5.6812462119078795,
+   "mae_tit_realizada": 5.1904108622237874,
+   "igual_realizado": 0.9166666666666666
+  }
+ },
+ "mercado_dias": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05"
+ ]
+}

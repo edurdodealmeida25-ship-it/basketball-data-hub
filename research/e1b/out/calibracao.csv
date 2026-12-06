@@ -1,0 +1,121 @@
+periodo,metrica,modelo,segmento,n,cobertura_10_90,abaixo_mediana,acima_mediana,vies_media
+VALID,pts,V7.1 original,todos,10076,0.7953,0.4914,0.5086,-0.2069
+VALID,pts,V7.1 original,promovido,725,0.7200,0.2786,0.7214,-3.4750
+VALID,pts,V7.1 original,rebaixado,405,0.7975,0.5852,0.4148,1.3441
+VALID,pts,V7.1 original,titular_estavel,4174,0.8040,0.4823,0.5177,-0.3013
+VALID,pts,V7.1 original,reserva_estavel,4772,0.7988,0.5237,0.4763,0.2405
+VALID,pts,Só titularidade,todos,10076,0.7930,0.4895,0.5101,-0.1811
+VALID,pts,Só titularidade,promovido,725,0.7793,0.4400,0.5600,-0.9563
+VALID,pts,Só titularidade,rebaixado,405,0.7556,0.4420,0.5580,-0.9562
+VALID,pts,Só titularidade,titular_estavel,4174,0.8031,0.4863,0.5137,-0.2265
+VALID,pts,Só titularidade,reserva_estavel,4772,0.7894,0.5038,0.4954,0.0422
+VALID,pts,Titularidade + disponibilidade declarada,todos,10076,0.7927,0.5057,0.4941,0.0348
+VALID,pts,Titularidade + disponibilidade declarada,promovido,725,0.7793,0.4400,0.5600,-0.8355
+VALID,pts,Titularidade + disponibilidade declarada,rebaixado,405,0.7654,0.4938,0.5062,-0.5075
+VALID,pts,Titularidade + disponibilidade declarada,titular_estavel,4174,0.8038,0.5036,0.4964,0.0516
+VALID,pts,Titularidade + disponibilidade declarada,reserva_estavel,4772,0.7873,0.5184,0.4811,0.1984
+VALID,reb,V7.1 original,todos,10076,0.8092,0.4042,0.4152,0.0112
+VALID,reb,V7.1 original,promovido,725,0.7434,0.2317,0.6248,-1.3323
+VALID,reb,V7.1 original,rebaixado,405,0.7728,0.5309,0.3235,0.7284
+VALID,reb,V7.1 original,titular_estavel,4174,0.8289,0.4099,0.4341,-0.0082
+VALID,reb,V7.1 original,reserva_estavel,4772,0.8051,0.4147,0.3747,0.1714
+VALID,reb,Só titularidade,todos,10076,0.8080,0.4058,0.4126,0.0222
+VALID,reb,Só titularidade,promovido,725,0.8028,0.3862,0.4607,-0.2333
+VALID,reb,Só titularidade,rebaixado,405,0.7827,0.3580,0.4543,-0.2164
+VALID,reb,Só titularidade,titular_estavel,4174,0.8249,0.4116,0.4329,-0.0083
+VALID,reb,Só titularidade,reserva_estavel,4772,0.7961,0.4078,0.3839,0.1080
+VALID,reb,Titularidade + disponibilidade declarada,todos,10076,0.8085,0.4166,0.4001,0.1107
+VALID,reb,Titularidade + disponibilidade declarada,promovido,725,0.8055,0.4028,0.4497,-0.1423
+VALID,reb,Titularidade + disponibilidade declarada,rebaixado,405,0.7753,0.3753,0.4272,-0.0475
+VALID,reb,Titularidade + disponibilidade declarada,titular_estavel,4174,0.8249,0.4255,0.4173,0.0989
+VALID,reb,Titularidade + disponibilidade declarada,reserva_estavel,4772,0.7974,0.4145,0.3751,0.1729
+VALID,ast,V7.1 original,todos,10076,0.7984,0.3484,0.3830,-0.0097
+VALID,ast,V7.1 original,promovido,725,0.7214,0.2138,0.5710,-0.8431
+VALID,ast,V7.1 original,rebaixado,405,0.7728,0.4864,0.2840,0.4712
+VALID,ast,V7.1 original,titular_estavel,4174,0.8093,0.3728,0.4190,-0.0484
+VALID,ast,V7.1 original,reserva_estavel,4772,0.8028,0.3357,0.3313,0.1099
+VALID,ast,Só titularidade,todos,10076,0.7950,0.3462,0.3810,-0.0008
+VALID,ast,Só titularidade,promovido,725,0.7600,0.3407,0.4359,-0.1760
+VALID,ast,Só titularidade,rebaixado,405,0.7753,0.3432,0.4049,-0.1310
+VALID,ast,Só titularidade,titular_estavel,4174,0.8059,0.3783,0.4164,-0.0405
+VALID,ast,Só titularidade,reserva_estavel,4772,0.7923,0.3192,0.3397,0.0716
+VALID,ast,Titularidade + disponibilidade declarada,todos,10076,0.7997,0.3602,0.3692,0.0559
+VALID,ast,Titularidade + disponibilidade declarada,promovido,725,0.7779,0.3434,0.4234,-0.1244
+VALID,ast,Titularidade + disponibilidade declarada,rebaixado,405,0.7556,0.3728,0.3778,-0.0201
+VALID,ast,Titularidade + disponibilidade declarada,titular_estavel,4174,0.8091,0.3951,0.4023,0.0331
+VALID,ast,Titularidade + disponibilidade declarada,reserva_estavel,4772,0.7986,0.3311,0.3313,0.1097
+VALID,fg3m,V7.1 original,todos,10076,0.8112,0.2444,0.3203,-0.0036
+VALID,fg3m,V7.1 original,promovido,725,0.7807,0.1462,0.4662,-0.4323
+VALID,fg3m,V7.1 original,rebaixado,405,0.8296,0.2988,0.2691,0.1958
+VALID,fg3m,V7.1 original,titular_estavel,4174,0.8112,0.3007,0.3388,0.0046
+VALID,fg3m,V7.1 original,reserva_estavel,4772,0.8143,0.2056,0.2863,0.0375
+VALID,fg3m,Só titularidade,todos,10076,0.8090,0.2489,0.3162,0.0005
+VALID,fg3m,Só titularidade,promovido,725,0.8069,0.2552,0.3641,-0.1114
+VALID,fg3m,Só titularidade,rebaixado,405,0.8074,0.2049,0.3432,-0.0983
+VALID,fg3m,Só titularidade,titular_estavel,4174,0.8103,0.3026,0.3376,0.0049
+VALID,fg3m,Só titularidade,reserva_estavel,4772,0.8083,0.2047,0.2879,0.0220
+VALID,fg3m,Titularidade + disponibilidade declarada,todos,10076,0.8108,0.2600,0.3079,0.0264
+VALID,fg3m,Titularidade + disponibilidade declarada,promovido,725,0.8028,0.2607,0.3614,-0.1021
+VALID,fg3m,Titularidade + disponibilidade declarada,rebaixado,405,0.8198,0.2346,0.3259,-0.0335
+VALID,fg3m,Titularidade + disponibilidade declarada,titular_estavel,4174,0.8129,0.3150,0.3292,0.0375
+VALID,fg3m,Titularidade + disponibilidade declarada,reserva_estavel,4772,0.8095,0.2140,0.2795,0.0414
+EXPLORADA,pts,V7.1 original,todos,2950,0.8095,0.5017,0.4983,-0.0378
+EXPLORADA,pts,V7.1 original,promovido,176,0.7898,0.2898,0.7102,-2.9339
+EXPLORADA,pts,V7.1 original,rebaixado,104,0.8462,0.5673,0.4327,1.1676
+EXPLORADA,pts,V7.1 original,titular_estavel,1406,0.8250,0.4751,0.5249,-0.3216
+EXPLORADA,pts,V7.1 original,reserva_estavel,1264,0.7919,0.5554,0.4446,0.5819
+EXPLORADA,pts,Só titularidade,todos,2950,0.8014,0.5068,0.4925,-0.0371
+EXPLORADA,pts,Só titularidade,promovido,176,0.7955,0.4716,0.5284,-0.4736
+EXPLORADA,pts,Só titularidade,rebaixado,104,0.8269,0.4519,0.5481,-1.0184
+EXPLORADA,pts,Só titularidade,titular_estavel,1406,0.8151,0.4822,0.5178,-0.2754
+EXPLORADA,pts,Só titularidade,reserva_estavel,1264,0.7848,0.5435,0.4549,0.3696
+EXPLORADA,pts,Titularidade + disponibilidade declarada,todos,2950,0.8037,0.4986,0.5007,0.0879
+EXPLORADA,pts,Titularidade + disponibilidade declarada,promovido,176,0.7898,0.4148,0.5852,-0.6332
+EXPLORADA,pts,Titularidade + disponibilidade declarada,rebaixado,104,0.8173,0.4615,0.5385,-0.6746
+EXPLORADA,pts,Titularidade + disponibilidade declarada,titular_estavel,1406,0.8179,0.4765,0.5235,-0.1055
+EXPLORADA,pts,Titularidade + disponibilidade declarada,reserva_estavel,1264,0.7888,0.5380,0.4604,0.4662
+EXPLORADA,reb,V7.1 original,todos,2950,0.7986,0.3973,0.4129,0.0076
+EXPLORADA,reb,V7.1 original,promovido,176,0.6648,0.2841,0.5511,-1.0825
+EXPLORADA,reb,V7.1 original,rebaixado,104,0.8269,0.4519,0.3846,0.3881
+EXPLORADA,reb,V7.1 original,titular_estavel,1406,0.8215,0.3777,0.4346,-0.0749
+EXPLORADA,reb,V7.1 original,reserva_estavel,1264,0.7896,0.4304,0.3718,0.2198
+EXPLORADA,reb,Só titularidade,todos,2950,0.7898,0.3895,0.4180,-0.0007
+EXPLORADA,reb,Só titularidade,promovido,176,0.6818,0.3977,0.4375,-0.0144
+EXPLORADA,reb,Só titularidade,rebaixado,104,0.7692,0.2885,0.5385,-0.5311
+EXPLORADA,reb,Só titularidade,titular_estavel,1406,0.8122,0.3762,0.4410,-0.0887
+EXPLORADA,reb,Só titularidade,reserva_estavel,1264,0.7816,0.4114,0.3797,0.1426
+EXPLORADA,reb,Titularidade + disponibilidade declarada,todos,2950,0.7959,0.3983,0.4122,0.0439
+EXPLORADA,reb,Titularidade + disponibilidade declarada,promovido,176,0.6932,0.3920,0.4602,-0.0692
+EXPLORADA,reb,Titularidade + disponibilidade declarada,rebaixado,104,0.8173,0.3077,0.5192,-0.3992
+EXPLORADA,reb,Titularidade + disponibilidade declarada,titular_estavel,1406,0.8087,0.3898,0.4310,-0.0292
+EXPLORADA,reb,Titularidade + disponibilidade declarada,reserva_estavel,1264,0.7943,0.4161,0.3758,0.1773
+EXPLORADA,ast,V7.1 original,todos,2950,0.7888,0.3441,0.3980,-0.0027
+EXPLORADA,ast,V7.1 original,promovido,176,0.7330,0.2386,0.5170,-0.3904
+EXPLORADA,ast,V7.1 original,rebaixado,104,0.8654,0.4038,0.3365,0.3475
+EXPLORADA,ast,V7.1 original,titular_estavel,1406,0.7994,0.3428,0.4445,-0.1626
+EXPLORADA,ast,V7.1 original,reserva_estavel,1264,0.7785,0.3552,0.3347,0.2003
+EXPLORADA,ast,Só titularidade,todos,2950,0.7922,0.3403,0.3980,-0.0080
+EXPLORADA,ast,Só titularidade,promovido,176,0.7500,0.3352,0.3580,0.1928
+EXPLORADA,ast,Só titularidade,rebaixado,104,0.7981,0.2788,0.4519,-0.1806
+EXPLORADA,ast,Só titularidade,titular_estavel,1406,0.8016,0.3435,0.4467,-0.1685
+EXPLORADA,ast,Só titularidade,reserva_estavel,1264,0.7872,0.3426,0.3449,0.1566
+EXPLORADA,ast,Titularidade + disponibilidade declarada,todos,2950,0.7925,0.3519,0.3908,0.0219
+EXPLORADA,ast,Titularidade + disponibilidade declarada,promovido,176,0.7330,0.3352,0.3523,0.1628
+EXPLORADA,ast,Titularidade + disponibilidade declarada,rebaixado,104,0.8365,0.3077,0.4327,-0.0957
+EXPLORADA,ast,Titularidade + disponibilidade declarada,titular_estavel,1406,0.8009,0.3563,0.4395,-0.1275
+EXPLORADA,ast,Titularidade + disponibilidade declarada,reserva_estavel,1264,0.7880,0.3528,0.3386,0.1782
+EXPLORADA,fg3m,V7.1 original,todos,2950,0.7519,0.2749,0.3295,-0.0112
+EXPLORADA,fg3m,V7.1 original,promovido,176,0.7386,0.1761,0.4545,-0.4498
+EXPLORADA,fg3m,V7.1 original,rebaixado,104,0.8269,0.3942,0.1731,0.3947
+EXPLORADA,fg3m,V7.1 original,titular_estavel,1406,0.7703,0.2987,0.3556,-0.0225
+EXPLORADA,fg3m,V7.1 original,reserva_estavel,1264,0.7271,0.2524,0.2959,0.0290
+EXPLORADA,fg3m,Só titularidade,todos,2950,0.7488,0.2708,0.3308,-0.0096
+EXPLORADA,fg3m,Só titularidade,promovido,176,0.7784,0.2841,0.3864,-0.0884
+EXPLORADA,fg3m,Só titularidade,rebaixado,104,0.8077,0.2019,0.2500,0.1244
+EXPLORADA,fg3m,Só titularidade,titular_estavel,1406,0.7717,0.2952,0.3585,-0.0269
+EXPLORADA,fg3m,Só titularidade,reserva_estavel,1264,0.7144,0.2476,0.2991,0.0095
+EXPLORADA,fg3m,Titularidade + disponibilidade declarada,todos,2950,0.7502,0.2786,0.3251,0.0032
+EXPLORADA,fg3m,Titularidade + disponibilidade declarada,promovido,176,0.7500,0.2670,0.3920,-0.1269
+EXPLORADA,fg3m,Titularidade + disponibilidade declarada,rebaixado,104,0.8077,0.2308,0.2404,0.1779
+EXPLORADA,fg3m,Titularidade + disponibilidade declarada,titular_estavel,1406,0.7688,0.3009,0.3535,-0.0098
+EXPLORADA,fg3m,Titularidade + disponibilidade declarada,reserva_estavel,1264,0.7247,0.2595,0.2911,0.0215
