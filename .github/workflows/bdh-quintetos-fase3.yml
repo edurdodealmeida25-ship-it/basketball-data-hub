@@ -1,0 +1,43 @@
+name: BDH pesquisa quintetos fase 3 (exportação NBA/E1/V7.1)
+# Só pesquisa (Eduardo, 06/12/2026 16:55Z). Lê challengers/ e research/e1 da branch do E1 sem alterar nada.
+# Não toca na operação, nos motores, nas sombras nem nos registros.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-fz1cs3]
+    paths: ['research/quintetos/fase3/export_nba.py', '.github/workflows/bdh-quintetos-fase3.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-quintetos-fase3
+  cancel-in-progress: true
+jobs:
+  exporta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Código do E1 e dos challengers (só leitura, branch do E1)
+        run: |
+          git fetch --depth=1 origin claude/project-thread-ulpfyc
+          git checkout FETCH_HEAD -- challengers research/e1 requirements.txt
+          git fetch --depth=1 origin claude/project-thread-ph9tpd
+          git checkout FETCH_HEAD -- research/data/pbp
+          git reset -q challengers research/e1 requirements.txt research/data/pbp
+      - run: pip install -r requirements.txt
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Titulares casados ao player_id (mesmo script do E1)
+        run: python research/e1/starters.py --players data/processed/players_regular.parquet --pbp research/data/pbp --out /tmp/e1st
+      - name: Exporta box NBA + E1 + V7.1 por jogador-jogo
+        run: |
+          python research/quintetos/fase3/export_nba.py --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --starters /tmp/e1st/starters.parquet --out research/quintetos/fase3/data
+          cp /tmp/e1st/starters_cobertura.json research/quintetos/fase3/data/ || true
+      - name: Grava na branch de pesquisa
+        run: |
+          git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
+          git add -f research/quintetos/fase3/data
+          git commit -q -m "Quintetos fase 3: exportação NBA/E1/V7.1 [skip ci]" || exit 0
+          for i in 1 2 3 4; do git push -q origin HEAD:claude/project-thread-fz1cs3 && exit 0; git pull -q --no-rebase origin claude/project-thread-fz1cs3; sleep 5; done; exit 1
