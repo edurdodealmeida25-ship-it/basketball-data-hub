@@ -101,3 +101,47 @@ def test_budget_counts(tmp_path):
     O.log_usage(led, dict(fetched_at_utc="2026-11-10T20:00:00+00:00", objects=7))
     O.log_usage(led, dict(fetched_at_utc="2026-10-01T20:00:00+00:00", objects=100))
     assert O.budget(led, now) == (5, 12)
+
+
+def _live(tmp_path, monkeypatch, extra=()):
+    """Roda main() como se fosse ao vivo, com a busca na API trocada por um contador."""
+    calls = []
+    monkeypatch.setenv("SPORTSGAMEODDS_API_KEY", "x")
+    monkeypatch.setattr(O, "fetch_events", lambda *a, **k: calls.append(a) or (200, {}, dict(success=True, data=events())))
+    monkeypatch.setattr(sys, "argv", ["odds_compare", "--out", str(tmp_path), "--mode", "T60", "--ledger", str(tmp_path / "u.csv"), *extra])
+    O.main()
+    return calls
+
+
+def test_never_overwrites_existing_raw(tmp_path, monkeypatch):
+    stamp = "20991130T230000Z"
+    df = sel_rows(); df["start_utc"] = "2099-12-01T00:30:00+00:00"
+    df.to_csv(tmp_path / f"BDH_2099-11-30_T60_SELECOES_{stamp}.csv", index=False)
+    raw = tmp_path / f"BDH_2099-11-30_T60_ODDS_RAW_{stamp}.json"
+    raw.write_text("ORIGINAL")
+    assert _live(tmp_path, monkeypatch) == []
+    assert raw.read_text() == "ORIGINAL"
+
+
+def test_skips_started_games(tmp_path, monkeypatch):
+    stamp = "20261130T230000Z"
+    sel_rows().to_csv(tmp_path / f"BDH_2026-11-30_T60_SELECOES_{stamp}.csv", index=False)  # START já passou
+    assert _live(tmp_path, monkeypatch) == []
+    assert not list(tmp_path.glob("*_ODDS_RAW_*"))
+
+
+def test_newer_ignores_selections_from_previous_window(tmp_path, monkeypatch):
+    import os, time
+    stamp = "20991130T230000Z"
+    df = sel_rows(); df["start_utc"] = "2099-12-01T00:30:00+00:00"
+    f = tmp_path / f"BDH_2099-11-30_T60_SELECOES_{stamp}.csv"
+    df.to_csv(f, index=False)
+    log = tmp_path / "daily.log"; log.write_text("x")
+    old = time.time() - 3600
+    os.utime(f, (old, old))
+    assert _live(tmp_path, monkeypatch, ["--newer", str(log)]) == []
+    monkeypatch.setattr(O, "fetch_events", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("buscou")))
+    monkeypatch.setattr(sys, "argv", ["odds_compare", "--out", str(tmp_path), "--mode", "T60", "--ledger", str(tmp_path / "u.csv")])
+    import pytest
+    with pytest.raises(RuntimeError):  # sem --newer, a janela antiga seria reaproveitada
+        O.main()
