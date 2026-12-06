@@ -127,6 +127,12 @@ def build_day(dd, records, box, dist=None):
         X["dif_recalculo_min"] = (X.e1_min - X.e1_min_sombra).abs()
     else:
         X["projecoes_gravadas_utc"] = pd.NaT; X["sombra_arquivo"] = None; X["start_utc"] = None
+    try:      # quem não está no quinteto publicado não vem com nome na escalação: cadastro estático da NBA como apoio
+        from nba_api.stats.static import players as _pl
+        for x in _pl.get_players():
+            names.setdefault(int(x["id"]), x["full_name"])
+    except Exception:   # noqa: BLE001
+        pass
     X["nome"] = X.player_id.map(lambda i: names.get(int(i), str(i)))
     X["key"] = X.nome.map(name_key)
     # realizado: titular (ESPN) e produção (ledger da operação)
