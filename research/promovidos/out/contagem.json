@@ -1,0 +1,44 @@
+{
+ "gerado_utc": "2026-12-06T13:02:03.694308+00:00",
+ "rodadas_no_livro": 1,
+ "regua": {
+  "promovidos_identificados": 0,
+  "promovidos_que_jogaram": 0,
+  "promovidos_com_linha_valida": 0,
+  "rodadas": 0,
+  "rebaixados_identificados": 0
+ },
+ "por_horario": {
+  "PRELIMINAR": {
+   "promovido": 3,
+   "rebaixado": 10,
+   "inativo": 0
+  },
+  "T60": {
+   "promovido": 0,
+   "rebaixado": 0,
+   "inativo": 0
+  },
+  "T30": {
+   "promovido": 0,
+   "rebaixado": 0,
+   "inativo": 0
+  },
+  "T15": {
+   "promovido": 0,
+   "rebaixado": 0,
+   "inativo": 0
+  }
+ },
+ "erros_de_confirmacao": 0,
+ "ausencias": 0,
+ "sem_linha": 0,
+ "mercados": {
+  "total": 12,
+  "validos": 0,
+  "invalidos_por_motivo": {
+   "odd anterior à escalação ou às projeções": 12,
+   "sem mercado para o jogador": 10
+  }
+ }
+}
