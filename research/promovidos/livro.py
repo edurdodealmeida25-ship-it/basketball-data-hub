@@ -163,6 +163,21 @@ def who_changed(rowset, names):
     return out, inn
 
 
+def names_from_cache(C, box):
+    """player_id -> nome, pelos titulares/reservas da ESPN casados ao caixa da NBA (mesma chave da sombra). Só para exibição."""
+    if C.empty:
+        return {}
+    C = C.dropna(subset=["team_id"]).copy()
+    C["date"] = pd.to_datetime(C.date).dt.normalize(); C["team_id"] = C.team_id.astype("int64")
+    Bx = box[box.minutes_numeric > 0][["game_date", "team_id", "player_id"] + ES.VEC].copy()
+    Bx["date"] = pd.to_datetime(Bx.game_date).dt.normalize()
+    for c in ES.VEC:
+        Bx[c], C[c] = Bx[c].astype(int), C[c].astype(int)
+    key = ["date", "team_id"] + ES.VEC
+    J = C[C.groupby(key).athlete.transform("size") == 1].merge(Bx[Bx.groupby(key).player_id.transform("size") == 1][key + ["player_id"]], on=key)
+    return {int(k): v for k, v in J.groupby("player_id").name.agg(lambda x: x.value_counts().index[0]).items()}
+
+
 def build_day(dd, records, box, dist=None, rec_dir=None):
     tgt = dd.name
     bf = dd / f"BDH_{tgt}_E1BASE.csv"
@@ -201,6 +216,8 @@ def build_day(dd, records, box, dist=None, rec_dir=None):
         X["dif_recalculo_min"] = (X.e1_min - X.e1_min_sombra).abs()
     else:
         X["projecoes_gravadas_utc"] = pd.NaT; X["sombra_arquivo"] = None; X["start_utc"] = None; X["sombra_escalacao"] = None
+    for k, v in names_from_cache(ES.load_cache(records, tgt), box).items():      # nomes da ESPN casados pelo vetor de estatísticas
+        names.setdefault(k, v)
     try:      # quem não está no quinteto publicado não vem com nome na escalação: cadastro estático da NBA como apoio
         from nba_api.stats.static import players as _pl
         for x in _pl.get_players():
