@@ -1,0 +1,25 @@
+{
+  "versao": "Q-piloto-1",
+  "temporadas": {
+    "2023-24": ["2023-10-24", "2024-04-14"],
+    "2024-25": ["2024-10-22", "2025-04-13"],
+    "2025-26": ["2025-10-21", "2026-04-12"],
+    "2026-27": ["2026-10-20", "2026-12-05"]
+  },
+  "nba_ano": {"2023-24": 2024, "2024-25": 2025, "2025-26": 2026, "2026-27": 2027},
+  "periodo_s": 720,
+  "prorrogacao_s": 300,
+  "excluir_da_inferencia": ["technical", "ejection", "delay"],
+  "portoes": {
+    "G1_cinco_em_quadra": {"min_frac_time_periodo": 0.99},
+    "G2_minutos_individuais": {"tol_min": 1.0, "min_frac": 0.98, "max_mediana_erro_min": 0.3},
+    "G3_placar_final": {"min_frac_jogos": 0.995},
+    "G4_atribuicao": {"min_frac_eventos": 0.995},
+    "G5_minutos_coletivos": {"tol_s": 5, "min_frac_time_jogo": 0.99},
+    "G6_posses": {"tol_posses": 2.0, "min_frac_time_jogo": 0.95},
+    "G6b_estatisticas_individuais": {"min_frac_exato": 0.98, "stats": ["pts", "fga", "fta", "fg3a", "ast", "oreb", "dreb", "tov"]},
+    "G7_pontos_por_periodo": {"min_frac_time_periodo": 0.995},
+    "G8_cobertura": {"jogos_nba_sem_conta": 0},
+    "G9_reprodutibilidade": {"sha256_identico": true}
+  }
+}

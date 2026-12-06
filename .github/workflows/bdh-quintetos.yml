@@ -1,0 +1,53 @@
+name: BDH pesquisa quintetos e stints (piloto fases 1-2)
+# Só pesquisa (autorizado pelo Eduardo em 06/12/2026). Roda só nesta branch e grava em research/quintetos.
+# Não toca na operação, nos motores, nas sombras nem nos registros.
+on:
+  push:
+    branches: [claude/project-thread-fz1cs3]
+    paths: ['research/quintetos/*.py', 'research/quintetos/params.json', '.github/workflows/bdh-quintetos.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-quintetos
+  cancel-in-progress: true
+jobs:
+  quintetos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pytest
+      - name: Testes sintéticos
+        run: cd research/quintetos && python -m pytest -q test_reconstruct.py
+      - name: Box oficial da NBA (calendário e referência independentes)
+        run: python scripts/normalize_cloud.py > /dev/null
+      - name: Fase 1 — coleta ESPN (só se ainda não houver coleta gravada)
+        run: |
+          if [ -f research/quintetos/data/coleta_manifest.json ]; then echo "coleta já gravada; reutilizando"; exit 0; fi
+          python research/quintetos/collect.py --out research/quintetos/data --raw /tmp/raw
+      - name: Fase 2 — reconstrução (duas vezes, para reprodutibilidade)
+        run: |
+          python research/quintetos/reconstruct.py --data research/quintetos/data --out research/quintetos/out/rec
+          python research/quintetos/reconstruct.py --data research/quintetos/data --out /tmp/rec2
+      - name: Portões de qualidade
+        run: |
+          python research/quintetos/gates.py --data research/quintetos/data --rec research/quintetos/out/rec --rec2 /tmp/rec2 \
+            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --out research/quintetos/out
+          (cd research/quintetos && sha256sum data/* out/rec/* > out/SHA256SUMS)
+      - name: Bruto da ESPN (JSON comprimido, 90 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: espn-bruto-quintetos
+          path: /tmp/raw
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Grava na branch de pesquisa
+        if: always()
+        run: |
+          git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
+          git add -f research/quintetos/data research/quintetos/out || true
+          git commit -q -m "Quintetos: coleta/reconstrução/portões [skip ci]" || exit 0
+          for i in 1 2 3 4; do git push -q origin HEAD:claude/project-thread-fz1cs3 && exit 0; git pull -q --no-rebase origin claude/project-thread-fz1cs3; sleep 5; done; exit 1
