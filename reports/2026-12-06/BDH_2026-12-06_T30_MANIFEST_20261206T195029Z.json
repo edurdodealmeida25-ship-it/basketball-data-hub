@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-06",
+ "generated_at_utc": "2026-12-06T19:50:29.802273+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "d1ddb6585e0320157ef31e5b57f57c90f523ab4c",
+ "projection_run_id": "20261206T195028Z_b8e5dbb8",
+ "rec_dir": "records/prospective/2026-12-06/20261206T194944Z",
+ "games_in_calendar": 7,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401937096",
+   "matchup": "PHX@HOU",
+   "start_utc": "2026-12-06T20:30:00+00:00",
+   "start_sp": "2026-12-06 17:30",
+   "t60_due_sp": "16:30",
+   "file": "BDH_2026-12-06_PHX-HOU_espn401937096_T30_20261206T195029Z.html",
+   "sha256": "c98d55922930f770a75792cc42bd9d943e5fd34ec6b566c46c1e5545f1876de4",
+   "players": 24,
+   "generated_at_utc": "2026-12-06T19:50:30.110226+00:00",
+   "minutes_before_tip": 39.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-06 14:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47693733010"
+}
