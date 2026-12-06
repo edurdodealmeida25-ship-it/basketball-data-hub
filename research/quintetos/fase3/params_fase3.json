@@ -1,0 +1,20 @@
+{
+ "versao": "Q-fase3-1",
+ "congelado_em": "2026-12-06",
+ "autorizado_por": "Eduardo, 06/12/2026 16:55Z (cartão 'Aprovar e executar a fase 3' + mensagem com 10 ajustes)",
+ "temporadas": {"DESENV": ["2023-24", "2024-25"], "VALID": ["2025-26"], "EXPLORATORIA": ["2026-27"]},
+ "excluir_2023_24_pontos": ["401584717", "401585363", "401585387", "401585411", "401585412", "401585413", "401585461", "401585735", "401616465"],
+ "regra_exclusao_geral": "time-jogo com algum período inválido OU jogo com placar divergente em algum dos dois métodos de pontos (união), em todas as temporadas",
+ "garbage": {"periodo_min": 4, "faixas": [[540, 720, 25], [360, 540, 20], [0, 360, 10]], "margem": "valor de cada evento (revisão 1), no início do stint"},
+ "eb_k_min": 300,
+ "companheiros_chave": {"n": 2, "criterio": "os 2 companheiros com maior total da estatística na temporada até o jogo anterior", "min_jogos": 5, "min_minutos": 150},
+ "sobreposicao": {"min_minutos_conjunta": 150, "fallback": "produto das sobreposições marginais"},
+ "elegibilidade": "a mesma do E1/V7.1: prior_games >= 10, mesmo time do jogo anterior, v3_pts presente, minutos > 0; atleta casado; time-jogo não excluído",
+ "metricas": {"Q1": ["fga", "fg3a", "fta", "pts"], "Q2": ["ast"], "Q3": ["reb", "oreb", "dreb"], "primarias": {"Q1": "fga", "Q2": "ast", "Q3": "reb"}, "Q0": ["pts", "fga", "ast", "reb"]},
+ "criterio_ganho_pct": -1.0,
+ "bootstrap": {"unidade": "data", "reps": 1000, "seed": 7, "ic": 0.95},
+ "q4": {"min_min_por_celula_metade": 150, "r_min": 0.5, "min_min_papel": 500},
+ "contextos": ["mudou_config", "promovido", "rebaixado"],
+ "mudou_abs_dst": 0.6,
+ "combinacao_R3_C1": {"grade_w": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "ajuste": "DESENV, menor MAE média das métricas Q0"}
+}
