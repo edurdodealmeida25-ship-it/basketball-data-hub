@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-05",
+ "generated_at_utc": "2026-12-06T00:11:55.751346+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "eb8c36b19919880f8a1f14902f565e1b91d9226b",
+ "projection_run_id": "20261206T001153Z_7f5c0dcb",
+ "rec_dir": "records/prospective/2026-12-05/20261206T001053Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401909452",
+   "matchup": "BOS@DET",
+   "start_utc": "2026-12-06T00:30:00+00:00",
+   "start_sp": "2026-12-05 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-05_BOS-DET_espn401909452_T15_20261206T001155Z.html",
+   "sha256": "055e94cf9bb59f6d0fe4aac86036c4f4fdb6155ced390ddb7d89d243a497345a",
+   "players": 25,
+   "generated_at_utc": "2026-12-06T00:11:56.250191+00:00",
+   "minutes_before_tip": 18.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-05 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47586284607"
+}
