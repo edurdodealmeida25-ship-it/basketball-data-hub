@@ -1,0 +1,947 @@
+{
+ "2023-24": {
+  "G8_cobertura": {
+   "jogos_nba": 1230,
+   "casados": 1230,
+   "nba_sem_espn": 0,
+   "espn_sem_nba": 2,
+   "espn_sem_nba_lista": [
+    {
+     "game_id": "401607495",
+     "date": "2023-12-09",
+     "home": "LAL",
+     "away": "IND"
+    },
+    {
+     "game_id": "401623259",
+     "date": "2024-02-18",
+     "home": "EAST",
+     "away": "WEST"
+    }
+   ],
+   "dias_falha": [],
+   "jogos_falha": [],
+   "nba_sem_espn_lista": [],
+   "passa": true
+  },
+  "G1_cinco_em_quadra": {
+   "frac": 0.9983983983983984,
+   "n": 9990,
+   "status": {
+    "inferido": 7514,
+    "box": 2464,
+    "completado": 7,
+    "falha_mais": 5
+   },
+   "invalidos_por_status": {
+    "inferido": 10,
+    "falha_mais": 5,
+    "box": 1
+   },
+   "com_anomalia": 15,
+   "relogio_volta": 0,
+   "passa": true
+  },
+  "G4_atribuicao": {
+   "frac": 0.9999151744780201,
+   "n": 495134,
+   "frac_todos": 0.9999132898438209,
+   "passa": "True"
+  },
+  "G5_minutos_coletivos": {
+   "frac": 0.9987824675324676,
+   "n": 2464,
+   "passa": true
+  },
+  "G3_placar_final": {
+   "frac": 0.9959415584415584,
+   "n": 1232,
+   "pbp_eq_espn": 0.997564935064935,
+   "espn_eq_nba": 0.9983766233766234,
+   "falhas": [
+    {
+     "game_id": "401585363",
+     "pts_pbp_h": "91",
+     "home_final": "95",
+     "nba_h": "95.0",
+     "pts_pbp_a": "118",
+     "away_final": "118",
+     "nba_a": "118.0"
+    },
+    {
+     "game_id": "401585461",
+     "pts_pbp_h": "108",
+     "home_final": "108",
+     "nba_h": "108.0",
+     "pts_pbp_a": "82",
+     "away_final": "81",
+     "nba_a": "81.0"
+    },
+    {
+     "game_id": "401585735",
+     "pts_pbp_h": "101",
+     "home_final": "101",
+     "nba_h": "101.0",
+     "pts_pbp_a": "109",
+     "away_final": "111",
+     "nba_a": "111.0"
+    },
+    {
+     "game_id": "401607495",
+     "pts_pbp_h": "123",
+     "home_final": "123",
+     "nba_h": "nan",
+     "pts_pbp_a": "109",
+     "away_final": "109",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401623259",
+     "pts_pbp_h": "211",
+     "home_final": "211",
+     "nba_h": "nan",
+     "pts_pbp_a": "186",
+     "away_final": "186",
+     "nba_a": "nan"
+    }
+   ],
+   "alternativa_valor_evento": 0.9926948051948052,
+   "algum_metodo": 0.997564935064935,
+   "passa": true
+  },
+  "G7_pontos_por_periodo": {
+   "frac": 0.9950950950950951,
+   "n": 9990,
+   "sem_parcial": 0,
+   "alternativa_valor_evento": 0.9991991991991992,
+   "passa": true
+  },
+  "casamento_jogadores": {
+   "coluna_nome": null,
+   "frac_nome": 0.0,
+   "frac_total": 0.9628369437828438,
+   "n": 26451,
+   "sem_par": 983
+  },
+  "G2_minutos_individuais": {
+   "frac": 0.9997629395495852,
+   "mediana_erro": 0.0,
+   "n": 25310,
+   "p95_erro": 0.013333333333330265,
+   "passa": true
+  },
+  "G6b_estatisticas_individuais": {
+   "frac_exato": {
+    "pts": 1.0,
+    "fga": 1.0,
+    "fta": 1.0,
+    "fg3a": 0.9960735040050259,
+    "ast": 0.997722632322915,
+    "oreb": 1.0,
+    "dreb": 1.0,
+    "tov": 0.9976441024030156
+   },
+   "n": 25468,
+   "diagnostico": {
+    "fga_sem_heave": 1.0,
+    "fg3a_sem_heave": 0.9960735040050259
+   },
+   "passa": true
+  },
+  "G6_posses": {
+   "frac": 0.9995934959349594,
+   "n": 2460,
+   "dif_media": -0.006097560975609785,
+   "passa": true
+  },
+  "G9_reprodutibilidade": {
+   "arquivos": 6,
+   "diferentes": [],
+   "passa": true,
+   "sha256": {
+    "attrib_falhas_2023-24.csv": "fa2357f8c77dee7e1355bec9da4a166ad3379dbbda924fd512bc6607896bafeb",
+    "game_summary_2023-24.csv": "df43a0dad1bc1d2949bd79c3a19c2d48a4827156fbd620a37c122314af95f3b8",
+    "play_stint_2023-24.csv.gz": "54096abccf9efbe05c3c1a0d28dcdc62c1c9d0c360995efe1059cf2f49e81b76",
+    "player_game_2023-24.csv.gz": "0a8f915afe74842cbc95cc852a4415bafe553169f1028811243c1a71c4bf6757",
+    "stints_2023-24.csv.gz": "2d59370648798e59398d48f9931e67ac8d1438853c98c176f843464c0e6907f3",
+    "team_periods_2023-24.csv": "321c470616e64a0e450ebc6597ca0ba0b3efe4c35193abcd2737f2a7d0b58ebe"
+   }
+  },
+  "fase3_viavel": true,
+  "problemas": {
+   "duplicados": 0,
+   "prorrogacoes": 59,
+   "trocas_por_time_jogo_mediana": 27.0,
+   "stints_por_jogo_mediana": 32.0,
+   "stints_validos_frac_tempo": 0.9968892401338467,
+   "times_jogo_todos_validos": 0.9935064935064936,
+   "rebotes_equipe_frac": 0.1532111684581025
+  },
+  "auditoria_amostra": {
+   "limpo": "401585596",
+   "completado": "401585521",
+   "falha": "401585126",
+   "prorrogacao": "401584928"
+  }
+ },
+ "2024-25": {
+  "G8_cobertura": {
+   "jogos_nba": 1230,
+   "casados": 1230,
+   "nba_sem_espn": 0,
+   "espn_sem_nba": 4,
+   "espn_sem_nba_lista": [
+    {
+     "game_id": "401734908",
+     "date": "2024-12-17",
+     "home": "OKC",
+     "away": "MIL"
+    },
+    {
+     "game_id": "401752955",
+     "date": "2025-02-16",
+     "home": "CHK",
+     "away": "KEN"
+    },
+    {
+     "game_id": "401752956",
+     "date": "2025-02-16",
+     "home": "SHQ",
+     "away": "CAN"
+    },
+    {
+     "game_id": "401752957",
+     "date": "2025-02-16",
+     "home": "CHK",
+     "away": "SHQ"
+    }
+   ],
+   "dias_falha": [],
+   "jogos_falha": [],
+   "nba_sem_espn_lista": [],
+   "passa": true
+  },
+  "G1_cinco_em_quadra": {
+   "frac": 0.998797836104989,
+   "n": 9982,
+   "status": {
+    "inferido": 7502,
+    "box": 2468,
+    "completado": 11,
+    "falha_mais": 1
+   },
+   "invalidos_por_status": {
+    "inferido": 11,
+    "falha_mais": 1
+   },
+   "com_anomalia": 12,
+   "relogio_volta": 0,
+   "passa": true
+  },
+  "G4_atribuicao": {
+   "frac": 0.9998920444776752,
+   "n": 500206,
+   "frac_todos": 0.9998801952816908,
+   "passa": "True"
+  },
+  "G5_minutos_coletivos": {
+   "frac": 0.9959481361426256,
+   "n": 2468,
+   "passa": true
+  },
+  "G3_placar_final": {
+   "frac": 0.993517017828201,
+   "n": 1234,
+   "pbp_eq_espn": 0.9967585089141004,
+   "espn_eq_nba": 0.9967585089141004,
+   "falhas": [
+    {
+     "game_id": "401703398",
+     "pts_pbp_h": "129",
+     "home_final": "129",
+     "nba_h": "129.0",
+     "pts_pbp_a": "116",
+     "away_final": "117",
+     "nba_a": "117.0"
+    },
+    {
+     "game_id": "401704784",
+     "pts_pbp_h": "114",
+     "home_final": "114",
+     "nba_h": "114.0",
+     "pts_pbp_a": "136",
+     "away_final": "139",
+     "nba_a": "139.0"
+    },
+    {
+     "game_id": "401705240",
+     "pts_pbp_h": "95",
+     "home_final": "96",
+     "nba_h": "96.0",
+     "pts_pbp_a": "134",
+     "away_final": "134",
+     "nba_a": "134.0"
+    },
+    {
+     "game_id": "401705326",
+     "pts_pbp_h": "111",
+     "home_final": "111",
+     "nba_h": "111.0",
+     "pts_pbp_a": "124",
+     "away_final": "125",
+     "nba_a": "125.0"
+    },
+    {
+     "game_id": "401734908",
+     "pts_pbp_h": "81",
+     "home_final": "81",
+     "nba_h": "nan",
+     "pts_pbp_a": "97",
+     "away_final": "97",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401752955",
+     "pts_pbp_h": "41",
+     "home_final": "41",
+     "nba_h": "nan",
+     "pts_pbp_a": "32",
+     "away_final": "32",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401752956",
+     "pts_pbp_h": "42",
+     "home_final": "42",
+     "nba_h": "nan",
+     "pts_pbp_a": "35",
+     "away_final": "35",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401752957",
+     "pts_pbp_h": "25",
+     "home_final": "25",
+     "nba_h": "nan",
+     "pts_pbp_a": "41",
+     "away_final": "41",
+     "nba_a": "nan"
+    }
+   ],
+   "alternativa_valor_evento": 0.9951377633711507,
+   "algum_metodo": 0.9967585089141004,
+   "passa": false
+  },
+  "G7_pontos_por_periodo": {
+   "frac": 0.9971949509116409,
+   "n": 9982,
+   "sem_parcial": 6,
+   "alternativa_valor_evento": 0.999198557403326,
+   "passa": true
+  },
+  "casamento_jogadores": {
+   "coluna_nome": null,
+   "frac_nome": 0.0,
+   "frac_total": 0.9638293838862559,
+   "n": 26375,
+   "sem_par": 954
+  },
+  "G2_minutos_individuais": {
+   "frac": 0.9989329750237117,
+   "mediana_erro": 0.0,
+   "n": 25304,
+   "p95_erro": 0.013333333333331865,
+   "passa": true
+  },
+  "G6b_estatisticas_individuais": {
+   "frac_exato": {
+    "pts": 1.0,
+    "fga": 1.0,
+    "fta": 1.0,
+    "fg3a": 0.9953975059989773,
+    "ast": 0.9969710082215492,
+    "oreb": 1.0,
+    "dreb": 1.0,
+    "tov": 0.9975610715550136
+   },
+   "n": 25421,
+   "diagnostico": {
+    "fga_sem_heave": 1.0,
+    "fg3a_sem_heave": 0.9953975059989773
+   },
+   "passa": true
+  },
+  "G6_posses": {
+   "frac": 0.998780487804878,
+   "n": 2460,
+   "dif_media": 0.010747967479674698,
+   "passa": true
+  },
+  "G9_reprodutibilidade": {
+   "arquivos": 6,
+   "diferentes": [],
+   "passa": true,
+   "sha256": {
+    "attrib_falhas_2024-25.csv": "25fd2dd7cdd003903caf1d1e9459a76eae6a75507eafe6fc28ea181df7904ab2",
+    "game_summary_2024-25.csv": "0e3efcd400614d328c01dce59d56d39fb1b3b2bd45a963b1e6e0c94231fd2c38",
+    "play_stint_2024-25.csv.gz": "eb066d75a719d7dd779065292c6fdea1f97aa413247abdad51fbe227b0ebefef",
+    "player_game_2024-25.csv.gz": "2b655912310f4f69e43590f7d8d95a5fa9e4573e86cfa73d7ec4f72338608a56",
+    "stints_2024-25.csv.gz": "5ac3ff957fa0a68ac36a886c59f6396b4d4ee4fc7b15b6d3bf46a520ceb3ce42",
+    "team_periods_2024-25.csv": "1fbac64f48e5e6c7cba369a01f0d7b5d36136972e5ebe662b5494e316c6d64ea"
+   }
+  },
+  "fase3_viavel": false,
+  "problemas": {
+   "duplicados": 0,
+   "prorrogacoes": 60,
+   "trocas_por_time_jogo_mediana": 28.0,
+   "stints_por_jogo_mediana": 33.0,
+   "stints_validos_frac_tempo": 0.9975775519816971,
+   "times_jogo_todos_validos": 0.9951377633711507,
+   "rebotes_equipe_frac": 0.15677847767400005
+  },
+  "auditoria_amostra": {
+   "limpo": "401705543",
+   "completado": "401705697",
+   "falha": "401704948",
+   "prorrogacao": "401704796"
+  }
+ },
+ "2025-26": {
+  "G8_cobertura": {
+   "jogos_nba": 1230,
+   "casados": 1230,
+   "nba_sem_espn": 0,
+   "espn_sem_nba": 5,
+   "espn_sem_nba_lista": [
+    {
+     "game_id": "401809839",
+     "date": "2025-12-16",
+     "home": "NY",
+     "away": "SA"
+    },
+    {
+     "game_id": "401838140",
+     "date": "2026-02-15",
+     "home": "STARS",
+     "away": "WORLD"
+    },
+    {
+     "game_id": "401838141",
+     "date": "2026-02-15",
+     "home": "STRIPES",
+     "away": "STARS"
+    },
+    {
+     "game_id": "401838142",
+     "date": "2026-02-15",
+     "home": "STRIPES",
+     "away": "WORLD"
+    },
+    {
+     "game_id": "401838143",
+     "date": "2026-02-15",
+     "home": "STRIPES",
+     "away": "STARS"
+    }
+   ],
+   "dias_falha": [],
+   "jogos_falha": [],
+   "nba_sem_espn_lista": [],
+   "passa": true
+  },
+  "G1_cinco_em_quadra": {
+   "frac": 0.9982969344820677,
+   "n": 9982,
+   "status": {
+    "inferido": 7488,
+    "box": 2470,
+    "completado": 18,
+    "falha_mais": 6
+   },
+   "invalidos_por_status": {
+    "inferido": 10,
+    "falha_mais": 6,
+    "box": 1
+   },
+   "com_anomalia": 17,
+   "relogio_volta": 0,
+   "passa": true
+  },
+  "G4_atribuicao": {
+   "frac": 0.9998814547868558,
+   "n": 506136,
+   "frac_todos": 0.9998737577964424,
+   "passa": "True"
+  },
+  "G5_minutos_coletivos": {
+   "frac": 0.994331983805668,
+   "n": 2470,
+   "passa": true
+  },
+  "G3_placar_final": {
+   "frac": 0.9878542510121457,
+   "n": 1235,
+   "pbp_eq_espn": 0.9919028340080972,
+   "espn_eq_nba": 0.9959514170040485,
+   "falhas": [
+    {
+     "game_id": "401809242",
+     "pts_pbp_h": "141",
+     "home_final": "142",
+     "nba_h": "142.0",
+     "pts_pbp_a": "138",
+     "away_final": "138",
+     "nba_a": "138.0"
+    },
+    {
+     "game_id": "401809511",
+     "pts_pbp_h": "114",
+     "home_final": "115",
+     "nba_h": "115.0",
+     "pts_pbp_a": "148",
+     "away_final": "148",
+     "nba_a": "148.0"
+    },
+    {
+     "game_id": "401809839",
+     "pts_pbp_h": "124",
+     "home_final": "124",
+     "nba_h": "nan",
+     "pts_pbp_a": "113",
+     "away_final": "113",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401809980",
+     "pts_pbp_h": "121",
+     "home_final": "121",
+     "nba_h": "121.0",
+     "pts_pbp_a": "110",
+     "away_final": "111",
+     "nba_a": "111.0"
+    },
+    {
+     "game_id": "401810102",
+     "pts_pbp_h": "109",
+     "home_final": "109",
+     "nba_h": "109.0",
+     "pts_pbp_a": "120",
+     "away_final": "126",
+     "nba_a": "126.0"
+    },
+    {
+     "game_id": "401810203",
+     "pts_pbp_h": "99",
+     "home_final": "101",
+     "nba_h": "101.0",
+     "pts_pbp_a": "116",
+     "away_final": "116",
+     "nba_a": "116.0"
+    },
+    {
+     "game_id": "401810234",
+     "pts_pbp_h": "135",
+     "home_final": "135",
+     "nba_h": "135.0",
+     "pts_pbp_a": "141",
+     "away_final": "143",
+     "nba_a": "143.0"
+    },
+    {
+     "game_id": "401810333",
+     "pts_pbp_h": "112",
+     "home_final": "113",
+     "nba_h": "113.0",
+     "pts_pbp_a": "108",
+     "away_final": "108",
+     "nba_a": "108.0"
+    },
+    {
+     "game_id": "401810469",
+     "pts_pbp_h": "129",
+     "home_final": "138",
+     "nba_h": "138.0",
+     "pts_pbp_a": "107",
+     "away_final": "110",
+     "nba_a": "110.0"
+    },
+    {
+     "game_id": "401810990",
+     "pts_pbp_h": "129",
+     "home_final": "131",
+     "nba_h": "131.0",
+     "pts_pbp_a": "115",
+     "away_final": "115",
+     "nba_a": "115.0"
+    },
+    {
+     "game_id": "401838140",
+     "pts_pbp_h": "37",
+     "home_final": "37",
+     "nba_h": "nan",
+     "pts_pbp_a": "35",
+     "away_final": "35",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401838141",
+     "pts_pbp_h": "42",
+     "home_final": "42",
+     "nba_h": "nan",
+     "pts_pbp_a": "40",
+     "away_final": "40",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401838142",
+     "pts_pbp_h": "48",
+     "home_final": "48",
+     "nba_h": "nan",
+     "pts_pbp_a": "45",
+     "away_final": "45",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401838143",
+     "pts_pbp_h": "21",
+     "home_final": "21",
+     "nba_h": "nan",
+     "pts_pbp_a": "47",
+     "away_final": "47",
+     "nba_a": "nan"
+    },
+    {
+     "game_id": "401858694",
+     "pts_pbp_h": "123",
+     "home_final": "123",
+     "nba_h": "123.0",
+     "pts_pbp_a": "96",
+     "away_final": "99",
+     "nba_a": "99.0"
+    }
+   ],
+   "alternativa_valor_evento": 0.9927125506072875,
+   "algum_metodo": 0.9935222672064777,
+   "passa": false
+  },
+  "G7_pontos_por_periodo": {
+   "frac": 0.9948908034462032,
+   "n": 9982,
+   "sem_parcial": 0,
+   "alternativa_valor_evento": 0.9993989180524945,
+   "passa": false
+  },
+  "casamento_jogadores": {
+   "coluna_nome": null,
+   "frac_nome": 0.0,
+   "frac_total": 0.9275373162246081,
+   "n": 26731,
+   "sem_par": 1937
+  },
+  "G2_minutos_individuais": {
+   "frac": 0.9999188410501968,
+   "mediana_erro": 0.0,
+   "n": 24643,
+   "p95_erro": 0.006666666666667709,
+   "passa": true
+  },
+  "G6b_estatisticas_individuais": {
+   "frac_exato": {
+    "pts": 1.0,
+    "fga": 1.0,
+    "fta": 1.0,
+    "fg3a": 0.9954424457530048,
+    "ast": 0.9969347422763571,
+    "oreb": 1.0,
+    "dreb": 1.0,
+    "tov": 0.9978623860611439
+   },
+   "n": 24794,
+   "diagnostico": {
+    "fga_sem_heave": 0.9996773412922482,
+    "fg3a_sem_heave": 0.9952004517221908
+   },
+   "passa": true
+  },
+  "G6_posses": {
+   "frac": 0.9857723577235772,
+   "n": 2460,
+   "dif_media": 0.4473821138211382,
+   "passa": true
+  },
+  "G9_reprodutibilidade": {
+   "arquivos": 6,
+   "diferentes": [],
+   "passa": true,
+   "sha256": {
+    "attrib_falhas_2025-26.csv": "e5df7476a51be21e5756fd3320c1948cb004c7c2f9a98e7cca635fd89786dc64",
+    "game_summary_2025-26.csv": "caceccad56076aaf72dea25a5c3facf1bcb6bdc6b65982fcacb02a1b4bcdc49a",
+    "play_stint_2025-26.csv.gz": "460949eb9f0179e07cf10a8b93dbaa6e6908919853882c3453c203aa727ab238",
+    "player_game_2025-26.csv.gz": "a6512e73f22530ac8de11c0472288670fb9591896217529ea929869bcb495619",
+    "stints_2025-26.csv.gz": "4350b607b1b8c40adf6684846d156a437eb85b57f4ee6f7020a4743007532063",
+    "team_periods_2025-26.csv": "6948923d7a01e67da7a962f50fb454b6903d1c34e0b32c66eb4929da0bd269df"
+   }
+  },
+  "fase3_viavel": false,
+  "problemas": {
+   "duplicados": 0,
+   "prorrogacoes": 54,
+   "trocas_por_time_jogo_mediana": 31.0,
+   "stints_por_jogo_mediana": 35.0,
+   "stints_validos_frac_tempo": 0.996888559991927,
+   "times_jogo_todos_validos": 0.9931174089068826,
+   "rebotes_equipe_frac": 0.16932496438060765
+  },
+  "auditoria_amostra": {
+   "limpo": "401810823",
+   "completado": "401810884",
+   "falha": "401810371",
+   "prorrogacao": "401810095"
+  }
+ },
+ "2026-27": {
+  "G8_cobertura": {
+   "jogos_nba": 329,
+   "casados": 329,
+   "nba_sem_espn": 0,
+   "espn_sem_nba": 0,
+   "espn_sem_nba_lista": [],
+   "dias_falha": [],
+   "jogos_falha": [],
+   "nba_sem_espn_lista": [],
+   "passa": true
+  },
+  "G1_cinco_em_quadra": {
+   "frac": 0.990984222389181,
+   "n": 2662,
+   "status": {
+    "inferido": 1999,
+    "box": 658,
+    "falha_mais": 3,
+    "completado": 2
+   },
+   "invalidos_por_status": {
+    "inferido": 18,
+    "box": 3,
+    "falha_mais": 3
+   },
+   "com_anomalia": 24,
+   "relogio_volta": 0,
+   "passa": true
+  },
+  "G4_atribuicao": {
+   "frac": 0.9997527793593239,
+   "n": 133484,
+   "frac_todos": 0.999465343887841,
+   "passa": "True"
+  },
+  "G5_minutos_coletivos": {
+   "frac": 0.9893617021276596,
+   "n": 658,
+   "passa": false
+  },
+  "G3_placar_final": {
+   "frac": 0.9604863221884499,
+   "n": 329,
+   "pbp_eq_espn": 0.9604863221884499,
+   "espn_eq_nba": 1.0,
+   "falhas": [
+    {
+     "game_id": "401909092",
+     "pts_pbp_h": "130",
+     "home_final": "127",
+     "nba_h": "127",
+     "pts_pbp_a": "105",
+     "away_final": "105",
+     "nba_a": "105"
+    },
+    {
+     "game_id": "401909293",
+     "pts_pbp_h": "111",
+     "home_final": "109",
+     "nba_h": "109",
+     "pts_pbp_a": "115",
+     "away_final": "115",
+     "nba_a": "115"
+    },
+    {
+     "game_id": "401909307",
+     "pts_pbp_h": "130",
+     "home_final": "128",
+     "nba_h": "128",
+     "pts_pbp_a": "119",
+     "away_final": "119",
+     "nba_a": "119"
+    },
+    {
+     "game_id": "401909451",
+     "pts_pbp_h": "124",
+     "home_final": "122",
+     "nba_h": "122",
+     "pts_pbp_a": "129",
+     "away_final": "129",
+     "nba_a": "129"
+    },
+    {
+     "game_id": "401909841",
+     "pts_pbp_h": "124",
+     "home_final": "124",
+     "nba_h": "124",
+     "pts_pbp_a": "82",
+     "away_final": "83",
+     "nba_a": "83"
+    },
+    {
+     "game_id": "401909869",
+     "pts_pbp_h": "124",
+     "home_final": "127",
+     "nba_h": "127",
+     "pts_pbp_a": "125",
+     "away_final": "125",
+     "nba_a": "125"
+    },
+    {
+     "game_id": "401909871",
+     "pts_pbp_h": "112",
+     "home_final": "109",
+     "nba_h": "109",
+     "pts_pbp_a": "113",
+     "away_final": "113",
+     "nba_a": "113"
+    },
+    {
+     "game_id": "401909873",
+     "pts_pbp_h": "127",
+     "home_final": "125",
+     "nba_h": "125",
+     "pts_pbp_a": "114",
+     "away_final": "114",
+     "nba_a": "114"
+    },
+    {
+     "game_id": "401909880",
+     "pts_pbp_h": "129",
+     "home_final": "129",
+     "nba_h": "129",
+     "pts_pbp_a": "138",
+     "away_final": "136",
+     "nba_a": "136"
+    },
+    {
+     "game_id": "401909981",
+     "pts_pbp_h": "125",
+     "home_final": "127",
+     "nba_h": "127",
+     "pts_pbp_a": "117",
+     "away_final": "117",
+     "nba_a": "117"
+    },
+    {
+     "game_id": "401910001",
+     "pts_pbp_h": "104",
+     "home_final": "105",
+     "nba_h": "105",
+     "pts_pbp_a": "117",
+     "away_final": "117",
+     "nba_a": "117"
+    },
+    {
+     "game_id": "401910021",
+     "pts_pbp_h": "97",
+     "home_final": "99",
+     "nba_h": "99",
+     "pts_pbp_a": "102",
+     "away_final": "102",
+     "nba_a": "102"
+    },
+    {
+     "game_id": "401910041",
+     "pts_pbp_h": "124",
+     "home_final": "122",
+     "nba_h": "122",
+     "pts_pbp_a": "108",
+     "away_final": "108",
+     "nba_a": "108"
+    }
+   ],
+   "alternativa_valor_evento": 0.9969604863221885,
+   "algum_metodo": 0.9969604863221885,
+   "passa": false
+  },
+  "G7_pontos_por_periodo": {
+   "frac": 0.9770848985725019,
+   "n": 2662,
+   "sem_parcial": 0,
+   "alternativa_valor_evento": 0.9996243425995492,
+   "passa": false
+  },
+  "casamento_jogadores": {
+   "coluna_nome": null,
+   "frac_nome": 0.0,
+   "frac_total": 0.9268124914018434,
+   "n": 7269,
+   "sem_par": 532
+  },
+  "G2_minutos_individuais": {
+   "frac": 0.9993843312297984,
+   "mediana_erro": 0.0,
+   "n": 6497,
+   "p95_erro": 0.006666666666667709,
+   "passa": true
+  },
+  "G6b_estatisticas_individuais": {
+   "frac_exato": {
+    "pts": 1.0,
+    "fga": 1.0,
+    "fta": 1.0,
+    "fg3a": 0.9951016773044382,
+    "ast": 0.9956954133887487,
+    "oreb": 1.0,
+    "dreb": 1.0,
+    "tov": 0.9956954133887487
+   },
+   "n": 6737,
+   "diagnostico": {
+    "fga_sem_heave": 0.9998515659789223,
+    "fg3a_sem_heave": 0.9952501113255158
+   },
+   "passa": true
+  },
+  "G6_posses": {
+   "frac": 0.9969604863221885,
+   "n": 658,
+   "dif_media": 0.44072948328267453,
+   "passa": true
+  },
+  "G9_reprodutibilidade": {
+   "arquivos": 6,
+   "diferentes": [],
+   "passa": true,
+   "sha256": {
+    "attrib_falhas_2026-27.csv": "963c7fd2d77e3543215e6cbce140371467a4a6687e755c431eb33110a415344b",
+    "game_summary_2026-27.csv": "82057793e2b4429f84dda70361177ac3e1719daded51754f83e9bd25985c1b24",
+    "play_stint_2026-27.csv.gz": "b59f7c388b6e84828e35eb6d1d0679f607012bbea78cb3248275e344264b1319",
+    "player_game_2026-27.csv.gz": "d12e18177258455d94afd38ae5cf8d80035d00ae8519ec20ff1415844f32bf33",
+    "stints_2026-27.csv.gz": "e08b643793c0aa852ae7288eb1c23e9b5023f6a2c7b3c1960b36608e9c7c509b",
+    "team_periods_2026-27.csv": "508f4efc2eb6a9a94d21b00093f59995d928a6474c0b80f098529c5e24b9c288"
+   }
+  },
+  "fase3_viavel": false,
+  "problemas": {
+   "duplicados": 0,
+   "prorrogacoes": 14,
+   "trocas_por_time_jogo_mediana": 33.0,
+   "stints_por_jogo_mediana": 37.0,
+   "stints_validos_frac_tempo": 0.9838028612844268,
+   "times_jogo_todos_validos": 0.9635258358662614,
+   "rebotes_equipe_frac": 0.17788131717356506
+  },
+  "auditoria_amostra": {
+   "limpo": "401910022",
+   "completado": "401909942",
+   "falha": "401909858",
+   "prorrogacao": "401909877"
+  }
+ }
+}

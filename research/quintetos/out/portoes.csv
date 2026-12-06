@@ -1,0 +1,41 @@
+temporada,portao,valor,passa
+2023-24,G8_cobertura,,True
+2023-24,G1_cinco_em_quadra,0.9983983983983984,True
+2023-24,G4_atribuicao,0.9999151744780201,True
+2023-24,G5_minutos_coletivos,0.9987824675324676,True
+2023-24,G3_placar_final,0.9959415584415584,True
+2023-24,G7_pontos_por_periodo,0.9950950950950951,True
+2023-24,G2_minutos_individuais,0.9997629395495852,True
+2023-24,G6b_estatisticas_individuais,"{'pts': 1.0, 'fga': 1.0, 'fta': 1.0, 'fg3a': 0.9960735040050259, 'ast': 0.997722632322915, 'oreb': 1.0, 'dreb': 1.0, 'tov': 0.9976441024030156}",True
+2023-24,G6_posses,0.9995934959349594,True
+2023-24,G9_reprodutibilidade,,True
+2024-25,G8_cobertura,,True
+2024-25,G1_cinco_em_quadra,0.998797836104989,True
+2024-25,G4_atribuicao,0.9998920444776752,True
+2024-25,G5_minutos_coletivos,0.9959481361426256,True
+2024-25,G3_placar_final,0.993517017828201,False
+2024-25,G7_pontos_por_periodo,0.9971949509116409,True
+2024-25,G2_minutos_individuais,0.9989329750237117,True
+2024-25,G6b_estatisticas_individuais,"{'pts': 1.0, 'fga': 1.0, 'fta': 1.0, 'fg3a': 0.9953975059989773, 'ast': 0.9969710082215492, 'oreb': 1.0, 'dreb': 1.0, 'tov': 0.9975610715550136}",True
+2024-25,G6_posses,0.998780487804878,True
+2024-25,G9_reprodutibilidade,,True
+2025-26,G8_cobertura,,True
+2025-26,G1_cinco_em_quadra,0.9982969344820677,True
+2025-26,G4_atribuicao,0.9998814547868558,True
+2025-26,G5_minutos_coletivos,0.994331983805668,True
+2025-26,G3_placar_final,0.9878542510121457,False
+2025-26,G7_pontos_por_periodo,0.9948908034462032,False
+2025-26,G2_minutos_individuais,0.9999188410501968,True
+2025-26,G6b_estatisticas_individuais,"{'pts': 1.0, 'fga': 1.0, 'fta': 1.0, 'fg3a': 0.9954424457530048, 'ast': 0.9969347422763571, 'oreb': 1.0, 'dreb': 1.0, 'tov': 0.9978623860611439}",True
+2025-26,G6_posses,0.9857723577235772,True
+2025-26,G9_reprodutibilidade,,True
+2026-27,G8_cobertura,,True
+2026-27,G1_cinco_em_quadra,0.990984222389181,True
+2026-27,G4_atribuicao,0.9997527793593239,True
+2026-27,G5_minutos_coletivos,0.9893617021276596,False
+2026-27,G3_placar_final,0.9604863221884499,False
+2026-27,G7_pontos_por_periodo,0.9770848985725019,False
+2026-27,G2_minutos_individuais,0.9993843312297984,True
+2026-27,G6b_estatisticas_individuais,"{'pts': 1.0, 'fga': 1.0, 'fta': 1.0, 'fg3a': 0.9951016773044382, 'ast': 0.9956954133887487, 'oreb': 1.0, 'dreb': 1.0, 'tov': 0.9956954133887487}",True
+2026-27,G6_posses,0.9969604863221885,True
+2026-27,G9_reprodutibilidade,,True
