@@ -1,0 +1,8 @@
+target_date,jogo,jogador,mercado,lado,linha,campo,antes,depois,fonte
+2026-12-05,BOS@DET,Jayson Tatum,reb,Over,6.5,status_preco_A1,sem_coleta,fora_da_faixa,T30_ODDS_COMPARA_20261205T235134Z (358346d)
+2026-12-05,BOS@DET,Jayson Tatum,reb,Over,6.5,linha_casa / prob_casa,,7.5 / 0.5439,idem
+2026-12-05,BOS@DET,Neemias Queta,reb,Over,6.5,status_preco_A1,sem_coleta,fora_da_faixa,idem
+2026-12-05,BOS@DET,Neemias Queta,reb,Over,6.5,linha_casa / prob_casa,,7.5 / 0.4710,idem
+2026-12-05,BOS@DET,Isaiah Joe,reb,Under,3.5,clv,sem captura de fechamento,-0.033,coletas restauradas
+2026-12-05,BOS@DET,Neemias Queta,reb,Over,6.5,clv_pontos,sem captura de fechamento,+1.0,coletas restauradas
+2026-12-05,MEM@POR,Kris Murray,reb,Under,4.5,clv,sem captura de fechamento,sem captura de fechamento (sem coleta pré-jogo),-
