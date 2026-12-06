@@ -120,7 +120,8 @@ def season(z, sn, NBA_P, NBA_T, out):
 
     # ---------- casamento de jogadores ESPN → NBA (nome; reserva: vetor de estatísticas)
     np_ = NBA_P[NBA_P.game_id.isin(set(gnba.values()))].copy()
-    np_["k"] = np_.player_name.map(nm)
+    namecol = next((c for c in ("player_name", "name", "player", "athlete_name", "display_name") if c in np_), None)
+    np_["k"] = np_[namecol].map(nm) if namecol else ""
     plg = plg.merge(box[["game_id", "athlete", "name"]].drop_duplicates(["game_id", "athlete"]), on=["game_id", "athlete"], how="left")
     plg["nba_game_id"] = plg.game_id.map(gnba)
     plg["k"] = plg.name.map(nm)
@@ -131,8 +132,24 @@ def season(z, sn, NBA_P, NBA_T, out):
     plg["nba_team"] = [IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(plg.game_id, plg.team_id)]
     jj = plg.merge(np_, left_on=["nba_game_id", "nba_team", "k"], right_on=["game_id", "team_id", "k"], how="left", suffixes=("", "_nba"))
     jj = jj.drop_duplicates(["game_id", "athlete"])
-    res["casamento_jogadores"] = dict(frac_nome=frac(jj.player_id.notna().sum(), len(jj)), n=int(len(jj)))
+    nome_ok = jj.player_id.notna()
+    # reserva: vetor (pts, fga, fta, oreb, dreb) único no time-jogo dos dois lados
+    vec = ["pts", "fga", "fta", "oreb", "dreb"]
+    left = jj[~nome_ok][list(plg.columns)]
+    used = set(jj.loc[nome_ok, "player_id"])
+    rnp = np_[~np_.player_id.isin(used)].copy()
+    for c in vec:
+        rnp[c] = rnp[c + "_nba"]
+    ul = left[~left.duplicated(["nba_game_id", "nba_team"] + vec, keep=False)]
+    ur = rnp[~rnp.duplicated(["game_id", "team_id"] + vec, keep=False)].drop(columns=vec + ["k"])
+    vm = ul.merge(rnp.assign(**{c: rnp[c] for c in vec})[~rnp.duplicated(["game_id", "team_id"] + vec, keep=False)].drop(columns=["k"]).rename(columns={c: c + "_v" for c in vec}),
+                  left_on=["nba_game_id", "nba_team"] + vec, right_on=["game_id", "team_id"] + [c + "_v" for c in vec], how="inner", suffixes=("", "_nba"))
+    jj = pd.concat([jj[nome_ok], vm], ignore_index=True)
+    res["casamento_jogadores"] = dict(coluna_nome=namecol, frac_nome=frac(nome_ok.sum(), len(nome_ok)),
+                                      frac_total=frac(len(jj), len(nome_ok)), n=int(len(nome_ok)),
+                                      sem_par=int(len(nome_ok) - len(jj)))
     jj = jj[jj.player_id.notna()].copy()
+    print("colunas NBA:", list(np_.columns)[:60], flush=True)
     jj = jj.merge(tg_valid, on=["game_id", "team_id"], how="left")
 
     # ---------- G2 minutos individuais (times-jogo com todos os períodos válidos)
