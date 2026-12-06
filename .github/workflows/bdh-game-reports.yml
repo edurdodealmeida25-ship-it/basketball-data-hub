@@ -362,7 +362,23 @@ jobs:
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/odds_t15.py --day-dir "records/reports/$TARGET" --ledger records/ops/odds_usage.csv
+          R="records/reports/$TARGET"
+          # só o registro de projeções criado NESTA execução (depois do início dela); sem ele, não coleta
+          SF=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_T15_SOMBRAE1_*.csv" | sort | tail -1)
+          python ops_src/ops/odds_t15.py --day-dir "$R" --ledger records/ops/odds_usage.csv --rec-dir "$D" ${SF:+--sombra-file "$SF"}
+      - name: Painel experimental de promovidos depois de cada faixa (só lê arquivos já gravados; nenhuma requisição)
+        # Eduardo 06/12: o painel precisa existir antes dos jogos. Página separada (BDH_<d>_<MODO>_PAINELE1_*.html); não entra no
+        # relatório, nas seleções nem na sombra. Sem as chances do modelo na linha (entram na atualização da manhã seguinte).
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30' || github.event.inputs.mode == 'T15')
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode }}"
+          python ops_src/research/promovidos/livro.py --records records --players data/processed/players_regular.parquet --no-dist \
+            --day "$TARGET" --since "$TARGET" --rec-dir "$D" --out "records/reports/$TARGET" \
+            --panel-name "BDH_${TARGET}_${MODE}_PAINELE1_$(date -u +%Y%m%dT%H%M%SZ).html" > /dev/null
       - name: Conferência da sombra da rodada anterior (manhã; registro acumulado separado, a auditoria não muda)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -377,7 +393,7 @@ jobs:
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json ops/odds_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json reports/*/BDH_*_PAINELE1_*.html ops/odds_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
