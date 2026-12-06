@@ -1,0 +1,141 @@
+periodo,segmento,metrica,modelo,n,mae,vies,pct_vs_V3,lo_V3,hi_V3,pct_vs_E1,lo_E1,hi_E1
+VALID,todos,min,V3,10076,5.0388,-0.2390,0.0000,0.0000,0.0000,5.1050,3.5886,6.7438
+VALID,todos,min,E1 (titularidade),10076,4.7941,0.0683,-4.8570,-6.3177,-3.4643,0.0000,0.0000,0.0000
+VALID,todos,min,E3a: + minutos habituais no papel de hoje,10076,4.7939,0.0874,-4.8617,-6.2795,-3.4929,-0.0049,-0.2519,0.2295
+VALID,todos,min,E3b: + temporada anterior no papel,10076,4.7907,0.0885,-4.9253,-6.3375,-3.5563,-0.0717,-0.3179,0.1657
+VALID,todos,min,"E3c: + frequência, continuidade e vagas",10076,4.7658,0.1214,-5.4185,-6.9211,-3.9304,-0.5902,-0.9157,-0.2472
+VALID,todos,min,Só minutos habituais no papel (sem dst),10076,4.9713,0.0874,-1.3411,-2.1945,-0.3910,3.6954,2.5744,4.8017
+VALID,todos,min,Simples: média regularizada no papel,10076,5.1703,-0.3616,2.6083,1.4465,4.0197,7.8464,6.4874,9.0762
+VALID,todos,pts,E1 (titularidade),10076,4.6241,-0.1811,-1.4406,-1.9642,-0.9230,0.0000,0.0000,0.0000
+VALID,todos,pts,E3a: + minutos habituais no papel de hoje,10076,4.6216,-0.1662,-1.4933,-2.0864,-0.9129,-0.0534,-0.1574,0.0545
+VALID,todos,pts,"E3c: + frequência, continuidade e vagas",10076,4.6134,-0.1517,-1.6692,-2.2629,-1.0722,-0.2319,-0.3940,-0.0650
+VALID,promovido,min,V3,725,8.2822,-7.0416,0.0000,0.0000,0.0000,48.4988,38.1939,58.1774
+VALID,promovido,min,E1 (titularidade),725,5.5773,-0.1928,-32.6594,-36.7798,-27.6379,0.0000,0.0000,0.0000
+VALID,promovido,min,E3a: + minutos habituais no papel de hoje,725,5.5459,-0.2803,-33.0386,-37.0589,-28.1176,-0.5632,-1.4286,0.2670
+VALID,promovido,min,E3b: + temporada anterior no papel,725,5.5204,-0.2531,-33.3462,-37.3314,-28.4929,-1.0199,-1.8601,-0.0177
+VALID,promovido,min,"E3c: + frequência, continuidade e vagas",725,5.3516,0.5805,-35.3847,-39.8754,-29.6767,-4.0470,-6.0922,-1.8372
+VALID,promovido,min,Só minutos habituais no papel (sem dst),725,6.7228,-4.5837,-18.8284,-20.5731,-16.7597,20.5388,13.4370,27.1079
+VALID,promovido,min,Simples: média regularizada no papel,725,6.4441,-3.3717,-22.1936,-25.0947,-18.6446,15.5415,9.4869,21.1799
+VALID,promovido,pts,E1 (titularidade),725,5.2199,-0.9563,-8.8862,-12.0034,-4.9746,0.0000,0.0000,0.0000
+VALID,promovido,pts,E3a: + minutos habituais no papel de hoje,725,5.1963,-0.7483,-9.2977,-12.8252,-4.9739,-0.4516,-0.9973,0.1311
+VALID,promovido,pts,"E3c: + frequência, continuidade e vagas",725,5.1188,-0.4067,-10.6509,-14.3806,-5.9937,-1.9368,-3.1225,-0.4726
+VALID,rebaixado,min,V3,405,5.8702,3.8202,0.0000,0.0000,0.0000,12.5858,3.2758,21.8213
+VALID,rebaixado,min,E1 (titularidade),405,5.2140,-1.7794,-11.1789,-17.9125,-3.1719,0.0000,0.0000,0.0000
+VALID,rebaixado,min,E3a: + minutos habituais no papel de hoje,405,5.2194,-1.9112,-11.0869,-17.7573,-2.7727,0.1036,-1.4589,1.6919
+VALID,rebaixado,min,E3b: + temporada anterior no papel,405,5.1985,-1.8444,-11.4425,-18.0016,-3.1899,-0.2969,-1.8220,1.2538
+VALID,rebaixado,min,"E3c: + frequência, continuidade e vagas",405,5.0205,-0.8715,-14.4760,-20.2556,-7.5750,-3.7121,-6.1665,-1.1763
+VALID,rebaixado,min,Só minutos habituais no papel (sem dst),405,5.2924,1.4431,-9.8429,-14.5060,-5.0372,1.5041,-5.0059,8.0250
+VALID,rebaixado,min,Simples: média regularizada no papel,405,5.7195,-1.0759,-2.5679,-10.2840,6.3713,9.6947,2.9678,17.0339
+VALID,rebaixado,pts,E1 (titularidade),405,4.7050,-0.9562,-4.6394,-9.4802,0.6187,0.0000,0.0000,0.0000
+VALID,rebaixado,pts,E3a: + minutos habituais no papel de hoje,405,4.7016,-1.1857,-4.7081,-10.0386,1.0200,-0.0721,-0.9494,0.6839
+VALID,rebaixado,pts,"E3c: + frequência, continuidade e vagas",405,4.7140,-0.7267,-4.4555,-9.0338,0.4984,0.1929,-0.9153,1.2423
+VALID,titular_estavel,min,V3,4174,4.3801,-0.0208,0.0000,0.0000,0.0000,1.2862,0.7495,1.8663
+VALID,titular_estavel,min,E1 (titularidade),4174,4.3244,0.0042,-1.2699,-1.8321,-0.7439,0.0000,0.0000,0.0000
+VALID,titular_estavel,min,E3a: + minutos habituais no papel de hoje,4174,4.2888,0.2295,-2.0840,-2.7233,-1.4631,-0.8245,-1.2622,-0.4242
+VALID,titular_estavel,min,E3b: + temporada anterior no papel,4174,4.2881,0.2265,-2.0988,-2.7187,-1.4759,-0.8395,-1.2876,-0.4353
+VALID,titular_estavel,min,"E3c: + frequência, continuidade e vagas",4174,4.2882,0.1671,-2.0963,-2.6937,-1.5263,-0.8370,-1.2819,-0.4366
+VALID,titular_estavel,min,Só minutos habituais no papel (sem dst),4174,4.3058,0.4363,-1.6942,-2.7494,-0.7344,-0.4298,-1.5671,0.5516
+VALID,titular_estavel,min,Simples: média regularizada no papel,4174,4.4009,0.6036,0.4762,-1.2099,1.9084,1.7686,0.1139,3.2980
+VALID,titular_estavel,pts,E1 (titularidade),4174,5.3772,-0.2265,-0.3294,-0.5262,-0.1336,0.0000,0.0000,0.0000
+VALID,titular_estavel,pts,E3a: + minutos habituais no papel de hoje,4174,5.3695,-0.1275,-0.4714,-0.7094,-0.2218,-0.1425,-0.2456,-0.0362
+VALID,titular_estavel,pts,"E3c: + frequência, continuidade e vagas",4174,5.3705,-0.1496,-0.4532,-0.6702,-0.2316,-0.1243,-0.2278,-0.0215
+VALID,reserva_estavel,min,V3,4772,5.0518,0.2591,0.0000,0.0000,0.0000,0.0290,-0.6218,0.6799
+VALID,reserva_estavel,min,E1 (titularidade),4772,5.0503,0.3209,-0.0290,-0.6753,0.6257,0.0000,0.0000,0.0000
+VALID,reserva_estavel,min,E3a: + minutos habituais no papel de hoje,4772,5.0853,0.1885,0.6640,-0.1687,1.4767,0.6932,0.3209,1.0884
+VALID,reserva_estavel,min,E3b: + temporada anterior no papel,4772,5.0848,0.1836,0.6530,-0.1746,1.4639,0.6822,0.3092,1.0902
+VALID,reserva_estavel,min,"E3c: + frequência, continuidade e vagas",4772,5.0729,0.0958,0.4192,-0.3520,1.2017,0.4483,0.0395,0.8509
+VALID,reserva_estavel,min,Só minutos habituais no papel (sem dst),4772,5.2599,0.3768,4.1209,3.1286,5.2813,4.1511,3.2488,5.1063
+VALID,reserva_estavel,min,Simples: média regularizada no papel,4772,5.6031,-0.6879,10.9134,9.3714,12.7640,10.9455,9.4208,12.6451
+VALID,reserva_estavel,pts,E1 (titularidade),4772,3.8680,0.0422,-0.7799,-1.1210,-0.4159,0.0000,0.0000,0.0000
+VALID,reserva_estavel,pts,E3a: + minutos habituais no papel de hoje,4772,3.8734,-0.0251,-0.6425,-1.0196,-0.2500,0.1385,-0.0217,0.3107
+VALID,reserva_estavel,pts,"E3c: + frequência, continuidade e vagas",4772,3.8658,-0.0660,-0.8364,-1.1942,-0.4457,-0.0570,-0.2209,0.1071
+VALID,promovido com histórico de titular (≥3 jogos),min,V3,553,7.2696,-5.8712,0.0000,0.0000,0.0000,37.8182,27.7104,47.8008
+VALID,promovido com histórico de titular (≥3 jogos),min,E1 (titularidade),553,5.2748,0.6940,-27.4406,-32.3413,-21.6978,0.0000,0.0000,0.0000
+VALID,promovido com histórico de titular (≥3 jogos),min,E3a: + minutos habituais no papel de hoje,553,5.1955,0.7283,-28.5314,-33.5871,-22.8930,-1.5033,-2.3814,-0.7004
+VALID,promovido com histórico de titular (≥3 jogos),min,E3b: + temporada anterior no papel,553,5.1905,0.6570,-28.6006,-33.5545,-22.7960,-1.5986,-2.5502,-0.7837
+VALID,promovido com histórico de titular (≥3 jogos),min,"E3c: + frequência, continuidade e vagas",553,5.1609,1.1624,-29.0079,-34.4523,-22.9162,-2.1600,-4.5574,0.3255
+VALID,promovido com histórico de titular (≥3 jogos),min,Só minutos habituais no papel (sem dst),553,5.7435,-3.2376,-20.9928,-23.2554,-18.4312,8.8863,2.1350,14.6794
+VALID,promovido com histórico de titular (≥3 jogos),min,Simples: média regularizada no papel,553,5.4811,-1.8064,-24.6024,-28.4835,-20.5235,3.9116,-1.9689,8.8535
+VALID,promovido com histórico de titular (≥3 jogos),pts,E1 (titularidade),553,5.1552,-0.7679,-7.8126,-11.2670,-3.6363,0.0000,0.0000,0.0000
+VALID,promovido com histórico de titular (≥3 jogos),pts,E3a: + minutos habituais no papel de hoje,553,5.1438,-0.5293,-8.0172,-11.8761,-3.6409,-0.2220,-0.8645,0.4435
+VALID,promovido com histórico de titular (≥3 jogos),pts,"E3c: + frequência, continuidade e vagas",553,5.0732,-0.3698,-9.2794,-13.2848,-4.6961,-1.5911,-2.6862,-0.4920
+VALID,promovido sem histórico de titular,min,V3,172,11.5378,-10.8046,0.0000,0.0000,0.0000,76.1532,61.1106,89.4524
+VALID,promovido sem histórico de titular,min,E1 (titularidade),172,6.5499,-3.0439,-43.2312,-47.2163,-37.9308,0.0000,0.0000,0.0000
+VALID,promovido sem histórico de titular,min,E3a: + minutos habituais no papel de hoje,172,6.6724,-3.5229,-42.1690,-45.7628,-37.4725,1.8711,0.0200,3.3818
+VALID,promovido sem histórico de titular,min,E3b: + temporada anterior no papel,172,6.5812,-3.1793,-42.9595,-46.8359,-37.7925,0.4786,-1.5089,2.7172
+VALID,promovido sem histórico de titular,min,"E3c: + frequência, continuidade e vagas",172,5.9648,-1.2905,-48.3024,-53.2226,-40.8615,-8.9330,-13.1774,-3.8503
+VALID,promovido sem histórico de titular,min,Só minutos habituais no papel (sem dst),172,9.8713,-8.9118,-14.4439,-16.5148,-12.0007,50.7097,39.3294,61.3043
+VALID,promovido sem histórico de titular,min,Simples: média regularizada no papel,172,9.5402,-8.4044,-17.3141,-20.8993,-12.9181,45.6539,34.1929,56.7699
+VALID,promovido sem histórico de titular,pts,E1 (titularidade),172,5.4278,-1.5618,-12.0154,-16.9818,-4.4527,0.0000,0.0000,0.0000
+VALID,promovido sem histórico de titular,pts,E3a: + minutos habituais no papel de hoje,172,5.3652,-1.4524,-13.0296,-18.0417,-5.2285,-1.1528,-1.8775,-0.3466
+VALID,promovido sem histórico de titular,pts,"E3c: + frequência, continuidade e vagas",172,5.2654,-0.5256,-14.6482,-21.3508,-4.2954,-2.9923,-5.8696,1.1396
+EXPLORADA,todos,min,V3,2950,4.4072,-0.3038,0.0000,0.0000,0.0000,4.4583,2.7835,6.2656
+EXPLORADA,todos,min,E1 (titularidade),2950,4.2191,-0.1646,-4.2680,-5.8962,-2.7081,0.0000,0.0000,0.0000
+EXPLORADA,todos,min,E3a: + minutos habituais no papel de hoje,2950,4.2062,-0.1470,-4.5611,-6.1268,-3.1104,-0.3062,-0.6369,0.0208
+EXPLORADA,todos,min,E3b: + temporada anterior no papel,2950,4.2026,-0.1279,-4.6426,-6.2655,-3.1219,-0.3913,-0.6700,-0.1140
+EXPLORADA,todos,min,"E3c: + frequência, continuidade e vagas",2950,4.1907,-0.1523,-4.9130,-6.4844,-3.4111,-0.6738,-1.0412,-0.2580
+EXPLORADA,todos,min,Só minutos habituais no papel (sem dst),2950,4.3412,-0.1100,-1.4990,-2.5032,-0.5596,2.8924,1.5241,4.2628
+EXPLORADA,todos,min,Simples: média regularizada no papel,2950,4.3820,-0.5545,-0.5726,-2.1871,0.9264,3.8602,2.3250,5.5426
+EXPLORADA,todos,pts,E1 (titularidade),2950,4.6878,-0.0371,-0.9769,-1.5544,-0.3780,0.0000,0.0000,0.0000
+EXPLORADA,todos,pts,E3a: + minutos habituais no papel de hoje,2950,4.6833,-0.0301,-1.0724,-1.6401,-0.5035,-0.0965,-0.2078,0.0094
+EXPLORADA,todos,pts,"E3c: + frequência, continuidade e vagas",2950,4.6806,-0.0324,-1.1292,-1.7263,-0.4946,-0.1539,-0.3076,0.0136
+EXPLORADA,promovido,min,V3,176,7.4134,-6.6053,0.0000,0.0000,0.0000,62.5371,41.0276,85.0737
+EXPLORADA,promovido,min,E1 (titularidade),176,4.5610,0.3033,-38.4756,-45.9675,-29.0919,0.0000,0.0000,0.0000
+EXPLORADA,promovido,min,E3a: + minutos habituais no papel de hoje,176,4.5177,-0.1271,-39.0607,-46.4616,-30.1002,-0.9510,-3.0875,1.1450
+EXPLORADA,promovido,min,E3b: + temporada anterior no papel,176,4.4692,0.2321,-39.7141,-47.4724,-30.0520,-2.0131,-5.2243,1.6028
+EXPLORADA,promovido,min,"E3c: + frequência, continuidade e vagas",176,4.4281,0.4287,-40.2688,-47.3198,-31.1395,-2.9146,-6.9916,1.6746
+EXPLORADA,promovido,min,Só minutos habituais no papel (sem dst),176,6.3527,-5.0098,-14.3075,-18.1691,-10.3405,39.2821,23.9098,55.7944
+EXPLORADA,promovido,min,Simples: média regularizada no papel,176,6.1684,-4.5181,-16.7937,-23.3415,-10.4459,35.2411,20.4678,50.5123
+EXPLORADA,promovido,pts,E1 (titularidade),176,4.8722,-0.4736,-6.6660,-13.2118,0.8607,0.0000,0.0000,0.0000
+EXPLORADA,promovido,pts,E3a: + minutos habituais no papel de hoje,176,4.8743,-0.4519,-6.6258,-13.2242,1.1039,0.0432,-0.5803,0.5525
+EXPLORADA,promovido,pts,"E3c: + frequência, continuidade e vagas",176,4.9384,-0.2201,-5.3989,-12.5966,3.1469,1.3576,-0.0659,3.1908
+EXPLORADA,rebaixado,min,V3,104,4.9735,2.6430,0.0000,0.0000,0.0000,-5.7349,-19.5076,10.9936
+EXPLORADA,rebaixado,min,E1 (titularidade),104,5.2761,-2.9965,6.0838,-9.9047,24.2354,0.0000,0.0000,0.0000
+EXPLORADA,rebaixado,min,E3a: + minutos habituais no papel de hoje,104,5.1665,-2.7390,3.8811,-11.6174,21.9322,-2.0764,-3.8677,-0.1830
+EXPLORADA,rebaixado,min,E3b: + temporada anterior no papel,104,5.1743,-2.8439,4.0373,-11.5993,22.5759,-1.9291,-3.8387,0.3100
+EXPLORADA,rebaixado,min,"E3c: + frequência, continuidade e vagas",104,4.8159,-1.9464,-3.1690,-16.4551,12.1358,-8.7222,-11.8717,-5.1770
+EXPLORADA,rebaixado,min,Só minutos habituais no papel (sem dst),104,4.6891,1.2860,-5.7175,-13.5556,3.1066,-11.1245,-20.1397,-1.0539
+EXPLORADA,rebaixado,min,Simples: média regularizada no papel,104,4.7853,-0.4120,-3.7841,-16.9448,13.4249,-9.3020,-16.6774,-1.9869
+EXPLORADA,rebaixado,pts,E1 (titularidade),104,4.3563,-1.0184,-2.4146,-9.4480,4.0185,0.0000,0.0000,0.0000
+EXPLORADA,rebaixado,pts,E3a: + minutos habituais no papel de hoje,104,4.3515,-1.0858,-2.5235,-9.8817,3.9934,-0.1116,-1.1799,0.8928
+EXPLORADA,rebaixado,pts,"E3c: + frequência, continuidade e vagas",104,4.2819,-0.7739,-4.0812,-10.6156,1.9082,-1.7078,-3.3048,0.0015
+EXPLORADA,titular_estavel,min,V3,1406,3.7810,-0.5961,0.0000,0.0000,0.0000,0.5373,-0.6940,1.6615
+EXPLORADA,titular_estavel,min,E1 (titularidade),1406,3.7608,-0.6616,-0.5344,-1.6343,0.6988,0.0000,0.0000,0.0000
+EXPLORADA,titular_estavel,min,E3a: + minutos habituais no papel de hoje,1406,3.7324,-0.5478,-1.2868,-2.1873,-0.2189,-0.7564,-1.1837,-0.2872
+EXPLORADA,titular_estavel,min,E3b: + temporada anterior no papel,1406,3.7312,-0.5465,-1.3189,-2.2503,-0.2149,-0.7887,-1.2457,-0.3002
+EXPLORADA,titular_estavel,min,"E3c: + frequência, continuidade e vagas",1406,3.7422,-0.6183,-1.0270,-1.9142,0.0081,-0.4952,-0.9996,-0.0158
+EXPLORADA,titular_estavel,min,Só minutos habituais no papel (sem dst),1406,3.7213,-0.4892,-1.5807,-2.5330,-0.5361,-1.0518,-2.5071,0.3557
+EXPLORADA,titular_estavel,min,Simples: média regularizada no papel,1406,3.7764,-0.5629,-0.1226,-1.7251,1.6072,0.4141,-1.4266,2.1794
+EXPLORADA,titular_estavel,pts,E1 (titularidade),1406,5.2636,-0.2754,-0.0795,-0.3646,0.1750,0.0000,0.0000,0.0000
+EXPLORADA,titular_estavel,pts,E3a: + minutos habituais no papel de hoje,1406,5.2596,-0.2373,-0.1551,-0.4613,0.1245,-0.0756,-0.2063,0.0614
+EXPLORADA,titular_estavel,pts,"E3c: + frequência, continuidade e vagas",1406,5.2578,-0.2606,-0.1889,-0.4617,0.0624,-0.1095,-0.2454,0.0274
+EXPLORADA,reserva_estavel,min,V3,1264,4.6386,0.6564,0.0000,0.0000,0.0000,0.9633,0.0005,1.8961
+EXPLORADA,reserva_estavel,min,E1 (titularidade),1264,4.5943,0.5562,-0.9541,-1.8608,-0.0005,0.0000,0.0000,0.0000
+EXPLORADA,reserva_estavel,min,E3a: + minutos habituais no papel de hoje,1264,4.6109,0.5092,-0.5974,-1.5799,0.3525,0.3601,-0.0327,0.7511
+EXPLORADA,reserva_estavel,min,E3b: + temporada anterior no papel,1264,4.6099,0.5111,-0.6173,-1.5591,0.3011,0.3401,-0.0293,0.6948
+EXPLORADA,reserva_estavel,min,"E3c: + frequência, continuidade e vagas",1264,4.6051,0.4329,-0.7225,-1.7220,0.1968,0.2339,-0.2091,0.6895
+EXPLORADA,reserva_estavel,min,Só minutos habituais no papel (sem dst),1264,4.7219,0.8791,1.7975,0.4902,3.1048,2.7781,1.4835,4.0726
+EXPLORADA,reserva_estavel,min,Simples: média regularizada no papel,1264,4.7737,-0.0050,2.9125,0.9751,4.9883,3.9038,2.0901,5.7648
+EXPLORADA,reserva_estavel,pts,E1 (titularidade),1264,4.0489,0.3696,-1.1221,-1.6398,-0.6060,0.0000,0.0000,0.0000
+EXPLORADA,reserva_estavel,pts,E3a: + minutos habituais no papel de hoje,1264,4.0428,0.3459,-1.2691,-1.8188,-0.7248,-0.1487,-0.2922,-0.0032
+EXPLORADA,reserva_estavel,pts,"E3c: + frequência, continuidade e vagas",1264,4.0354,0.3086,-1.4521,-2.0278,-0.8995,-0.3338,-0.5263,-0.1318
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,V3,52,5.3618,-4.6030,0.0000,0.0000,0.0000,49.2728,6.5546,96.8302
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,E1 (titularidade),52,3.5920,1.6111,-33.0085,-49.1948,-6.1514,0.0000,0.0000,0.0000
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,E3a: + minutos habituais no papel de hoje,52,3.4171,1.3367,-36.2706,-52.5597,-9.6585,-4.8693,-7.5170,-2.8168
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,E3b: + temporada anterior no papel,52,3.3733,1.3647,-37.0861,-52.9517,-11.1123,-6.0866,-9.5183,-3.1058
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,"E3c: + frequência, continuidade e vagas",52,3.4389,1.1393,-35.8635,-52.2637,-11.4933,-4.2617,-11.7637,3.9024
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,Só minutos habituais no papel (sem dst),52,4.3019,-2.8850,-19.7682,-25.5523,-11.6304,19.7642,-7.3832,53.9938
+EXPLORADA,promovido com histórico de titular (≥3 jogos),min,Simples: média regularizada no papel,52,4.0092,-2.2371,-25.2259,-34.7254,-12.4643,11.6173,-11.9124,40.4721
+EXPLORADA,promovido com histórico de titular (≥3 jogos),pts,E1 (titularidade),52,5.2246,-0.2991,-3.6221,-14.6618,8.7263,0.0000,0.0000,0.0000
+EXPLORADA,promovido com histórico de titular (≥3 jogos),pts,E3a: + minutos habituais no papel de hoje,52,5.2382,-0.2404,-3.3708,-14.5266,9.8443,0.2608,-0.4534,1.1020
+EXPLORADA,promovido com histórico de titular (≥3 jogos),pts,"E3c: + frequência, continuidade e vagas",52,5.3104,-0.3289,-2.0389,-12.6471,10.8836,1.6427,-0.4064,4.3689
+EXPLORADA,promovido sem histórico de titular,min,V3,124,8.2737,-7.4450,0.0000,0.0000,0.0000,66.5593,45.4545,93.3900
+EXPLORADA,promovido sem histórico de titular,min,E1 (titularidade),124,4.9674,-0.2451,-39.9613,-48.2910,-31.2500,0.0000,0.0000,0.0000
+EXPLORADA,promovido sem histórico de titular,min,E3a: + minutos habituais no papel de hoje,124,4.9792,-0.7410,-39.8189,-47.8151,-31.5734,0.2372,-2.4130,3.0019
+EXPLORADA,promovido sem histórico de titular,min,E3b: + temporada anterior no papel,124,4.9288,-0.2429,-40.4283,-49.2186,-31.3038,-0.7779,-5.0463,3.6163
+EXPLORADA,promovido sem histórico de titular,min,"E3c: + frequência, continuidade e vagas",124,4.8429,0.1308,-41.4660,-49.7443,-32.8398,-2.5061,-6.3872,2.0997
+EXPLORADA,promovido sem histórico de titular,min,Só minutos habituais no papel (sem dst),124,7.2127,-5.9008,-12.8235,-16.7334,-9.3630,45.2006,27.6369,66.8413
+EXPLORADA,promovido sem histórico de titular,min,Simples: média regularizada no papel,124,7.0738,-5.4746,-14.5021,-21.1341,-8.8520,42.4047,25.0401,64.6719
+EXPLORADA,promovido sem histórico de titular,pts,E1 (titularidade),124,4.7245,-0.5468,-8.0133,-17.1525,1.3595,0.0000,0.0000,0.0000
+EXPLORADA,promovido sem histórico de titular,pts,E3a: + minutos habituais no papel de hoje,124,4.7218,-0.5406,-8.0664,-17.2940,1.5676,-0.0577,-0.7196,0.5078
+EXPLORADA,promovido sem histórico de titular,pts,"E3c: + frequência, continuidade e vagas",124,4.7824,-0.1745,-6.8861,-17.0995,4.1210,1.2254,-0.6352,3.4256

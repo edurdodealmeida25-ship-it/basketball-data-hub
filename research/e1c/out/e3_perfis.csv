@@ -1,0 +1,25 @@
+periodo,perfil,n,v3_min,real_min,vies_V3,vies_E1,vies_E3c,mae_V3,mae_E1,mae_E3c
+DESENV,"Reserva promovido, com vaga aberta no quinteto",1903,20.738,28.537,-7.799,-0.925,-0.158,8.849,5.528,5.360
+DESENV,"Reserva promovido, sem titular habitual ausente",577,21.654,27.971,-6.316,0.324,-0.045,7.562,5.215,5.102
+DESENV,Promovido que nunca foi titular na temporada,280,16.298,27.995,-11.696,-2.949,-2.149,12.006,6.391,6.152
+DESENV,Promovido com 3+ jogos como titular na temporada,1602,22.324,28.741,-6.418,-0.006,0.256,7.697,5.125,5.002
+DESENV,"Titular nominal (titular estável, V3 < 24 min)",1463,21.324,23.396,-2.073,-0.919,-0.723,5.218,4.952,4.891
+DESENV,"Titular com minutos altos (titular estável, V3 ≥ 30)",11335,33.875,33.472,0.404,-0.041,-0.012,3.980,4.011,3.976
+DESENV,"Sexto homem (reserva estável, V3 ≥ 26 min)",1506,28.165,26.194,1.971,0.971,0.105,4.482,4.237,4.203
+DESENV,Rebaixado ao banco,1481,24.641,20.229,4.412,-1.139,-0.127,6.063,5.006,4.816
+VALID,"Reserva promovido, com vaga aberta no quinteto",572,21.064,28.246,-7.183,-0.291,0.807,8.246,5.411,5.177
+VALID,"Reserva promovido, sem titular habitual ausente",153,20.806,27.320,-6.515,0.175,-0.265,8.418,6.200,6.003
+VALID,Promovido que nunca foi titular na temporada,53,15.104,28.496,-13.392,-4.525,-2.968,13.442,6.559,5.990
+VALID,Promovido com 3+ jogos como titular na temporada,553,22.017,27.888,-5.871,0.694,1.162,7.270,5.275,5.161
+VALID,"Titular nominal (titular estável, V3 < 24 min)",377,22.135,24.066,-1.931,-0.681,-0.343,4.583,4.201,4.200
+VALID,"Titular com minutos altos (titular estável, V3 ≥ 30)",1985,32.927,32.136,0.791,0.424,0.493,4.145,4.122,4.084
+VALID,"Sexto homem (reserva estável, V3 ≥ 26 min)",268,28.209,25.776,2.433,1.277,0.313,4.800,4.432,4.310
+VALID,Rebaixado ao banco,405,25.032,21.211,3.820,-1.779,-0.871,5.870,5.214,5.020
+EXPLORADA,"Reserva promovido, com vaga aberta no quinteto",131,21.090,28.055,-6.965,0.066,0.389,7.753,4.508,4.346
+EXPLORADA,"Reserva promovido, sem titular habitual ausente",45,20.613,26.171,-5.558,0.993,0.544,6.426,4.715,4.668
+EXPLORADA,Promovido que nunca foi titular na temporada,35,18.776,28.779,-10.004,-1.591,-1.064,10.368,5.537,5.548
+EXPLORADA,Promovido com 3+ jogos como titular na temporada,52,21.721,26.324,-4.603,1.611,1.139,5.362,3.592,3.439
+EXPLORADA,"Titular nominal (titular estável, V3 < 24 min)",92,22.062,24.035,-1.973,-0.716,-0.755,5.150,4.881,4.854
+EXPLORADA,"Titular com minutos altos (titular estável, V3 ≥ 30)",794,33.174,33.330,-0.156,-0.567,-0.496,3.397,3.439,3.418
+EXPLORADA,"Sexto homem (reserva estável, V3 ≥ 26 min)",68,27.773,25.943,1.830,0.589,-0.015,3.933,3.402,3.491
+EXPLORADA,Rebaixado ao banco,104,24.652,22.009,2.643,-2.997,-1.946,4.973,5.276,4.816
