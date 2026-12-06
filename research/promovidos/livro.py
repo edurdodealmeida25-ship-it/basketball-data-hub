@@ -17,7 +17,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for q in (ROOT / "ops", HERE.parent / "e1b" / "vendor"):
+for q in (ROOT / "ops",):
     sys.path.insert(0, str(q))
 import book_audit as BA  # noqa: E402
 import disponibilidade as DSP  # noqa: E402
@@ -37,9 +37,18 @@ def ts(stamp):
     return pd.to_datetime(stamp, format="%Y%m%dT%H%M%SZ", utc=True)
 
 
+# nome do time -> team_id da NBA (cópia de research/e1b/vendor/injury_ids.py, para não depender de nba_api dentro da operação)
+TEAMS = {"Atlanta Hawks": 1610612737, "Boston Celtics": 1610612738, "Cleveland Cavaliers": 1610612739, "New Orleans Pelicans": 1610612740,
+ "Chicago Bulls": 1610612741, "Dallas Mavericks": 1610612742, "Denver Nuggets": 1610612743, "Golden State Warriors": 1610612744, "Houston Rockets": 1610612745,
+ "LA Clippers": 1610612746, "Los Angeles Lakers": 1610612747, "Miami Heat": 1610612748, "Milwaukee Bucks": 1610612749, "Minnesota Timberwolves": 1610612750,
+ "Brooklyn Nets": 1610612751, "New York Knicks": 1610612752, "Orlando Magic": 1610612753, "Indiana Pacers": 1610612754, "Philadelphia 76ers": 1610612755,
+ "Phoenix Suns": 1610612756, "Portland Trail Blazers": 1610612757, "Sacramento Kings": 1610612758, "San Antonio Spurs": 1610612759,
+ "Oklahoma City Thunder": 1610612760, "Toronto Raptors": 1610612761, "Utah Jazz": 1610612762, "Memphis Grizzlies": 1610612763,
+ "Washington Wizards": 1610612764, "Detroit Pistons": 1610612765, "Charlotte Hornets": 1610612766}
+
+
 def team_map():
-    import injury_ids as I
-    return {k.upper().replace(" ", "_") + "_NBA": v for k, v in I.TEAMS.items()}
+    return {k.upper().replace(" ", "_") + "_NBA": v for k, v in TEAMS.items()}
 
 
 def group(st, st_rec):
@@ -69,31 +78,107 @@ def lineup_rows(dd, B, rec):
 
 
 def odds_files(dd):
+    """Coletas de odds do dia: (início da requisição, caminho, meta). Na coleta do T-15 os horários vêm do bloco `ordem`."""
     out = []
     for pat in ODDS_PAT:
         for f in glob.glob(str(dd / pat)):
-            out.append((ts(Path(f).stem.rsplit("_", 1)[-1]), Path(f)))
-    return sorted(out)
+            f = Path(f)
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:   # noqa: BLE001
+                continue
+            o = d.get("ordem") or {}
+            req = pd.to_datetime(o.get("requisicao_iniciada_utc") or d.get("fetched_at_utc"), utc=True, errors="coerce")
+            if pd.isna(req):
+                continue
+            upd = {}
+            for ev in d.get("data") or []:
+                pl = ev.get("players") or {}
+                for od in (ev.get("odds") or {}).values():
+                    if od.get("betTypeID") != "ou" or od.get("periodID") != "game" or od.get("statID") not in BA.STAT or od.get("statEntityID") not in pl:
+                        continue
+                    q = pl[od["statEntityID"]]
+                    nm = q.get("name") or f"{q.get('firstName', '')} {q.get('lastName', '')}".strip()
+                    ts_ = [b.get("lastUpdatedAt") for b in (od.get("byBookmaker") or {}).values() if b.get("lastUpdatedAt")]
+                    if ts_:
+                        k = (name_key(nm), BA.STAT[od["statID"]])
+                        upd[k] = max([upd[k]] + ts_) if k in upd else max(ts_)
+            out.append((req, f, dict(requisicao=req, resposta=pd.to_datetime(o.get("resposta_recebida_utc"), utc=True, errors="coerce") if o else pd.NaT,
+                                     projecoes_arquivo=o.get("projecoes_arquivo"), run_id=o.get("run_id"), jogos=set((o.get("jogos") or {}).keys()),
+                                     pos_escalacao="ODDSE1" in f.name, fonte=upd)))
+    return sorted(out, key=lambda x: x[0])
 
 
-def pick_market(files, cache, t_lineup, t_proj, match):
-    """Primeira coleta de odds com o jogador feita depois da escalação (e das projeções, quando há registro);
-    senão, a última anterior com o jogador (inválida no tempo, mas mantida no livro)."""
+def pick_market(files, cache, t_lineup, t_proj, match, sombra_arquivo=None):
+    """Mercado do jogador para um horário do livro. Só é temporalmente válido com: projeção gravada antes (registro verificável),
+    requisição de odds posterior à escalação e à projeção e, na coleta do T-15, o mesmo arquivo de projeções da execução.
+    Sem isso, devolve a última coleta anterior com o jogador, marcada como inválida (o caso fica no livro)."""
+    has_proj = t_proj is not None and pd.notna(t_proj)
     need = max(t for t in (t_lineup, t_proj) if t is not None and pd.notna(t))
-    for t, f in files:
+    for t, f, meta in files:
         if t >= need:
             q = match(cache(f))
-            if len(q):
-                return q, True, ""
-    for t, f in reversed(files):
+            if not len(q):
+                continue
+            if not has_proj:
+                return q, meta, False, "sem registro prévio da projeção"
+            if meta["pos_escalacao"] and meta["projecoes_arquivo"] != sombra_arquivo:
+                return q, meta, False, "coleta de odds de outra execução (projeções não correspondem)"
+            return q, meta, True, ""
+    for t, f, meta in reversed(files):
         if t < need:
             q = match(cache(f))
             if len(q):
-                return q, False, "odd anterior à escalação ou às projeções"
-    return [], False, "sem mercado para o jogador" if files else "sem coleta de odds"
+                return q, meta, False, "odd anterior à escalação ou às projeções"
+    return [], None, False, "sem mercado para o jogador" if files else "sem coleta de odds"
 
 
-def build_day(dd, records, box, dist=None):
+def context(dd, B, rec, box, S):
+    """Contexto esportivo por time e jogador, só com dados anteriores ao jogo: adversário, horário, quem saiu/entrou, histórico na função."""
+    tgt = dd.name
+    info = {}
+    for f in sorted(glob.glob(str(dd / f"BDH_{tgt}_*_ESCALACAO_*.json"))):
+        raw = json.loads(Path(f).read_text(encoding="utf-8"))
+        for g in ((raw.get("dados") or {}).get("games") or []):
+            h, a = g.get("homeTeam") or {}, g.get("awayTeam") or {}
+            for me, op, casa in ((h, a, True), (a, h, False)):
+                if me.get("teamId"):
+                    info[int(me["teamId"])] = dict(adversario=op.get("teamAbbreviation"), time=me.get("teamAbbreviation"), casa=casa, hora_et=g.get("gameStatusText"))
+    b = box[(box.minutes_numeric > 0) & (pd.to_datetime(box.game_date) < pd.Timestamp(tgt)) & (box.season_label == box.season_label.max())].copy()
+    b["game_date"] = pd.to_datetime(b.game_date).dt.normalize()
+    b = b.merge(S, on=["game_date", "team_id", "player_id"], how="left")
+    b["stt"] = b.starter.map({True: 1.0, False: 0.0, "True": 1.0, "False": 0.0})
+    hist = {}
+    for (pid, stt), g in b.dropna(subset=["stt"]).groupby(["player_id", "stt"]):
+        hist.setdefault(int(pid), {})["titular" if stt == 1 else "reserva"] = dict(jogos=int(len(g)), min=float(g.minutes_numeric.mean()),
+                                                                                  pts=float(g.pts.mean()), reb=float(g.reb.mean()), ast=float(g.ast.mean()))
+    return info, hist
+
+
+def who_changed(rowset, names):
+    """Para uma coleta de escalação de um time: titulares habituais fora do quinteto (e por quê) e quem entrou no lugar."""
+    out = [f"{names.get(int(r.player_id), r.player_id)} ({'inativo' if r.inativo else 'no banco'})" for r in rowset.itertuples()
+           if r.st == 0 and pd.notna(r.st_rec) and r.st_rec >= 0.6]
+    inn = [str(names.get(int(r.player_id), r.player_id)) for r in rowset.itertuples() if r.st == 1 and pd.notna(r.st_rec) and r.st_rec <= 0.4]
+    return out, inn
+
+
+def names_from_cache(C, box):
+    """player_id -> nome, pelos titulares/reservas da ESPN casados ao caixa da NBA (mesma chave da sombra). Só para exibição."""
+    if C.empty:
+        return {}
+    C = C.dropna(subset=["team_id"]).copy()
+    C["date"] = pd.to_datetime(C.date).dt.normalize(); C["team_id"] = C.team_id.astype("int64")
+    Bx = box[box.minutes_numeric > 0][["game_date", "team_id", "player_id"] + ES.VEC].copy()
+    Bx["date"] = pd.to_datetime(Bx.game_date).dt.normalize()
+    for c in ES.VEC:
+        Bx[c], C[c] = Bx[c].astype(int), C[c].astype(int)
+    key = ["date", "team_id"] + ES.VEC
+    J = C[C.groupby(key).athlete.transform("size") == 1].merge(Bx[Bx.groupby(key).player_id.transform("size") == 1][key + ["player_id"]], on=key)
+    return {int(k): v for k, v in J.groupby("player_id").name.agg(lambda x: x.value_counts().index[0]).items()}
+
+
+def build_day(dd, records, box, dist=None, rec_dir=None):
     tgt = dd.name
     bf = dd / f"BDH_{tgt}_E1BASE.csv"
     if not bf.exists():
@@ -122,11 +207,17 @@ def build_day(dd, records, box, dist=None):
         s = pd.concat(sh, ignore_index=True)
         s["generated_utc"] = pd.to_datetime(s.generated_utc, utc=True)
         s = s[s.pregame.astype(str) == "True"].sort_values("generated_utc").groupby(["player_id", "horario"]).tail(1)
-        keep = ["player_id", "horario", "generated_utc", "sombra_arquivo", "e1_min", "start_utc"] + [c for c in s.columns if c.startswith("op_")]
-        X = X.merge(s[keep].rename(columns={"generated_utc": "projecoes_gravadas_utc", "e1_min": "e1_min_sombra"}), on=["player_id", "horario"], how="left")
+        keep = ["player_id", "horario", "generated_utc", "sombra_arquivo", "e1_min", "start_utc", "escalacao"] + [c for c in s.columns if c.startswith("op_")]
+        X = X.merge(s[keep].rename(columns={"generated_utc": "projecoes_gravadas_utc", "e1_min": "e1_min_sombra", "escalacao": "sombra_escalacao"}),
+                    on=["player_id", "horario"], how="left")
+        # a projeção só vale como registro prévio se foi feita com a MESMA escalação da linha do livro
+        same = X.sombra_escalacao == X.escalacao_arquivo
+        X.loc[~same, ["projecoes_gravadas_utc", "sombra_arquivo"]] = [pd.NaT, None]
         X["dif_recalculo_min"] = (X.e1_min - X.e1_min_sombra).abs()
     else:
-        X["projecoes_gravadas_utc"] = pd.NaT; X["sombra_arquivo"] = None; X["start_utc"] = None
+        X["projecoes_gravadas_utc"] = pd.NaT; X["sombra_arquivo"] = None; X["start_utc"] = None; X["sombra_escalacao"] = None
+    for k, v in names_from_cache(ES.load_cache(records, tgt), box).items():      # nomes da ESPN casados pelo vetor de estatísticas
+        names.setdefault(k, v)
     try:      # quem não está no quinteto publicado não vem com nome na escalação: cadastro estático da NBA como apoio
         from nba_api.stats.static import players as _pl
         for x in _pl.get_players():
@@ -135,6 +226,25 @@ def build_day(dd, records, box, dist=None):
         pass
     X["nome"] = X.player_id.map(lambda i: names.get(int(i), str(i)))
     X["key"] = X.nome.map(name_key)
+    info, hist = context(dd, B, rec, box, S)
+    X["adversario"] = X.team_id.map(lambda t: (info.get(int(t)) or {}).get("adversario"))
+    X["time"] = X.team_id.map(lambda t: (info.get(int(t)) or {}).get("time"))
+    X["casa"] = X.team_id.map(lambda t: (info.get(int(t)) or {}).get("casa"))
+    X["hora_et"] = X.team_id.map(lambda t: (info.get(int(t)) or {}).get("hora_et"))
+    chg = {}
+    for (tid, arq), g in Lr.groupby(["team_id", "escalacao_arquivo"]):
+        chg[(tid, arq)] = who_changed(g, names)
+    X["fora_do_quinteto"] = ["; ".join(chg.get((t, a), ([], []))[0]) for t, a in zip(X.team_id, X.escalacao_arquivo)]
+    X["entraram_no_quinteto"] = ["; ".join(chg.get((t, a), ([], []))[1]) for t, a in zip(X.team_id, X.escalacao_arquivo)]
+    for role in ("titular", "reserva"):
+        for k in ("jogos", "min", "pts"):
+            X[f"hist_{role}_{k}"] = X.player_id.map(lambda i, role=role, k=k: (hist.get(int(i), {}).get(role) or {}).get(k))
+    # faixa de previsão disponível antes do jogo: a do V7.1 gravada pela operação na execução (quando o painel roda dentro dela)
+    pf = Path(rec_dir) / "shadow_projections.csv" if rec_dir else None
+    if pf is not None and pf.exists():
+        P = pd.read_csv(pf, dtype={"game_id": str}).drop_duplicates("player_id", keep="last")
+        cols = ["player_id"] + [c for s_ in M for c in (f"p10_{s_}", f"p90_{s_}") if c in P] + (["start_utc"] if "start_utc" in P else [])
+        X = X.drop(columns=["start_utc"], errors="ignore").merge(P[cols], on="player_id", how="left")
     # realizado: titular (ESPN) e produção (ledger da operação)
     rf = Path(records) / "ops" / "e1_tit" / f"{tgt}.csv"
     if rf.exists():
@@ -147,7 +257,7 @@ def build_day(dd, records, box, dist=None):
     if lf.exists():
         Lg = pd.read_csv(lf, dtype={"game_id": str}).sort_values("generated_at_utc").drop_duplicates("player_id", keep="last")
         cols = ["player_id", "real_min"] + [f"real_{s}" for s in M] + [f"dec_mean_{s}" for s in M] + [f"p10_{s}" for s in M] + [f"p90_{s}" for s in M] + ["start_utc"]
-        X = X.drop(columns=["start_utc"], errors="ignore").merge(Lg[[c for c in cols if c in Lg]], on="player_id", how="left")
+        X = X.drop(columns=["start_utc"] + [c for c in X if c[:4] in ("p10_", "p90_")], errors="ignore").merge(Lg[[c for c in cols if c in Lg]], on="player_id", how="left")
         X["fechado"] = True
     else:
         X["fechado"] = False
@@ -172,19 +282,24 @@ def build_day(dd, records, box, dist=None):
     for r in Bk.itertuples(index=False):
         tp = getattr(r, "projecoes_gravadas_utc", None)
         base = dict(data=tgt, game_id=r.game_id, team_id=r.team_id, player_id=r.player_id, nome=r.nome, horario=r.horario,
-                    grupo_identificado=r.grupo_identificado, status=r.status, coleta_escalacao_utc=r.coleta_escalacao_utc, projecoes_gravadas_utc=tp)
-        q, valid, why = pick_market(files, cache, r.coleta_escalacao_utc, tp,
-                                    lambda mk, r=r: mk[(mk.key == r.key) & (mk.team_id_sgo.isna() | (mk.team_id_sgo == r.team_id))])
+                    grupo_identificado=r.grupo_identificado, status=r.status, coleta_escalacao_utc=r.coleta_escalacao_utc,
+                    escalacao_arquivo=r.escalacao_arquivo, projecoes_gravadas_utc=tp, projecoes_arquivo=getattr(r, "sombra_arquivo", None))
+        q, meta, valid, why = pick_market(files, cache, r.coleta_escalacao_utc, tp,
+                                          lambda mk, r=r: mk[(mk.key == r.key) & (mk.team_id_sgo.isna() | (mk.team_id_sgo == r.team_id))],
+                                          sombra_arquivo=getattr(r, "sombra_arquivo", None))
         if not len(q):
             mrows.append(dict(base, metric=None, temporal_valido=False, motivo=why))
             continue
         for m in q.itertuples(index=False):
             if pd.isna(m.line) or pd.isna(m.odd_over) or pd.isna(m.odd_under):
                 continue
-            ok = valid and (m.fetched < m.start) and r.status == "Confirmed"
-            motivo = "" if ok else (why or ("escalação ainda não confirmada" if r.status != "Confirmed" else "coleta depois do início"))
-            row = dict(base, metric=m.metric, linha=float(m.line), odd_over=float(m.odd_over), odd_under=float(m.odd_under), odds_coletadas_utc=m.fetched,
-                       odds_arquivo=m.raw_file, inicio_utc=m.start, temporal_valido=bool(ok), motivo=motivo, p_casa=BA.no_vig(m.odd_over, m.odd_under),
+            resp = meta["resposta"] if pd.notna(meta["resposta"]) else m.fetched
+            ok = valid and (resp < m.start) and r.status == "Confirmed"
+            motivo = "" if ok else (why or ("escalação ainda não confirmada" if r.status != "Confirmed" else "resposta das odds depois do início"))
+            row = dict(base, metric=m.metric, linha=float(m.line), odd_over=float(m.odd_over), odd_under=float(m.odd_under),
+                       odds_requisicao_utc=meta["requisicao"], odds_resposta_utc=meta["resposta"], odds_fonte_atualizada_utc=meta["fonte"].get((r.key, m.metric)),
+                       odds_coletadas_utc=m.fetched, odds_arquivo=m.raw_file, odds_run_id=meta["run_id"], inicio_utc=m.start,
+                       temporal_valido=bool(ok), motivo=motivo, p_casa=BA.no_vig(m.odd_over, m.odd_under),
                        v71=float(getattr(r, "base_" + m.metric)), e1=float(getattr(r, "e1_" + m.metric)))
             if dist is not None:
                 ln = np.array([float(m.line)])
@@ -235,6 +350,19 @@ MET = dict(pts="Pontos", reb="Rebotes", ast="Assistências", fg3m="Cestas de 3")
 GL = dict(promovido="Promovido a titular", rebaixado="Rebaixado ao banco", titular_estavel="Titular estável", reserva_estavel="Reserva estável", inativo="Inativo")
 
 
+def br_time(r):
+    """Horário do jogo em Brasília: pelo início gravado; sem ele, o texto da NBA (ET)."""
+    t = pd.to_datetime(r.get("start_utc"), utc=True, errors="coerce") if "start_utc" in r else pd.NaT
+    if pd.notna(t):
+        return t.tz_convert("America/Sao_Paulo").strftime("%Hh%M")
+    try:      # texto da NBA, "7:30 pm ET" -> Brasília, na data da rodada
+        txt = str(r.get("hora_et") or "")
+        t = pd.Timestamp(f"{r['data']} {txt.replace(' ET', '')}", tz="America/New_York")
+        return t.tz_convert("America/Sao_Paulo").strftime("%Hh%M")
+    except Exception:   # noqa: BLE001
+        return str(r.get("hora_et") or "")
+
+
 def card(g, mk, teams):
     g = g.assign(o=g.horario.map(ORDER.index)).sort_values("o")
     last = g.iloc[-1]
@@ -260,7 +388,7 @@ def card(g, mk, teams):
         rng = f"{n(last.get('p10_' + s), 0)} a {n(last.get('p90_' + s), 0)}" if pd.notna(last.get("p10_" + s, np.nan)) else "—"
         if len(m):
             m = m.iloc[0]
-            lin = f"{n(m.linha)} · {n(m.odd_over, 2)} / {n(m.odd_under, 2)}<br><span class='mu'>{hm(m.odds_coletadas_utc)}{'' if m.temporal_valido else ' · fora da ordem'}</span>"
+            lin = f"{n(m.linha)} · {n(m.odd_over, 2)} / {n(m.odd_under, 2)}<br><span class='mu'>{hm(m.odds_requisicao_utc)}{' · válida' if m.temporal_valido else ' · fora da ordem'}</span>"
             pr = f"{n(100 * m.p_casa, 0)}% · {n(100 * m.p_v71, 0)}% · {n(100 * m.p_e1, 0)}%" if "p_e1" in m and pd.notna(m.get("p_e1", np.nan)) else f"{n(100 * m.p_casa, 0)}% · — · —"
         else:
             lin, pr = "sem linha", "—"
@@ -269,56 +397,80 @@ def card(g, mk, teams):
     if not len(q):
         risks.append("sem linha de mercado")
     elif not q.temporal_valido.any():
-        risks.append("odd fora da ordem temporal (coletada antes da escalação confirmada ou das projeções); não entra na comparação com a casa")
+        risks.append("odd fora da ordem temporal (" + "; ".join(sorted(set(q.motivo.astype(str)))) + "); não entra na comparação com a casa")
     opp = ""
+    if pd.notna(last.get("adversario", np.nan)) and last.get("adversario"):
+        opp = f" {'×' if last.casa else 'em'} {H.escape(str(last.adversario))} · {H.escape(br_time(last))}"
+    ctx = []
+    if grp == "promovido" and last.get("fora_do_quinteto"):
+        ctx.append("Fora do quinteto habitual: " + H.escape(str(last.fora_do_quinteto)))
+    if grp in ("rebaixado", "inativo") and last.get("entraram_no_quinteto"):
+        ctx.append("Entrou no quinteto: " + H.escape(str(last.entraram_no_quinteto)))
+    hs = []
+    for role, lab in (("titular", "como titular"), ("reserva", "como reserva")):
+        j = last.get(f"hist_{role}_jogos")
+        if pd.notna(j) and j:
+            hs.append(f"{lab}, {int(j)} jogos: {n(last[f'hist_{role}_min'])} min e {n(last[f'hist_{role}_pts'])} pts")
+    ctx.append("Na temporada, " + ("; ".join(hs) if hs else "sem histórico com titularidade conhecida"))
+    ctx_html = "".join(f"<div class='mu'>{x}.</div>" for x in ctx)
     return (f"<div class='card'>{tags}<h3>{H.escape(str(last.nome))}</h3><div class='mu'>{H.escape(teams.get(int(last.team_id), str(last.team_id)))}{opp} · titular em "
-            f"{n(100 * last.st_rec_f, 0)}% dos últimos jogos</div><div class='tl'>{tl}</div><div class='scroll'><table><tr><th></th><th class=n>V7.1</th><th class=n>E1</th>"
+            f"{n(100 * last.st_rec_f, 0)}% dos últimos jogos</div>{ctx_html}<div class='tl'>{tl}</div><div class='scroll'><table><tr><th></th><th class=n>V7.1</th><th class=n>E1</th>"
             f"<th class=n>Diferença</th><th class=n>Faixa 10–90% (V7.1)</th><th class=n>Linha · over / under</th><th class=n>Over: casa · V7.1 · E1</th><th class=n>Resultado</th></tr>{rows}</table></div>"
             f"<p class='mu'><b>Riscos e invalidações:</b> {H.escape('; '.join(risks)) if risks else 'nenhum registrado'}.</p></div>")
 
 
-def panel(Bk, Mk, cnt, out):
-    import injury_ids as I
-    teams = {v: k for k, v in I.TEAMS.items()}
+def panel(Bk, Mk, cnt, out, name="painel.html"):
+    teams = {v: k for k, v in TEAMS.items()}
     days = sorted(Bk.data.unique(), reverse=True)[:3] if len(Bk) else []
     body = ""
     for d in days:
         g = Bk[Bk.data == d]; mk = Mk[Mk.data == d] if len(Mk) else Mk
         cards = "".join(card(x, mk, teams) for _, x in sorted(g.groupby("player_id"), key=lambda kv: -abs(kv[1].e1_min.iloc[-1] - kv[1].v3_min.iloc[-1])))
         body += f"<h2>Rodada de {pd.Timestamp(d).strftime('%d/%m')}{' · encerrada' if g.fechado.all() else ' · antes dos resultados'}</h2><div class='grid'>{cards}</div>"
-    r = cnt["regua"]
+    r = cnt["regua"]; P = cnt["promovidos_no_t15"]
     html = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BDH · Painel experimental de promovidos</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>{CSS}</style></head><body><div class="wrap">
 <div class="mu">BDH · painel experimental · separado da operação · atualizado em {pd.Timestamp(cnt['gerado_utc']).tz_convert('America/Sao_Paulo').strftime('%d/%m %Hh%M')} (Brasília)</div>
 <h1>Promovidos a titular: casos identificados antes do jogo</h1>
 <div class="warn"><b>Experimental.</b> Nenhum cartão é aposta nem seleção validada. O E1 não está no motor. Os resultados agregados só serão lidos com 300 promovidos, 210 com linha válida e 30 rodadas.</div>
-<div class="kpis"><div class="kpi"><b>{r['promovidos_que_jogaram']} / 300</b><span>promovidos identificados no T-15 que jogaram</span></div>
-<div class="kpi"><b>{r['promovidos_com_linha_valida']} / 210</b><span>com linha coletada depois da escalação confirmada</span></div>
-<div class="kpi"><b>{r['rodadas']} / 30</b><span>rodadas gravadas</span></div>
-<div class="kpi"><b>{cnt['erros_de_confirmacao']}</b><span>erros de confirmação · {cnt['ausencias']} ausências · {cnt['sem_linha']} sem linha</span></div></div>
+<div class="kpis"><div class="kpi"><b>{P['identificados']}</b><span>promovidos identificados no T-15 · {P['confirmados']} com escalação confirmada</span></div>
+<div class="kpi"><b>{r['promovidos_que_jogaram']} / 300</b><span>que jogaram · {P['ausentes']} ausentes · {P['erro_de_confirmacao']} erros de confirmação · {P['aguardando_resultado']} aguardando</span></div>
+<div class="kpi"><b>{r['promovidos_com_linha_valida']} / 210</b><span>com mercado válido no tempo · {P['com_mercado']} com mercado</span></div>
+<div class="kpi"><b>{r['rodadas']} / 30</b><span>rodadas encerradas · rebaixados (controle): {cnt['rebaixados_no_t15']['identificados']}</span></div></div>
 {body or "<p>Nenhuma rodada com escalação e base gravadas ainda.</p>"}
-<p class="mu">Cada cartão mostra o último horário gravado antes do jogo. Contorno = escalação confirmada. V7.1 e E1 saem do modelo congelado da sombra; a faixa de 10% a 90% é a do V7.1 registrado pela operação. Horários em Brasília.</p>
+<p class="mu">Cada cartão mostra o último horário gravado antes do jogo. Contorno = escalação confirmada. V7.1 e E1 saem do modelo congelado da sombra; a faixa de 10% a 90% é a do V7.1 registrado pela operação (o E1 ainda não tem faixa própria). As chances do V7.1 e do E1 na linha entram na atualização da manhã seguinte. Horários em Brasília.</p>
 </div></body></html>"""
-    (out / "painel.html").write_text(html, encoding="utf-8")
+    (out / name).write_text(html, encoding="utf-8")
 
 
 def counts(Bk, Mk):
+    """Só contagens e integridade. Nenhuma eficácia agregada (a régua só permite na leitura prevista)."""
     c = dict(gerado_utc=pd.Timestamp.now(tz="UTC").isoformat(), rodadas_no_livro=int(Bk.data.nunique()) if len(Bk) else 0)
-    main = Bk[(Bk.horario == MAIN)] if len(Bk) else Bk
-    prom = main[main.grupo_identificado == "promovido"] if len(main) else main
-    played = prom[prom.get("real_min", pd.Series(dtype=float)).fillna(0) > 0] if len(prom) and "real_min" in prom else prom.iloc[0:0]
-    valid = set()
-    if len(Mk) and "temporal_valido" in Mk:
-        v = Mk[(Mk.horario == MAIN) & (Mk.grupo_identificado == "promovido") & (Mk.temporal_valido == True)]  # noqa: E712
-        valid = set(zip(v.data, v.player_id))
-    c["regua"] = dict(promovidos_identificados=int(len(prom)), promovidos_que_jogaram=int(len(played)),
-                      promovidos_com_linha_valida=int(sum((a, b) in valid for a, b in zip(played.data, played.player_id))) if len(played) else 0,
-                      rodadas=int(main.data.nunique()) if len(main) else 0, rebaixados_identificados=int((main.grupo_identificado == "rebaixado").sum()) if len(main) else 0)
-    c["por_horario"] = {h: {g: int(((Bk.horario == h) & (Bk.grupo_identificado == g)).sum()) for g in ("promovido", "rebaixado", "inativo")} for h in ORDER} if len(Bk) else {}
-    c["erros_de_confirmacao"] = int(main.erro_de_confirmacao.sum()) if len(main) and "erro_de_confirmacao" in main else 0
-    c["ausencias"] = int((prom.fechado & ~(prom.real_min.fillna(0) > 0)).sum()) if len(prom) and "real_min" in prom else 0
-    c["sem_linha"] = int(len(prom) - sum((a, b) in set(zip(Mk[Mk.metric.notna()].data, Mk[Mk.metric.notna()].player_id)) for a, b in zip(prom.data, prom.player_id))) if len(prom) and len(Mk) else int(len(prom))
+    main = Bk[Bk.horario == MAIN] if len(Bk) else Bk
+    mk = Mk[(Mk.horario == MAIN) & Mk.metric.notna()] if len(Mk) and "metric" in Mk else pd.DataFrame(columns=["data", "player_id", "temporal_valido"])
+    with_line = set(zip(mk.data, mk.player_id)); valid = set(zip(mk[mk.temporal_valido == True].data, mk[mk.temporal_valido == True].player_id))  # noqa: E712
+    def bloco(g):
+        if not len(g):
+            return dict(identificados=0, confirmados=0, jogaram=0, ausentes=0, erro_de_confirmacao=0, aguardando_resultado=0, com_mercado=0, com_mercado_valido=0)
+        conf = g[g.status == "Confirmed"]
+        real = conf.real_min if "real_min" in conf else pd.Series(np.nan, index=conf.index)
+        played = conf[real.fillna(0) > 0]
+        err = conf.erro_de_confirmacao.fillna(False).astype(bool) if "erro_de_confirmacao" in conf else pd.Series(False, index=conf.index)
+        ks = list(zip(played.data, played.player_id))
+        return dict(identificados=int(len(g)), confirmados=int(len(conf)), jogaram=int(len(played)),
+                    ausentes=int((conf.fechado & ~(real.fillna(0) > 0)).sum()), erro_de_confirmacao=int(err.sum()),
+                    aguardando_resultado=int((~conf.fechado).sum()), com_mercado=int(sum(k in with_line for k in ks)),
+                    com_mercado_valido=int(sum(k in valid for k in ks)))
+    for g in ("promovido", "rebaixado"):
+        c[g + "s_no_t15"] = bloco(main[main.grupo_identificado == g] if len(main) else main)
+    p = c["promovidos_no_t15"]
+    pm = main[main.grupo_identificado == "promovido"] if len(main) else main
+    jog = int((pm.real_min.fillna(0) > 0).sum()) if len(pm) and "real_min" in pm else 0      # unidade da régua: identificado no T-15 que jogou
+    c["regua"] = dict(promovidos_identificados=p["identificados"], promovidos_que_jogaram=jog, promovidos_com_linha_valida=p["com_mercado_valido"],
+                      rodadas=int(main[main.fechado].data.nunique()) if len(main) else 0)
+    c["por_horario"] = {h: {g: int(((Bk.horario == h) & (Bk.grupo_identificado == g)).sum()) for g in ("promovido", "rebaixado", "inativo")}
+                        | {"confirmados": int(((Bk.horario == h) & (Bk.status == "Confirmed")).sum())} for h in ORDER} if len(Bk) else {}
     if len(Mk) and "temporal_valido" in Mk:
         c["mercados"] = dict(total=int(Mk.metric.notna().sum()), validos=int((Mk.temporal_valido == True).sum()),  # noqa: E712
                              invalidos_por_motivo=Mk[Mk.temporal_valido != True].motivo.value_counts().to_dict())  # noqa: E712
@@ -331,6 +483,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", required=True); ap.add_argument("--players", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--since", default="2026-12-06")
+    ap.add_argument("--day", help="só esta rodada (painel dentro da execução da operação)")
+    ap.add_argument("--rec-dir", help="registro da execução: faixa de previsão do V7.1 antes do jogo")
+    ap.add_argument("--panel-name", default="painel.html")
     ap.add_argument("--teams"); ap.add_argument("--starters"); ap.add_argument("--recent"); ap.add_argument("--injury")
     ap.add_argument("--no-dist", action="store_true")
     z = ap.parse_args()
@@ -345,18 +500,19 @@ def main():
     box["team_id"], box["player_id"] = box.team_id.astype("int64"), box.player_id.astype("int64")
     books, mks = [], []
     for dd in sorted(Path(z.records).joinpath("reports").glob("20*")):
-        if dd.name < z.since:
+        if dd.name < z.since or (z.day and dd.name != z.day):
             continue
-        Bk, Mk = build_day(dd, z.records, box, dist)
+        Bk, Mk = build_day(dd, z.records, box, dist, rec_dir=z.rec_dir if z.day else None)
         if Bk is not None and len(Bk):
             books.append(Bk); mks.append(Mk)
     Bk = pd.concat(books, ignore_index=True) if books else pd.DataFrame()
     Mk = pd.concat(mks, ignore_index=True) if mks else pd.DataFrame()
     cnt = counts(Bk, Mk)
-    Bk.drop(columns=["key", "o"], errors="ignore").to_csv(out / "livro_promovidos.csv", index=False, float_format="%.4f")
-    Mk.to_csv(out / "livro_mercado.csv", index=False, float_format="%.4f")
-    json.dump(cnt, open(out / "contagem.json", "w"), indent=1, ensure_ascii=False, default=str)
-    panel(Bk, Mk, cnt, out)
+    if not z.day:      # o livro acumulado só é gravado pela pesquisa; dentro da execução sai apenas o painel da rodada
+        Bk.drop(columns=["key", "o"], errors="ignore").to_csv(out / "livro_promovidos.csv", index=False, float_format="%.4f")
+        Mk.to_csv(out / "livro_mercado.csv", index=False, float_format="%.4f")
+        json.dump(cnt, open(out / "contagem.json", "w"), indent=1, ensure_ascii=False, default=str)
+    panel(Bk, Mk, cnt, out, z.panel_name)
     print(json.dumps(cnt, ensure_ascii=False, default=str))
 
 
