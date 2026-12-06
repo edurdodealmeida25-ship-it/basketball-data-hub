@@ -1,0 +1,45 @@
+{
+ "versao": "Q-piloto-1",
+ "coletor_sha": "8a7b4ee8e020ca753b9b9b02c3e89e831b4ab4e7",
+ "fonte": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
+ "inicio": "2026-12-06T13:15:18+00:00",
+ "temporadas": {
+  "2023-24": {
+   "dias": 174,
+   "dias_falha": [],
+   "eventos_scoreboard": 1234,
+   "regulares_encerrados": 1232,
+   "jogos_ok": 1232,
+   "jogos_falha": [],
+   "eventos": 574746
+  },
+  "2024-25": {
+   "dias": 174,
+   "dias_falha": [],
+   "eventos_scoreboard": 1239,
+   "regulares_encerrados": 1234,
+   "jogos_ok": 1234,
+   "jogos_falha": [],
+   "eventos": 581985
+  },
+  "2025-26": {
+   "dias": 174,
+   "dias_falha": [],
+   "eventos_scoreboard": 1239,
+   "regulares_encerrados": 1235,
+   "jogos_ok": 1235,
+   "jogos_falha": [],
+   "eventos": 598249
+  },
+  "2026-27": {
+   "dias": 47,
+   "dias_falha": [],
+   "eventos_scoreboard": 329,
+   "regulares_encerrados": 329,
+   "jogos_ok": 329,
+   "jogos_falha": [],
+   "eventos": 162828
+  }
+ },
+ "fim": "2026-12-06T13:18:49+00:00"
+}
