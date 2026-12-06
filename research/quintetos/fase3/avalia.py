@@ -189,7 +189,7 @@ def main():
     T = pd.DataFrame(rows)
     T.to_csv(OUT / "comparacoes.csv", index=False, float_format="%.4f")
     # VALID por metade
-    v = dok[dok.grp == "VALID"]; med = v.date.median()
+    v = dok[dok.grp == "VALID"]; med = sorted(v.date)[len(v) // 2]
     hr = []
     for lab, x in (("1a_metade", v[v.date < med]), ("2a_metade", v[v.date >= med])):
         for s in ST:

@@ -1,0 +1,19 @@
+metrica,data,jogador,companheiros,minutos_e1,R1,C1x,R3,R2,real,min_real
+fga,2026-03-29,Payton Pritchard,"Jaylen Brown (fora), Derrick White (fora)",37.4,15.95,18.83,15.95,15.95,18,37.2
+fga,2026-02-24,Grayson Allen,"Dillon Brooks (fora), Devin Booker (fora)",27.9,12.58,15.34,12.58,12.58,12,24.2
+fga,2026-02-26,Grayson Allen,"Dillon Brooks (fora), Devin Booker (fora)",27.3,12.36,15.02,12.45,12.45,24,31.0
+fga,2026-03-27,Brice Sensabaugh,"Keyonte George (fora), Lauri Markkanen (fora)",29.6,14.23,16.8,14.23,16.18,8,25.5
+fga,2026-03-30,Brice Sensabaugh,"Keyonte George (fora), Lauri Markkanen (fora)",30.0,14.46,16.95,14.46,16.27,12,26.1
+fga,2026-02-04,Ryan Rollins,"Bobby Portis (fora), Giannis Antetokounmpo (fora)",32.6,14.05,16.51,14.63,14.63,19,39.8
+ast,2026-04-12,LeBron James,"Luka Doncic (fora), Austin Reaves (fora)",32.7,7.06,8.44,7.06,8.33,6,16.6
+ast,2025-12-03,Deni Avdija,"Jrue Holiday (fora), Toumani Camara (jogou)",34.8,6.24,7.6,7.23,7.23,7,35.9
+ast,2025-12-05,Deni Avdija,"Jrue Holiday (fora), Toumani Camara (jogou)",34.9,6.29,7.62,6.29,7.24,7,38.4
+ast,2026-02-26,Dyson Daniels,"Jalen Johnson (fora), Nickeil Alexander-Walker (fora)",29.8,5.43,6.72,5.43,5.99,11,33.4
+ast,2026-04-10,LeBron James,"Luka Doncic (fora), Austin Reaves (fora)",32.9,7.03,8.32,8.0,8.01,12,32.1
+ast,2026-02-23,Cam Spencer,"Ja Morant (fora), Vince Williams Jr. (fora)",31.7,7.52,8.8,7.52,8.12,3,22.0
+reb,2026-04-10,Julian Reese,"Justin Champagnie (fora), Alex Sarr (fora)",34.1,12.59,14.98,12.35,13.27,6,36.8
+reb,2026-04-09,Julian Reese,"Justin Champagnie (jogou), Alex Sarr (fora)",32.6,11.97,13.86,11.97,11.34,15,39.1
+reb,2026-01-03,Mitchell Robinson,"Karl-Anthony Towns (jogou), Josh Hart (fora)",26.9,12.72,14.57,12.91,12.75,5,18.9
+reb,2026-04-12,Oscar Tshiebwe,"Kyle Filipowski (fora), Jusuf Nurkic (fora)",23.0,8.95,10.78,8.95,9.67,17,32.1
+reb,2026-01-05,Mitchell Robinson,"Karl-Anthony Towns (jogou), Josh Hart (fora)",25.0,11.61,13.27,11.6,11.37,10,24.8
+reb,2026-04-10,Oscar Tshiebwe,"Kyle Filipowski (fora), Jusuf Nurkic (fora)",22.9,8.26,9.79,8.26,8.37,22,28.2
