@@ -94,7 +94,7 @@ jobs:
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv
+          python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv --newer daily.log
       - name: Múltipla da manhã e coleta de odds cedo (07h30; pós-modelo, registrada antes do jogo; nada volta para o motor)
         # Eduardo 03/12: múltipla cedo, só pernas com preço real e vantagem sobre a casa (A1/A2), uma por jogo, mesma casa.
         # Regra congelada em ops/multipla.json. No máximo 2 coletas por dia, com reserva mensal para o T-60/T-30.
