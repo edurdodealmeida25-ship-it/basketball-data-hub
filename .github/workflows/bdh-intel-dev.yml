@@ -1,10 +1,11 @@
 name: BDH inteligência esportiva (conferência em branch isolada)
-# Camada nova (ops/intel). Só roda por push nesta branch de desenvolvimento; não grava em nenhuma branch.
-# Baixa a base pública (mesma fonte do motor), roda a camada sobre registros já gravados e publica como artefato do Actions.
+# Só roda por push na branch de desenvolvimento claude/project-thread-yulote (nunca depois do merge; remover antes do merge).
+# Primeira rodada prospectiva antes da integração: base pública do motor + registros da manhã já gravados → camada nova em modo
+# PRELIMINAR. Não grava em nenhuma branch; o resultado sai no log (tgz em base64) para conferência.
 on:
   push:
     branches: [claude/project-thread-yulote]
-    paths: ['ops/intel/**', '.github/workflows/bdh-intel-dev.yml']
+    paths: ['ops/intel/dev_trigger.txt', '.github/workflows/bdh-intel-dev.yml']
 permissions:
   contents: read
 env:
@@ -29,32 +30,19 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt pytest
       - run: python scripts/normalize_cloud.py > /dev/null
-      - name: Base para desenvolvimento local (artefato)
+      - name: Testes da camada
+        run: python -m pytest ops_src/ops/intel/tests -q
+      - name: Rodada da manhã (PRELIMINAR) com a camada nova
         run: |
-          mkdir -p out
-          python - <<'PY'
-          import pandas as pd
-          for n in ("players","teams"):
-              d=pd.read_parquet(f"data/processed/{n}_regular.parquet")
-              d.to_parquet(f"out/{n}_regular.parquet",index=False)
-              print(n,len(d),d.game_date.max())
-          PY
-          cp data/processed/normalization.json out/
-          tar czf base.tgz -C out players_regular.parquet teams_regular.parquet normalization.json
-          echo "B64BEGIN"; base64 -w 20000 base.tgz | sed 's/^/B64:/'; echo "B64END"
-      - name: Camada de inteligência (se existir)
-        continue-on-error: true
-        run: |
-          if [ -f ops_src/ops/intel/run.py ]; then
-            (cd ops_src && python -m pytest ops/intel/tests -q) || true
-            for D in $(ls -d records/prospective/2026-12-0[5-7] 2>/dev/null); do
-              d=$(basename $D)
-              python ops_src/ops/intel/run.py all --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
-                --records records --date "$d" --out out/intel || true
-            done
-          fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bdh-intel-dev
-          path: out
-          retention-days: 7
+          DAY=$(ls -d records/prospective/20*/ | sort | tail -1); TARGET=$(basename "$DAY")
+          REC=$(ls -d "$DAY"*/ | sort | head -1)
+          echo "TARGET $TARGET REC $REC UTC $(date -u +%FT%TZ)"
+          python ops_src/ops/v71_probs.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$REC" --out v71_dist.csv
+          mkdir -p out/reports out/intel
+          cp records/reports/$TARGET/BDH_${TARGET}_PRELIMINAR_ENXUTO_*.html records/reports/$TARGET/*ODDSMANHA* records/reports/$TARGET/*ESCALACAO* records/reports/$TARGET/*SELECOES* out/reports/ 2>/dev/null || true
+          python ops_src/ops/intel/run.py pre --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir "$REC" --day-dir out/reports --records records --book-dir out/intel --mode PRELIMINAR --dist v71_dist.csv
+          cp data/processed/*_regular.parquet out/
+          tar czf res.tgz -C out .
+          ls -la out out/reports
+          echo "B64BEGIN"; base64 -w 20000 res.tgz | sed 's/^/B64:/'; echo "B64END"
