@@ -108,3 +108,10 @@ def test_sem_selecoes_a_leitura_fica_so_com_a_melhor_linha(tmp_path):
     assert lean.selection_lines(None) == {} and lean.selecoes_path(tmp_path / "x_INTERFACE_1.html") is None
     d = lean.build_data(lean.read_interface(_itf(R)), None, "f.html")
     assert d["games"][0]["picks"][0]["ln"] == []
+
+
+def test_parse_audit_without_kpis():
+    from ops.ui.legacy_parse import parse_audit
+    html = "<div class='wrap'><h1>Auditoria</h1><div class='mu'>x</div><h2 id='m'>Múltipla da manhã</h2><p>D · não bateu</p></div>"
+    out = parse_audit(html)
+    assert out["kpis"] == [] and out["band"] == "" and out["sections"][0]["title"] == "Múltipla da manhã"

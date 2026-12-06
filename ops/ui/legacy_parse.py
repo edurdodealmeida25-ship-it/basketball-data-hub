@@ -604,8 +604,10 @@ def parse_audit(html: str):
     wrap = soup.find("div", class_="wrap")
     out = {"h1": txt(wrap.find("h1")), "meta": txt(wrap.find("div", class_="mu")), "kpis": [], "band": "", "sections": []}
     k = wrap.find("div", class_="kpis")
-    out["kpis"] = [[txt(d.find("b")), txt(d).replace(txt(d.find("b")), "", 1).strip()] for d in k.find_all("div", class_="kpi")]
-    out["band"] = clean_inline(wrap.find("div", class_="band"))
+    if k is not None:   # rodada sem seleção com preço real: a auditoria não tem bloco de KPIs
+        out["kpis"] = [[txt(d.find("b")), txt(d).replace(txt(d.find("b")), "", 1).strip()] for d in k.find_all("div", class_="kpi")]
+    band = wrap.find("div", class_="band")
+    out["band"] = clean_inline(band) if band is not None else ""
     cur = None
     for ch in wrap.children:
         if isinstance(ch, Tag) and ch.name == "h2":
@@ -620,7 +622,7 @@ def parse_audit(html: str):
             holder.append(nd.extract() if isinstance(nd, Tag) else NavigableString(str(nd)))
         if s["title"].startswith("4."):
             ul = holder.find("ul", recursive=False)
-            for li in ul.find_all("li", recursive=False):
+            for li in (ul.find_all("li", recursive=False) if ul is not None else []):
                 t = li.get_text(" ", strip=True)
                 b = li.find("b")
                 m = re.search(r"\((\w+), ([\w@]+)\) · (Over|Under) ([\d,]+) (.+?) · (.+?), (\d+)%", t)
