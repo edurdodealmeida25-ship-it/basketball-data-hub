@@ -14,7 +14,7 @@ Isolamento: o arquivo NÃO se chama ODDS_RAW de propósito. Nenhuma rotina exist
 mercado, múltipla, auditoria) lê ODDSE1; o fechamento usado por elas continua sendo o do T-30. Nada volta para o motor.
 
 Proteção do orçamento da SportsGameOdds (mesmo livro-caixa ops/odds_usage.csv, modo "T15E1"):
-  - só busca os jogos desta faixa que ainda não começaram e têm registro da sombra;
+  - só busca os jogos desta faixa (começam em até 40 min, ainda não começaram e têm registro da sombra);
   - cede a vez às rotinas existentes: guarda 2 objetos (T-60 e T-30) para cada jogo do dia que começa depois desta faixa; sem a
     agenda do dia, guarda RESERVA_SEM_AGENDA. Também não busca se os 30 dias passariam de MONTH_CAP − RESERVA_MES;
   - teto próprio por dia (T15_DAY_CAP); uma requisição por execução; falha ou corte nunca derruba a execução (o passo é opcional).
@@ -33,6 +33,7 @@ import odds_compare as OC  # noqa: E402
 MODE = "T15E1"
 RESERVA_SEM_AGENDA = int(os.environ.get("SGO_T15_RESERVA_SEM_AGENDA", "30"))  # sem a agenda do dia: guarda T-60 + T-30 de 15 jogos
 POR_JOGO_FUTURO = 2                                                 # T-60 e T-30 de cada jogo que começa depois desta faixa
+JANELA_FAIXA_MIN = int(os.environ.get("SGO_T15_JANELA_FAIXA_MIN", "40"))   # o T-15 roda entre T-24 e T-8: só jogos que começam em até 40 min
 MAX_IDADE_PROJ_MIN = int(os.environ.get("SGO_T15_MAX_IDADE_PROJ_MIN", "15"))
 RESERVA_MES = int(os.environ.get("SGO_T15_RESERVA_MES", "300"))    # objetos dos 30 dias guardados para as rotinas existentes
 T15_DAY_CAP = int(os.environ.get("SGO_T15_DAY_CAP", "16"))         # teto próprio da coleta experimental por dia
@@ -74,12 +75,13 @@ def allowed(n, day, month, t15_day, reserva_dia, day_cap=None, month_cap=None):
 
 
 def games_of(sombra_csv, now):
-    """Jogos do registro da sombra desta execução que ainda não começaram: {game_id: início}."""
+    """Jogos DESTA FAIXA no registro da sombra: ainda não começaram e começam em até JANELA_FAIXA_MIN minutos.
+    (O registro traz todos os jogos do dia com escalação publicada; os das faixas seguintes ficam para o T-15 delas.)"""
     X = pd.read_csv(sombra_csv, dtype={"game_id": str})
     if X.empty or "start_utc" not in X:
         return {}, X
     st = pd.to_datetime(X.start_utc, utc=True, errors="coerce")
-    g = X.assign(st=st)[st > now].groupby("game_id").st.first()
+    g = X.assign(st=st)[(st > now) & (st <= now + pd.Timedelta(minutes=JANELA_FAIXA_MIN))].groupby("game_id").st.first()
     return g.to_dict(), X
 
 
