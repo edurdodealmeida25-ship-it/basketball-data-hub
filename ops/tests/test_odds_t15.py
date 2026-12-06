@@ -86,3 +86,13 @@ def test_sem_chave_nao_falha(tmp_path, monkeypatch):
     monkeypatch.delenv("SPORTSGAMEODDS_API_KEY", raising=False)
     dd, sf, rec = _day(tmp_path)
     assert not T.collect(dd, tmp_path / "l.csv", sombra_file=sf, rec_dir=rec, now=NOW, fetch=_fetch([]))["ok"]
+
+
+def test_so_os_jogos_desta_faixa(tmp_path):
+    # 1ª execução real (06/12): o registro trazia os 7 jogos do dia e o coletor buscou todos. Agora só a faixa; os demais viram reserva.
+    dd, sf, rec = _day(tmp_path, starts=("2026-12-07T01:00:00Z", "2026-12-07T03:30:00Z"), later=4); calls = []
+    r = T.collect(dd, tmp_path / "l.csv", sombra_file=sf, rec_dir=rec, now=NOW, fetch=_fetch(calls), key="k", clock=_clock())
+    o = json.loads((dd / r["arquivo"]).read_text())["ordem"]
+    assert r["jogos"] == 1 and list(o["jogos"]) == ["g1"] and list(o["por_jogo"]) == ["g1"]
+    assert o["orcamento"]["jogos_futuros"] == 5 and o["orcamento"]["reserva_dia"] == 10      # g2 + 4 jogos das faixas seguintes
+    assert calls[0][2] == 3
