@@ -1,38 +1,58 @@
 {
- "gerado_utc": "2026-12-06T13:06:32.485945+00:00",
+ "gerado_utc": "2026-12-06T13:39:38.009810+00:00",
  "rodadas_no_livro": 1,
+ "promovidos_no_t15": {
+  "identificados": 0,
+  "confirmados": 0,
+  "jogaram": 0,
+  "ausentes": 0,
+  "erro_de_confirmacao": 0,
+  "aguardando_resultado": 0,
+  "com_mercado": 0,
+  "com_mercado_valido": 0
+ },
+ "rebaixados_no_t15": {
+  "identificados": 0,
+  "confirmados": 0,
+  "jogaram": 0,
+  "ausentes": 0,
+  "erro_de_confirmacao": 0,
+  "aguardando_resultado": 0,
+  "com_mercado": 0,
+  "com_mercado_valido": 0
+ },
  "regua": {
   "promovidos_identificados": 0,
   "promovidos_que_jogaram": 0,
   "promovidos_com_linha_valida": 0,
-  "rodadas": 0,
-  "rebaixados_identificados": 0
+  "rodadas": 0
  },
  "por_horario": {
   "PRELIMINAR": {
    "promovido": 3,
    "rebaixado": 10,
-   "inativo": 0
+   "inativo": 0,
+   "confirmados": 0
   },
   "T60": {
    "promovido": 0,
    "rebaixado": 0,
-   "inativo": 0
+   "inativo": 0,
+   "confirmados": 0
   },
   "T30": {
    "promovido": 0,
    "rebaixado": 0,
-   "inativo": 0
+   "inativo": 0,
+   "confirmados": 0
   },
   "T15": {
    "promovido": 0,
    "rebaixado": 0,
-   "inativo": 0
+   "inativo": 0,
+   "confirmados": 0
   }
  },
- "erros_de_confirmacao": 0,
- "ausencias": 0,
- "sem_linha": 0,
  "mercados": {
   "total": 22,
   "validos": 0,
