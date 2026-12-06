@@ -355,7 +355,12 @@ def br_time(r):
     t = pd.to_datetime(r.get("start_utc"), utc=True, errors="coerce") if "start_utc" in r else pd.NaT
     if pd.notna(t):
         return t.tz_convert("America/Sao_Paulo").strftime("%Hh%M")
-    return str(r.get("hora_et") or "")
+    try:      # texto da NBA, "7:30 pm ET" -> Brasília, na data da rodada
+        txt = str(r.get("hora_et") or "")
+        t = pd.Timestamp(f"{r['data']} {txt.replace(' ET', '')}", tz="America/New_York")
+        return t.tz_convert("America/Sao_Paulo").strftime("%Hh%M")
+    except Exception:   # noqa: BLE001
+        return str(r.get("hora_et") or "")
 
 
 def card(g, mk, teams):
