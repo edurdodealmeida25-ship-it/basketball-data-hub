@@ -246,9 +246,14 @@ def main():
     ap.add_argument("--ledger", required=True, help="CSV do orçamento de chamadas (só acrescenta)")
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", "local"))
     ap.add_argument("--raw-json", help="resposta salva da API (teste/reprocessamento, sem rede)")
+    ap.add_argument("--newer", help="só considera SELECOES mais novos que este arquivo (ex.: daily.log da execução); "
+                                    "evita reaproveitar as seleções de outra janela (incidente de 05/12)")
     z = ap.parse_args()
     out, ledger = Path(z.out), Path(z.ledger)
     sels = sorted(out.glob(f"BDH_*_{z.mode}_SELECOES_*.csv"))
+    if z.newer and Path(z.newer).exists():
+        ref = Path(z.newer).stat().st_mtime
+        sels = [p for p in sels if p.stat().st_mtime > ref]
     if not sels:
         print(json.dumps(dict(odds="sem seleções nesta execução; nada a comparar")))
         return
@@ -268,6 +273,18 @@ def main():
         if not key:
             print("ODDS: segredo SPORTSGAMEODDS_API_KEY ausente — comparação com casas pulada")
             return
+        raw_path = out / f"{prefix}_ODDS_RAW_{stamp}.json"
+        if raw_path.exists():
+            # registros são só acréscimo: a coleta pré-jogo deste stamp já existe e nunca é regravada
+            print(json.dumps(dict(odds=f"{raw_path.name} já existe; coleta não repetida (nunca sobrescreve)")))
+            return
+        started = pd.to_datetime(sel.start_utc, utc=True) <= now
+        if started.any():
+            print(f"ODDS: {sel[started].game.nunique() if 'game' in sel else int(started.sum())} jogo(s) já iniciado(s) fora da coleta")
+            sel = sel[~started]
+        if sel.empty:
+            print(json.dumps(dict(odds="todos os jogos destas seleções já começaram; nada a coletar")))
+            return
         n_games = sel.game_id.nunique()
         day, month = budget(ledger, now)
         if day + n_games > DAY_CAP or month + n_games > MONTH_CAP:
@@ -281,7 +298,6 @@ def main():
             events = (body.get("data") or []) if ok else None
             log_usage(ledger, dict(fetched_at_utc=fetched_at, run_id=z.run_id, mode=z.mode, http=code, requests=1,
                                    objects=max(1, len(events or [])), games_requested=n_games))
-            raw_path = out / f"{prefix}_ODDS_RAW_{stamp}.json"
             raw_path.write_text(json.dumps(dict(source="SportsGameOdds /v2/events", fetched_at_utc=fetched_at, http=code, params=params,
                                                 note="arquivo de comparação pós-modelo; nunca usado pelo motor", **body), ensure_ascii=False), encoding="utf-8")
             note = None if events is not None else f"Falha ao buscar odds (HTTP {code}{': ' + body.get('error') if body.get('error') else ''})."
