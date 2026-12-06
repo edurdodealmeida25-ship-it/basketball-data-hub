@@ -1,0 +1,2 @@
+mode,target_date,gerado_utc,origem,game_id,game,start_utc,player_id,player,team,team_id,metric,side,line,nivel,estado,estado_manha,quinteto,v3_min,colegas,novo_desde_manha,motivos,boletim_et,escalacao_status,escalacao_coletada_utc,escalacao_fonte_ok
+T60,2026-12-05,2026-12-06T01:22:32.929063+00:00,multipla,espn:401909453,MEM@POR,2026-12-06T03:00:00+00:00,1631200,Kris Murray,MEM,1610612763,reb,Under,4.5,ok,sem_aviso,available,titular esperado,25.7,,False,,2026-12-05 20:15,Expected,2026-12-06T01:22:32.929063+00:00,True
