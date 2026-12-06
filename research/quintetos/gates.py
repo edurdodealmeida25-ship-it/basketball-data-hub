@@ -64,6 +64,10 @@ def season(z, sn, NBA_P, NBA_T, out):
     res["G8_cobertura"]["passa"] = bool(len(miss) == 0 and not falhas_dia and not man.get("jogos_falha"))
     mp = m.dropna(subset=["espn_id"]).rename(columns={"game_id": "nba_game_id"})[["nba_game_id", "espn_id"]]
     gnba = dict(zip(mp.espn_id, mp.nba_game_id))
+    # universo dos portões = jogos do calendário oficial NBA (exclui All-Star, Rising Stars, final da Copa etc.)
+    keep = set(gnba)
+    tp, stn, plg, gs = (d[d.game_id.isin(keep)].copy() for d in (tp, stn, plg, gs))
+    games = games[games.game_id.isin(keep)].copy()
 
     # ---------- G1 cinco em quadra
     res["G1_cinco_em_quadra"] = dict(frac=frac(tp.valid.sum(), len(tp)), n=int(len(tp)),
@@ -118,38 +122,45 @@ def season(z, sn, NBA_P, NBA_T, out):
     res["G7_pontos_por_periodo"]["alternativa_valor_evento"] = frac((tp.parcial.notna() & (tp.pts_valor == tp.parcial)).sum(), len(tp))
     res["G7_pontos_por_periodo"]["passa"] = res["G7_pontos_por_periodo"]["frac"] >= G["G7_pontos_por_periodo"]["min_frac_time_periodo"]
 
-    # ---------- casamento de jogadores ESPN → NBA (nome; reserva: vetor de estatísticas)
-    np_ = NBA_P[NBA_P.game_id.isin(set(gnba.values()))].copy()
-    namecol = next((c for c in ("player_name", "name", "player", "athlete_name", "display_name") if c in np_), None)
-    np_["k"] = np_[namecol].map(nm) if namecol else ""
-    plg = plg.merge(box[["game_id", "athlete", "name"]].drop_duplicates(["game_id", "athlete"]), on=["game_id", "athlete"], how="left")
-    plg["nba_game_id"] = plg.game_id.map(gnba)
-    plg["k"] = plg.name.map(nm)
-    tid_of = {str(v): k for k, v in IDS.items()}
-    esp_team_abbr = {}
+    # ---------- casamento de jogadores ESPN → NBA, sem circularidade:
+    # vetor do BOX ESPN (pts, reb, ast, stl, blk, pf, +/-), não das contagens do pbp que serão validadas.
+    # Pares únicos no time-jogo → mapa atleta ESPN → player_id NBA por maioria (≥ 90% e ≥ 2 jogos) → aplicado a todos.
+    def bx(k, st):
+        try:
+            d = dict(zip(json.loads(k), json.loads(st)))
+            return [float(d[c]) for c in ("points", "rebounds", "assists", "steals", "blocks", "fouls", "plusMinus")]
+        except Exception:  # noqa: BLE001
+            return None
+    bv = box.assign(v=[bx(k, st) for k, st in zip(box["keys"], box["stats"])]).dropna(subset=["v"])
+    VC = ["v_pts", "v_reb", "v_ast", "v_stl", "v_blk", "v_pf", "v_pm"]
+    bv[VC] = pd.DataFrame(bv.v.tolist(), index=bv.index)
+    bv["nba_game_id"] = bv.game_id.map(gnba)
+    tid_ab = {}
     for _, r in games.iterrows():
-        esp_team_abbr[(r.game_id, r.home_id)] = r.home; esp_team_abbr[(r.game_id, r.away_id)] = r.away
-    plg["nba_team"] = pd.Series([IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(plg.game_id, plg.team_id)], index=plg.index, dtype=float)
-    jj = plg.merge(np_, left_on=["nba_game_id", "nba_team", "k"], right_on=["game_id", "team_id", "k"], how="left", suffixes=("", "_nba"))
-    jj = jj.drop_duplicates(["game_id", "athlete"])
-    nome_ok = jj.player_id.notna()
-    # reserva: vetor (pts, fga, fta, oreb, dreb) único no time-jogo dos dois lados
-    vec = ["pts", "fga", "fta", "oreb", "dreb"]
-    left = jj[~nome_ok][list(plg.columns)]
-    used = set(jj.loc[nome_ok, "player_id"])
-    rnp = np_[~np_.player_id.isin(used)].copy()
-    for c in vec:
-        rnp[c] = rnp[c + "_nba"]
-    ul = left[~left.duplicated(["nba_game_id", "nba_team"] + vec, keep=False)]
-    ur = rnp[~rnp.duplicated(["game_id", "team_id"] + vec, keep=False)].drop(columns=vec + ["k"])
-    vm = ul.merge(rnp.assign(**{c: rnp[c] for c in vec})[~rnp.duplicated(["game_id", "team_id"] + vec, keep=False)].drop(columns=["k"]).rename(columns={c: c + "_v" for c in vec}),
-                  left_on=["nba_game_id", "nba_team"] + vec, right_on=["game_id", "team_id"] + [c + "_v" for c in vec], how="inner", suffixes=("", "_nba"))
-    jj = pd.concat([jj[nome_ok], vm], ignore_index=True)
-    res["casamento_jogadores"] = dict(coluna_nome=namecol, frac_nome=frac(nome_ok.sum(), len(nome_ok)),
-                                      frac_total=frac(len(jj), len(nome_ok)), n=int(len(nome_ok)),
-                                      sem_par=int(len(nome_ok) - len(jj)))
-    jj = jj[jj.player_id.notna()].copy()
-    print("colunas NBA:", list(np_.columns)[:60], flush=True)
+        tid_ab[(r.game_id, str(r.home_id))] = r.home; tid_ab[(r.game_id, str(r.away_id))] = r.away
+    bv["nba_team"] = pd.Series([IDS.get(tid_ab.get((g_, str(t_)))) for g_, t_ in zip(bv.game_id, bv.team_id)], index=bv.index, dtype=float)
+    np_ = NBA_P[NBA_P.game_id.isin(set(gnba.values()))].copy()
+    nv = np_.assign(v_pts=np_.pts_nba, v_reb=np_.reb_nba, v_ast=np_.ast_nba, v_stl=np_.stl, v_blk=np_.blk, v_pf=np_.pf,
+                    v_pm=pd.to_numeric(np_.plus_minus, errors="coerce"))
+    nv[VC] = nv[VC].astype(float)
+    ub = bv[~bv.duplicated(["nba_game_id", "nba_team"] + VC, keep=False)]
+    un = nv[~nv.duplicated(["game_id", "team_id"] + VC, keep=False)]
+    pairs = ub.merge(un[["game_id", "team_id", "player_id"] + VC], left_on=["nba_game_id", "nba_team"] + VC,
+                     right_on=["game_id", "team_id"] + VC, suffixes=("", "_n"))
+    cnt = pairs.groupby(["athlete", "player_id"]).size().rename("n").reset_index()
+    cnt["tot"] = cnt.groupby("athlete").n.transform("sum")
+    best = cnt.sort_values("n", ascending=False).drop_duplicates("athlete")
+    best = best[(best.n >= 2) & (best.n / best.tot >= 0.9)]
+    amap = dict(zip(best.athlete, best.player_id))
+    plg["nba_game_id"] = plg.game_id.map(gnba)
+    plg["player_id"] = plg.athlete.map(amap)
+    jj = plg.merge(np_.drop(columns=["team_id"]), left_on=["nba_game_id", "player_id"], right_on=["game_id", "player_id"],
+                   how="left", suffixes=("", "_nba"))
+    n_all = len(plg)
+    jj = jj[jj.minutes_numeric.notna()].copy()
+    res["casamento_jogadores"] = dict(metodo="vetor do box ESPN (pts, reb, ast, stl, blk, pf, +/-) + mapa por maioria",
+                                      atletas_mapeados=len(amap), atletas=int(plg.athlete.nunique()),
+                                      frac_jogador_jogo=frac(len(jj), n_all), n=int(n_all))
     jj = jj.merge(tg_valid, on=["game_id", "team_id"], how="left")
 
     # ---------- G2 minutos individuais (times-jogo com todos os períodos válidos)
@@ -182,7 +193,7 @@ def season(z, sn, NBA_P, NBA_T, out):
         x["team_id"] = x.game_id.map(games.set_index("game_id")[tcol]); poss.append(x)
     poss = pd.concat(poss)
     poss["nba_game_id"] = poss.game_id.map(gnba)
-    poss["nba_team"] = pd.Series([IDS.get(esp_team_abbr.get((g_, t_))) for g_, t_ in zip(poss.game_id, poss.team_id)], index=poss.index, dtype=float)
+    poss["nba_team"] = pd.Series([IDS.get(tid_ab.get((g_, str(t_)))) for g_, t_ in zip(poss.game_id, poss.team_id)], index=poss.index, dtype=float)
     nt2 = NBA_T.assign(poss_nba=NBA_T.fga + 0.44 * NBA_T.fta - NBA_T.oreb + NBA_T.tov)[["game_id", "team_id", "poss_nba"]]
     pq = poss.merge(nt2, left_on=["nba_game_id", "nba_team"], right_on=["game_id", "team_id"], how="inner", suffixes=("", "_n"))
     d6 = (pq.poss - pq.poss_nba).abs()

@@ -70,3 +70,10 @@ Para cada jogo sorteado, linha do tempo de um período com o quinteto de cada ev
   diagnóstico de FGA/3PA sem heave nos portões. Limiar de G6b não muda.
 - .gz gravado com mtime 0 (o carimbo de horário do gzip quebrava a comparação de sha256 do G9 sem mudar o conteúdo).
 - Testes locais desses ajustes usaram o box da ESPN (não o oficial da NBA) só para achar bugs de código.
+- 1ª rodada de portões (run 47656420975) revelou dois vícios de MEDIÇÃO, corrigidos antes do resultado final:
+  (a) a base oficial NBA não tem nome do jogador; o casamento caiu no vetor (pts, fga, fta, oreb, dreb) do pbp, o que
+  tornava G6b circular nessas estatísticas e deixava 4–7% dos jogador-jogos sem par. Novo casamento: vetor do BOX ESPN
+  (pts, reb, ast, stl, blk, pf, +/-) em pares únicos → mapa atleta ESPN → player_id NBA por maioria (≥ 2 jogos, ≥ 90%).
+  (b) jogos fora do calendário NBA (All-Star, Rising Stars, final da Copa), que a ESPN marca como temporada regular,
+  entravam no denominador dos portões. Universo dos portões = jogos casados ao calendário oficial NBA.
+  Limiares não mudaram.
