@@ -1,0 +1,58 @@
+name: BDH inteligência esportiva (conferência em branch isolada)
+# Camada nova (ops/intel). Só roda por push nesta branch de desenvolvimento; não grava em nenhuma branch.
+# Baixa a base pública (mesma fonte do motor), roda a camada sobre registros já gravados e publica como artefato do Actions.
+on:
+  push:
+    branches: [claude/project-thread-yulote]
+    paths: ['ops/intel/**', '.github/workflows/bdh-intel-dev.yml']
+permissions:
+  contents: read
+env:
+  ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a
+jobs:
+  intel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ENGINE_SHA }}
+      - uses: actions/checkout@v4
+        with:
+          path: ops_src
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pytest
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Base para desenvolvimento local (artefato)
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import pandas as pd
+          for n in ("players","teams"):
+              d=pd.read_parquet(f"data/processed/{n}_regular.parquet")
+              d.to_parquet(f"out/{n}_regular.parquet",index=False)
+              print(n,len(d),d.game_date.max())
+          PY
+          cp data/processed/normalization.json out/
+      - name: Camada de inteligência (se existir)
+        continue-on-error: true
+        run: |
+          if [ -f ops_src/ops/intel/run.py ]; then
+            (cd ops_src && python -m pytest ops/intel/tests -q) || true
+            for D in $(ls -d records/prospective/2026-12-0[5-7] 2>/dev/null); do
+              d=$(basename $D)
+              python ops_src/ops/intel/run.py all --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+                --records records --date "$d" --out out/intel || true
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bdh-intel-dev
+          path: out
+          retention-days: 7
