@@ -1,0 +1,40 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-06",
+ "generated_at_utc": "2026-12-06T23:42:03.208931+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "74036e7182b6b02201b3a9e0764d0088116de2dc",
+ "projection_run_id": "20261206T234201Z_ede671d3",
+ "rec_dir": "records/prospective/2026-12-06/20261206T234101Z",
+ "games_in_calendar": 3,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401937100",
+   "matchup": "LAC@MIN",
+   "start_utc": "2026-12-07T00:00:00+00:00",
+   "start_sp": "2026-12-06 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-06_LAC-MIN_espn401937100_T15_20261206T234203Z.html",
+   "sha256": "9a24f44e13f1f6cb108210cdd4e85915d5e61e58ade3896038554ab3f41a4151",
+   "players": 21,
+   "generated_at_utc": "2026-12-06T23:42:03.628459+00:00",
+   "minutes_before_tip": 17.9
+  },
+  {
+   "game_id": "espn:401937101",
+   "matchup": "LAL@OKC",
+   "start_utc": "2026-12-07T00:00:00+00:00",
+   "start_sp": "2026-12-06 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-06_LAL-OKC_espn401937101_T15_20261206T234203Z.html",
+   "sha256": "bc38dfc156962df910ed5f1c6a88915644d9dd69c6a921f83f4ef22af69b4f5c",
+   "players": 22,
+   "generated_at_utc": "2026-12-06T23:42:04.080040+00:00",
+   "minutes_before_tip": 17.9
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-06 18:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47717561349"
+}
