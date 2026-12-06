@@ -103,6 +103,19 @@ def main():
         m = md.fit_lin(X[dev], y_min[dev])
         mins[name] = np.clip(md.pred_lin(m, X), 0, 48)
         coefs[name] = dict(b0=float(m["b0"]), **{c: float(b / s) for c, b, s in zip(cols, m["b"], m["sd"])})
+    # modelos congelados para a sombra prospectiva (mesmos ajustes do regime TESTE; não mudam o resultado acima)
+    ser = lambda m: dict(mu=[float(x) for x in m["mu"]], sd=[float(x) for x in m["sd"]], b=[float(x) for x in m["b"]], b0=float(m["b0"]))
+    frozen = dict(minutos={}, producao={})
+    for name in ("TIT",):
+        cols = P["variantes_minutos"][name]
+        frozen["minutos"][name] = dict(cols=cols, **ser(md.fit_lin(E[cols].to_numpy(float)[dev], y_min[dev])))
+    fz = dev | val
+    for name in ("BASE", "TIT"):
+        for s in M:
+            Xd = md.stat_matrix(E, s, pd.Series(mins[name], index=E.index), ["decomp"])
+            frozen["producao"][f"{name}_{s}"] = dict(cols=list(Xd.columns), **ser(md.fit_lin(Xd.to_numpy(float)[fz], E[s].to_numpy(float)[fz])))
+    frozen["ajuste"] = dict(minutos="DESENV", producao="DESENV+VALID", n_desenv=int(dev.sum()), n_desenv_valid=int(fz.sum()))
+    json.dump(frozen, open(out / "e1_congelado.json", "w"), indent=1)
     # produção: V7.1 média (v3 + decomp) com os minutos de cada variante
     prod = {}
     for reg, (fit, tgt) in regimes.items():
