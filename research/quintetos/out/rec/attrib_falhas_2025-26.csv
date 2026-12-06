@@ -1,0 +1,67 @@
+game_id,period,seq,athlete,team_id,type,text
+401809249,2,268,2531367,6,Free Throw - Flagrant 1 of 2,Dwight Powell makes free throw flagrant 1 of 2
+401809249,2,269,2531367,6,Free Throw - Flagrant 2 of 2,Dwight Powell makes free throw flagrant 2 of 2
+401809507,3,538,3102530,26,Driving Layup Shot,Keyonte George makes driving layup (Jusuf Nurkic assists)
+401809510,3,525,4566434,19,Lost Ball Turnover,Franz Wagner lost ball turnover (Derrick White steals)
+401809795,2,252,4396971,16,Lost Ball Turnover,Oso Ighodaro lost ball turnover (Naz Reid steals)
+401809838,3,457,6578,24,Out of Bounds - Bad Pass Turnover,Harrison Barnes out of bounds bad pass turnover
+401809961,4,607,4683771,8,Out of Bounds - Lost Ball Turnover,Ronald Holland II out of bounds lost ball turnover
+401809968,2,288,3137259,13,Offensive Foul Turnover,Gabe Vincent turnover
+401809978,2,328,3059318,20,Offensive Foul Turnover,Joel Embiid turnover
+401809981,2,316,3468,23,Lost Ball Turnover,Russell Westbrook lost ball turnover (Luguentz Dort steals)
+401809992,3,408,2581018,29,Lost Ball Turnover,Grayson Allen lost ball turnover (Kentavious Caldwell-Pope steals)
+401810044,4,677,3149673,11,Free Throw - Flagrant 1 of 2,Pascal Siakam makes free throw flagrant 1 of 2
+401810044,4,685,3149673,11,Free Throw - Flagrant 2 of 2,Pascal Siakam makes free throw flagrant 2 of 2
+401810048,2,247,4397424,2,Driving Floating Jump Shot,Neemias Queta misses driving floating jump shot
+401810097,2,323,4432810,8,Offensive Foul Turnover,Isaiah Stewart turnover
+401810100,2,421,4278580,28,Offensive Foul Turnover,Sandro Mamukelashvili turnover
+401810108,4,743,4433627,26,Driving Floating Jump Shot,Keyonte George makes 13-foot driving floating jump shot
+401810162,3,563,4903027,29,Driving Layup Shot,DeMar DeRozan blocks Cedric Coward 's 3-foot driving layup
+401810179,3,466,3908809,5,Offensive Foul Turnover,Donovan Mitchell turnover
+401810219,4,666,4432170,11,Out of Bounds - Bad Pass Turnover,Isaiah Jackson out of bounds bad pass turnover
+401810296,1,138,3975,9,Out of Bounds - Lost Ball Turnover,Stephen Curry out of bounds lost ball turnover
+401810331,3,486,4845367,24,Out of Bounds - Lost Ball Turnover,Stephon Castle out of bounds lost ball turnover
+401810349,4,626,5106268,5,Cutting Dunk Shot,Ronald Holland II blocks Nae'Qwan Tomlin 's 2-foot dunk
+401810355,3,500,4594327,23,Out of Bounds - Bad Pass Turnover,Keegan Murray out of bounds bad pass turnover
+401810386,2,251,4397040,6,Out of Bounds - Lost Ball Turnover,Brandon Williams out of bounds lost ball turnover
+401810391,3,738,4900671,25,Driving Layup Shot,Vince Williams Jr. blocks Ajay Mitchell 's 8-foot driving layup
+401810439,4,682,3934719,18,Driving Layup Shot,Stephen Curry blocks OG Anunoby 's 8-foot driving layup
+401810448,3,483,4278594,6,Offensive Foul Turnover,Naji Marshall offensive foul turnover
+401810453,4,684,3195,16,Step Back Jump Shot,Anthony Edwards makes 24-foot three point step back jumpshot (Mike Conley assists)
+401810512,1,223,4431678,20,Out of Bounds - Lost Ball Turnover,Tyrese Maxey out of bounds lost ball turnover
+401810524,4,634,5175643,17,Jump Shot,Egor Demin misses 34-foot three point jumper
+401810564,2,283,4017837,12,Out of Bounds - Lost Ball Turnover,Ivica Zubac out of bounds lost ball turnover
+401810569,1,157,4065733,29,Out of Bounds - Step Turnover,Ty Jerome steps out of bounds turnover
+401810576,2,227,5175647,2,Defensive Rebound,Hugo Gonzalez defensive rebound
+401810636,3,481,6440,8,Defensive Rebound,Tobias Harris defensive rebound
+401810647,3,426,4433192,10,Out of Bounds - Lost Ball Turnover,Tari Eason out of bounds lost ball turnover
+401810706,3,504,4395630,24,Out of Bounds - Bad Pass Turnover,Devin Vassell out of bounds bad pass turnover
+401810708,1,204,4871145,4,Out of Bounds - Lost Ball Turnover,Josh Giddey out of bounds lost ball turnover
+401810710,1,189,4066457,13,Punched Ball Turnover,Austin Reaves punched ball turnover
+401810732,4,563,3907497,3,Driving Layup Shot,Derik Queen makes driving layup (Dejounte Murray assists)
+401810733,4,635,4066648,13,Lost Ball Turnover,Maxime Raynaud lost ball turnover (Rui Hachimura steals)
+401810763,3,485,4432582,6,Out of Bounds - Lost Ball Turnover,Max Christie out of bounds lost ball turnover
+401810775,1,171,3134903,9,"Bad Pass
+Turnover","Gary Payton II bad pass
+turnover"
+401810805,1,100,4684740,10,Lost Ball Turnover,Nikola Jokic lost ball turnover (Amen Thompson steals)
+401810814,4,580,4432823,25,Offensive Foul Turnover,Jaylin Williams offensive foul turnover
+401810845,2,269,4845367,24,Running Dunk Shot,Brook Lopez blocks Stephon Castle 's 2-foot running dunk
+401810854,3,493,4277951,2,3-Second Turnover,Luka Garza 3 second turnover
+401810864,2,234,2991043,8,Driving Floating Jump Shot,Caris LeVert misses driving floating jump shot
+401810870,4,660,5124612,20,Running Layup Shot,Killian Hayes blocks VJ Edgecombe 's 2-foot running layup
+401810881,2,355,4897262,9,Lost Ball Turnover,Will Richard lost ball turnover (Nickeil Alexander-Walker steals)
+401810881,3,600,4712863,1,Out of Bounds - Lost Ball Turnover,Mouhamed Gueye out of bounds lost ball turnover
+401810901,1,162,4277922,15,Out of Bounds - Lost Ball Turnover,Jericho Sims out of bounds lost ball turnover
+401810902,1,224,4898371,23,3-Second Turnover,Maxime Raynaud 3 second turnover
+401810919,2,404,3907497,3,Out of Bounds - Step Turnover,Dejounte Murray steps out of bounds turnover
+401810963,2,423,4432241,28,Out of Bounds - Bad Pass Turnover,Jamal Shead out of bounds bad pass turnover
+401810965,4,586,4871144,10,Free Throw - 1 of 2,Alperen Sengun misses free throw 1 of 2
+401810965,4,590,4871144,10,Free Throw - 2 of 2,Alperen Sengun makes free throw 2 of 2
+401810985,3,524,4065670,7,Lost Ball Turnover,Bruce Brown lost ball turnover (Luke Kornet steals)
+401811012,4,750,4871144,10,Out of Bounds - Lost Ball Turnover,Alperen Sengun out of bounds lost ball turnover
+401811013,4,700,3908809,5,Out of Bounds - Bad Pass Turnover,Donovan Mitchell out of bounds bad pass turnover
+401811026,2,325,4602025,30,Running Dunk Shot,Ausar Thompson blocks Sion James 's 2-foot running dunk
+401836751,1,121,4684742,8,Out of Bounds - Bad Pass Turnover,Ausar Thompson out of bounds bad pass turnover
+401839023,1,113,4431786,14,Free Throw - 1 of 2,Keshad Johnson makes free throw 1 of 2
+401839023,1,114,4431786,14,Free Throw - 2 of 2,Keshad Johnson makes free throw 2 of 2

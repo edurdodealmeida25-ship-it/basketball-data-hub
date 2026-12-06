@@ -1,0 +1,77 @@
+game_id,period,seq,athlete,team_id,type,text
+401909089,1,195,3136195,18,Offensive Foul Turnover,Karl-Anthony Towns offensive foul turnover
+401909091,4,698,3032977,14,Offensive Foul Turnover,Giannis Antetokounmpo offensive foul turnover
+401909096,1,155,4871144,10,Defensive Rebound,Alperen Sengun defensive rebound
+401909096,2,331,4871144,10,Defensive Rebound,Alperen Sengun defensive rebound
+401909096,4,630,4395630,24,Lost Ball Turnover,Devin Vassell lost ball turnover
+401909286,3,439,3155526,21,Offensive Foul Turnover,Dillon Brooks offensive foul turnover
+401909287,1,278,4431680,1,Offensive Foul Turnover,Onyeka Okongwu offensive foul turnover
+401909290,2,322,4873138,26,Defensive Rebound,Ace Bailey defensive rebound
+401909306,4,647,3150844,17,Offensive Foul Turnover,Moritz Wagner offensive foul turnover
+401909311,4,713,4397077,26,Defensive Rebound,Jaxson Hayes defensive rebound
+401909316,4,576,6442,6,Driving Floating Jump Shot,Kyrie Irving misses driving floating jump shot
+401909327,3,363,4395725,15,Step Back Jump Shot,Tyler Herro misses 27-foot three point step back jumpshot
+401909327,3,365,4591725,15,Layup Shot,Ryan Rollins misses layup
+401909327,3,378,4591725,15,"Bad Pass
+Turnover","Kevin Huerter bad pass
+turnover (Ryan Rollins steals)"
+401909327,3,387,4395725,15,"Bad Pass
+Turnover","Tyler Herro bad pass
+turnover (John Collins steals)"
+401909327,3,396,2596112,8,Defensive Rebound,Javonte Green defensive rebound
+401909327,3,399,4395725,15,Driving Finger Roll Layup,Tyler Herro makes 4-foot two point shot
+401909327,3,402,4395725,15,Driving Floating Jump Shot,Tyler Herro misses driving floating jump shot
+401909327,3,403,2596112,8,Defensive Rebound,Javonte Green defensive rebound
+401909327,3,407,4591725,15,Jump Shot,Jaime Jaquez Jr. makes 23-foot three point jumper (Ryan Rollins assists)
+401909327,3,410,2596112,8,Jump Shot,Javonte Green misses 25-foot three point jumper
+401909327,3,411,2596112,8,Offensive Rebound,Javonte Green offensive rebound
+401909327,3,424,4591725,15,Offensive Rebound,Ryan Rollins offensive rebound
+401909327,3,425,4395725,15,Jump Shot,Tyler Herro makes 23-foot three point jumper (Ryan Rollins assists)
+401909327,3,425,4591725,15,Jump Shot,Tyler Herro makes 23-foot three point jumper (Ryan Rollins assists)
+401909327,3,427,2596112,8,Driving Layup Shot,Javonte Green makes driving layup
+401909327,3,438,4591725,15,Jump Shot,Jaime Jaquez Jr. makes 23-foot three point jumper (Ryan Rollins assists)
+401909327,3,443,2596112,8,Defensive Rebound,Javonte Green defensive rebound
+401909327,3,445,4395725,15,Driving Floating Jump Shot,Kevin Huerter blocks Tyler Herro 's 3-foot driving floating jump shot
+401909327,3,448,4395725,15,Jump Shot,Ryan Rollins makes 23-foot three point jumper (Tyler Herro assists)
+401909327,3,448,4591725,15,Jump Shot,Ryan Rollins makes 23-foot three point jumper (Tyler Herro assists)
+401909327,3,452,4395725,15,Offensive Rebound,Tyler Herro offensive rebound
+401909327,3,466,4591725,15,Pullup Jump Shot,Ryan Rollins misses 23-foot three point pullup jump shot
+401909327,3,471,4395725,15,Layup Shot Putback,Tyler Herro makes two point shot
+401909327,3,473,4395725,15,Driving Layup Shot,Tyler Herro makes driving layup
+401909327,3,478,4591725,15,Defensive Rebound,Ryan Rollins defensive rebound
+401909327,3,498,4395725,15,Driving Floating Jump Shot,Tyler Herro misses driving floating jump shot
+401909327,3,504,4395725,15,Pullup Jump Shot,Tyler Herro misses 26-foot three point pullup jump shot
+401909327,4,782,5105623,15,Offensive Goaltending Turnover,Kel'el Ware offensive goaltending turnover
+401909335,4,583,4869780,3,Out of Bounds - Lost Ball Turnover,Derik Queen out of bounds lost ball turnover
+401909850,3,532,5105550,29,Driving Layup Shot,Draymond Green blocks GG Jackson 's 7-foot driving layup
+401909856,1,96,3102529,10,Defensive Rebound,Clint Capela defensive rebound
+401909856,2,288,3146557,1,Offensive Foul Turnover,Jock Landale offensive foul turnover
+401909858,1,109,4278594,6,Pullup Jump Shot,Marcus Sasser makes 11-foot pullup jump shot (Naji Marshall assists)
+401909858,1,123,4278594,6,Defensive Rebound,Naji Marshall defensive rebound
+401909858,1,124,4278594,6,Running Finger Roll Layup,Naji Marshall makes two point shot
+401909858,1,39,4278594,6,Floating Jump Shot,P.J. Washington makes 5-foot floating jump shot (Naji Marshall assists)
+401909858,1,42,4278594,6,Defensive Rebound,Naji Marshall defensive rebound
+401909858,1,43,4278594,6,Pullup Jump Shot,Naji Marshall misses 11-foot pullup jump shot
+401909858,1,62,4278594,6,Driving Floating Jump Shot,Naji Marshall makes 10-foot driving floating jump shot (Max Christie assists)
+401909858,1,68,4278594,6,Free Throw - 1 of 1,Naji Marshall misses free throw 1 of 1
+401909858,1,87,4278594,6,Running Layup Shot,Naji Marshall makes running layup (Sergio de Larrea assists)
+401909868,3,471,4433249,30,Offensive Rebound,Moussa Diabate offensive rebound
+401909869,2,385,4397002,16,Lost Ball Turnover,Meleek Thomas lost ball turnover (Ayo Dosunmu steals)
+401909881,3,527,3146557,1,Offensive Foul Turnover,Jock Landale offensive foul turnover
+401909887,4,662,4432827,10,Defensive Rebound,Oscar Tshiebwe defensive rebound
+401909924,4,608,4277951,2,Offensive Foul Turnover,Luka Garza offensive foul turnover
+401909928,2,286,4431675,3,Offensive Foul Turnover,Trendon Watford offensive foul turnover
+401909933,2,333,4278078,6,Defensive Rebound,P.J. Washington defensive rebound
+401909944,1,103,4683678,22,Out of Bounds - Lost Ball Turnover,Scoot Henderson out of bounds lost ball turnover
+401909962,3,544,4396907,12,Out of Bounds - Lost Ball Turnover,Darius Garland out of bounds lost ball turnover
+401909965,4,612,4900671,25,Offensive Foul Turnover,Ajay Mitchell offensive foul turnover
+401909968,3,639,3134908,28,Offensive Foul Turnover,Jakob Poeltl offensive foul turnover
+401909974,3,601,2990992,10,Offensive Foul Turnover,Marcus Smart offensive foul turnover
+401909982,2,283,4683771,8,Lost Ball Turnover,Giannis Antetokounmpo lost ball turnover (Ronald Holland II steals)
+401909982,2,288,4683771,8,Running Layup Shot,Ronald Holland II misses running layup
+401909993,2,350,2991350,25,Lost Ball Turnover,Darius Acuff Jr. lost ball turnover (Alex Caruso steals)
+401909995,4,713,4576087,5,Offensive Foul Turnover,Peyton Watson offensive foul turnover
+401909996,3,451,4600663,29,Offensive Foul Turnover,Zach Edey offensive foul turnover
+401910051,2,250,4065733,29,Lost Ball Turnover,Ty Jerome lost ball turnover (Jake LaRavia steals)
+401910058,4,793,4277956,3,Free Throw - 1 of 2,Jordan Poole makes free throw 1 of 2
+401910079,4,638,4896372,6,Lost Ball Turnover,Walter Clayton Jr. lost ball turnover (Wendell Carter Jr. steals)
