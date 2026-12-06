@@ -27,6 +27,7 @@ def load(sn):
     games = pd.read_csv(D / f"games_{sn}.csv", dtype={"game_id": str, "home_id": str, "away_id": str})
     box = pd.read_csv(D / f"box_{sn}.csv.gz", dtype={"game_id": str, "team_id": str, "athlete": str},
                       usecols=["game_id", "team_id", "athlete", "name", "starter", "dnp"])
+    box = box.dropna(subset=["athlete", "team_id"]).copy()
     box["starter"] = box.starter.astype(str) == "True"
     stn = pd.read_csv(R / f"stints_{sn}.csv.gz", dtype={"game_id": str, "home5": str, "away5": str})
     tp = pd.read_csv(R / f"team_periods_{sn}.csv", dtype={"game_id": str, "team_id": str})
