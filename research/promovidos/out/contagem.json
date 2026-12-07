@@ -1,31 +1,31 @@
 {
- "gerado_utc": "2026-12-06T13:43:37.374919+00:00",
+ "gerado_utc": "2026-12-07T11:14:36.350432+00:00",
  "rodadas_no_livro": 1,
  "promovidos_no_t15": {
-  "identificados": 0,
-  "confirmados": 0,
-  "jogaram": 0,
+  "identificados": 8,
+  "confirmados": 8,
+  "jogaram": 8,
   "ausentes": 0,
   "erro_de_confirmacao": 0,
   "aguardando_resultado": 0,
-  "com_mercado": 0,
-  "com_mercado_valido": 0
+  "com_mercado": 8,
+  "com_mercado_valido": 8
  },
  "rebaixados_no_t15": {
-  "identificados": 0,
-  "confirmados": 0,
-  "jogaram": 0,
-  "ausentes": 0,
+  "identificados": 9,
+  "confirmados": 9,
+  "jogaram": 7,
+  "ausentes": 2,
   "erro_de_confirmacao": 0,
   "aguardando_resultado": 0,
-  "com_mercado": 0,
-  "com_mercado_valido": 0
+  "com_mercado": 6,
+  "com_mercado_valido": 6
  },
  "regua": {
-  "promovidos_identificados": 0,
-  "promovidos_que_jogaram": 0,
-  "promovidos_com_linha_valida": 0,
-  "rodadas": 0
+  "promovidos_identificados": 8,
+  "promovidos_que_jogaram": 8,
+  "promovidos_com_linha_valida": 8,
+  "rodadas": 1
  },
  "por_horario": {
   "PRELIMINAR": {
@@ -35,30 +35,34 @@
    "confirmados": 0
   },
   "T60": {
-   "promovido": 0,
-   "rebaixado": 0,
-   "inativo": 0,
-   "confirmados": 0
+   "promovido": 6,
+   "rebaixado": 10,
+   "inativo": 2,
+   "confirmados": 10
   },
   "T30": {
-   "promovido": 0,
-   "rebaixado": 0,
-   "inativo": 0,
-   "confirmados": 0
+   "promovido": 5,
+   "rebaixado": 7,
+   "inativo": 4,
+   "confirmados": 23
   },
   "T15": {
-   "promovido": 0,
-   "rebaixado": 0,
-   "inativo": 0,
-   "confirmados": 0
+   "promovido": 8,
+   "rebaixado": 9,
+   "inativo": 5,
+   "confirmados": 26
   }
  },
  "mercados": {
-  "total": 22,
-  "validos": 0,
+  "total": 268,
+  "validos": 71,
   "invalidos_por_motivo": {
-   "odd anterior à escalação ou às projeções": 22,
-   "sem mercado para o jogador": 7
+   "sem registro prévio da projeção": 129,
+   "coleta de odds de outra execução (projeções não correspondem)": 51,
+   "sem mercado para o jogador": 28,
+   "odd anterior à escalação ou às projeções": 9,
+   "escalação ainda não confirmada": 8
   }
- }
+ },
+ "recalculo_x_sombra_max_dif_min": 4.8665082406529336e-05
 }
