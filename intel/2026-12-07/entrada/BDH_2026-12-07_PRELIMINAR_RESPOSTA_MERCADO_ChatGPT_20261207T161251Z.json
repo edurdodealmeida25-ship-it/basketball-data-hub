@@ -1,0 +1,996 @@
+{
+  "etapa": "mercado",
+  "protocol": "INTEL-1.0",
+  "pack_id": "2026-12-07_PRELIMINAR_20261207T103834Z_MERCADO",
+  "interpreter": "ChatGPT GPT-6.2",
+  "items": [
+    {
+      "key": "2026-12-07|espn:401937103|1629614|pts",
+      "respostas": {
+        "18": "O nível esportivo Under 17.5 não tem preço registrado. Linhas capturadas: 14.5 / 15.5.",
+        "19": "Na linha 14.5, o Under ocorreu em 50,0% na referência, 70,0% no L10 e 80,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "A redução recente de tentativas sustenta investigar o teto; 15.5 é mais exigente para o Under que 17.5.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 15.5, melhor preço registrado 1.833.",
+        "23": "Acompanhar Under 15.5 como hipótese secundária; a frequência recente favorece, mas a referência longa é menos convincente. Nível esportivo a buscar: Under 17.5. Na linha secundária 15.5, preço histórico 1.833; equilíbrio 54,6% e V7.1 58,8%. Não há odd mínima validada.",
+        "24": "Aumento de responsabilidade ofensiva ou recuperação de eficiência. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Acompanhar Under 15.5 como hipótese secundária; a frequência recente favorece, mas a referência longa é menos convincente. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Under 15.5 (preço capturado 1.833; reavaliar); nível esportivo Under 17.5 sem preço",
+      "invalidar_se": [
+        "Aumento de responsabilidade ofensiva ou recuperação de eficiência",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 14.5
+        },
+        {
+          "fato": "media_L5",
+          "valor": 10.6
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 14.5
+        },
+        {
+          "fato": "melhor_under_15.5",
+          "valor": 1.833
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937103|1630174|reb",
+      "respostas": {
+        "18": "O nível esportivo Over 1.5 não tem preço registrado. Linhas capturadas: 4.5.",
+        "19": "Na linha 4.5, o Over ocorreu em 26,3% na referência, 40,0% no L10 e 40,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "A exposição crescente e captura instável não sustentam extrapolar o piso para cinco rebotes.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não perseguir Over 4.5; manter o piso original sem preço. Nível esportivo a buscar: Over 1.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Redução de exposição ou de participação nos rebotes. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Não perseguir Over 4.5; manter o piso original sem preço. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 1.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Redução de exposição ou de participação nos rebotes",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 3
+        },
+        {
+          "fato": "media_L5",
+          "valor": 4.2
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 4.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937103|1626162|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 10.5 não tem preço registrado. Linhas capturadas: 11.5 / 12.5.",
+        "19": "Na linha 11.5, o Over ocorreu em 65,0% na referência, 90,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "A melhora de eficiência sem expansão de tentativas e o recorte de descanso desfavorável limitam a extrapolação.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 11.5, melhor preço registrado 1.833.",
+        "23": "Over 11.5 merece revisão de exposição e conversão; não equivale ao piso congelado. Nível esportivo a buscar: Over 10.5. Na linha secundária 11.5, preço histórico 1.833; equilíbrio 54,6% e V7.1 58,3%. Não há odd mínima validada.",
+        "24": "Queda de minutos ou conversão acompanhada de baixo volume. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Over 11.5 merece revisão de exposição e conversão; não equivale ao piso congelado. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Over 11.5 (preço capturado 1.833; reavaliar); nível esportivo Over 10.5 sem preço",
+      "invalidar_se": [
+        "Queda de minutos ou conversão acompanhada de baixo volume",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 14
+        },
+        {
+          "fato": "media_L5",
+          "valor": 15.6
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 11.5
+        },
+        {
+          "fato": "melhor_over_11.5",
+          "valor": 1.833
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937103|1627826|reb",
+      "respostas": {
+        "18": "O nível esportivo Over 4.5 não tem preço registrado. Linhas capturadas: 10.5.",
+        "19": "Na linha 10.5, o Over ocorreu em 58,8% na referência, 60,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "A captura recente cresceu, mas minutos e defesa restringem confiança numa exigência de onze rebotes.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter piso original; não inferir Under apenas pela divergência do modelo. Nível esportivo a buscar: Over 4.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Minutos reduzidos ou queda de captura. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter piso original; não inferir Under apenas pela divergência do modelo. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 4.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Minutos reduzidos ou queda de captura",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 11
+        },
+        {
+          "fato": "media_L5",
+          "valor": 12.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 10.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937103|204456|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 5.5 não tem preço registrado. Sem oferta negociável registrada.",
+        "19": "Sem linha principal verificável; não há como avaliar a exigência do mercado.",
+        "20": "Sem preço ou histórico de movimento, não é possível investigar exagero.",
+        "21": "O volume recente favorece o piso, mas falta projeção de exposição.",
+        "22": "Não há comparação verificável entre casas nesta edição.",
+        "23": "Aguardar mercado e estimativa de minutos. Nível esportivo a buscar: Over 5.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Papel diferente do histórico ou minutos insuficientes. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Aguardar mercado e estimativa de minutos. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 5.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Papel diferente do histórico ou minutos insuficientes",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 8
+        },
+        {
+          "fato": "media_L5",
+          "valor": 10
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937103|202691|reb",
+      "respostas": {
+        "18": "O nível esportivo Over 0.5 não tem preço registrado. Linhas capturadas: 2.5.",
+        "19": "Na linha 2.5, o Over ocorreu em 30,0% na referência, 40,0% no L10 e 60,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Maior exposição e participação não garantem três rebotes; o piso original exige somente um.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter o piso original, sem extrapolar para a linha principal. Nível esportivo a buscar: Over 0.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Restrição de minutos ou perda de participação. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter o piso original, sem extrapolar para a linha principal. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 0.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Restrição de minutos ou perda de participação",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 1
+        },
+        {
+          "fato": "media_L5",
+          "valor": 2.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1642266|reb",
+      "respostas": {
+        "18": "O nível esportivo Under 5.5 não tem preço registrado. Linhas capturadas: 3.5.",
+        "19": "Na linha 3.5, o Under ocorreu em 47,6% na referência, 60,0% no L10 e 60,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Ritmo baixo e captura recente menor sustentam o teto, mas quatro rebotes não são a mesma exigência que seis.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter Under 5.5; a linha oferecida é mais exigente e a amostra não comprova vantagem. Nível esportivo a buscar: Under 5.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Aumento de oportunidades e participação na captura. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter Under 5.5; a linha oferecida é mais exigente e a amostra não comprova vantagem. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Under 5.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Aumento de oportunidades e participação na captura",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 4
+        },
+        {
+          "fato": "media_L5",
+          "valor": 3.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 3.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1642266|fg3m",
+      "respostas": {
+        "18": "O nível esportivo Under 3.5 não tem preço registrado. Linhas capturadas: 2.5.",
+        "19": "Na linha 2.5, o Under ocorreu em 61,9% na referência, 70,0% no L10 e 80,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Queda de tentativas e eficiência sustenta o teto, embora defesa permissiva seja contrária.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 2.5, melhor preço registrado 1.588.",
+        "23": "Under 2.5 merece acompanhamento condicional; exigir confirmação da continuidade do volume reduzido. Nível esportivo a buscar: Under 3.5. Na linha secundária 2.5, preço histórico 1.588; equilíbrio 63,0% e V7.1 61,3%. Não há odd mínima validada.",
+        "24": "Retomada do volume anterior ou mudança ofensiva. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Under 2.5 merece acompanhamento condicional; exigir confirmação da continuidade do volume reduzido. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Under 2.5 (preço capturado 1.588; reavaliar); nível esportivo Under 3.5 sem preço",
+      "invalidar_se": [
+        "Retomada do volume anterior ou mudança ofensiva",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 2
+        },
+        {
+          "fato": "media_L5",
+          "valor": 1.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        },
+        {
+          "fato": "melhor_under_2.5",
+          "valor": 1.588
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1642347|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 3.5 não tem preço registrado. Linhas capturadas: 6.5.",
+        "19": "Na linha 6.5, o Over ocorreu em 47,6% na referência, 60,0% no L10 e 60,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Mais tentativas ajudam, mas ritmo baixo e frequência histórica modesta na linha real limitam a tese.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não extrapolar o piso até sete pontos só pela projeção favorável. Nível esportivo a buscar: Over 3.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Ritmo baixo combinado com queda de volume individual. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Não extrapolar o piso até sete pontos só pela projeção favorável. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 3.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Ritmo baixo combinado com queda de volume individual",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 6
+        },
+        {
+          "fato": "media_L5",
+          "valor": 10.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 6.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1641706|ast",
+      "respostas": {
+        "18": "O nível esportivo Over 0.5 não tem preço registrado. Linhas capturadas: 2.5.",
+        "19": "Na linha 2.5, o Over ocorreu em 61,1% na referência, 70,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "A participação criativa recente cresceu, porém a defesa restritiva limita extrapolar para três assistências.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter piso original; a linha disponível não tem margem convincente na referência V7.1. Nível esportivo a buscar: Over 0.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Redução de minutos ou de responsabilidade de criação. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter piso original; a linha disponível não tem margem convincente na referência V7.1. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 0.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Redução de minutos ou de responsabilidade de criação",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 3
+        },
+        {
+          "fato": "media_L5",
+          "valor": 3.6
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1641706|fg3m",
+      "respostas": {
+        "18": "O nível esportivo Under 4.5 não tem preço registrado. Linhas capturadas: 2.5.",
+        "19": "Na linha 2.5, o Under ocorreu em 38,9% na referência, 60,0% no L10 e 60,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Queda das tentativas e defesa restritiva favorecem o teto; a ausência eventual de companheiro pode elevar volume.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 2.5, melhor preço registrado 2.05.",
+        "23": "Under 2.5 é hipótese secundária bem mais exigente, não a tese congelada; verificar função antes de reavaliar. Nível esportivo a buscar: Under 4.5. Na linha secundária 2.5, preço histórico 2.05; equilíbrio 48,8% e V7.1 37,9%. Não há odd mínima validada.",
+        "24": "Aumento relevante de tentativas ou mudança de função. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Under 2.5 é hipótese secundária bem mais exigente, não a tese congelada; verificar função antes de reavaliar. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Under 2.5 (preço capturado 2.05; reavaliar); nível esportivo Under 4.5 sem preço",
+      "invalidar_se": [
+        "Aumento relevante de tentativas ou mudança de função",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 3
+        },
+        {
+          "fato": "media_L5",
+          "valor": 2.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        },
+        {
+          "fato": "melhor_under_2.5",
+          "valor": 2.05
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937104|1631217|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 6.5 não tem preço registrado. Linhas capturadas: 7.5.",
+        "19": "Na linha 7.5, o Over ocorreu em 58,8% na referência, 50,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Exposição e oportunidades recentes favorecem o piso, mas ritmo baixo e eficiência variável são contrários.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 7.5, melhor preço registrado 1.8.",
+        "23": "Over 7.5 merece revisão de minutos e tentativas; a frequência L10 é apenas metade. Nível esportivo a buscar: Over 6.5. Na linha secundária 7.5, preço histórico 1.8; equilíbrio 55,6% e V7.1 61,9%. Não há odd mínima validada.",
+        "24": "Queda de tentativas por minuto ou restrição de exposição. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Over 7.5 merece revisão de minutos e tentativas; a frequência L10 é apenas metade. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Over 7.5 (preço capturado 1.8; reavaliar); nível esportivo Over 6.5 sem preço",
+      "invalidar_se": [
+        "Queda de tentativas por minuto ou restrição de exposição",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 10
+        },
+        {
+          "fato": "media_L5",
+          "valor": 12.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 7.5
+        },
+        {
+          "fato": "melhor_over_7.5",
+          "valor": 1.8
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1641824|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 12.5 não tem preço registrado. Linhas capturadas: 18.5 / 19.5.",
+        "19": "Na linha 19.5, o Over ocorreu em 33,3% na referência, 60,0% no L10 e 60,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Crescimento de volume sustenta o piso, mas a casa exige produção bem superior; Powell pode alterar a função.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não perseguir a fase recente nas linhas principais; manter o nível esportivo congelado. Nível esportivo a buscar: Over 12.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Powell ou outra alteração de função reduzindo tentativas, ou restrição de minutos. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Alerta ou contradição material. Não perseguir a fase recente nas linhas principais; manter o nível esportivo congelado. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Alerta ou contradição material",
+      "linha_acompanhar": "Over 12.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Powell ou outra alteração de função reduzindo tentativas, ou restrição de minutos",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 17
+        },
+        {
+          "fato": "media_L5",
+          "valor": 20.6
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 19.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1641824|reb",
+      "respostas": {
+        "18": "O nível esportivo Over 4.5 não tem preço registrado. Linhas capturadas: 5.5.",
+        "19": "Na linha 5.5, o Over ocorreu em 23,8% na referência, 30,0% no L10 e 40,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Exposição recente ajuda, mas defesa restritiva e captura variável não sustentam elevar o piso para seis.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não elevar a exigência; conservar a linha esportiva. Nível esportivo a buscar: Over 4.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Redução de oportunidades ou de participação nos rebotes. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Não elevar a exigência; conservar a linha esportiva. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 4.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Redução de oportunidades ou de participação nos rebotes",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 5
+        },
+        {
+          "fato": "media_L5",
+          "valor": 5.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 5.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1641824|ast",
+      "respostas": {
+        "18": "O nível esportivo Under 3.5 não tem preço registrado. Linhas capturadas: 1.5.",
+        "19": "Na linha 1.5, o Under ocorreu em 33,3% na referência, 50,0% no L10 e 60,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Menor participação criativa favorece o teto; exigir no máximo uma assistência é um recorte muito diferente.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Under 1.5 não herda a robustez de Under 3.5; aguardar linha compatível. Nível esportivo a buscar: Under 3.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Aumento de responsabilidade de organização. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Under 1.5 não herda a robustez de Under 3.5; aguardar linha compatível. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Under 3.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Aumento de responsabilidade de organização",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 2
+        },
+        {
+          "fato": "media_L5",
+          "valor": 1.2
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 1.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1630188|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 12.5 não tem preço registrado. Linhas capturadas: 14.5 / 15.5.",
+        "19": "Na linha 15.5, o Over ocorreu em 33,3% na referência, 50,0% no L10 e 40,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Defesa permissiva favorece o piso, mas produção recente dispersa não sustenta o nível principal.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não perseguir as linhas mais altas; esperar o piso original. Nível esportivo a buscar: Over 12.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Queda de eficiência ou redução de tentativas. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Não perseguir as linhas mais altas; esperar o piso original. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 12.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Queda de eficiência ou redução de tentativas",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 14
+        },
+        {
+          "fato": "media_L5",
+          "valor": 17
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 15.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1630172|ast",
+      "respostas": {
+        "18": "O nível esportivo Under 2.5 não tem preço registrado. Sem oferta negociável registrada.",
+        "19": "Na linha 2.5, o Under ocorreu em 76,0% na referência, 100,0% no L10 e 100,0% no L5. Comparar com o teto congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Menor participação criativa sustenta o teto mesmo com defesa permissiva.",
+        "22": "Não há comparação verificável entre casas nesta edição.",
+        "23": "Acompanhar Under 2.5 somente quando houver preço real e função confirmada. Nível esportivo a buscar: Under 2.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Promoção de função ou aumento de oportunidades de criação. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Acompanhar Under 2.5 somente quando houver preço real e função confirmada. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Under 2.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Promoção de função ou aumento de oportunidades de criação",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 1
+        },
+        {
+          "fato": "media_L5",
+          "valor": 0.6
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937105|1630549|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 5.5 não tem preço registrado. Linhas capturadas: 10.5 / 11.5.",
+        "19": "Na linha 11.5, o Over ocorreu em 33,3% na referência, 40,0% no L10 e 40,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Volume recente maior favorece seis pontos; eficiência elevada e exigência de onze ou doze reduzem sustentação.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter piso original, sem converter a diferença de preço em tese contrária. Nível esportivo a buscar: Over 5.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Redução de exposição ou conversão muito abaixo do habitual. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter piso original, sem converter a diferença de preço em tese contrária. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 5.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Redução de exposição ou conversão muito abaixo do habitual",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 8
+        },
+        {
+          "fato": "media_L5",
+          "valor": 12
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 11.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|1642847|ast",
+      "respostas": {
+        "18": "O nível esportivo Over 3.5 não tem preço registrado. Linhas capturadas: 5.5.",
+        "19": "Na linha 5.5, o Over ocorreu em 43,5% na referência, 50,0% no L10 e 60,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Maior exposição e criação, ritmo alto e defesa permissiva convergem, mas seis assistências exigem mais que o piso.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 5.5, melhor preço registrado 1.769.",
+        "23": "Over 5.5 merece revisão de função e conversão dos companheiros; não possui a mesma sustentação do piso. Nível esportivo a buscar: Over 3.5. Na linha secundária 5.5, preço histórico 1.769; equilíbrio 56,5% e V7.1 58,7%. Não há odd mínima validada.",
+        "24": "Redução da função de organizador ou baixa conversão dos companheiros. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Over 5.5 merece revisão de função e conversão dos companheiros; não possui a mesma sustentação do piso. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Over 5.5 (preço capturado 1.769; reavaliar); nível esportivo Over 3.5 sem preço",
+      "invalidar_se": [
+        "Redução da função de organizador ou baixa conversão dos companheiros",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 5
+        },
+        {
+          "fato": "media_L5",
+          "valor": 7.2
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 5.5
+        },
+        {
+          "fato": "melhor_over_5.5",
+          "valor": 1.769
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|1629627|pts",
+      "respostas": {
+        "18": "O nível esportivo Under 25.5 não tem preço registrado. Linhas capturadas: 20.5.",
+        "19": "Na linha 20.5, o Under ocorreu em 25,0% na referência, 20,0% no L10 e 20,0% no L5. Exige teto mais baixo que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Minutos e tentativas crescentes contradizem o teto; a linha real exige um Under muito mais restritivo.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não inverter automaticamente para Over nem perseguir o Under principal. Nível esportivo a buscar: Under 25.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Aumento do volume ou mudança de função que amplie produção. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Alerta ou contradição material. Não inverter automaticamente para Over nem perseguir o Under principal. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Alerta ou contradição material",
+      "linha_acompanhar": "Under 25.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Aumento do volume ou mudança de função que amplie produção",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 23
+        },
+        {
+          "fato": "media_L5",
+          "valor": 24.8
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 20.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|1629627|ast",
+      "respostas": {
+        "18": "O nível esportivo Over 1.5 não tem preço registrado. Linhas capturadas: 3.5.",
+        "19": "Na linha 3.5, o Over ocorreu em 40,0% na referência, 50,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Participação criativa recente cresceu, mas quatro assistências exigem bem mais que o piso de duas.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Manter piso original; a frequência recente isolada não justifica a linha disponível. Nível esportivo a buscar: Over 1.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Redução da participação criativa ou mudança de função. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Manter piso original; a frequência recente isolada não justifica a linha disponível. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 1.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Redução da participação criativa ou mudança de função",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 2
+        },
+        {
+          "fato": "media_L5",
+          "valor": 4.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 3.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|1630529|reb",
+      "respostas": {
+        "18": "O nível esportivo Over 1.5 não tem preço registrado. Linhas capturadas: 2.5.",
+        "19": "Na linha 2.5, o Over ocorreu em 52,4% na referência, 40,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Mais exposição e oportunidades favorecem o piso; presença de Zion e captura variável limitam extrapolação.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 2.5, melhor preço registrado 2.15.",
+        "23": "Over 2.5 merece revisão, mas a divergência elevada do modelo exige cautela e não comprova valor. Nível esportivo a buscar: Over 1.5. Na linha secundária 2.5, preço histórico 2.15; equilíbrio 46,5% e V7.1 61,9%. Não há odd mínima validada.",
+        "24": "Retorno a minutos baixos ou queda de captura. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Over 2.5 merece revisão, mas a divergência elevada do modelo exige cautela e não comprova valor. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Over 2.5 (preço capturado 2.15; reavaliar); nível esportivo Over 1.5 sem preço",
+      "invalidar_se": [
+        "Retorno a minutos baixos ou queda de captura",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 3
+        },
+        {
+          "fato": "media_L5",
+          "valor": 4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 2.5
+        },
+        {
+          "fato": "melhor_over_2.5",
+          "valor": 2.15
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|1630530|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 13.5 não tem preço registrado. Linhas capturadas: 16.5 / 17.5.",
+        "19": "Na linha 16.5, o Over ocorreu em 60,0% na referência, 70,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; não há sinal suficiente de exagero. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Expansão de volume sustenta o piso; mando e redistribuição são ressalvas. A linha real exige três pontos adicionais.",
+        "22": "Casas divergem nos níveis ofertados. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. Na alternativa 16.5, melhor preço registrado 1.82.",
+        "23": "Over 16.5 merece revisão de tentativas e função; a margem do V7.1 contra o preço é pequena. Nível esportivo a buscar: Over 13.5. Na linha secundária 16.5, preço histórico 1.82; equilíbrio 54,9% e V7.1 55,5%. Não há odd mínima validada.",
+        "24": "Retração das tentativas ou redistribuição de função. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Tese condicional. Over 16.5 merece revisão de tentativas e função; a margem do V7.1 contra o preço é pequena. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Tese condicional",
+      "linha_acompanhar": "Over 16.5 (preço capturado 1.82; reavaliar); nível esportivo Over 13.5 sem preço",
+      "invalidar_se": [
+        "Retração das tentativas ou redistribuição de função",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 18
+        },
+        {
+          "fato": "media_L5",
+          "valor": 20.4
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 16.5
+        },
+        {
+          "fato": "melhor_over_16.5",
+          "valor": 1.82
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    },
+    {
+      "key": "2026-12-07|espn:401937106|203110|pts",
+      "respostas": {
+        "18": "O nível esportivo Over 1.5 não tem preço registrado. Linhas capturadas: 5.5.",
+        "19": "Na linha 5.5, o Over ocorreu em 27,8% na referência, 50,0% no L10 e 80,0% no L5. Exige piso mais alto que o congelado.",
+        "20": "A frequência recente na linha principal difere da referência longa; há sinal automático de possível reação à fase recente. Uma captura não demonstra reação ou erro de precificação.",
+        "21": "Tentativas recentes maiores contrariam o teto histórico, mas seis pontos não são o piso de dois.",
+        "22": "As casas capturadas concentram a oferta em um nível. Captura de 07/12 às 07h37 BRT; sem movimento medido, preço não confirmado no momento da análise. ",
+        "23": "Não perseguir a sequência recente nem inverter automaticamente para Under. Nível esportivo a buscar: Over 1.5. Sem preço compatível confirmado. Não há odd mínima validada.",
+        "24": "Restrição de exposição ou mudança para função exclusivamente de organização. Mudança de linha, preço ou disponibilidade exige revisão; escalação ainda não publicada.",
+        "25": "Inconclusiva. Não perseguir a sequência recente nem inverter automaticamente para Under. Não há vantagem econômica demonstrada; preservar a tese esportiva original."
+      },
+      "classe_integrada": "Inconclusiva",
+      "linha_acompanhar": "Over 1.5 (sem preço registrado)",
+      "invalidar_se": [
+        "Restrição de exposição ou mudança para função exclusivamente de organização",
+        "Mudança de linha ou preço, ou disponibilidade incompatível com a edição"
+      ],
+      "numeros": [
+        {
+          "fato": "mediana_temporada",
+          "valor": 3
+        },
+        {
+          "fato": "media_L5",
+          "valor": 6.2
+        },
+        {
+          "fato": "linha_principal",
+          "valor": 5.5
+        }
+      ],
+      "fontes": [
+        "mercado",
+        "curva",
+        "identidade",
+        "disponibilidade",
+        "refs_v3_v71"
+      ]
+    }
+  ]
+}
