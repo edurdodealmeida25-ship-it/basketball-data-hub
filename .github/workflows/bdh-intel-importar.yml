@@ -9,6 +9,9 @@ on:
       data:
         description: data da rodada (AAAA-MM-DD, horário de Nova York); vazio = hoje
         default: ''
+  push:   # registra o workflow no merge e importa os pendentes do dia
+    branches: [bdh/game-reports]
+    paths: ['.github/workflows/bdh-intel-importar.yml']
 permissions:
   contents: write
 concurrency: bdh-intel-importar
