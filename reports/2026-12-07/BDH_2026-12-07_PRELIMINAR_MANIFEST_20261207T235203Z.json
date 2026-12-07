@@ -1,0 +1,64 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-12-07",
+ "generated_at_utc": "2026-12-07T23:52:03.997384+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "2326125bf35d92453e82cb1ca7b396e1360435ec",
+ "projection_run_id": "20261207T235202Z_a8c236e3",
+ "rec_dir": "records/prospective/2026-12-07/20261207T235113Z",
+ "games_in_calendar": 4,
+ "games_selected": 4,
+ "reports": [
+  {
+   "game_id": "espn:401937103",
+   "matchup": "MIA@IND",
+   "start_utc": "2026-12-08T00:00:00+00:00",
+   "start_sp": "2026-12-07 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-07_MIA-IND_espn401937103_PRELIMINAR_20261207T235203Z.html",
+   "sha256": "18078e86f491965330b06dec263bc60bb7a961faecc84240ff94634af8ad1cb6",
+   "players": 24,
+   "generated_at_utc": "2026-12-07T23:52:04.370101+00:00",
+   "minutes_before_tip": 7.9
+  },
+  {
+   "game_id": "espn:401937104",
+   "matchup": "CHA@TOR",
+   "start_utc": "2026-12-08T00:30:00+00:00",
+   "start_sp": "2026-12-07 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-07_CHA-TOR_espn401937104_PRELIMINAR_20261207T235203Z.html",
+   "sha256": "dab06146133931a29a101e5d5c7dc6f5545f82414522bf71cd2c738fe195ef3d",
+   "players": 24,
+   "generated_at_utc": "2026-12-07T23:52:04.737883+00:00",
+   "minutes_before_tip": 37.9
+  },
+  {
+   "game_id": "espn:401937105",
+   "matchup": "BKN@CHI",
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "start_sp": "2026-12-07 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-07_BKN-CHI_espn401937105_PRELIMINAR_20261207T235203Z.html",
+   "sha256": "b01210bf17afd7cbcd5b67b3e9f8f134c27e08b9cbd0542c317caf4d7530a6f2",
+   "players": 26,
+   "generated_at_utc": "2026-12-07T23:52:05.138129+00:00",
+   "minutes_before_tip": 67.9
+  },
+  {
+   "game_id": "espn:401937106",
+   "matchup": "GSW@NOP",
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "start_sp": "2026-12-07 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-07_GSW-NOP_espn401937106_PRELIMINAR_20261207T235203Z.html",
+   "sha256": "fa1c80238ba2d55dbe43fb940801cc606cd0fc9e03f99d0c7f070a070b63907f",
+   "players": 27,
+   "generated_at_utc": "2026-12-07T23:52:05.549675+00:00",
+   "minutes_before_tip": 67.9
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-07 18:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47948169799"
+}
