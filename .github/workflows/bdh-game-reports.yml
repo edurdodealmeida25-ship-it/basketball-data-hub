@@ -388,6 +388,44 @@ jobs:
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
           python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$PREV"
+      - name: Inteligência esportiva e mercado v1.0 (camada opcional e isolada; não altera motor, seleções, relatórios nem sombras)
+        # Eduardo 06/12 (spec §1–25): linha esportiva de TODO o universo elegível → tese congelada → cruzamento com as coletas já
+        # gravadas (0 objetos a mais) → livro de teses records/intel/<d>/ → pacote para a IA → aba "Inteligência" num arquivo novo
+        # BDH_<d>_<MODO>_INTEL_<stamp>.html (cópia do ENXUTO + aba; o ENXUTO original não muda). Manhã: audita a rodada anterior antes.
+        # Roda depois da entrega e das sombras; uma falha aqui não interrompe nada.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          B="--players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet"
+          if [ "$MODE" = "PRELIMINAR" ]; then
+            PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+            python ops_src/ops/intel/run.py auditar $B --book-dir records/intel --day "$PREV" || true
+          fi
+          # respostas da IA (Claude ou ChatGPT) deixadas em records/intel/<d>/entrada/ e ainda não importadas
+          python ops_src/ops/intel/run.py importar --book-dir records/intel --day-dir "records/reports/$TARGET" --day "$TARGET" || true
+          DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
+          python ops_src/ops/intel/run.py pre $B --rec-dir "$D" --day-dir "records/reports/$TARGET" --records records \
+            --book-dir records/intel --mode "$MODE" $DIST
+      - name: Gravar registros da inteligência (commit próprio)
+        if: always()
+        continue-on-error: true
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          F=$(find records/reports -newer daily.log -type f \( -name 'BDH_*_INTEL_*.html' -o -name 'BDH_*_INTEL_PACOTE_*.json' \))
+          if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
+          cd records
+          for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/*/IA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then echo "inteligência: nada a registrar"; exit 0; fi
+          git commit -q -m "Inteligência esportiva ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
+          echo "::warning::inteligência não gravada (conflito persistente)"
       - name: Gravar registros da sombra (commit próprio, depois da entrega)
         if: always()
         continue-on-error: true

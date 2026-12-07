@@ -1,0 +1,287 @@
+"""BDH · Inteligência esportiva e mercado v1.0 — rotina (camada opcional e isolada; nunca altera V3/V7.1, seleções ou relatórios).
+
+Comandos:
+  pre       (manhã, T-60, T-30, T-15) linha esportiva de todo o universo → congela → cruza com o mercado já gravado →
+            livro de teses (records/intel/<d>/TESES_*.jsonl.gz) → pacote para a IA → aba "Inteligência" na interface (ENXUTO).
+  auditar   (manhã seguinte) tese pré-jogo × realizado (records/intel/<d>/AUDITORIA_*.json + records/intel/auditoria_teses.csv).
+  importar  resposta da IA (Claude ou ChatGPT), etapa esporte (1–17) ou mercado (18–25): valida, registra em records/intel/<d>/IA_*.json,
+            gera o pacote de mercado (após a etapa esporte) e refaz a página da edição. Sem --resposta: importa records/intel/<d>/entrada/*.json.
+  reconstruir  rodada histórica de conferência (marca os registros como 'reconstruído').
+
+Uma falha aqui não interrompe nada: o workflow roda este passo com continue-on-error e nada depende dos arquivos dele.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+import pandas as pd  # noqa: E402
+
+import book as BK  # noqa: E402
+import dossier as DS  # noqa: E402
+import market as MK  # noqa: E402
+import pack as PK  # noqa: E402
+import thesis as TH  # noqa: E402
+import page as UI  # noqa: E402
+from history import METRICS, PAR, clean  # noqa: E402
+
+
+def sport_hash(doc):
+    """Impressão digital da linha esportiva congelada (antes do mercado)."""
+    s = json.dumps(doc, sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha256(s.encode()).hexdigest()[:16]
+
+
+def apply_market(doc, day_dir, edition_utc):
+    """Cruza cada tese congelada com as coletas gravadas até o horário da edição. Não altera nenhum campo esportivo."""
+    C = MK.captures(day_dir, before=edition_utc)
+    n_mk = 0
+    for gm in doc["games"]:
+        for pl in gm["players"]:
+            for m, x in (pl.get("metrics") or {}).items():
+                mk = MK.read(C, pl, m, x, gm["start_utc"], edition_utc, x.get("v71_p"))
+                if mk.get("available"):
+                    n_mk += 1
+                    mk["sides"] = {}
+                    for s in ("Over", "Under"):
+                        th = x["thesis"][s]
+                        sv = MK.side_view(mk, x, s, th.get("level"), th["cls"])
+                        mk["sides"][s] = sv
+                x["market"] = mk
+                for s in ("Over", "Under"):
+                    th = x["thesis"][s]
+                    sv = (mk.get("sides") or {}).get(s) or {}
+                    cls, why = TH.integrate(th, sv if sv.get("available") else None, sv.get("f_hist"))
+                    th["integrated"], th["integrated_why"] = cls, why
+                    if sv.get("answers") is not None:
+                        sv["answers"]["25"] = f"{cls}: " + "; ".join(why)
+    return dict(players_metrics_with_market=n_mk, captures=0 if C is None or C.empty else int(len(C)),
+                files=sorted(set(C.file)) if C is not None and not C.empty else [])
+
+
+def cmd_pre(z, kind=None):
+    now = datetime.fromisoformat(z.now).astimezone(timezone.utc) if z.now else datetime.now(timezone.utc)
+    names = {}
+    if not z.no_names:
+        try:
+            import report_game as rg
+            names = rg.load_registry()[0]
+        except Exception as ex:   # noqa: BLE001
+            print("::warning::nomes", repr(ex))
+    # manhã: todos os jogos do dia; faixas T-60/T-30/T-15: só os que ainda não começaram (reaproveita o resto do dia)
+    only = None
+    if z.mode != "PRELIMINAR":
+        fx = pd.read_csv(Path(z.rec_dir) / "fixtures.csv", dtype={"game_id": str})
+        only = {r.game_id for r in fx.itertuples() if pd.Timestamp(r.start_utc).tz_convert("UTC") > pd.Timestamp(now)} if len(fx) else None
+        if not only:
+            print("INTEL: nenhum jogo por começar nesta faixa")
+            return None
+    doc = DS.build(z.players, z.teams, z.rec_dir, z.day_dir, z.records, z.mode, now=now, dist=z.dist, names=names, only_games=only)
+    frozen_utc = datetime.now(timezone.utc) if not z.now else now
+    doc["sport_frozen_utc"] = frozen_utc.isoformat()
+    doc["sport_hash"] = sport_hash(doc)
+    mkinfo = apply_market(doc, z.day_dir, now)
+    doc["market_info"] = mkinfo
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    target = doc["target_date"]
+    if kind is None:
+        started = [gm for gm in doc["games"] if gm["started"]]
+        kind = "prospectivo" if not z.now else "reconstruído"
+        if started and kind == "prospectivo":
+            doc["note_started"] = f"{len(started)} jogo(s) já iniciado(s): as teses deles ficam no livro como pós-início e não entram na auditoria pré-jogo."
+    doc["kind"] = kind
+    doc["edition_stamp"] = stamp
+    doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, target))   # só 'ai_prev' (edições anteriores, rotuladas); nunca 'ai'
+    out = Path(z.day_dir)
+    full = out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.json.gz"
+    if full.exists():
+        raise SystemExit(f"{full} já existe; nada foi sobrescrito")
+    with gzip.open(full, "wt", encoding="utf-8") as fh:
+        json.dump(clean(doc), fh, ensure_ascii=False, default=str, allow_nan=False)
+    bf, recs = BK.write(z.book_dir, doc, stamp, kind)
+    # reinterpretar só o que mudou: tese mantida desde a edição anterior e já interpretada lá não volta ao pacote
+    with_ia = {r["thesis_id"] for r in recs if r["estado"] == "mantida"} & _interpreted(doc)
+    pf = None
+    try:
+        pk = PK.build_sport(doc, skip=with_ia)
+        pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_ESPORTE_{stamp}.json"
+        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::pacote esportivo não gerado", repr(ex))
+    audit_prev = latest_audit(z.book_dir, target)
+    page = None
+    src = z.page or UI.find_page(out, target, z.mode, now)
+    if src:
+        page = UI.inject_file(src, doc, audit_prev, out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.html")
+    print(json.dumps(dict(intel=full.name, livro=str(bf), registros=len(recs), pacote=pf and pf.name, pagina=page and Path(page).name,
+                          jogos=len(doc["games"]), jogadores=sum(len(g["players"]) for g in doc["games"]), mercado=mkinfo["players_metrics_with_market"],
+                          sport_hash=doc["sport_hash"], tipo=kind), ensure_ascii=False))
+    return doc
+
+
+def _interpreted(doc):
+    t = doc["target_date"]
+    return {f"{t}|{gm['id']}|{pl['pid']}|{m}" for gm in doc["games"] for pl in gm["players"] for m, x in (pl.get("metrics") or {}).items() if x.get("ai_prev")}
+
+
+def latest_audit(book_dir, target):
+    prev = sorted(p for p in Path(book_dir).glob("*/AUDITORIA_*.json") if p.parent.name < target)
+    if not prev:
+        return None
+    try:
+        return json.loads(prev[-1].read_text(encoding="utf-8"))
+    except Exception:   # noqa: BLE001
+        return None
+
+
+def cmd_auditar(z):
+    now = datetime.now(timezone.utc)
+    A = BK.audit(z.book_dir, z.day, z.players, z.teams)
+    if A is None or A.empty:
+        print(f"AUDITORIA INTEL: sem teses pré-jogo ou sem box de {z.day}")
+        return
+    # interpretação da IA ligada à MESMA edição (record_id) e gravada antes do início; nada é associado por aproximação
+    ia = {}
+    for r in PK.load_ia(z.book_dir, z.day):
+        for it in r.get("items", []):
+            if it.get("record_id") and not str(it.get("temporal", "")).startswith("pós"):
+                ia.setdefault(it["record_id"], {})[r["etapa"]] = it
+    A["ia_esporte"] = A.record_id.map(lambda k: bool((ia.get(k) or {}).get("esporte")))
+    A["ia_niveis"] = A.record_id.map(lambda k: "|".join(((ia.get(k) or {}).get("esporte") or {}).get("niveis_investigar") or []))
+    A["ia_classe"] = A.record_id.map(lambda k: ((ia.get(k) or {}).get("mercado") or {}).get("classe_integrada"))
+    S = BK.summarize(A)
+    d = Path(z.book_dir) / z.day
+    fo = d / f"AUDITORIA_{now:%Y%m%dT%H%M%SZ}.json"
+    rows = json.loads(A.to_json(orient="records", force_ascii=False))
+    fo.write_text(json.dumps(clean(dict(day=z.day, generated_utc=now.isoformat(), protocol=PAR["protocol_version"], summary=S, rows=rows,
+                                  note="Decomposição descritiva; não prova causalidade. Interpretação, probabilidade e resultado econômico separados.")),
+                             ensure_ascii=False, default=str), encoding="utf-8")
+    led = Path(z.book_dir) / "auditoria_teses.csv"
+    if not (led.exists() and (pd.read_csv(led, usecols=["date"]).date.astype(str) == z.day).any()):
+        A.drop(columns=["components"], errors="ignore").assign(errors=A.errors.map(lambda e: "|".join(e) if isinstance(e, list) else ""),
+                                                             deviations=A.get("deviations", pd.Series(dtype=object)).map(lambda e: "|".join(e) if isinstance(e, list) else "")).to_csv(led, mode="a", header=not led.exists(), index=False)
+    print(json.dumps(dict(auditoria=fo.name, linhas=len(A), resumo={k: v for k, v in S.items() if k in ("geral", "mecanismos", "nao_jogou")}), ensure_ascii=False, default=str))
+
+
+def _doc(path):
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _day_audit(book_dir, day):
+    f = sorted(Path(book_dir, day).glob("AUDITORIA_*.json"))
+    return json.loads(f[-1].read_text(encoding="utf-8")) if f else None
+
+
+def cmd_pagina(z):
+    """Refaz a página a partir de um dossiê gravado + interpretações registradas (ex.: conferência, ou depois de importar a IA)."""
+    doc = _doc(z.intel)
+    if z.book_dir:
+        doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, doc["target_date"]))
+    aud = json.loads(Path(z.audit).read_text(encoding="utf-8")) if z.audit else None
+    out = UI.inject_file(z.page, doc, aud, z.out, open_tab=z.abrir)
+    print(json.dumps(dict(pagina=str(out)), ensure_ascii=False))
+
+
+def importar(pack_path, resp_path, book_dir, day_dir, now=None):
+    """Valida e registra a resposta; etapa esporte → gera o PACOTE_MERCADO; refaz a página da edição com a interpretação."""
+    fo, rec = PK.import_response(pack_path, resp_path, book_dir, now=now)
+    out = dict(registro=fo.name, etapa=rec["etapa"], aceitos=rec["accepted"], rejeitados=rec["rejected"], pacote_mercado=None, pagina=None)
+    day = Path(day_dir)
+    base = f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_{rec['edition_stamp']}"
+    intel = day / f"{base}.json.gz"
+    if not intel.exists():
+        out["aviso"] = f"{intel.name} não encontrado: página não refeita"
+        return out
+    doc = _doc(intel)
+    if rec["etapa"] == "esporte" and rec["accepted"]:
+        mp = PK.build_market(doc, rec)
+        mf = day / f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_PACOTE_MERCADO_{rec['edition_stamp']}__{fo.name.split('__')[-1][:-5]}.json"
+        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        out["pacote_mercado"] = mf.name
+    src = day / f"{base}.html"
+    if src.exists() and rec["accepted"]:
+        doc = PK.merge_ai(doc, PK.load_ia(book_dir, rec["target_date"]))
+        aud = _day_audit(book_dir, rec["target_date"]) or latest_audit(book_dir, rec["target_date"])
+        pg = day / f"{base}_IA_{rec['etapa'].upper()}_{fo.name.split('__')[-1][:-5]}.html"
+        UI.inject_file(src, doc, aud, pg, open_tab=True)
+        out["pagina"] = pg.name
+    return out
+
+
+def pack_for(day_dir, pack_id):
+    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' → arquivo do pacote na pasta do dia (mercado: o mais recente daquela edição)."""
+    d, mode, stamp, etapa = pack_id.split("_")
+    fs = sorted(Path(day_dir).glob(f"BDH_{d}_{mode}_INTEL_PACOTE_{etapa}_{stamp}*.json"))
+    fs = [f for f in fs if json.loads(f.read_text(encoding="utf-8")).get("pack_id") == pack_id]
+    return fs[-1] if fs else None
+
+
+def cmd_importar(z):
+    if z.resposta:
+        pk = z.pack or pack_for(z.day_dir, json.loads(Path(z.resposta).read_text(encoding="utf-8"))["pack_id"])
+        print(json.dumps(importar(pk, z.resposta, z.book_dir, z.day_dir), ensure_ascii=False))
+        return
+    # pendentes: records/intel/<d>/entrada/*.json ainda não importados (por hash da resposta)
+    done = {r.get("resposta_sha256") for r in PK.load_ia(z.book_dir, z.day)}
+    for f in sorted(Path(z.book_dir, z.day, "entrada").glob("*.json")):
+        raw = f.read_text(encoding="utf-8")
+        if hashlib.sha256(raw.encode()).hexdigest()[:16] in done:
+            continue
+        try:
+            pk = pack_for(z.day_dir, json.loads(raw)["pack_id"])
+            if pk is None:
+                print(f"::warning::{f.name}: pacote não encontrado para o pack_id")
+                continue
+            print(f.name, json.dumps(importar(pk, f, z.book_dir, z.day_dir), ensure_ascii=False))
+        except (Exception, SystemExit) as ex:   # noqa: BLE001
+            print(f"::warning::{f.name}: {ex!r}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("pre", "reconstruir"):
+        a = sub.add_parser(name)
+        a.add_argument("--players", required=True); a.add_argument("--teams", required=True)
+        a.add_argument("--rec-dir", required=True); a.add_argument("--day-dir", required=True)
+        a.add_argument("--records", default=None, help="checkout da branch de registros (cache de titulares do E1)")
+        a.add_argument("--book-dir", required=True); a.add_argument("--mode", default="PRELIMINAR")
+        a.add_argument("--dist"); a.add_argument("--page"); a.add_argument("--now")
+        a.add_argument("--no-names", action="store_true")
+    a = sub.add_parser("auditar")
+    a.add_argument("--players", required=True); a.add_argument("--teams", required=True)
+    a.add_argument("--book-dir", required=True); a.add_argument("--day", required=True)
+    a = sub.add_parser("importar", help="sem --resposta: importa os pendentes de records/intel/<dia>/entrada/")
+    a.add_argument("--pack"); a.add_argument("--resposta"); a.add_argument("--book-dir", required=True); a.add_argument("--day-dir", required=True)
+    a.add_argument("--day")
+    a = sub.add_parser("pagina")
+    a.add_argument("--intel", required=True); a.add_argument("--page"); a.add_argument("--audit"); a.add_argument("--book-dir"); a.add_argument("--out", required=True)
+    a.add_argument("--abrir", action="store_true", help="página abre direto na aba Inteligência")
+    z = ap.parse_args(argv)
+    if z.cmd == "pre":
+        cmd_pre(z)
+    elif z.cmd == "reconstruir":
+        if not z.now:
+            raise SystemExit("reconstruir exige --now (horário da edição reconstruída)")
+        cmd_pre(z, kind="reconstruído")
+    elif z.cmd == "auditar":
+        cmd_auditar(z)
+    elif z.cmd == "pagina":
+        cmd_pagina(z)
+    elif z.cmd == "importar":
+        cmd_importar(z)
+
+
+if __name__ == "__main__":
+    _ = METRICS
+    main()
