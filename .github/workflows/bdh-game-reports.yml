@@ -405,6 +405,8 @@ jobs:
             PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
             python ops_src/ops/intel/run.py auditar $B --book-dir records/intel --day "$PREV" || true
           fi
+          # respostas da IA (Claude ou ChatGPT) deixadas em records/intel/<d>/entrada/ e ainda não importadas
+          python ops_src/ops/intel/run.py importar --book-dir records/intel --day-dir "records/reports/$TARGET" --day "$TARGET" || true
           DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
           python ops_src/ops/intel/run.py pre $B --rec-dir "$D" --day-dir "records/reports/$TARGET" --records records \
             --book-dir records/intel --mode "$MODE" $DIST
@@ -416,10 +418,10 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: |
-          F=$(find records/reports -newer daily.log -type f -name 'BDH_*_INTEL_*.html')
+          F=$(find records/reports -newer daily.log -type f \( -name 'BDH_*_INTEL_*.html' -o -name 'BDH_*_INTEL_PACOTE_*.json' \))
           if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
           cd records
-          for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/*/IA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "inteligência: nada a registrar"; exit 0; fi
           git commit -q -m "Inteligência esportiva ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

@@ -1,0 +1,53 @@
+name: BDH inteligência · importar IA
+# Importa as respostas da IA (Claude ou ChatGPT) deixadas em bdh/prospective-records:intel/<data>/entrada/*.json,
+# valida, registra (records/intel/<data>/IA_*.json, nunca sobrescreve), gera o pacote de mercado depois da etapa
+# esportiva e refaz a página da edição (BDH_<d>_<MODO>_INTEL_<stamp>_IA_<importação>.html), enviada ao Drive.
+# Não roda motor, seleções nem relatórios da operação. A rotina T-60/T-30/T-15 também importa os pendentes sozinha.
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: data da rodada (AAAA-MM-DD, horário de Nova York); vazio = hoje
+        default: ''
+permissions:
+  contents: write
+concurrency: bdh-intel-importar
+env:
+  ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ENGINE_SHA }}
+      - uses: actions/checkout@v4
+        with:
+          path: ops_src
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Importar e refazer a página
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          D="${{ github.event.inputs.data }}"; [ -n "$D" ] || D=$(TZ=America/New_York date +%F)
+          touch stamp
+          python ops_src/ops/intel/run.py importar --book-dir records/intel --day-dir "records/reports/$D" --day "$D" | tee importar.log
+          F=$(find records/reports -newer stamp -type f \( -name 'BDH_*_INTEL_*.html' -o -name 'BDH_*_INTEL_PACOTE_*.json' \))
+          if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
+          cd records
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in reports/*/BDH_*_INTEL_* intel/*/IA_*.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then echo "nada novo para importar em $D"; exit 0; fi
+          git commit -q -m "Inteligência: interpretação da IA importada ($D) run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
+          exit 1

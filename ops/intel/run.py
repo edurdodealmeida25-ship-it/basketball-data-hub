@@ -4,7 +4,8 @@ Comandos:
   pre       (manhã, T-60, T-30, T-15) linha esportiva de todo o universo → congela → cruza com o mercado já gravado →
             livro de teses (records/intel/<d>/TESES_*.jsonl.gz) → pacote para a IA → aba "Inteligência" na interface (ENXUTO).
   auditar   (manhã seguinte) tese pré-jogo × realizado (records/intel/<d>/AUDITORIA_*.json + records/intel/auditoria_teses.csv).
-  importar  interpretação estruturada da IA (Claude/ChatGPT) → BDH_<d>_<MODO>_INTEL_IA_<stamp>.json (+ página com o texto).
+  importar  resposta da IA (Claude ou ChatGPT), etapa esporte (1–17) ou mercado (18–25): valida, registra em records/intel/<d>/IA_*.json,
+            gera o pacote de mercado (após a etapa esporte) e refaz a página da edição. Sem --resposta: importa records/intel/<d>/entrada/*.json.
   reconstruir  rodada histórica de conferência (marca os registros como 'reconstruído').
 
 Uma falha aqui não interrompe nada: o workflow roda este passo com continue-on-error e nada depende dos arquivos dele.
@@ -98,8 +99,8 @@ def cmd_pre(z, kind=None):
         if started and kind == "prospectivo":
             doc["note_started"] = f"{len(started)} jogo(s) já iniciado(s): as teses deles ficam no livro como pós-início e não entram na auditoria pré-jogo."
     doc["kind"] = kind
-    if z.ia:
-        doc = PK.merge_ai(doc, json.loads(Path(z.ia).read_text(encoding="utf-8")))
+    doc["edition_stamp"] = stamp
+    doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, target))   # só 'ai_prev' (edições anteriores, rotuladas); nunca 'ai'
     out = Path(z.day_dir)
     full = out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.json.gz"
     if full.exists():
@@ -107,24 +108,29 @@ def cmd_pre(z, kind=None):
     with gzip.open(full, "wt", encoding="utf-8") as fh:
         json.dump(clean(doc), fh, ensure_ascii=False, default=str, allow_nan=False)
     bf, recs = BK.write(z.book_dir, doc, stamp, kind)
-    pk = PK.build(doc)
-    pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_{stamp}.json"
-    pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
-    # versão curta para colar no Claude/ChatGPT: só os casos prioritários de cada jogo (mesmo pack_id, mesma importação)
-    pri = set(pk["priority"])
-    pf2 = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_IA_{stamp}.json"
-    pf2.write_text(json.dumps(clean(dict(pk, items=[i for i in pk["items"] if i["key"] in pri], n_items=len(pri),
-                                         note="Versão curta: só os casos prioritários. O pacote completo tem o universo inteiro.")),
-                              ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+    # reinterpretar só o que mudou: tese mantida desde a edição anterior e já interpretada lá não volta ao pacote
+    with_ia = {r["thesis_id"] for r in recs if r["estado"] == "mantida"} & _interpreted(doc)
+    pf = None
+    try:
+        pk = PK.build_sport(doc, skip=with_ia)
+        pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_ESPORTE_{stamp}.json"
+        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::pacote esportivo não gerado", repr(ex))
     audit_prev = latest_audit(z.book_dir, target)
     page = None
     src = z.page or UI.find_page(out, target, z.mode, now)
     if src:
         page = UI.inject_file(src, doc, audit_prev, out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.html")
-    print(json.dumps(dict(intel=full.name, livro=str(bf), registros=len(recs), pacote=pf.name, pagina=page and Path(page).name,
+    print(json.dumps(dict(intel=full.name, livro=str(bf), registros=len(recs), pacote=pf and pf.name, pagina=page and Path(page).name,
                           jogos=len(doc["games"]), jogadores=sum(len(g["players"]) for g in doc["games"]), mercado=mkinfo["players_metrics_with_market"],
                           sport_hash=doc["sport_hash"], tipo=kind), ensure_ascii=False))
     return doc
+
+
+def _interpreted(doc):
+    t = doc["target_date"]
+    return {f"{t}|{gm['id']}|{pl['pid']}|{m}" for gm in doc["games"] for pl in gm["players"] for m, x in (pl.get("metrics") or {}).items() if x.get("ai_prev")}
 
 
 def latest_audit(book_dir, target):
@@ -143,6 +149,15 @@ def cmd_auditar(z):
     if A is None or A.empty:
         print(f"AUDITORIA INTEL: sem teses pré-jogo ou sem box de {z.day}")
         return
+    # interpretação da IA ligada à MESMA edição (record_id) e gravada antes do início; nada é associado por aproximação
+    ia = {}
+    for r in PK.load_ia(z.book_dir, z.day):
+        for it in r.get("items", []):
+            if it.get("record_id") and not str(it.get("temporal", "")).startswith("pós"):
+                ia.setdefault(it["record_id"], {})[r["etapa"]] = it
+    A["ia_esporte"] = A.record_id.map(lambda k: bool((ia.get(k) or {}).get("esporte")))
+    A["ia_niveis"] = A.record_id.map(lambda k: "|".join(((ia.get(k) or {}).get("esporte") or {}).get("niveis_investigar") or []))
+    A["ia_classe"] = A.record_id.map(lambda k: ((ia.get(k) or {}).get("mercado") or {}).get("classe_integrada"))
     S = BK.summarize(A)
     d = Path(z.book_dir) / z.day
     fo = d / f"AUDITORIA_{now:%Y%m%dT%H%M%SZ}.json"
@@ -152,24 +167,84 @@ def cmd_auditar(z):
                              ensure_ascii=False, default=str), encoding="utf-8")
     led = Path(z.book_dir) / "auditoria_teses.csv"
     if not (led.exists() and (pd.read_csv(led, usecols=["date"]).date.astype(str) == z.day).any()):
-        A.assign(errors=A.errors.map(lambda e: "|".join(e) if isinstance(e, list) else "")).to_csv(led, mode="a", header=not led.exists(), index=False)
+        A.drop(columns=["components"], errors="ignore").assign(errors=A.errors.map(lambda e: "|".join(e) if isinstance(e, list) else ""),
+                                                             deviations=A.get("deviations", pd.Series(dtype=object)).map(lambda e: "|".join(e) if isinstance(e, list) else "")).to_csv(led, mode="a", header=not led.exists(), index=False)
     print(json.dumps(dict(auditoria=fo.name, linhas=len(A), resumo={k: v for k, v in S.items() if k in ("geral", "mecanismos", "nao_jogou")}), ensure_ascii=False, default=str))
 
 
+def _doc(path):
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _day_audit(book_dir, day):
+    f = sorted(Path(book_dir, day).glob("AUDITORIA_*.json"))
+    return json.loads(f[-1].read_text(encoding="utf-8")) if f else None
+
+
 def cmd_pagina(z):
-    """Refaz a página a partir de um dossiê já gravado (ex.: conferência com a auditoria da própria rodada ou com a IA importada)."""
-    with gzip.open(z.intel, "rt", encoding="utf-8") as fh:
-        doc = json.load(fh)
-    if z.ia:
-        doc = PK.merge_ai(doc, json.loads(Path(z.ia).read_text(encoding="utf-8")))
+    """Refaz a página a partir de um dossiê gravado + interpretações registradas (ex.: conferência, ou depois de importar a IA)."""
+    doc = _doc(z.intel)
+    if z.book_dir:
+        doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, doc["target_date"]))
     aud = json.loads(Path(z.audit).read_text(encoding="utf-8")) if z.audit else None
     out = UI.inject_file(z.page, doc, aud, z.out, open_tab=z.abrir)
     print(json.dumps(dict(pagina=str(out)), ensure_ascii=False))
 
 
+def importar(pack_path, resp_path, book_dir, day_dir, now=None):
+    """Valida e registra a resposta; etapa esporte → gera o PACOTE_MERCADO; refaz a página da edição com a interpretação."""
+    fo, rec = PK.import_response(pack_path, resp_path, book_dir, now=now)
+    out = dict(registro=fo.name, etapa=rec["etapa"], aceitos=rec["accepted"], rejeitados=rec["rejected"], pacote_mercado=None, pagina=None)
+    day = Path(day_dir)
+    base = f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_{rec['edition_stamp']}"
+    intel = day / f"{base}.json.gz"
+    if not intel.exists():
+        out["aviso"] = f"{intel.name} não encontrado: página não refeita"
+        return out
+    doc = _doc(intel)
+    if rec["etapa"] == "esporte" and rec["accepted"]:
+        mp = PK.build_market(doc, rec)
+        mf = day / f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_PACOTE_MERCADO_{rec['edition_stamp']}__{fo.name.split('__')[-1][:-5]}.json"
+        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        out["pacote_mercado"] = mf.name
+    src = day / f"{base}.html"
+    if src.exists() and rec["accepted"]:
+        doc = PK.merge_ai(doc, PK.load_ia(book_dir, rec["target_date"]))
+        aud = _day_audit(book_dir, rec["target_date"]) or latest_audit(book_dir, rec["target_date"])
+        pg = day / f"{base}_IA_{rec['etapa'].upper()}_{fo.name.split('__')[-1][:-5]}.html"
+        UI.inject_file(src, doc, aud, pg, open_tab=True)
+        out["pagina"] = pg.name
+    return out
+
+
+def pack_for(day_dir, pack_id):
+    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' → arquivo do pacote na pasta do dia (mercado: o mais recente daquela edição)."""
+    d, mode, stamp, etapa = pack_id.split("_")
+    fs = sorted(Path(day_dir).glob(f"BDH_{d}_{mode}_INTEL_PACOTE_{etapa}_{stamp}*.json"))
+    fs = [f for f in fs if json.loads(f.read_text(encoding="utf-8")).get("pack_id") == pack_id]
+    return fs[-1] if fs else None
+
+
 def cmd_importar(z):
-    fo, ok, errs = PK.import_response(z.pack, z.resposta, z.out)
-    print(json.dumps(dict(ia=fo.name, aceitos=len(ok), rejeitados=errs), ensure_ascii=False))
+    if z.resposta:
+        pk = z.pack or pack_for(z.day_dir, json.loads(Path(z.resposta).read_text(encoding="utf-8"))["pack_id"])
+        print(json.dumps(importar(pk, z.resposta, z.book_dir, z.day_dir), ensure_ascii=False))
+        return
+    # pendentes: records/intel/<d>/entrada/*.json ainda não importados (por hash da resposta)
+    done = {r.get("resposta_sha256") for r in PK.load_ia(z.book_dir, z.day)}
+    for f in sorted(Path(z.book_dir, z.day, "entrada").glob("*.json")):
+        raw = f.read_text(encoding="utf-8")
+        if hashlib.sha256(raw.encode()).hexdigest()[:16] in done:
+            continue
+        try:
+            pk = pack_for(z.day_dir, json.loads(raw)["pack_id"])
+            if pk is None:
+                print(f"::warning::{f.name}: pacote não encontrado para o pack_id")
+                continue
+            print(f.name, json.dumps(importar(pk, f, z.book_dir, z.day_dir), ensure_ascii=False))
+        except (Exception, SystemExit) as ex:   # noqa: BLE001
+            print(f"::warning::{f.name}: {ex!r}")
 
 
 def main(argv=None):
@@ -181,15 +256,16 @@ def main(argv=None):
         a.add_argument("--rec-dir", required=True); a.add_argument("--day-dir", required=True)
         a.add_argument("--records", default=None, help="checkout da branch de registros (cache de titulares do E1)")
         a.add_argument("--book-dir", required=True); a.add_argument("--mode", default="PRELIMINAR")
-        a.add_argument("--dist"); a.add_argument("--page"); a.add_argument("--ia"); a.add_argument("--now")
+        a.add_argument("--dist"); a.add_argument("--page"); a.add_argument("--now")
         a.add_argument("--no-names", action="store_true")
     a = sub.add_parser("auditar")
     a.add_argument("--players", required=True); a.add_argument("--teams", required=True)
     a.add_argument("--book-dir", required=True); a.add_argument("--day", required=True)
-    a = sub.add_parser("importar")
-    a.add_argument("--pack", required=True); a.add_argument("--resposta", required=True); a.add_argument("--out", required=True)
+    a = sub.add_parser("importar", help="sem --resposta: importa os pendentes de records/intel/<dia>/entrada/")
+    a.add_argument("--pack"); a.add_argument("--resposta"); a.add_argument("--book-dir", required=True); a.add_argument("--day-dir", required=True)
+    a.add_argument("--day")
     a = sub.add_parser("pagina")
-    a.add_argument("--intel", required=True); a.add_argument("--page"); a.add_argument("--audit"); a.add_argument("--ia"); a.add_argument("--out", required=True)
+    a.add_argument("--intel", required=True); a.add_argument("--page"); a.add_argument("--audit"); a.add_argument("--book-dir"); a.add_argument("--out", required=True)
     a.add_argument("--abrir", action="store_true", help="página abre direto na aba Inteligência")
     z = ap.parse_args(argv)
     if z.cmd == "pre":

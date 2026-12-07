@@ -18,8 +18,13 @@ commit próprio e arquivos próprios. Protocolo `INTEL-1.0`, limiares congelados
    quando oferece o nível esportivo (Over: linha ≤ nível; Under: linha ≥ nível). Não autoriza aposta.
 6. **Livro** (`book.py`): `records/intel/<d>/TESES_<MODO>_<stamp>.jsonl.gz`, um registro por jogador × métrica, gravado uma vez.
    `thesis_id` estável, `record_id` por edição, `revisa` + `estado` (nova/mantida/revisada), `kind` prospectivo × reconstruído.
-7. **Pacote para a IA** (`pack.py`): `BDH_<d>_<MODO>_INTEL_PACOTE_<stamp>.json` com números, protocolo das 25 perguntas,
-   instruções e esquema de resposta. `priority` = casos mais informativos por jogo.
+7. **IA em duas etapas** (`pack.py`): `BDH_<d>_<MODO>_INTEL_PACOTE_ESPORTE_<stamp>.json` (perguntas 1–17, nenhum campo de
+   mercado, até 6 casos por jogo; no T-60/T-30/T-15 só os casos novos ou revisados). A resposta importada é validada e
+   congelada em `records/intel/<d>/IA_ESPORTE_*.json`; só então sai o `..._PACOTE_MERCADO_*.json` (18–25) com a
+   interpretação congelada + coletas da casa. Validação: protocolo, etapa, edição, intérprete, chaves, duplicidades,
+   perguntas, respostas repetidas/genéricas, fontes, fatos citados, média × mediana, odds e comparações, direção da linha,
+   escalação esperada × confirmada, mercado citado na etapa esportiva. Interpretação de outra edição nunca é associada:
+   aparece rotulada como "edição anterior, não revalidada". Sem interpretação = "IA pendente" (só automático).
 8. **Interface** (`page.py`, `tab.js`, `tab.css`): aba **Inteligência** dentro do ENXUTO da edição, gravada em arquivo novo
    `BDH_<d>_<MODO>_INTEL_<stamp>.html` (o ENXUTO original não muda). Mesa da rodada (A), jogo (B), ficha (C) com curva (D),
    matriz com os jogos de cada célula (E), exceções (F), mercado (G), conclusão/IA (H) e auditoria (I).
@@ -32,8 +37,9 @@ commit próprio e arquivos próprios. Protocolo `INTEL-1.0`, limiares congelados
 python ops/intel/run.py pre --players P --teams T --rec-dir <prospective/d/stamp> --day-dir <reports/d> --records <records> --book-dir <records/intel> --mode T60 [--dist v71_dist.csv]
 python ops/intel/run.py reconstruir ... --now 2026-12-05T22:57:00+00:00     # rodada histórica (marca 'reconstruído')
 python ops/intel/run.py auditar --players P --teams T --book-dir <records/intel> --day 2026-12-05
-python ops/intel/run.py importar --pack <PACOTE.json> --resposta <resposta.json> --out <reports/d>
-python ops/intel/run.py pagina --intel <INTEL.json.gz> --page <ENXUTO.html> [--audit A.json] [--ia IA.json] --out <novo.html>
+python ops/intel/run.py importar --book-dir <records/intel> --day-dir <reports/d> --day <d>     # pendentes de intel/<d>/entrada/
+python ops/intel/run.py importar --resposta <resposta.json> --book-dir <records/intel> --day-dir <reports/d>
+python ops/intel/run.py pagina --intel <INTEL.json.gz> --page <ENXUTO.html> [--audit A.json] [--book-dir records/intel] --out <novo.html>
 python -m pytest ops/intel/tests -q
 ```
 
@@ -57,6 +63,19 @@ funções semelhantes contra a defesa, reação ao placar final, motor A–F sim
 cruzamento de mercado por casa/linha/horário, classe integrada, livro com revisões, auditoria de mecanismo, pacote e
 importação da IA, aba na interface, testes.
 
+## Uso diário com Claude ou ChatGPT (sem sessão de programação)
+
+1. Depois da rotina (07h30, T-60, T-30 ou T-15), pegue no Drive (pasta Relatórios) ou na branch `bdh/prospective-records`
+   (`reports/<d>/`) o arquivo `BDH_<d>_<MODO>_INTEL_PACOTE_ESPORTE_<stamp>.json`.
+2. Envie o arquivo ao Claude ou ao ChatGPT com a frase: "Siga as instruções do campo instructions e responda só com o JSON de
+   response_schema." Salve a resposta como `.json`.
+3. No GitHub, branch `bdh/prospective-records`, pasta `intel/<d>/entrada/`: Add file → Upload files → envie a resposta.
+4. Em Actions → "BDH inteligência · importar IA" → Run workflow (data da rodada). Sem esse clique, a próxima rotina
+   (T-60/T-30/T-15) importa sozinha. Erros de validação ficam listados no log e em `intel/<d>/IA_*.json` (campo `rejected`);
+   corrija e envie de novo.
+5. A importação gera `..._INTEL_PACOTE_MERCADO_...json` (Drive e `reports/<d>/`). Repita os passos 2–4 com ele.
+6. A página atualizada sai como `BDH_<d>_<MODO>_INTEL_<stamp>_IA_<ETAPA>_<hora>.html` no Drive e em `reports/<d>/`.
+
 ## Limitações efetivas
 
 - Tempo à frente/atrás durante o jogo exige play-by-play, que não está na base diária: a matriz usa placar final (descritivo).
@@ -65,4 +84,6 @@ importação da IA, aba na interface, testes.
 - "Funções semelhantes" = produção por minuto parecida na métrica (sem posição/tracking).
 - Sem IA automática no Actions: a interpretação é importada pelo pacote (Claude/ChatGPT). Custo zero de API.
 - Base de quintetos não entra na rotina diária (branch de pesquisa); serve à auditoria manual.
+- Auditoria do mecanismo: componentes (exposição, oportunidade coletiva, participação, eficiência, roteiro) contra o
+  habitual, com contrafactual multiplicativo aproximado; influência adversária não é separável num jogo (evidência insuficiente).
 - Frequências são históricas, sobrepostas entre janelas e contextos, e não são probabilidades calibradas.

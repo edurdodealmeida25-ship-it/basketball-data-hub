@@ -252,19 +252,131 @@ def test_integrate_rules():
 
 
 # ------------------------------------------------------------------ IA e página
-def test_pack_import_validation(env, doc, tmp_path):
-    pk = PK.build(doc)
-    pf = tmp_path / "pack.json"
+def _valid_sport(it, i=0):
+    F = it["fatos"]
+    nums = [dict(fato=k, valor=F[k]) for k in ("mediana_temporada", "media_temporada") if k in F]
+    return dict(key=it["key"], respostas={q: f"Resposta própria {i}-{q} sobre {it['jogador']} com base na curva e na matriz deste item." for q in PK.SPORT_Q},
+                conclusao_esportiva=f"Conclusão esportiva própria do item {i} baseada na curva.", niveis_investigar=["Over 1.5"], a_favor=["curva"],
+                contra=["fase"], confirmar_se=["minutos"], invalidar_se=["fora"], numeros=nums, fontes=["curva", "matriz"])
+
+
+def _resp(pk, items, etapa="esporte"):
+    return dict(etapa=etapa, protocol=pk["protocol"], pack_id=pk["pack_id"], interpreter="ChatGPT teste", items=items)
+
+
+def test_sport_pack_has_no_market(env, doc):
+    import copy
+    d = copy.deepcopy(doc)
+    RUN.apply_market(d, env["day"], datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc))
+    pk = PK.build_sport(d)
+    txt = json.dumps(pk["items"], ensure_ascii=False)
+    for k in ('"odd', '"nv_over"', '"market"', '"integrated', '"best_over"', '"p_house"', '"mercado"'):
+        assert k not in txt, k
+    assert pk["etapa"] == "esporte" and set(pk["questions"]) == set(PK.SPORT_Q)
+
+
+def test_two_stage_import_and_validation(env, doc, tmp_path):
+    import copy
+    d = copy.deepcopy(doc)
+    d["edition_stamp"] = "20261210T230000Z"
+    RUN.apply_market(d, env["day"], datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc))
+    BK.write(tmp_path, d, d["edition_stamp"], "prospectivo")
+    pk = PK.build_sport(d)
+    pf = tmp_path / "esporte.json"
     pf.write_text(json.dumps(H.clean(pk)))
-    k = pk["items"][0]["key"]
-    good = dict(key=k, sport={str(i): "x" for i in range(1, 18)}, market={}, integrated_class="Inconclusiva", sources=["curva"])
-    bad = dict(good, key="nao|existe", integrated_class="Aposta certa", sources=["internet"])
+    it0, it1 = pk["items"][0], pk["items"][1]
+    good = _valid_sport(it0)
+    swapped = _valid_sport(it1, 1)                                       # erro do exemplo Jenkins: média × mediana
+    F1 = it1["fatos"]
+    if F1.get("media_temporada") != F1.get("mediana_temporada"):
+        swapped["respostas"]["1"] = f"A média de {F1['mediana_temporada']} pontos mostra o comportamento habitual do jogador."
+    else:
+        swapped["numeros"] = [dict(fato="mediana_temporada", valor=F1["mediana_temporada"] + 3), dict(fato="media_temporada", valor=F1["media_temporada"])]
+    mkt = dict(_valid_sport(pk["items"][2], 2))
+    mkt["respostas"]["5"] = "Contra defesas fortes a odd de 1.90 da casa mostra o mercado desconfiado deste jogador."
+    dup = _valid_sport(it0)
     rf = tmp_path / "r.json"
-    rf.write_text(json.dumps(dict(protocol=pk["protocol"], pack_id=pk["pack_id"], items=[good, bad])))
-    fo, ok, errs = PK.import_response(pf, rf, tmp_path)
-    assert len(ok) == 1 and len(errs) == 1 and "chave inexistente" in errs[0]
-    merged = PK.merge_ai(json.loads(json.dumps(doc)), json.loads(fo.read_text()))
-    assert sum(1 for gm in merged["games"] for pl in gm["players"] for x in (pl.get("metrics") or {}).values() if x.get("ai")) == 1
+    rf.write_text(json.dumps(_resp(pk, [good, swapped, mkt, dup, dict(good, key="nao|existe")])))
+    fo, rec = PK.import_response(pf, rf, tmp_path, now=datetime(2026, 12, 10, 23, 30, tzinfo=timezone.utc))
+    assert rec["accepted"] == 1 and len(rec["rejected"]) == 4, rec["rejected"]
+    j = " ".join(rec["rejected"])
+    assert "duplicado" in j and "inexistente" in j and "cita mercado" in j
+    assert "trocadas" in j or "citado" in j
+    it = rec["items"][0]
+    assert it["record_id"] and it["temporal"] == "prospectivo" and it["niveis"]
+    with pytest.raises(SystemExit):                                     # nunca sobrescreve
+        PK.import_response(pf, rf, tmp_path, now=datetime(2026, 12, 10, 23, 30, tzinfo=timezone.utc))
+    # etapa 2: mercado com a interpretação congelada
+    mp = PK.build_market(d, rec)
+    assert mp["items"][0]["esportiva_congelada"]["conclusao"] == good["conclusao_esportiva"]
+    mi = mp["items"][0]
+    mf = tmp_path / "mercado.json"
+    mf.write_text(json.dumps(H.clean(mp)))
+    F = mi["fatos"]
+    ans = {q: f"Resposta de mercado própria {q} para {mi['jogador']} sem repetir o texto." for q in PK.MARKET_Q}
+    nums = [dict(fato="escalacao", valor=F["escalacao"]), dict(fato="media_temporada", valor=F["media_temporada"])]
+    ok_m = dict(key=mi["key"], respostas=ans, classe_integrada="Inconclusiva", linha_acompanhar="nenhuma", numeros=nums, fontes=["mercado"])
+    wrong = copy.deepcopy(ok_m)
+    wrong["respostas"]["20"] = "A linha subiu e a escalação confirmada do titular reforça; odd 9.99 é maior que 1.50."
+    wrong["conclusao_esportiva"] = "alterada"
+    ok, errs = PK.validate(json.loads(mf.read_text()), _resp(mp, [ok_m], "mercado"))
+    assert len(ok) == 1, errs
+    ok, errs = PK.validate(json.loads(mf.read_text()), _resp(mp, [wrong], "mercado"))
+    j = " ".join(errs)
+    assert not ok and "não pode ser alterado" in j and "odd 9.99" in j
+    if F.get("escalacao") != "confirmada":
+        assert "confirmada" in j
+    if F.get("direcao_linha") != "subiu":
+        assert "direção da linha" in j
+    ok, errs = PK.validate(json.loads(mf.read_text()), _resp(pk, [ok_m], "mercado"))   # pacote de outra etapa/edição
+    assert not ok and errs
+
+
+def test_ai_never_attached_to_other_edition(doc):
+    import copy
+    d = copy.deepcopy(doc)
+    d["edition_stamp"] = "20261210T230000Z"
+    gm = d["games"][0]
+    pl = next(p for p in gm["players"] if p.get("metrics"))
+    m = next(iter(pl["metrics"]))
+    k = f"{d['target_date']}|{gm['id']}|{pl['pid']}|{m}"
+    old = dict(etapa="esporte", mode="T60", edition_stamp="20261210T220000Z", interpreter="x", imported_utc="t", items=[dict(key=k, conclusao_esportiva="c")])
+    PK.merge_ai(d, [old])
+    assert "ai" not in pl["metrics"][m] and pl["metrics"][m]["ai_prev"]["esporte"]["edicao"] == "T60 20261210T220000Z"
+    cur = dict(old, mode=d["mode"], edition_stamp=d["edition_stamp"])
+    PK.merge_ai(d, [old, cur])
+    assert pl["metrics"][m]["ai"]["esporte"] and "ai_prev" not in pl["metrics"][m]
+
+
+def test_mechanism_not_confirmed_by_hit():
+    C = dict(exposicao=[30, 31, "normal"], oportunidade=[100, 98, "normal"], participacao=[20, 21, "normal"], eficiencia=[0.55, 0.80, "acima"],
+             adversario=["—", "—", "sem dado"], roteiro=["—", 3, "normal"])
+    # bateu só por causa da eficiência muito acima do habitual
+    assert BK.classify_mechanism(C, True, "Over", "A", 22.0, 18.5, "pts")[0] == "acerto por mecanismo diferente"
+    assert BK.classify_mechanism(C, True, "Over", "A", 40.0, 18.5, "pts")[0] == "acerto pelo mecanismo previsto"
+    C2 = dict(C, participacao=[None, None, "sem dado"])
+    assert BK.classify_mechanism(C2, True, "Over", "A", 40.0, 18.5, "pts")[0].startswith("inconclusivo")
+    C3 = dict(C, exposicao=[30, 18, "abaixo"], eficiencia=[0.55, 0.55, "normal"], roteiro=["—", 25, "elástico"])
+    r = BK.classify_mechanism(C3, False, "Over", "A", 12.0, 18.5, "pts")
+    assert r[0] == "erro por reação ao roteiro" and r[1] == ["reação (roteiro/minutos)"]
+    C4 = dict(C, eficiencia=[0.55, 0.53, "normal"])
+    assert BK.classify_mechanism(C4, False, "Over", "A", 18.0, 18.5, "pts")[0] == "erro apesar do mecanismo compatível"
+
+
+def test_engine_and_operation_preserved():
+    """O PR só toca ops/intel, docs/INTELIGENCIA.md e workflows; no workflow da operação só ACRESCENTA linhas."""
+    import subprocess
+    root = HERE.parents[2]
+    try:
+        base = subprocess.run(["git", "merge-base", "HEAD", "origin/bdh/game-reports"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+        names = subprocess.run(["git", "diff", "--name-only", base], cwd=root, capture_output=True, text=True, check=True).stdout.split()
+    except Exception:   # noqa: BLE001
+        pytest.skip("sem histórico git da base")
+    allowed = ("ops/intel/", "docs/INTELIGENCIA.md", ".github/workflows/bdh-game-reports.yml", ".github/workflows/bdh-intel-importar.yml")
+    assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
+    diff = subprocess.run(["git", "diff", "-U0", base, "--", ".github/workflows/bdh-game-reports.yml"], cwd=root, capture_output=True, text=True).stdout
+    removed = [ln for ln in diff.splitlines() if ln.startswith("-") and not ln.startswith("---")]
+    assert not removed, removed
 
 
 def test_page_new_file_never_overwrites(env, doc, tmp_path):
@@ -296,7 +408,9 @@ def test_audit_mechanisms(env, doc, tmp_path):
     A = BK.audit(tmp_path, TARGET, env["p"], env["t"])
     assert A is not None and len(A)
     assert set(A[A.played == True].mechanism) <= {"acerto pelo mecanismo previsto", "acerto por mecanismo diferente", "erro apesar do mecanismo compatível",   # noqa: E712
-                                                  "erro com risco sinalizado", "erro de interpretação"}
+                                                  "erro com risco sinalizado", "erro de interpretação", "erro por reação ao roteiro",
+                                                  "inconclusivo (evidência insuficiente)"}
+    assert all(isinstance(c, dict) and "exposicao" in c for c in A[A.played == True].components)   # noqa: E712
     S = BK.summarize(A)
     assert S["geral"]["n"] == int((A.played == True).sum())   # noqa: E712
     _ = gzip

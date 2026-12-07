@@ -27,7 +27,10 @@ const scl = c => `<span class="cl c-${E(c)}" title="${E(SP[c])}">${E(c)} · ${E(
 const LOGC = I.logcols;
 const col = k => LOGC.indexOf(k);
 const AUD = I.audit && I.audit.day===I.meta.date ? new Map(I.audit.rows.map(r=>[`${r.player_id}|${r.metric}|${r.side}`,r])) : null;
-let S = {v:"mesa", g:null, p:null, m:"pts", fm:"all", fc:"all", q:""};
+let S = {v:"mesa", g:null, p:null, m:"pts", fm:"all", fc:"all", fg:"all", fs:"all", fsc:"all", fia:"all", q:""};
+const iaSt = x => x.ai&&x.ai.esporte ? (x.ai.mercado?"ia2":"ia1") : (x.aip?"prev":"pend");
+const IAL = {ia2:"IA esporte + mercado",ia1:"IA esporte (mercado pendente)",prev:"IA de edição anterior",pend:"IA pendente · só automático"};
+const iab = x => { const k = iaSt(x); return `<span class="k ${k==="pend"?"k-calc":k==="prev"?"k-exp":"k-int"}">${IAL[k]}</span>`; };
 const go = o => { Object.assign(S,o); render(); el.scrollIntoView({block:"start"}); };
 const gname = g => `${g.an} @ ${g.hn}`;
 const sides = () => I.games.flatMap(g => g.players.flatMap(p => Object.entries(p.m||{}).flatMap(([m,x]) => ["Over","Under"].map(s => ({g,p,m,x,s,t:x.th[s]})).filter(z=>z.t.level!=null))));
@@ -41,31 +44,35 @@ function mesa(){
   const nP = I.games.reduce((a,g)=>a+g.players.length,0), nNo = I.games.reduce((a,g)=>a+g.players.filter(p=>!p.proj).length,0);
   const nMk = I.meta.market_info ? I.meta.market_info.players_metrics_with_market : 0;
   let h = `<h1>Inteligência esportiva</h1><p class="lead">${E(I.meta.date)} · ${E(I.meta.mode_label)} · linha esportiva congelada às ${E(I.meta.frozen_brt)} (Brasília) e cruzada depois com o mercado gravado · ${E(I.meta.kind)} · protocolo ${E(I.meta.protocol)}</p>`;
-  h += figs([[nP,"jogadores analisados"],[nNo,"sem projeção do V7.1"],[nMk,"jogador × métrica com casa"],[cnt(ORDER[0]),"fundamentadas"],[cnt(ORDER[1]),"condicionais"],[cnt(ORDER[2]),"experimentais"],[cnt(ORDER[3]),"alertas"],[cnt(ORDER[4]),"inconclusivas"]]);
-  h += `<div class="gl">Classificação = leitura para investigar, não autorização de aposta. Cada lado (Over/Under) tem nível próprio, tirado só do histórico do jogador, antes de olhar a casa. ${K.obs} box/registro · ${K.calc} número calculado em Python · ${K.int} texto interpretativo · ${K.exp} depende de mecanismo não validado.</div>`;
+  h += figs([[nP,"jogadores analisados"],[nNo,"sem projeção do V7.1"],[nMk,"jogador × métrica com casa"],[cnt(ORDER[0]),"fundamentadas"],[cnt(ORDER[1]),"condicionais"],[cnt(ORDER[2]),"experimentais"],[cnt(ORDER[3]),"alertas"],[cnt(ORDER[4]),"inconclusivas"],[all.filter(z=>iaSt(z.x)==="ia1"||iaSt(z.x)==="ia2").length,"lados com interpretação da IA"]]);
+  h += `<div class="gl">Classificação = leitura para investigar, não autorização de aposta. Cada lado (Over/Under) tem nível próprio, tirado só do histórico do jogador, antes de olhar a casa. ${K.obs} box/registro · ${K.calc} número calculado em Python · ${K.int} texto interpretativo · ${K.exp} depende de mecanismo não validado. Sem interpretação importada, o caso aparece como <b>IA pendente</b>: os números e a classificação são automáticos. Ausente = dado que não existe nas fontes (nunca é preenchido).</div>`;
   h += `<div class="sec"><h3>Partidas</h3><div class="tw"><table><tr><th>Jogo</th><th>Início</th><th>Roteiro (referência)</th>${ORDER.map(c=>`<th>${icl(c)}</th>`).join("")}<th>Jogadores</th></tr>` +
     I.games.map(g => { const z = all.filter(a=>a.g===g); return `<tr class="row" data-g="${E(g.id)}"${g.started?' style="opacity:.55"':""}><td><b>${E(gname(g))}</b></td><td>${E(g.tip)}${g.started?" · iniciado":""}</td><td>${E(g.ctx.script||"—")}</td>${ORDER.map(c=>`<td>${z.filter(a=>a.t.integrated===c).length}</td>`).join("")}<td>${g.players.length}</td></tr>`; }).join("") + `</table></div></div>`;
   h += `<div class="sec"><h3>Teses da rodada</h3><p class="mu">Todos os lados com nível esportivo, inclusive de jogadores sem seleção do V7.1 e sem preço. Toque para abrir a ficha.</p>
-    <div class="itop"><select id="ifm"><option value="all">Todas as métricas</option>${Object.entries(MK).map(([k,v])=>`<option value="${k}"${S.fm===k?" selected":""}>${v}</option>`).join("")}</select>
-    <select id="ifc"><option value="all">Todas as classes</option>${ORDER.map(c=>`<option${S.fc===c?" selected":""}>${E(c)}</option>`).join("")}</select>
+    <div class="itop"><select id="ifg"><option value="all">Todos os jogos</option>${I.games.map(g=>`<option value="${E(g.id)}"${S.fg===g.id?" selected":""}>${E(gname(g))}</option>`).join("")}</select>
+    <select id="ifm"><option value="all">Todas as métricas</option>${Object.entries(MK).map(([k,v])=>`<option value="${k}"${S.fm===k?" selected":""}>${v}</option>`).join("")}</select>
+    <select id="ifs"><option value="all">Over e Under</option><option value="Over"${S.fs==="Over"?" selected":""}>Over</option><option value="Under"${S.fs==="Under"?" selected":""}>Under</option></select>
+    <select id="ifsc"><option value="all">Classe esportiva (todas)</option>${Object.entries(SP).map(([k,v])=>`<option value="${k}"${S.fsc===k?" selected":""}>${k} · ${v}</option>`).join("")}</select>
+    <select id="ifc"><option value="all">Classe integrada (todas)</option>${ORDER.map(c=>`<option${S.fc===c?" selected":""}>${E(c)}</option>`).join("")}</select>
+    <select id="ifia"><option value="all">IA: todos</option>${Object.entries(IAL).map(([k,v])=>`<option value="${k}"${S.fia===k?" selected":""}>${v}</option>`).join("")}</select>
     <input class="q" id="iq" type="search" placeholder="Jogador ou time" value="${E(S.q)}"></div><div class="tw" id="ilist"></div></div>`;
   if (I.audit) h += auditBlock();
   el.innerHTML = h;
   el.querySelectorAll("[data-g]").forEach(r => r.onclick = () => go({v:"jogo", g:r.dataset.g}));
-  const upd = () => { S.fm = $i("ifm").value; S.fc = $i("ifc").value; S.q = $i("iq").value; list(all); };
-  ["ifm","ifc"].forEach(i => $i(i).onchange = upd); $i("iq").oninput = upd; list(all);
+  const upd = () => { ["fg","fm","fs","fsc","fc","fia"].forEach(k => S[k] = $i("i"+k).value); S.q = $i("iq").value; list(all); };
+  ["ifg","ifm","ifs","ifsc","ifc","ifia"].forEach(i => $i(i).onchange = upd); $i("iq").oninput = upd; list(all);
 }
 const $i = id => document.getElementById(id);
 function list(all){
   const q = S.q.trim().toLowerCase();
-  let z = all.filter(a => (S.fm==="all"||a.m===S.fm) && (S.fc==="all"||a.t.integrated===S.fc) && (!q || (a.p.n+" "+a.p.team+" "+gname(a.g)).toLowerCase().includes(q)));
+  let z = all.filter(a => (S.fm==="all"||a.m===S.fm) && (S.fc==="all"||a.t.integrated===S.fc) && (S.fg==="all"||a.g.id===S.fg) && (S.fs==="all"||a.s===S.fs) && (S.fsc==="all"||a.t.cls===S.fsc) && (S.fia==="all"||iaSt(a.x)===S.fia) && (!q || (a.p.n+" "+a.p.team+" "+gname(a.g)).toLowerCase().includes(q)));
   z.sort((a,b)=>ORDER.indexOf(a.t.integrated)-ORDER.indexOf(b.t.integrated) || (b.t.f||0)-(a.t.f||0));
   const tot = z.length; z = z.slice(0,250);
-  $i("ilist").innerHTML = `<table><tr><th>Jogador</th><th>Jogo</th><th>Tese</th><th>Esportiva</th><th>Hist.</th><th>Casa</th><th>Integrada</th></tr>` + z.map(a => {
+  $i("ilist").innerHTML = `<table><tr><th>Jogador</th><th>Jogo</th><th>Tese</th><th>Esportiva</th><th>Hist.</th><th>Casa</th><th>Integrada</th><th>IA</th></tr>` + z.map(a => {
     const mk = a.x.mk||{}, sv = (mk.sides||{})[a.s]||{};
     return `<tr class="row" data-gp="${E(a.g.id)}|${a.p.pid}|${a.m}"><td><b>${E(a.p.n)}</b> <span class="mu">${E(a.p.team)}${a.p.proj?"":" · sem projeção"}</span></td><td>${E(gname(a.g))} ${E(a.g.tip)}</td>
       <td>${a.s==="Over"?"Mais de":"Menos de"} ${n1(a.t.level)} ${MKs[a.m]}</td><td>${scl(a.t.cls)}</td><td>${pc(a.t.f)} <span class="mu">${a.t.n} j</span></td>
-      <td>${mk.available?`${n1(mk.line)} · ${od(a.s==="Over"?mk.over:mk.under)}${sv.f_hist!=null?` <span class="mu">hist ${pc(sv.f_hist)}</span>`:""}`:'<span class="mu">sem casa</span>'}</td><td>${icl(a.t.integrated)}</td></tr>`; }).join("") + `</table>` + (tot>250?`<p class="mu">Mostrando 250 de ${tot}; use os filtros.</p>`:"");
+      <td>${mk.available?`${n1(mk.line)} · ${od(a.s==="Over"?mk.over:mk.under)}${sv.f_hist!=null?` <span class="mu">hist ${pc(sv.f_hist)}</span>`:""}`:'<span class="mu">sem casa</span>'}</td><td>${icl(a.t.integrated)}</td><td>${iab(a.x)}</td></tr>`; }).join("") + `</table>` + (tot>250?`<p class="mu">Mostrando 250 de ${tot}; use os filtros.</p>`:"");
   $i("ilist").querySelectorAll("[data-gp]").forEach(r => r.onclick = () => { const [g,p,m] = r.dataset.gp.split("|"); go({v:"ficha", g, p:+p, m}); });
 }
 
@@ -131,7 +138,7 @@ function ficha(){
       <span>Casa</span><span>${mk.available?`linha ${n1(sv.line)} · odd ${od(sv.odd)} · exige produção <b>${E(sv.requirement)}</b> (hist ${pc(sv.f_hist)}) · casa sem margem ${pc(sv.p_house)} · V7.1 ${pc(sv.v71)}`:"sem mercado gravado"}</span></div>
       ${["D","C","E","B","F"].map(k=>fl(k).length?`<p class="qa"><b>${W[k]}:</b></p><ul>${fl(k).map(f=>`<li>${E(f.k)}: ${E(f.t)}${k==="E"?" "+K.exp:""}</li>`).join("")}</ul>`:"").join("")}
       ${t.integrated_why&&t.integrated_why.length?`<p class="mu">Integrada: ${E(t.integrated_why.join("; "))}</p>`:""}
-      ${a?`<p class="qa"><b>Realizado:</b> ${a.played?`${n1(a.real,0)} em ${n1(a.minutes,0)} min (V3 ${n1(a.proj_min,0)}) · ${a.hit?"bateu":"não bateu"} · ${E(a.mechanism)}${a.errors&&a.errors.length?" · "+E(a.errors.join(", ")):""}${a.ret_unit!=null?` · retorno na linha da casa ${n1(a.ret_unit,2)} u`:""}`:"não jogou"}</p>`:""}</div>`; }).join("") + `</div>`;
+      ${a?`<p class="qa"><b>Realizado:</b> ${a.played?`${n1(a.real,0)} em ${n1(a.minutes,0)} min (V3 ${n1(a.proj_min,0)}) · ${a.hit?"bateu":"não bateu"} · ${E(a.mechanism)}${a.errors&&a.errors.length?" · "+E(a.errors.join(", ")):""}${a.deviations&&a.deviations.length?` <span class="mu">(desvios × habitual: ${E(a.deviations.join(", "))})</span>`:""}${a.ret_unit!=null?` · retorno na linha da casa ${n1(a.ret_unit,2)} u`:""}`:"não jogou"}</p>`:""}</div>`; }).join("") + `</div>`;
   h += aiBlock(x);
   // D. curva
   h += `<div class="sec"><h3>D · Curva de sustentação</h3><p class="mu">${E(x.cv.note)}</p>${curveSvg(x,mk)}<details><summary>Tabela dos degraus</summary><div class="tw"><table><tr><th>Degrau</th><th>Temporada</th><th>IC 90%</th><th>L10</th><th>L5</th><th>Margem média acima / abaixo</th></tr>${x.cv.s.map(r=>`<tr><td>Mais de ${r[0]}</td><td>${r[2]}/${r[1]} (${pc(r[1]?r[2]/r[1]:null)})</td><td>${pc(r[7])}–${pc(r[8])}</td><td>${r[3]}/${r[4]}</td><td>${r[5]}/${r[6]}</td><td>${n1(r[9])} / ${n1(r[10])}</td></tr>`).join("")}</table></div></details></div>`;
@@ -186,18 +193,28 @@ function gameTable(p, idx, L){
     return `<tr style="${hit}"><td>${E(r[col("d")])}</td><td>${E(r[col("opp")])}</td><td>${r[col("h")]?"casa":"fora"}</td><td>${n1(r[col("min")],0)}</td><td>${r[col("pts")]}</td><td>${r[col("reb")]}</td><td>${r[col("ast")]}</td><td>${r[col("fg3m")]}</td><td>${r[col("fga")]}</td><td>${r[col("fg3a")]}</td><td>${r[col("fta")]}</td><td>${r[col("mar")]>0?"+":""}${r[col("mar")]}</td><td>${r[col("st")]==null?"?":r[col("st")]?"sim":"não"}</td><td>${r[col("rest")]??"–"}</td></tr>`; }).join("") + `</table>`;
 }
 function aiBlock(x){
+  const li = arr => (arr&&arr.length) ? arr.map(E).join(" · ") : '<span class="mu">—</span>';
+  const qa = (o) => Object.entries(o||{}).map(([k,v])=>`<p class="qa"><b>${k}. ${E(I.q[k])}</b> ${E(v)}</p>`).join("");
+  const conf = `<div class="grow"><span>Confirma se</span><span>${li(x.cf||[])} ${K.calc}</span><span>Invalida se</span><span>${li(x.inv||[])} ${K.calc}</span></div>`;
+  const auto = `<details><summary>Respostas automáticas 1–17 (só números, sem interpretação) ${K.calc}</summary>${qa(x.an)}</details>`;
   const a = x.ai;
-  if (a) return `<div class="sec"><h3>H · Conclusão da IA ${K.int}</h3><p class="mu">Interpretação de ${E(a.interpreter||"IA")} importada em ${E(a.imported_utc||"")}, sobre os números deste pacote. Fontes citadas: ${E((a.sources||[]).join(", "))}.</p>
-    <p class="qa"><b>Conclusão esportiva:</b> ${E(a.sport_conclusion)}</p><p class="qa"><b>Classe integrada:</b> ${icl(a.integrated_class)}</p>
-    <div class="grow"><span>A favor</span><span>${E((a.evidence_for||[]).join(" · "))}</span><span>Contra</span><span>${E((a.evidence_against||[]).join(" · "))}</span><span>Confirma se</span><span>${E((a.confirm_if||[]).join(" · "))}</span><span>Invalida se</span><span>${E((a.invalidate_if||[]).join(" · "))}</span></div>
-    <details><summary>Protocolo completo (25 perguntas)</summary>${Object.entries(Object.assign({},a.sport||{},a.market||{})).map(([k,v])=>`<p class="qa"><b>${k}. ${E(I.q[k])}</b> ${E(v)}</p>`).join("")}</details></div>`;
-  return `<div class="sec"><h3>H · Conclusão</h3><p class="mu">Interpretação da IA ainda não importada para este caso. Abaixo, as respostas automáticas montadas só com os números (sem interpretação livre). ${K.calc}</p><p class="qa"><b>17. ${E(I.q["17"])}</b> ${E(x.an["17"])}</p>
-    <details><summary>Perguntas 1–16</summary>${Object.entries(x.an).filter(([k])=>+k<17).map(([k,v])=>`<p class="qa"><b>${k}. ${E(I.q[k])}</b> ${E(v)}</p>`).join("")}</details></div>`;
+  if (a && a.esporte) { const s = a.esporte, m = a.mercado;
+    return `<div class="sec"><h3>H · Conclusão explicada pela IA ${K.int}</h3>
+    <p class="mu">Etapa esportiva: ${E(s.interpreter)} · importada ${E(s.imported_utc)} · ${E(s.temporal)} · registro ${E(s.registro)}. ${m?`Etapa de mercado: ${E(m.interpreter)} · ${E(m.imported_utc)}.`:"Etapa de mercado ainda pendente."}</p>
+    <p class="qa"><b>Conclusão esportiva (congelada antes do mercado):</b> ${E(s.conclusao_esportiva)}</p><p class="qa"><b>Níveis a investigar:</b> ${li(s.niveis_investigar)}</p>
+    <div class="grow"><span>A favor</span><span>${li(s.a_favor)}</span><span>Contra</span><span>${li(s.contra)}</span><span>Confirma se</span><span>${li(s.confirmar_se)}</span><span>Invalida se</span><span>${li(s.invalidar_se)}</span></div>
+    ${m?`<p class="qa"><b>Mercado:</b> ${icl(m.classe_integrada)} · acompanhar: ${E(m.linha_acompanhar)}</p>${m.invalidar_se&&m.invalidar_se.length?`<p class="qa"><b>Invalida a avaliação de mercado:</b> ${li(m.invalidar_se)}</p>`:""}`:`<p class="mu">Classe integrada automática nos cartões acima ${K.calc}; a da IA aparece depois da etapa de mercado.</p>`}
+    <details><summary>Respostas da IA (${m?"25":"17"} perguntas)</summary>${qa(s.respostas)}${m?qa(m.respostas):""}</details>${auto}</div>`; }
+  let h = `<div class="sec"><h3>H · Conclusão <span class="k k-calc">IA pendente</span></h3><p class="mu">Nenhuma interpretação da IA foi importada para esta edição. O texto abaixo é montado automaticamente com os números (sem interpretação livre) e não deve ser lido como análise da IA.</p>
+    <p class="qa"><b>17. ${E(I.q["17"])}</b> ${E(x.an["17"])} ${K.calc}</p>${conf}`;
+  if (x.aip && x.aip.esporte) { const p = x.aip.esporte;
+    h += `<div class="gl"><b>Interpretação de edição anterior (${E(p.edicao)}), não revalidada para esta edição ${K.exp}:</b> ${E(p.conclusao_esportiva)}${x.aip.mercado?` · mercado naquela edição: ${E(x.aip.mercado.classe_integrada)}`:""}</div>`; }
+  return h + auto + `</div>`;
 }
 function auditBlock(){
   const A = I.audit, S2 = A.summary||{}; const G = S2.geral||{};
-  const rows = Object.entries(S2).filter(([k])=>k.startsWith("classe")||k.startsWith("integrada")||k==="geral");
-  return `<div class="sec"><h3>I · Auditoria ${A.day===I.meta.date?"desta rodada":"da rodada de "+E(A.day)} (tese pré-jogo × realizado)</h3><p class="mu">${E(A.note||"")} Taxa = lados que bateram no nível esportivo. Retorno = 1 unidade na linha e no preço gravados da casa (devolução = 0). IC 90% de Wilson. Amostra de uma rodada não valida nada.</p>
+  const rows = Object.entries(S2).filter(([k])=>k.startsWith("classe")||k.startsWith("integrada")||k==="geral"||k==="com interpretação da IA");
+  return `<div class="sec"><h3>I · Auditoria ${A.day===I.meta.date?"desta rodada":"da rodada de "+E(A.day)} (tese pré-jogo × realizado)</h3><p class="mu">${E(A.note||"")} Taxa = lados que bateram no nível esportivo. Retorno = 1 unidade na linha e no preço gravados da casa (devolução = 0). IC 90% de Wilson. Mecanismo: cada componente (exposição, oportunidade coletiva, participação, eficiência, roteiro) é comparado ao habitual; "pelo mecanismo previsto" só quando o nível ainda bateria com os desvios favoráveis de volta ao habitual. Influência adversária não é separável num jogo (evidência insuficiente). Amostra de uma rodada não valida nada.</p>
     <div class="tw"><table><tr><th>Grupo</th><th>n</th><th>Bateram</th><th>Taxa</th><th>IC 90%</th><th>Hist. médio</th><th>Com casa</th><th>Retorno (u)</th></tr>${rows.map(([k,v])=>`<tr><td>${E(k)}</td><td>${v.n}</td><td>${v.hits}</td><td>${pc(v.rate)}</td><td>${pc(v.ic90[0])}–${pc(v.ic90[1])}</td><td>${pc(v.f_hist)}</td><td>${v.market_n}</td><td>${v.ret==null?"–":n1(v.ret,2)}</td></tr>`).join("")}</table></div>
     <p class="qa"><b>Mecanismos:</b> ${Object.entries(S2.mecanismos||{}).map(([k,v])=>`${E(k)} ${v}`).join(" · ")}</p><p class="qa"><b>Tipos de erro:</b> ${Object.entries(S2.erros||{}).map(([k,v])=>`${E(k)} ${v}`).join(" · ")||"—"} · não jogaram: ${S2.nao_jogou??0}</p></div>`;
 }
