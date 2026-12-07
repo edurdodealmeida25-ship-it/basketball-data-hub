@@ -1,0 +1,107 @@
+name: BDH diagnostic - alternate lines in one NBA game
+on:
+  push:
+    branches: ['bdh/diagnostico-sgo-20261207']
+    paths: ['.github/workflows/bdh-sgo-alt-lines-one-event.yml']
+permissions: {}
+jobs:
+  one-pregame-request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Compare six frozen lines without logging credentials or prices
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json, os, sys
+          from decimal import Decimal, InvalidOperation
+          from urllib.parse import urlencode
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          from urllib.error import HTTPError, URLError
+          
+          EVENT = "4Ek2VGogcmGQKH2v12f4"
+          START = "2026-12-08T01:00:00+00:00"
+          TARGETS = {
+              "points-MATAS_BUZELIS_1_NBA-game-ou-over": "12.5",
+              "rebounds-MATAS_BUZELIS_1_NBA-game-ou-over": "4.5",
+              "assists-MATAS_BUZELIS_1_NBA-game-ou-under": "3.5",
+              "points-JALEN_SMITH_1_NBA-game-ou-over": "12.5",
+              "assists-PATRICK_WILLIAMS_1_NBA-game-ou-under": "2.5",
+              "points-DAYRON_SHARPE_1_NBA-game-ou-over": "5.5",
+          }
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          def is_price(row):
+              try:
+                  return row.get("available") is True and abs(Decimal(str(row.get("odds")))) >= 100
+              except (InvalidOperation, TypeError, ValueError):
+                  return False
+          
+          def exact(row, line):
+              try:
+                  return is_price(row) and Decimal(str(row.get("overUnder"))) == Decimal(line)
+              except (InvalidOperation, TypeError, ValueError):
+                  return False
+          
+          def analyze(event):
+              out = dict(alternate_rows=0, available_alternate_rows=0, exact_cases=0,
+                         exact_alt_cases=0, cases_with_market=0, target_cases=len(TARGETS))
+              for market, line in TARGETS.items():
+                  offer = (event.get("odds") or {}).get(market) or {}
+                  out["cases_with_market"] += bool(offer)
+                  main, alt = False, False
+                  for row in (offer.get("byBookmaker") or {}).values():
+                      if not isinstance(row, dict):
+                          continue
+                      main |= exact(row, line)
+                      rows = row.get("altLines") or []
+                      if not isinstance(rows, list):
+                          raise ValueError("Unexpected alternate-line schema")
+                      for item in rows:
+                          if isinstance(item, dict):
+                              out["alternate_rows"] += 1
+                              out["available_alternate_rows"] += is_price(item)
+                              alt |= exact(item, line)
+                  out["exact_alt_cases"] += alt
+                  out["exact_cases"] += main or alt
+              return out
+          
+          def check():
+              market = next(iter(TARGETS))
+              data = {"odds":{market:{"byBookmaker":{"demo":{"available":False,"odds":"-110","overUnder":"12.5",
+                     "altLines":[{"available":True,"odds":"-125","overUnder":"12.5"},{"available":False,"odds":"-120","overUnder":"12.5"}]}}}}}
+              result = analyze(data)
+              assert result == dict(alternate_rows=2,available_alternate_rows=1,exact_cases=1,exact_alt_cases=1,cases_with_market=1,target_cases=6)
+          
+          check()
+          now = dt.datetime.now(dt.timezone.utc)
+          if now >= dt.datetime.fromisoformat(START):
+              sys.exit("Stopped before calling API: pregame cutoff passed")
+          key = os.environ.get("SPORTSGAMEODDS_API_KEY", "").strip()
+          if not key:
+              sys.exit("Stopped before calling API: existing secret unavailable")
+          options = {"eventID":EVENT, "includeAltLines":"true", "oddID":",".join(TARGETS), "started":"false", "limit":"1"}
+          url = "https://api.sportsgameodds.com/v2/events/?" + urlencode(options)
+          req = Request(url, headers={"x-api-key":key, "accept":"application/json"})
+          try:
+              with build_opener(NoRedirect).open(req, timeout=25) as response:
+                  body = json.load(response)
+          except HTTPError as err:
+              sys.exit(f"SportsGameOdds request returned HTTP {err.code}")
+          except (URLError, TimeoutError, ValueError):
+              sys.exit("SportsGameOdds request failed or response was not JSON")
+          if not body.get("success"):
+              sys.exit("SportsGameOdds response was not successful")
+          events = body.get("data") or []
+          if len(events) != 1 or events[0].get("eventID") != EVENT:
+              sys.exit("No matching pregame event returned")
+          if not (events[0].get("status") or {}).get("started") is False:
+              sys.exit("Could not verify the event was pregame")
+          print(json.dumps(dict(captured_at_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
+                                provider_notice_present=bool(body.get("notice")), **analyze(events[0]))))
+          PY
