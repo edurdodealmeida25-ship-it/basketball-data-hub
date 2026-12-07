@@ -223,7 +223,9 @@ def test_market_capture_rules(env):
     mk = MK.read(C, dict(n="Casa 0"), "pts", x, "2026-12-11T00:00:00+00:00", ed)
     assert mk["line"] == 14.5 and mk["capture_kind"] == "T-60/T-30" and mk["movement"]["first_line"] == 13.5
     assert any(b["stale"] for b in mk["books"])                     # fanduel sem atualização desde 09h
-    assert {z["L"] for z in mk["ladder"]} == {14.5, 15.5}           # linha alternativa de outra casa
+    assert {z["L"] for z in mk["ladder"] if z["in_last"]} == {14.5, 15.5}   # linha alternativa de outra casa (última captura)
+    old = [z for z in mk["ladder"] if not z["in_last"]]
+    assert [z["L"] for z in old] == [13.5] and old[0]["best_over_utc"] < mk["capture_utc"]   # linha que só existiu antes fica marcada
     late = datetime(2026, 12, 11, 2, 0, tzinfo=timezone.utc)
     assert MK.read(C, dict(n="Casa 0"), "pts", x, "2026-12-11T00:00:00+00:00", late)["stale"] is True
 
@@ -257,7 +259,10 @@ def _valid_sport(it, i=0):
     nums = [dict(fato=k, valor=F[k]) for k in ("mediana_temporada", "media_temporada") if k in F]
     return dict(key=it["key"], respostas={q: f"Resposta própria {i}-{q} sobre {it['jogador']} com base na curva e na matriz deste item." for q in PK.SPORT_Q},
                 conclusao_esportiva=f"Conclusão esportiva própria do item {i} baseada na curva.", niveis_investigar=["Over 1.5"], a_favor=["curva"],
-                contra=["fase"], confirmar_se=["minutos"], invalidar_se=["fora"], numeros=nums, fontes=["curva", "matriz"])
+                contra=["fase"], confirmar_se=["minutos"], invalidar_se=["fora"], numeros=nums, fontes=["curva", "matriz"],
+                tese=dict(lado="Over", nivel=1.5, mecanismo_principal="exposição", direcoes=dict(exposicao="estável", oportunidade="estável",
+                          participacao="estável", eficiencia="incerto"), condicoes_necessarias=["minutos habituais"], contradicoes=["fase recente"],
+                          criterios_invalidacao=["fora do jogo"], evidencias=["curva"], dados_ausentes=["tracking"]))
 
 
 def _resp(pk, items, etapa="esporte"):
@@ -284,7 +289,12 @@ def test_two_stage_import_and_validation(env, doc, tmp_path):
     pk = PK.build_sport(d)
     pf = tmp_path / "esporte.json"
     pf.write_text(json.dumps(H.clean(pk)))
+    # INTEL-1.1: a ordem do pacote não depende mais do mercado; para conferir odds citadas, o item válido precisa ter captura
+    withmk = {PK._key(d["target_date"], gm, pl, m) for gm, pl, m, x in PK._iter(d) if (x.get("market") or {}).get("available")}
+    pk["items"].sort(key=lambda i: i["key"] not in withmk)
+    pf.write_text(json.dumps(H.clean(pk)))
     it0, it1 = pk["items"][0], pk["items"][1]
+    assert it0["key"] in withmk
     good = _valid_sport(it0)
     swapped = _valid_sport(it1, 1)                                       # erro do exemplo Jenkins: média × mediana
     F1 = it1["fatos"]

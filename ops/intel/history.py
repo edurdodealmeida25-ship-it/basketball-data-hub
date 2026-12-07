@@ -25,7 +25,10 @@ import potential as PT  # noqa: E402
 
 PAR = json.loads((HERE / "params.json").read_text(encoding="utf-8"))
 METRICS = PAR["metrics"]
-ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
+COMBOS = PAR.get("combos", {})                 # mercados combinados: soma das métricas do MESMO jogador no MESMO jogo (descritivo)
+ALL = METRICS + list(COMBOS)
+ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3", pr="pontos + rebotes", pa="pontos + assistências",
+          ra="rebotes + assistências", pra="pontos + rebotes + assistências")
 TEAM_KEY = dict(pts="pts", reb="reb", ast="ast", fg3m="fg3m")
 
 
@@ -152,9 +155,11 @@ def player_games(p, t, g, pid, tid, date, pre_tabs, rest, starters):
         return x, dict(cur=cur, mixed=False, n_cur=0)
     tt = t[["game_id", "team_id", "fga", "fgm", "fg3a", "fg3m", "fta", "reb", "ast", "pts", "min"]].rename(
         columns=lambda c: c if c in ("game_id", "team_id") else "t_" + c)
-    oo = t[["game_id", "team_id", "reb", "pts"]].rename(columns={"team_id": "opp_team_id", "reb": "o_reb", "pts": "o_pts"})
+    oo = t[["game_id", "team_id", "reb", "pts", "fga", "fgm"]].rename(columns={"team_id": "opp_team_id", "reb": "o_reb", "pts": "o_pts", "fga": "o_fga", "fgm": "o_fgm"})
     gp = g[["game_id", "team_id", "pace", "poss"]].rename(columns={"pace": "g_pace", "poss": "g_poss"})
     x = x.merge(tt, on=["game_id", "team_id"], how="left").merge(oo, on=["game_id", "opp_team_id"], how="left").merge(gp, on=["game_id", "team_id"], how="left")
+    for c, parts in COMBOS.items():
+        x[c] = x[list(parts)].sum(axis=1, min_count=len(parts))
     x["glen"] = pd.to_numeric(x.t_min, errors="coerce").clip(lower=48).fillna(48)
     x["margin"] = x.t_pts - x.o_pts
     x["win"] = (x.margin > 0).astype(int)
@@ -199,8 +204,11 @@ def identity(fr, m, info):
     win = {lab: _w(w[m]) for lab, w in (("temporada", S), ("L10", L10), ("L5", L5))}
     mins = {lab: _w(w.mins) for lab, w in (("temporada", S), ("L10", L10), ("L5", L5))}
     st = fr.starter.dropna()
-    vol_col = dict(pts="tsa", fg3m="fg3a", reb="reb_opp", ast="ast_opp")[m]
-    sus = EV.sustain(_ev_frame(fr), m)
+    vol_col = dict(pts="tsa", fg3m="fg3a", reb="reb_opp", ast="ast_opp", ra="reb_opp").get(m, "tsa")
+    try:
+        sus = EV.sustain(_ev_frame(fr), m)
+    except KeyError:   # combinado: a tendência é lida nos componentes (pts/reb/ast), não no total
+        sus = dict(structural=dict(label="ver componentes", txt="Combinado: tendência lida em cada componente."), txt="Combinado: ver os componentes.")
     cvm = (mins["temporada"] or {}).get("sd")
     return dict(windows=win, minutes=mins,
                 minutes_stability=("estável" if cvm is not None and mins["temporada"]["mean"] and cvm / mins["temporada"]["mean"] < 0.15 else
@@ -264,13 +272,14 @@ def context_defs(fr, m, mates, names):
                                                    (f"elástico (≥ {C['margin_elastic']})", fr.margin.abs() >= C["margin_elastic"])]),
         ("Placar final do time (realizado)", "realizado", [(f"venceu por ≥ {C['margin_elastic']}", fr.margin >= C["margin_elastic"]),
                                                           (f"perdeu por ≥ {C['margin_elastic']}", fr.margin <= -C["margin_elastic"])]),
-        (f"Adversário em {ML[m]} (até a véspera)", "pré-jogo", [(OPP_LBL[k], fr["opp_" + m] == k) for k in (0, 1, 2)]),
         ("Ritmo esperado (até a véspera)", "pré-jogo", [(PACE_LBL[k], fr.pace_exp == k) for k in (0, 1, 2)]),
         ("Titularidade (ESPN)", "pré-jogo*", [("titular", fr.starter == 1), ("reserva", fr.starter == 0)]),
         ("Minutos (realizado)", "realizado", [(f"{a}–{b} min" if b < 99 else f"{a}+ min", (fr.mins >= a) & (fr.mins < b)) for a, b in zip(mb, mb[1:])]),
         ("Mando", "pré-jogo", [("casa", fr.home == 1), ("fora", fr.home == 0)]),
         ("Descanso", "pré-jogo", [("2º jogo seguido", fr.rest == 1), ("1 dia", fr.rest == 2), ("2+ dias", fr.rest >= 3)]),
     ]
+    if "opp_" + m in fr:   # combinados não têm concessão própria da defesa (ver componentes)
+        d.insert(3, (f"Adversário em {ML[m]} (até a véspera)", "pré-jogo", [(OPP_LBL[k], fr["opp_" + m] == k) for k in (0, 1, 2)]))
     for mid, mpg in mates:
         pres = fr.game_id.isin(set(MATE_GAMES.get(mid, ())))
         d.append((f"Com {names.get(mid, mid)} ({mpg:.0f} min/j)", "pré-jogo*", [("presente", pres), ("ausente", ~pres)]))
@@ -321,7 +330,8 @@ def factors(r, m, N, direction, mates_absent):
             f.append(("exposição", f"{r.mins:.0f} min (mediana {N['mins']:.0f})", "observado"))
     vol = dict(pts=(r.tsa / r.mins, N["tsa_pm"], "tentativas/min"), fg3m=(r.fg3a / r.mins, N["fg3a_pm"], "3PA/min"),
                reb=(r.reb_opp / r.mins, N["reb_opp_pm"], "rebotes do jogo em quadra/min (proxy)"),
-               ast=(r.ast_opp / r.mins, N["ast_opp_pm"], "cestas dos companheiros em quadra/min (proxy)"))[m]
+               ast=(r.ast_opp / r.mins, N["ast_opp_pm"], "cestas dos companheiros em quadra/min (proxy)"),
+               ra=(r.reb_opp / r.mins, N["reb_opp_pm"], "rebotes do jogo em quadra/min (proxy)")).get(m, (r.tsa / r.mins, N["tsa_pm"], "tentativas/min"))
     if np.isfinite(vol[0]) and vol[1] > 0:
         rv = vol[0] / vol[1]
         if (direction < 0 and rv <= E["vol_low"]) or (direction > 0 and rv >= E["vol_high"]):
@@ -346,7 +356,7 @@ def factors(r, m, N, direction, mates_absent):
         f.append(("roteiro", f"placar elástico ({int(r.margin):+d})", "observado"))
     if r.glen > 48:
         f.append(("roteiro", "prorrogação", "observado"))
-    oc = getattr(r, "opp_" + m)
+    oc = getattr(r, "opp_" + m, None)
     if oc is not None and np.isfinite(oc if oc is not None else np.nan):
         if (direction < 0 and oc == 0) or (direction > 0 and oc == 2):
             f.append(("adversário", f"adversário {OPP_LBL[int(oc)]} em {ML[m]}", "associado (hipótese)"))
@@ -406,8 +416,10 @@ class Opp:
         cur = self.cur
         q = p[(p.game_date < self.date) & (p.season_label == cur) & (p.mins > 0)].copy()
         q["tsa"] = q.fga + 0.44 * q.fta
+        for c, parts in COMBOS.items():
+            q[c] = q[list(parts)].sum(axis=1)
         self.q = q
-        agg = q.groupby("player_id").agg(n=("game_id", "size"), mins=("mins", "sum"), **{f"s_{k}": (k, "sum") for k in ("pts", "reb", "ast", "fg3m", "fg3a", "tsa")})
+        agg = q.groupby("player_id").agg(n=("game_id", "size"), mins=("mins", "sum"), **{f"s_{k}": (k, "sum") for k in ("pts", "reb", "ast", "fg3m", "fg3a", "tsa", *COMBOS)})
         self.agg = agg
 
     def layers(self, oid, m):
@@ -437,7 +449,7 @@ class Opp:
         n1 = (a.n.to_numpy() - 1).clip(min=1)
         base_m = (a[f"s_{m}"].to_numpy() - x[m].to_numpy()) / n1            # média do próprio jogador SEM aquele jogo
         base_min = (a.mins.to_numpy() - x.mins.to_numpy()) / n1
-        vc = dict(pts="tsa", fg3m="fg3a", reb="mins", ast="mins")[m]
+        vc = dict(pts="tsa", fg3m="fg3a", reb="mins", ast="mins").get(m, "mins")
         base_vol = (a[f"s_{vc}"].to_numpy() - x[vc].to_numpy()) / n1 if vc != "mins" else base_min
         x["r"] = x[m].to_numpy() / np.where(base_m > 0, base_m, np.nan)
         x["r_min"] = x.mins.to_numpy() / np.where(base_min > 0, base_min, np.nan)

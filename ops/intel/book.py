@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 import history as H
-from history import METRICS, PAR, jf
+from history import ALL, COMBOS, METRICS, PAR, jf
 
 ORDER = {"PRELIMINAR": 0, "T60": 1, "T30": 2, "T15": 3}
 
@@ -62,7 +62,7 @@ def records(doc, stamp, kind, prev):
     out = []
     for gm in doc["games"]:
         for pl in gm["players"]:
-            for m in METRICS:
+            for m in ALL:
                 x = pl.get("metrics", {}).get(m)
                 tid = thesis_id(target, gm["id"], pl["pid"], m)
                 base = dict(thesis_id=tid, record_id=_rid(tid, mode, stamp), kind=kind, protocol=doc["protocol"], params_hash=doc["params_hash"],
@@ -174,6 +174,8 @@ def realized(p, t, g, day):
     gp = g[g.game_date == d][["game_id", "team_id", "poss"]].rename(columns={"poss": "g_poss"})
     b = b.merge(tt, on=["game_id", "team_id"], how="left").merge(oo, on=["game_id", "opp_team_id"], how="left").merge(gp, on=["game_id", "team_id"], how="left")
     b["margin"] = b.t_pts - b.o_pts
+    for c, parts in COMBOS.items():
+        b[c] = b[list(parts)].sum(axis=1, min_count=len(parts))
     return b.set_index("player_id")
 
 
@@ -248,6 +250,9 @@ def _parts(df, tm, m):
     if m == "reb":
         opp = tm.t_reb + tm.o_reb
         return opp, df.reb / opp, None
+    if m in COMBOS:   # combinado: só exposição e produção por 36 (componentes auditados em cada métrica)
+        v = df[list(COMBOS[m])].sum(axis=1)
+        return None, v / df.mins.clip(lower=1) * 36, None
     opp = tm.t_fgm - df.fgm
     return opp, df.ast / opp.clip(lower=1), None
 
@@ -293,7 +298,7 @@ def components(HB, p, t, g, day, pid, a, m, proj_min):
 
 
 REL = dict(pts=("exposicao", "participacao", "eficiencia"), fg3m=("exposicao", "participacao", "eficiencia"),
-           reb=("oportunidade", "participacao"), ast=("oportunidade", "participacao"))
+           reb=("oportunidade", "participacao"), ast=("oportunidade", "participacao"), **{c: ("exposicao", "participacao") for c in COMBOS})
 
 
 def _cf(val, C, comps, which):
@@ -359,4 +364,137 @@ def summarize(A):
     S["mecanismos"] = pl.mechanism.value_counts().to_dict()
     S["erros"] = pd.Series([e for es in pl.errors for e in es]).value_counts().to_dict() if len(pl) else {}
     S["nao_jogou"] = int((A.played == False).sum())   # noqa: E712
+    return S
+
+
+# ------------------------------------------------------------------ INTEL-1.1: auditoria do que a IA antecipou (§11) e CLV (§12)
+MECH_COMP = {"exposição": "exposicao", "oportunidade coletiva": "oportunidade", "participação": "participacao", "volume": "participacao",
+             "função": "participacao", "redistribuição": "participacao", "eficiência": "eficiencia", "roteiro": "roteiro"}
+DIR_ST = {"sobe": "acima", "cai": "abaixo", "estável": "normal"}
+RISK_WORDS = dict(exposicao=("minut", "exposi", "rotação", "restri"), participacao=("particip", "arremess", "uso", "função", "volume", "tentativ"),
+                  eficiencia=("efici", "aproveit", "conversão", "%"), oportunidade=("ritmo", "posse", "oportunid"),
+                  roteiro=("placar", "roteiro", "elástic", "blowout", "garbage"))
+
+
+def classify_ai(tz, comp, val, played, status=None):
+    """Classifica a tese estruturada da IA contra o realizado (8 categorias do §11). Bater a linha nunca comprova o mecanismo."""
+    if not played:
+        return ("erro de antecipação do contexto" if status != "out" else "mecanismo não verificável com os dados disponíveis"), None
+    side, L = tz.get("lado"), tz.get("nivel")
+    try:
+        L = float(L)
+    except (TypeError, ValueError):
+        return "mecanismo não verificável com os dados disponíveis", None
+    hit = val > L if side == "Over" else val < L
+    key = MECH_COMP.get(tz.get("mecanismo_principal"))
+    dirs = tz.get("direcoes") or {}
+    st = {k: (v[2] if isinstance(v, (list, tuple)) else v) for k, v in comp.items()}
+    if key == "roteiro":
+        main_obs = st.get("roteiro")
+        compatible = main_obs == "elástico"
+    elif key:
+        want = DIR_ST.get(dirs.get(key))
+        main_obs = st.get(key)
+        compatible = None if want is None or main_obs in (None, "sem dado", "n/a") else (main_obs == want)
+    else:
+        compatible = None
+    if hit:
+        if compatible is None:
+            return "mecanismo não verificável com os dados disponíveis", True
+        return ("acerto com mecanismo observado compatível" if compatible else "acerto por mecanismo diferente"), True
+    unf = "abaixo" if side == "Over" else "acima"
+    bad = [k for k in ("exposicao", "oportunidade", "participacao", "eficiencia") if st.get(k) == unf]
+    if st.get("roteiro") == "elástico":
+        bad.append("roteiro")
+    risks = " ".join(map(str, (tz.get("contradicoes") or []) + (tz.get("criterios_invalidacao") or []))).lower()
+    if any(any(w in risks for w in RISK_WORDS[k]) for k in bad):
+        return "risco previamente sinalizado que se concretizou", False
+    if "exposicao" in bad or "roteiro" in bad:
+        return "erro de antecipação do contexto", False
+    if "participacao" in bad or "oportunidade" in bad:
+        return "erro de interpretação da função ou participação", False
+    if "eficiencia" in bad:
+        return "erro de produção ou eficiência", False
+    if all(st.get(k) in ("sem dado", "n/a", None) for k in ("exposicao", "participacao")):
+        return "mecanismo não verificável com os dados disponíveis", False
+    return "variância dentro do comportamento habitual", False
+
+
+def audit_ai(ia_items, players, teams, day):
+    """Uma linha por tese estruturada da IA (etapa esportiva, pré-jogo): lado, nível, mecanismo, direções × realizado."""
+    items = [it for it in ia_items if isinstance(it.get("tese"), dict) and it["tese"].get("lado") in ("Over", "Under")]
+    if not items:
+        return pd.DataFrame()
+    p, t, g = H.load(players, teams)
+    R = realized(p, t, g, day)
+    HB, out = {}, []
+    for it in items:
+        tz = it["tese"]
+        _, gid, pid, m = it["key"].split("|")
+        pid = int(pid)
+        a = R.loc[pid] if pid in R.index else None
+        if isinstance(a, pd.DataFrame):
+            a = a.iloc[0]
+        played = a is not None and np.isfinite(a.mins) and a.mins > 0
+        comp = components(HB, p, t, g, day, pid, a, m, None) if played else {}
+        val = float(a[m]) if played else None
+        cat, hit = classify_ai(tz, comp, val, played, it.get("status"))
+        out.append(dict(key=it["key"], record_id=it.get("record_id"), player=it.get("jogador"), metric=m, side=tz.get("lado"), level=tz.get("nivel"),
+                        mechanism=tz.get("mecanismo_principal"), directions="|".join(f"{k}:{v}" for k, v in (tz.get("direcoes") or {}).items()),
+                        real=val, hit=hit, category=cat, interpreter=it.get("interpreter"), imported_utc=it.get("imported_utc"),
+                        interpreted_utc=it.get("interpretado_utc"), temporal=it.get("temporal"),
+                        observed="|".join(f"{k}:{v[2]}" for k, v in comp.items()) if comp else None))
+    return pd.DataFrame(out)
+
+
+def clv(A, day_dir):
+    """Linha/preço da edição × última captura pré-jogo (proxy de fechamento gravado pelo BDH, não o fechamento oficial)."""
+    if A is None or A.empty or not day_dir or "market_line" not in A:
+        return A
+    import market as MK
+    C = MK.captures(day_dir)
+    if C is None or C.empty:
+        return A
+    rows = []
+    for r in A.itertuples():
+        if not getattr(r, "market_line", None) or pd.isna(r.market_line):
+            rows.append((None, None))
+            continue
+        x = C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
+        if x.empty:
+            rows.append((None, None))
+            continue
+        last = x.iloc[-1]
+        d = (last.line - r.market_line) if last.line is not None else None
+        rows.append((last.line, None if d is None else (d if r.side == "Over" else -d)))
+    A = A.copy()
+    A["close_line"], A["clv_line"] = [a for a, _ in rows], [b for _, b in rows]
+    return A
+
+
+def summarize_v11(A, AI=None):
+    """Recortes separados (§11–12): automáticas × IA, linha esportiva × linha real, prospectivo × reconstruído, jogador-jogo únicos."""
+    S = {}
+    if A is not None and not A.empty:
+        pl = A[A.played == True]   # noqa: E712
+        S["casos_independentes"] = dict(linhas=int(len(pl)), jogador_jogo=int(pl[["player_id", "game_id"]].drop_duplicates().shape[0]) if len(pl) else 0,
+                                        nota="lados, níveis, métricas e edições do mesmo jogador-jogo não são evidências independentes")
+        for kind, grp in pl.groupby("kind"):
+            S[f"tipo: {kind}"] = dict(n=int(len(grp)), hits=int(grp.hit.sum()))
+        mk = pl[pl.market_hit.notna()] if "market_hit" in pl else pl.iloc[0:0]
+        S["linha esportiva"] = dict(n=int(len(pl)), hits=int(pl.hit.sum()))
+        S["linha real da casa (mesmo lado)"] = dict(n=int(len(mk)), hits=int(mk.market_hit.astype(bool).sum()) if len(mk) else 0)
+        if "clv_line" in pl and pl.clv_line.notna().any():
+            c = pl.clv_line.dropna()
+            S["clv_linha"] = dict(n=int(len(c)), media=jf(c.mean(), 2), favoravel=int((c > 0).sum()), contra=int((c < 0).sum()),
+                                  nota="última captura pré-jogo do BDH como proxy de fechamento")
+        disc = {}
+        for c, grp in pl.groupby("sport_cls"):
+            k = int(grp.hit.sum())
+            lo, hi = H.wilson(k, len(grp))
+            disc[c] = dict(n=int(len(grp)), hits=k, ic90=[lo, hi])
+        S["discriminacao_classes"] = dict(por_classe=disc, nota="acompanhamento; não autoriza inverter ou ajustar parâmetros com esta amostra")
+    if AI is not None and not AI.empty:
+        S["ia_teses"] = dict(n=int(len(AI)), categorias=AI.category.value_counts().to_dict(),
+                             hits=int(AI.hit.fillna(False).astype(bool).sum()), jogaram=int(AI.real.notna().sum()))
     return S

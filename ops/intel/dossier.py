@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 import history as H
-from history import METRICS, ML, PAR, jf
+from history import ALL, COMBOS, METRICS, ML, PAR, jf
+import regime as RG
 import thesis as TH
 
 ABBR = H.PT.ABBR
@@ -137,7 +138,12 @@ def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, 
                   started=bool(now >= start), context=game_context(pot, h, a, g, target), teams={}, players=[])
         for tid, oid in ((h, a), (a, h)):
             gm["teams"][str(tid)] = team_identity(g, tid, target, st_map, p, names, esc.get(tid))
-            for pid in universe(p, proj, tid, r.game_id, target):
+            U = universe(p, proj, tid, r.game_id, target)
+            try:
+                gm["teams"][str(tid)]["redistribution"] = team_redistribution(p, tid, target, st_map, esc.get(tid), names, U)
+            except Exception as ex:   # noqa: BLE001
+                print("::warning::redistribuição", tid, repr(ex))
+            for pid in U:
                 try:
                     pl = player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, names, OPP, pot, proj, st_map, esc.get(tid),
                                         e1.get(pid), sel, V71, mode)
@@ -185,6 +191,35 @@ def game_context(pot, h, a, g, target):
                 note="Potencial do confronto (ops/potential.py): só posses, pace e 3PA mostraram ganho preditivo; margem esperada é referência de risco, não previsão de roteiro.")
 
 
+def team_redistribution(p, tid, target, st_map, esc, names, U):
+    """Companheiros relevantes fora hoje (boletim/escalação) ou com retorno possível (fora nos últimos jogos e disponíveis hoje)."""
+    cur = p[p.game_date < pd.Timestamp(target)].season_label.max()
+    q = p[(p.team_id == tid) & (p.season_label == cur) & (p.game_date < pd.Timestamp(target))]
+    tg = q[["game_id", "game_date"]].drop_duplicates().sort_values("game_date").game_id.tolist()
+    mpg = q[q.mins > 0].groupby("player_id").mins.mean()
+    out_ids, back_ids = [], []
+    for pid, v in mpg.items():
+        if v < RG.RD["absent_min_mpg"]:
+            continue
+        pid = int(pid)
+        out_today = st_map.get(pid) == "out" or (esc and pid in esc.get("inativos", set()))
+        played = set(q[(q.player_id == pid) & (q.mins > 0)].game_id)
+        miss = 0
+        for gid in reversed(tg):
+            if gid in played:
+                break
+            miss += 1
+        if out_today:
+            out_ids.append(pid)
+        elif miss >= RG.R["mate_min_absent"]:
+            back_ids.append(pid)
+    res = []
+    for flag, ids in (("fora hoje", out_ids), ("retorno possível (fora nos últimos jogos, sem restrição no boletim)", back_ids)):
+        for z in RG.redistribution(p, tid, target, cur, ids, names, U):
+            res.append(dict(z, situacao=flag))
+    return res
+
+
 def _rtg(w):
     return 100 * w["pg_pts"] / w["poss"] if w.get("poss") else None
 
@@ -211,8 +246,7 @@ def _today_cells(m, oid, OPP, target, pre_tabs, g, tid, rest, home, starter_now,
     cur = g.season_label.max()
     cells = {}
     d = pd.Timestamp(target)
-    conc = _asof_today(g, cur, "al_" + H.TEAM_KEY[m], "al_poss")
-    k = _terc(conc, oid)
+    k = _terc(_asof_today(g, cur, "al_" + H.TEAM_KEY[m], "al_poss"), oid) if m in H.TEAM_KEY else None
     if k is not None:
         cells[f"Adversário em {ML[m]} (até a véspera)"] = H.OPP_LBL[k]
     pace = _asof_today(g, cur, "pace")
@@ -282,9 +316,20 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
                             for r in fr.itertuples()])
     mates = H.teammates(p, tid, pid, target, info["cur"])
     mates_out = [names.get(mid, str(mid)) for mid, _ in mates if st_map.get(mid) == "out" or (esc and mid in esc.get("inativos", set()))]
+    mates_back = [names.get(mid, str(mid)) for mid, _ in mates if names.get(mid, str(mid)) not in mates_out]
+    reg = RG.detect(fr, mates, H.MATE_GAMES, names, dict(starter=starter_now, mates_out=mates_out, mates_back=mates_back))
+    out["regime"] = reg
+    out["opps"] = RG.opportunities(fr)
+    out["combo_dep"] = RG.combo_dependence(fr) if COMBOS else None
+    rmin = None
+    for c in reg["changes"]:
+        if c["kind"] in ("minutos", "titularidade") and not str(c["current"]).startswith("encerrada"):
+            rmin = float(RG._cur(fr).iloc[c["i"]:].mins.median())
+            break
     now_base = dict(status=status, proj_min=out["proj_min"], e1_min=e1_min, mates_out=mates_out, sel={},
-                    v71={})
-    for m in METRICS:
+                    v71={}, regime_min=rmin)
+    levels_by = {}
+    for m in ALL:
         v71 = V71.get((pid, m))
         x = dict(identity=H.identity(fr, m, info), curve=H.curve(fr, m))
         cv = x["curve"]
@@ -304,9 +349,8 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
         if v71:
             v71 = dict(mean=jf(v71["mean"], 2), median=jf(v71["median"], 2), p=v71["p"],
                        p_at={str(L): jf(v71_prob(v71, L)[0], 3) for L in levels})
-        ref = dict(v3=jf(prj[f"v3_{m}"], 2) if prj is not None else None, v3_min=out["proj_min"],
-                   v71_mean=jf(prj[f"dec_mean_{m}"], 2) if prj is not None else None, v71_med=jf(prj[f"dec_med_{m}"], 2) if prj is not None else None,
-                   p10=jf(prj[f"p10_{m}"], 2) if prj is not None else None, p90=jf(prj[f"p90_{m}"], 2) if prj is not None else None,
+        pg = (lambda k: jf(prj.get(k), 2) if prj is not None else None)   # noqa: E731 — combinados não têm projeção do motor
+        ref = dict(v3=pg(f"v3_{m}"), v3_min=out["proj_min"], v71_mean=pg(f"dec_mean_{m}"), v71_med=pg(f"dec_med_{m}"), p10=pg(f"p10_{m}"), p90=pg(f"p90_{m}"),
                    v71_p_at=(v71 or {}).get("p_at"), sel=sel.get((pid, m)))
         x["refs"] = ref
         now = dict(now_base, v71={m: v71} if v71 else {}, sel={m: sel.get((pid, m))} if sel.get((pid, m)) else {},
@@ -316,10 +360,13 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
         x["today"] = now["cells"]
         x["answers"] = TH.answers_sport(x, m, now, th)
         x["vals"] = fr[m].tolist()
+        x["combo"] = m in COMBOS
+        levels_by[m] = [cv["over_level"], cv["under_level"]]
         x.pop("p", None)
         if v71:
             x["v71_p"] = v71["p"][:45]
         out["metrics"][m] = x
+    out["regime_view"] = RG.regime_view(fr, reg, levels_by)
     return out
 
 
@@ -331,7 +378,7 @@ def home_flag(proj, pid, tid, pot):
 
 def opportunity(pot, tid, oid, m, fr):
     """Potencial coletivo ligado à métrica (ops/potential.py) + participação L10 do jogador. Observado × derivado × proxy separados."""
-    if not pot:
+    if not pot or m in COMBOS:
         return None
     v = pot["val"][tid]
     rows = []

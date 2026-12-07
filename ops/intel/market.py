@@ -19,7 +19,9 @@ import history as H
 from history import PAR, jf
 from odds_compare import american_to_decimal, name_key
 
-STAT = dict(points="pts", rebounds="reb", assists="ast", threePointersMade="fg3m")
+STAT = {"points": "pts", "rebounds": "reb", "assists": "ast", "threePointersMade": "fg3m",
+        # INTEL-1.1: mercados combinados já vêm nos mesmos objetos coletados (custo zero) e não eram lidos
+        "points+rebounds": "pr", "points+assists": "pa", "rebounds+assists": "ra", "points+rebounds+assists": "pra"}
 KIND = dict(ODDSMANHA="manhã", ODDS_RAW="T-60/T-30", ODDSE1="T-15 (após escalação)")
 
 
@@ -71,6 +73,8 @@ def captures(day_dir, before=None):
                 rows.append(dict(event=ev.get("eventID"), start=_utc(st), fetched=ft, kind=kind, file=Path(f).name, name=nm, key=name_key(nm),
                                  metric=STAT[o["statID"]], line=jf(pd.to_numeric(o.get("bookOverUnder"), errors="coerce"), 1),
                                  over=american_to_decimal(o.get("bookOdds")), under=american_to_decimal(u.get("bookOdds")),
+                                 fair_over=american_to_decimal(o.get("fairOdds")), fair_under=american_to_decimal(u.get("fairOdds")),
+                                 fair_line=jf(pd.to_numeric(o.get("fairOverUnder"), errors="coerce"), 1),
                                  open_line=jf(pd.to_numeric(o.get("openBookOverUnder"), errors="coerce"), 1), books=books))
     return pd.DataFrame(rows)
 
@@ -116,7 +120,16 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
                 upd_age = None
         books.append(dict(b, nv_over=jf(nv, 3), upd_age=jf(upd_age, 0), stale=bool(upd_age is not None and upd_age > T["book_stale_minutes"])))
     main = last.line
-    lines = sorted({b["line"] for b in books if b["line"] is not None} | ({main} if main is not None else set()))
+    # melhor preço por linha e lado em TODAS as capturas do dia até agora (a mais recente de cada casa × linha vale);
+    # linha que só existiu numa captura anterior fica marcada (in_last = False)
+    hist = {}
+    for cap in caps.itertuples():
+        for b in cap.books:
+            if b["line"] is None:
+                continue
+            hist[(b["book"], b["line"])] = dict(b, fetched=cap.fetched)
+    last_lines = {b["line"] for b in books if b["line"] is not None}
+    lines = sorted({k[1] for k in hist} | ({main} if main is not None else set()))
     same = [b for b in books if b["line"] == main and b["nv_over"] is not None]
     nv_cons = jf(float(np.median([b["nv_over"] for b in same])), 3) if same else jf(no_vig(last.over, last.under), 3)
     vals = np.asarray(x["vals"], float)
@@ -129,11 +142,18 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
             import dossier as DS
             pv, pp = DS.v71_prob(dict(p=dist_p), L)
         bk = [b for b in books if b["line"] == L]
-        best_o = max((b["over"] for b in bk if b["over"]), default=None)
-        best_u = max((b["under"] for b in bk if b["under"]), default=None)
-        ladder.append(dict(L=L, main=bool(L == main), n=s["n"], over=s["over"], under=s["under"], push=s["push"], f_over=s["f_over"],
-                           f10=s10["f_over"], f5=s5["f_over"], v71_over=jf(pv, 3), v71_push=jf(pp, 3),
-                           books=[b["book"] for b in bk], best_over=best_o, best_under=best_u,
+        hb = [v for (bn, ln), v in hist.items() if ln == L]
+        bo = max((b for b in hb if b.get("over")), key=lambda b: (b["over"], b["fetched"]), default=None)
+        bu = max((b for b in hb if b.get("under")), key=lambda b: (b["under"], b["fetched"]), default=None)
+        ladder.append(dict(L=L, main=bool(L == main), in_last=bool(L in last_lines or L == main), n=s["n"], over=s["over"], under=s["under"], push=s["push"],
+                           f_over=s["f_over"], f10=s10["f_over"], f5=s5["f_over"], v71_over=jf(pv, 3), v71_push=jf(pp, 3),
+                           books=sorted({v["book"] for v in hb}), best_over=bo and bo["over"], best_over_book=bo and bo["book"],
+                           best_over_utc=bo and bo["fetched"].isoformat(), best_under=bu and bu["under"], best_under_book=bu and bu["book"],
+                           best_under_utc=bu and bu["fetched"].isoformat(),
+                           eval_over=line_eval(s["f_over"], s10["f_over"]), eval_under=line_eval(None if s["f_over"] is None else 1 - s["f_over"],
+                                                                                                  None if s10["f_over"] is None else 1 - s10["f_over"]),
+                           dist_over=_dist((x.get("curve") or {}).get("over_level"), L), dist_under=_dist((x.get("curve") or {}).get("under_level"), L),
+                           ctx_today=ctx_at(x, L),
                            nv_over=jf(float(np.median([b["nv_over"] for b in bk if b["nv_over"] is not None])), 3) if any(b["nv_over"] is not None for b in bk) else None))
     mv = None
     if len(caps) > 1:
@@ -141,13 +161,79 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
                   last_line=main, d_line=jf((main or 0) - (first.line or 0), 1) if main is not None and first.line is not None else None,
                   d_nv=jf((no_vig(last.over, last.under) or np.nan) - (no_vig(first.over, first.under) or np.nan), 3), n_caps=int(len(caps)))
     spread = jf(float(np.std([b["line"] for b in books if b["line"] is not None])), 2) if books else None
+    origin = origin_view(x, main, books, ladder, mv)
     return dict(available=True, event=last.event, name_src=last["name"], capture_utc=last.fetched.isoformat(), capture_kind=KIND[last.kind], file=last.file,
-                age_min=jf(age, 0), stale=bool(age > T["stale_minutes"]), line=main, over=last.over, under=last.under,
+                age_min=jf(age, 0), age_ref_utc=edition_utc.isoformat(), stale=bool(age > T["stale_minutes"]), line=main, over=last.over, under=last.under,
+                fair_over=getattr(last, "fair_over", None), fair_under=getattr(last, "fair_under", None), fair_line=getattr(last, "fair_line", None),
+                n_caps=int(len(caps)), origin=origin,
                 nv_over=nv_cons, raw_over=jf(1 / last.over, 3) if last.over else None, raw_under=jf(1 / last.under, 3) if last.under else None,
                 margin=jf((1 / last.over + 1 / last.under) - 1, 3) if last.over and last.under else None,
                 first_capture_line=first.line, sgo_first_line=last.open_line, movement=mv, books=books, ladder=ladder,
                 n_books=len(books), books_same_line=len([b for b in books if b["line"] == main]), line_sd=spread,
-                note="‘Primeira captura’ = primeira coleta gravada pelo BDH (não é a abertura oficial). Sem margem só com os dois lados da mesma casa na mesma linha.")
+                note="‘Primeira captura’ = primeira coleta gravada pelo BDH (não é a abertura oficial). Sem margem só com os dois lados da mesma casa na mesma linha. "
+                     "Odd de consenso = referência da fonte (bookOdds), não é preço de casa; odd justa = fairOdds da fonte; melhor preço = maior odd registrada "
+                     "por uma casa naquela linha e lado, com casa e horário. Plano gratuito: a fonte omite parte das odds das casas e não traz escadas alternativas.")
+
+
+def line_eval(f, f10):
+    """Avaliação da linha REAL pela frequência dela mesma (sem transportar a sustentação de outro nível)."""
+    C = PAR["curve"]
+    if f is None:
+        return "sem histórico"
+    if f >= C["over_sustained"] and (f10 is None or f10 >= 0.6):
+        return "sustentada"
+    if f >= C["over_sustained"]:
+        return "sustentada na temporada, L10 abaixo"
+    if f >= C["context_low"]:
+        return "dependente de contexto"
+    if f > C["atypical"]:
+        return "pouco frequente"
+    return "atípica"
+
+
+def _dist(level, L):
+    return None if level is None or L is None else jf(L - level, 1)
+
+
+def ctx_at(x, L):
+    """Frequência do Over na linha L dentro das células de HOJE (características conhecidas antes do jogo)."""
+    vals = np.asarray(x.get("vals") or [], float)
+    out = []
+    for row in x.get("matrix", []):
+        if row["kind"] not in ("pré-jogo", "pré-jogo*"):
+            continue
+        lab = (x.get("today") or {}).get(row["title"])
+        c = next((c for c in row["cells"] if c["lab"] == lab), None)
+        if not c or not c["idx"]:
+            continue
+        v = vals[c["idx"]]
+        s = H.level_stats(v, L)
+        out.append(dict(row=row["title"], cell=lab, n=s["n"], f_over=s["f_over"]))
+    return out
+
+
+def origin_view(x, main, books, ladder, mv):
+    """Indicadores automáticos da origem de uma divergência (§10). Descritivos: não provam erro de precificação."""
+    W = (x.get("identity") or {}).get("windows") or {}
+    S, L10, L5 = W.get("temporada") or {}, W.get("L10") or {}, W.get("L5") or {}
+    vals = np.asarray(x.get("vals") or [], float)
+    o = {}
+    if main is not None and len(vals):
+        o["percentil_linha_temporada"] = jf(float((vals < main).mean()), 3)
+        o["linha_menos_mediana_temporada"] = jf(main - (S.get("med") or np.nan), 1)
+        o["linha_menos_mediana_L10"] = jf(main - (L10.get("med") or np.nan), 1)
+        o["linha_atipica"] = bool(o["percentil_linha_temporada"] is not None and (o["percentil_linha_temporada"] <= 0.2 or o["percentil_linha_temporada"] >= 0.8))
+        if S.get("mean") and L5.get("mean") is not None and abs(L5["mean"] - S["mean"]) / max(S["mean"], 1) >= 0.15:
+            o["fase_recente"] = "linha mais perto do L5" if abs(main - L5["mean"]) < abs(main - (S.get("med") or 0)) else "linha mais perto da temporada"
+    ls = [b["line"] for b in books if b["line"] is not None]
+    o["casas_linhas_distintas"] = len(set(ls))
+    same = [b for b in books if b["line"] == main and b.get("over")]
+    if len(same) >= 2:
+        o["amplitude_odd_over_mesma_linha"] = jf(max(b["over"] for b in same) - min(b["over"] for b in same), 3)
+    if mv:
+        o["movimento_linha"] = mv.get("d_line")
+        o["movimento_sem_margem"] = mv.get("d_nv")
+    return o
 
 
 def side_view(mk, x, side, level, sport_cls):
