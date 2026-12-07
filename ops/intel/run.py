@@ -124,7 +124,7 @@ def cmd_pre(z, kind=None):
     try:
         pk = PK.build_sport(doc, skip=with_ia, force=deepen_requests(z.book_dir, target), decided=decided)
         pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_ESPORTE_{stamp}.json"
-        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False, separators=(",", ":")), encoding="utf-8")
     except Exception as ex:   # noqa: BLE001
         print("::warning::pacote esportivo não gerado", repr(ex))
     audit_prev = latest_audit(z.book_dir, target)
@@ -247,7 +247,7 @@ def importar(pack_path, resp_path, book_dir, day_dir, now=None):
         mp = PK.build_market(doc, sport_union(book_dir, rec), refresh=lambda keys: apply_market(doc, day, t_use, keys), now=t_use)
         doc["market_refreshed_utc"] = t_use.isoformat()
         mf = day / f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_PACOTE_MERCADO_{rec['edition_stamp']}__{fo.name.split('__')[-1][:-5]}.json"
-        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False, separators=(",", ":")), encoding="utf-8")
         out["pacote_mercado"] = mf.name
     src = day / f"{base}.html"
     if src.exists() and rec["accepted"]:

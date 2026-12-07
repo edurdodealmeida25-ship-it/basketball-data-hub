@@ -204,7 +204,7 @@ def sport_item(gm, pl, m, x, target):
                 for r in x["matrix"]],
         hoje=x.get("today"), excecoes=dict(abaixo_do_over=exf(exc["Over"]), acima_do_under=exf(exc["Under"])),
         adversario=dict(relativa=x["opp"].get("rel"), semelhantes=(x["opp"].get("similar") or {}).get("txt"), h2h=x["opp"].get("h2h")),
-        oportunidades=dict(coletivas=x.get("opportunity"), individuais=pl.get("opps")), reacao=x["reaction"]["groups"],
+        oportunidades=dict(coletivas=x.get("opportunity"), individuais={k: v for k, v in (pl.get("opps") or {}).items() if k != "labels"}), reacao=x["reaction"]["groups"],
         regime=dict(mudancas=(pl.get("regime") or {}).get("changes"), antes_depois=((pl.get("regime_view") or {}).get("metrics") or {}).get(m),
                     inicio=(pl.get("regime_view") or {}).get("start"), vigencia=(pl.get("regime_view") or {}).get("current")),
         redistribuicao=[dict(ausente=z["n"], situacao=z.get("situacao"), jogos_sem=z.get("n_without"), este_jogador=next((r for r in z["rows"] if r["pid"] == pl["pid"]), None))
@@ -301,6 +301,10 @@ def build_sport(doc, max_per_game=None, skip=None, force=None, decided=None):
               triagem=dict(colunas=["key", "jogador", "métrica", "jogos", "mediana_temporada", "mediana_L10", "over[nível,freq,classe]", "under[nível,freq,classe]",
                                     "variação_no_regime", "decisão_automática", "razões"], linhas=rows),
               sem_leitura=dict(colunas=["key", "jogador", "métrica", "motivo"], linhas=none),
+              legenda_oportunidades=dict(observado="min, FGA, 2PA, 3PA, FTA, AST, REB, OREB/DREB, TS%, 3P%",
+                                         derivado="fga_share = parcela dos FGA da equipe em quadra; tsa_pm = tentativas por 36",
+                                         proxy="reb_cap/oreb_cap/dreb_cap = captura de rebotes em quadra; ast_rate = assistência por cesta dos companheiros em quadra",
+                                         indisponivel="assistências potenciais, passes, chances de rebote individuais, tipos de jogada (fonte de tracking inacessível)"),
               note="Triagem esportiva de todo o universo (sem mercado nem motores). Itens completos = casos de maior escore esportivo de cada jogo; "
                    "triagem = revisão por exceção; sem leitura = motivo explícito. Não é ranking de aposta.")
     pk["pack_sha256"] = _sha(pk["items"])
