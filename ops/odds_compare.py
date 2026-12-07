@@ -94,7 +94,9 @@ def log_usage(ledger, row):
 # ------------------------------------------------------------------ busca
 def fetch_events(key, starts_after, starts_before, limit):
     """Uma requisição: eventos NBA com odds abertas que começam na janela. Nunca imprime a chave."""
-    params = dict(leagueID="NBA", oddsAvailable="true", startsAfter=starts_after, startsBefore=starts_before, limit=str(limit))
+    # includeAltLines (INTEL-1.1, 07/12): linhas alternativas por casa no mesmo objeto (custo de objetos igual: 1 evento = 1 objeto);
+    # os campos principais (odds/overUnder de cada casa) não mudam, a escada alternativa vem em byBookmaker.<casa>.altLines
+    params = dict(leagueID="NBA", oddsAvailable="true", includeAltLines="true", startsAfter=starts_after, startsBefore=starts_before, limit=str(limit))
     req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"x-api-key": key, "accept": "application/json",
                                                                                      "user-agent": "bdh-odds-compare"})
     try:

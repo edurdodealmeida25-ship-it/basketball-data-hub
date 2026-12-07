@@ -382,8 +382,13 @@ def test_engine_and_operation_preserved():
         names = subprocess.run(["git", "diff", "--name-only", base], cwd=root, capture_output=True, text=True, check=True).stdout.split()
     except Exception:   # noqa: BLE001
         pytest.skip("sem histórico git da base")
-    allowed = ("ops/intel/", "docs/INTELIGENCIA.md", ".github/workflows/bdh-game-reports.yml", ".github/workflows/bdh-intel-importar.yml")
+    allowed = ("ops/intel/", "docs/INTELIGENCIA.md", ".github/workflows/bdh-game-reports.yml", ".github/workflows/bdh-intel-importar.yml",
+               "ops/odds_compare.py")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
+    # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
+    oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout
+    ch = [ln for ln in oc.splitlines() if ln[:1] in "+-" and not ln.startswith(("+++", "---")) and not ln[1:].strip().startswith("#")]
+    assert all("includeAltLines" in ln or "params = dict(leagueID" in ln for ln in ch), ch
     diff = subprocess.run(["git", "diff", "-U0", base, "--", ".github/workflows/bdh-game-reports.yml"], cwd=root, capture_output=True, text=True).stdout
     removed = [ln for ln in diff.splitlines() if ln.startswith("-") and not ln.startswith("---")]
     assert not removed, removed

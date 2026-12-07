@@ -178,3 +178,15 @@ def test_v71_no_longer_sets_sport_class(doc):
                     for f in x["thesis"][s]["flags"]:
                         if f["k"] in ("V7.1", "V3 minutos"):
                             assert f["w"] == "M"
+
+
+def test_alt_lines_parsed_and_counted_apart():
+    import market as MK
+    bo = dict(odds="-110", overUnder="14.5", lastUpdatedAt="2026-12-10T21:00:00Z",
+              altLines=[dict(odds="-200", overUnder="12.5", available=True), dict(odds="+150", overUnder="17.5", available=True),
+                        dict(odds="-110", overUnder="14.5"), dict(odds="+300", overUnder="20.5", available=False)])
+    uo = dict(odds="-110", overUnder="14.5", altLines=[dict(odds="+160", overUnder="12.5"), dict(odds="-190", overUnder="17.5")])
+    alt = MK.alt_lines("fanduel", bo, uo)
+    assert [(a["line"], a["alt"]) for a in alt] == [(12.5, True), (17.5, True)]       # principal e indisponível ficam fora
+    assert alt[0]["over"] == pytest.approx(1.5) and alt[0]["under"] == pytest.approx(2.6)
+    assert MK.alt_lines("x", dict(odds="-110", overUnder="10.5"), {}) == []          # sem altLines: nada muda

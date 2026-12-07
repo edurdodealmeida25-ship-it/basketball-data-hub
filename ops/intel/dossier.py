@@ -340,7 +340,7 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
         x["exceptions"] = dict(Over=H.exceptions(fr, m, cv["over_level"], "Over", mates, names),
                                Under=H.exceptions(fr, m, cv["under_level"], "Under", mates, names),
                                supera=H.surpasses(fr, m, cv["atypical_from"], mates, names))
-        lay = OPP.layers(oid, m)
+        lay = OPP.layers(oid, m) if m not in COMBOS else None   # combinados: defesa lida nos componentes
         x["opp"] = dict(layers=lay["layers"] if lay else None, rel=(f"concessão relativa {lay['rel'] * 100:.0f}% do esperado" if lay and lay.get("rel") else None),
                         rel_v=lay.get("rel") if lay else None, p100_rel=lay.get("p100_rel") if lay else None,
                         similar=OPP.similar(pid, oid, m), h2h=OPP.h2h(fr, oid, m))

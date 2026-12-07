@@ -1,8 +1,32 @@
-# BDH — Motor de Inteligência Esportiva e Mercado v1.0 (`ops/intel/`)
+# BDH — Motor de Inteligência Esportiva e Mercado v1.1 (`ops/intel/`)
 
 Spec do Eduardo de 06/12/2026 (§1–25). Camada **opcional e isolada**: não altera V3, V7.1, seleções, regras, E1, livro de
 promovidos, sombras, P2, múltipla, relatórios nem horários. Roda depois da entrega e das sombras, com `continue-on-error`,
 commit próprio e arquivos próprios. Protocolo `INTEL-1.0`, limiares congelados em `ops/intel/params.json`.
+
+## INTEL-1.1 (Eduardo 07/12/2026 — P0, P1 e verificação do P2)
+
+O que mudou em relação ao 1.0 (V3, V7.1, seleções, E1, sombras, P2, múltipla e banca intocados):
+
+| Item | Como ficou |
+|---|---|
+| Cobertura (§2.1) | `triage.py` decide para TODO jogador × métrica: **aprofundar** (perguntas completas, até 6/jogo por escore esportivo), **triagem** (linha compacta, revisão por exceção da IA) ou **sem leitura** (motivo explícito). Pacote traz `cobertura`, `triagem` e `sem_leitura`. A IA pede aprofundamento em `triagem.excecoes`; a edição seguinte aprofunda esses casos. Casos mantidos e já interpretados não voltam. |
+| Independência (§2.2) | Triagem e classe esportiva não usam mercado nem V3/V7.1. Sinal do V7.1 e minutos do V3 viram `w="M"` (comparação, fora da classe). Pergunta 14 (V7.1) e 15 (E1) foram para a etapa 2, junto com o mercado; o pacote esportivo não tem nenhum campo de motor (testado). |
+| Linhas reais (§2.3) | Escada com todas as linhas vistas nas coletas do dia (marca as que só existiram antes), melhor preço por lado com casa e horário, avaliação da linha pela própria frequência, distância ao nível esportivo e frequência nas células de hoje. Consenso da fonte (`bookOdds`), odd justa da fonte (`fairOdds`) e melhor preço de casa ficam separados. Combinados (PR, PA, RA, PRA) já vinham nos objetos e agora são lidos. |
+| Idade (§2.4) | O pacote de mercado relê as coletas até a sua geração e mede `idade_cotacao_min` nesse momento; `horarios` separa edição, congelamento, interpretação, importação e pacote. A página mostra idade na edição e idade quando a página foi gerada. |
+| Regimes (§3) | `regime.py`: ponto de mudança do indicador de função (titularidade, minutos, tentativas/min, parcela dos FGA, criação, 3PA/FGA, companheiro ausente), nunca da frequência na linha; antes × depois decomposto em exposição × volume × conversão; vigência hoje. |
+| Oportunidades (§4) | Min, FGA, 2PA, 3PA, FTA, tentativas/36, parcela dos FGA em quadra, TS%, 3P%, OREB/DREB e capturas (proxy), assistência por cesta dos companheiros (proxy). |
+| Redistribuição (§7) | Por equipe: companheiro relevante fora hoje ou com retorno possível → com × sem para cada jogador (min, FGA, 3PA, FTA, AST, REB, FGA/36). |
+| Combinados (§8) | PR, PA, RA, PRA somados no mesmo jogo: curva, matriz, exceções, correlação entre componentes. Sem probabilidade combinada. |
+| Contexto qualitativo (§9) | `contexto.py`: arquivo com `"etapa": "contexto"` em `intel/<d>/entrada/`; validação de fonte, horário, status (confirmado/esperado/rumor/hipótese) e confiança; aparece na ficha e no pacote, nunca altera projeções. |
+| Origem da divergência (§10) | Perguntas 26–31 na etapa 2 + indicadores automáticos (percentil da linha, fase recente, casas em linhas distintas, amplitude de preço, movimento). |
+| Auditoria (§11–12) | Tese estruturada obrigatória na resposta esportiva (lado, nível, mecanismo, direções, condições, contradições, invalidação, evidências, dados ausentes). Auditoria em 8 categorias (`auditoria_ia_teses.csv`), separada da automática; CLV de linha pela última captura pré-jogo; recortes prospectivo × reconstruído, linha esportiva × linha real, jogador-jogo únicos e discriminação das classes (só acompanhamento). |
+
+Modelo do arquivo de contexto qualitativo: `ops/intel/contexto.py` (`MODELO`).
+
+Pendências (registradas, não implementadas): perfil por zonas e reação durante o jogo (dados de coordenadas e stints só na base de pesquisa
+até 05/12; a coleta diária do M5 baixa o mesmo play-by-play mas guarda só agregados de 3PA); tracking (assistências potenciais, chances de
+rebote, tipos de jogada) depende do resultado da verificação de fontes no PR.
 
 ## Fluxo de uma edição (manhã, T-60, T-30, T-15)
 
