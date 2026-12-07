@@ -1,0 +1,1801 @@
+{
+ "etapa": "esporte",
+ "pack_id": "2026-12-07_PRELIMINAR_20261207T103834Z_ESPORTE",
+ "pack_sha256": "d3a2c8c4077e0abf",
+ "resposta_sha256": "cd5ab3fcb07da86d",
+ "protocol": "INTEL-1.0",
+ "target_date": "2026-12-07",
+ "mode": "PRELIMINAR",
+ "edition_stamp": "20261207T103834Z",
+ "kind": "prospectivo",
+ "sport_pack_id": null,
+ "sport_record": null,
+ "interpreter": "ChatGPT GPT-6.2",
+ "imported_utc": "2026-12-07T16:12:51.978791+00:00",
+ "pack_file": "BDH_2026-12-07_PRELIMINAR_INTEL_PACOTE_ESPORTE_20261207T103834Z.json",
+ "record_file": "IA_ESPORTE_PRELIMINAR_20261207T103834Z__20261207T161251Z.json",
+ "accepted": 20,
+ "rejected": [],
+ "items": [
+  {
+   "key": "2026-12-07|espn:401937103|1626162|pts",
+   "respostas": {
+    "1": "Kelly Oubre Jr.: pontos; centro histórico 14,0 pela mediana, dispersão 5,22 em 20 jogos. mudança recente (eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 10.5: 70,0% na referência, 90,0% no L10 e 80,0% no L5. Under 16.5: 75,0% / 50,0% / 40,0%. Os dois níveis podem coexistir.",
+    "3": "Over 10.5: vitória: 85,7% (n=7); derrota: 61,5% (n=13). Under 16.5: vitória: 71,4% (n=7); derrota: 76,9% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 10.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 50,0% (n=6). Under 16.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 66,7% (n=6). Over 10.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 25,0% (n=4). Under 16.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 75,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 10.5: forte (cede pouco): 100,0% (n=6); intermediário: 66,7% (n=3); permissivo (cede muito): 66,7% (n=6). Under 16.5: forte (cede pouco): 83,3% (n=6); intermediário: 66,7% (n=3); permissivo (cede muito): 50,0% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 10.5: titular: 71,4% (n=14); reserva: 66,7% (n=6). Under 16.5: titular: 71,4% (n=14); reserva: 83,3% (n=6). Over 10.5: 0–24 min: 50,0% (n=10); 24–30 min: 85,7% (n=7); 30–36 min: 100,0% (n=2); 36+ min: 100,0% (n=1). Under 16.5: 0–24 min: 80,0% (n=10); 24–30 min: 85,7% (n=7); 30–36 min: 50,0% (n=2); 36+ min: 0,0% (n=1). Com Andrew Nembhard (33 min/j): presente: 70,6% (n=17); ausente: 66,7% (n=3). Com Pascal Siakam (32 min/j): presente: 70,0% (n=20); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 10,35, L10 11,45, L5 10,34. mudança recente (eficiência) também presente contra os 10 jogos anteriores. A melhora recente depende sobretudo de eficiência, não de expansão sustentada das tentativas. O descanso de dois dias ou mais e derrotas largas enfraquecem o piso.",
+    "8": "Falhas do piso: 21/10/26 4.0 (27.7 min): atípico explicado; tentativas/min -58% da mediana; pontos por tentativa -35% do habitual | 23/10/26 3.0 (19.6 min): atípico explicado; pontos por tentativa -76% do habitual; saiu do banco (titular habitual) | 26/10/26 9.0 (23.2 min): atípico explicado; pontos por tentativa -21% do habitual; sem Andrew Nembhard. Violações do teto: 18/11/26 17.0 (22.5 min): atípico explicado; pontos por tentativa +32% do habitual; sem Andrew Nembhard | 20/11/26 17.0 (23.2 min): atípico explicado; pontos por tentativa +27% do habitual; adversário permissivo (cede muito) em pontos | 23/11/26 20.0 (28.4 min): atípico explicado; 28 min (mediana 24); pontos por tentativa +25% do habitual. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 102% do esperado; 83 jogadores de produção semelhante (97 jogos) fizeram +15% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 10.0 em 22.3 min.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Andrew Nembhard (33 min/j): presente; Com Pascal Siakam (32 min/j): presente. Exposição V3: 26.9. Manutenção da exposição próxima de 27 minutos e volume habitual precisa ser verificado; escalação não publicada.",
+    "11": "Queda de minutos ou conversão acompanhada de baixo volume. A classificação da defesa favorável não garante exposição nem conversão. [C] Descanso: hoje: 2+ dias — 40% em 5 jogos (preliminar)",
+    "12": "Under 16.5 tem sustentação própria de 75,0% em 20 jogos, L10 50,0% e L5 40,0%. forte (cede pouco): 83,3% (n=6); intermediário: 66,7% (n=3); permissivo (cede muito): 50,0% (n=6). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 10.5 como nível esportivo, mantendo Over 10.5 e Under 16.5 como referências separadas. A melhora recente depende sobretudo de eficiência, não de expansão sustentada das tentativas. O descanso de dois dias ou mais e derrotas largas enfraquecem o piso.",
+    "14": "V7.1 estima Over 10.5: 65,0%; Over 16.5: 28,8%. Comparar o complemento no Under 16.5 sem confundir projeção com frequência. V3: 13.86.",
+    "15": "Não é possível concluir efeito E1 sobre Kelly Oubre Jr. nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 20; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A melhora recente depende sobretudo de eficiência, não de expansão sustentada das tentativas. O descanso de dois dias ou mais e derrotas largas enfraquecem o piso. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A melhora recente depende sobretudo de eficiência, não de expansão sustentada das tentativas. O descanso de dois dias ou mais e derrotas largas enfraquecem o piso. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 10.5"
+   ],
+   "a_favor": [
+    "Over 10.5: 70,0% na referência, 90,0% no L10 e 80,0% no L5. Under 16.5: 75,0% / 50,0% / 40,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 102% do esperado; 83 jogadores de produção semelhante (97 jogos) fizeram +15% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 10.0 em 22.3 min.",
+    "tsa: temporada 10,35, L10 11,45, L5 10,34. mudança recente (eficiência) também presente contra os 10 jogos anteriores. A melhora recente depende sobretudo de eficiência, não de expansão sustentada das tentativas. O descanso de dois dias ou mais e derrotas largas enfraquecem o piso."
+   ],
+   "contra": [
+    "Queda de minutos ou conversão acompanhada de baixo volume. A classificação da defesa favorável não garante exposição nem conversão. [C] Descanso: hoje: 2+ dias — 40% em 5 jogos (preliminar)",
+    "Falhas do piso: 21/10/26 4.0 (27.7 min): atípico explicado; tentativas/min -58% da mediana; pontos por tentativa -35% do habitual | 23/10/26 3.0 (19.6 min): atípico explicado; pontos por tentativa -76% do habitual; saiu do banco (titular habitual) | 26/10/26 9.0 (23.2 min): atípico explicado; pontos por tentativa -21% do habitual; sem Andrew Nembhard. Violações do teto: 18/11/26 17.0 (22.5 min): atípico explicado; pontos por tentativa +32% do habitual; sem Andrew Nembhard | 20/11/26 17.0 (23.2 min): atípico explicado; pontos por tentativa +27% do habitual; adversário permissivo (cede muito) em pontos | 23/11/26 20.0 (28.4 min): atípico explicado; 28 min (mediana 24); pontos por tentativa +25% do habitual. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Manutenção da exposição próxima de 27 minutos e volume habitual"
+   ],
+   "invalidar_se": [
+    "Queda de minutos ou conversão acompanhada de baixo volume"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 14.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 20
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 10.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 16.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.7
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.75
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "f4f3db77cd765844",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "Kelly Oubre Jr.",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 10.5,
+    "Under": 16.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937103|1629614|pts",
+   "respostas": {
+    "1": "Andrew Nembhard: pontos; centro histórico 14,5 pela mediana, dispersão 4,91 em 18 jogos. mudança recente (eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 11.5: 77,8% na referência, 70,0% no L10 e 40,0% no L5. Under 17.5: 72,2% / 100,0% / 100,0%. Os dois níveis podem coexistir.",
+    "3": "Over 11.5: vitória: 75,0% (n=8); derrota: 80,0% (n=10). Under 17.5: vitória: 75,0% (n=8); derrota: 70,0% (n=10). São resultados realizados, não previsões de vitória.",
+    "4": "Over 11.5: equilibrado (≤ 8): 80,0% (n=10); elástico (≥ 15): 80,0% (n=5). Under 17.5: equilibrado (≤ 8): 60,0% (n=10); elástico (≥ 15): 80,0% (n=5). Over 11.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 100,0% (n=3). Under 17.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 66,7% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 11.5: forte (cede pouco): 83,3% (n=6); intermediário: 100,0% (n=2); permissivo (cede muito): 50,0% (n=6). Under 17.5: forte (cede pouco): 83,3% (n=6); intermediário: 100,0% (n=2); permissivo (cede muito): 66,7% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 11.5: titular: 77,8% (n=18); reserva: sem observações (n=0). Under 17.5: titular: 72,2% (n=18); reserva: sem observações (n=0). Over 11.5: 0–24 min: sem observações (n=0); 24–30 min: 75,0% (n=4); 30–36 min: 81,8% (n=11); 36+ min: 66,7% (n=3). Under 17.5: 0–24 min: sem observações (n=0); 24–30 min: 100,0% (n=4); 30–36 min: 63,6% (n=11); 36+ min: 66,7% (n=3). Com Pascal Siakam (32 min/j): presente: 72,2% (n=18); ausente: sem observações (n=0). Com Tyrese Haliburton (30 min/j): presente: 75,0% (n=4); ausente: 71,4% (n=14). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 13,66, L10 12,78, L5 12,46. mudança recente (eficiência) também presente contra os 10 jogos anteriores. A queda recente de pontos e tentativas sustenta investigar o teto de 17.5; a presença prevista de Haliburton não prova redução adicional.",
+    "8": "Falhas do piso: 07/11/26 9.0 (31.2 min): atípico explicado; tentativas/min -28% da mediana; sem Tyrese Haliburton | 28/11/26 9.0 (37.6 min): atípico explicado; pontos por tentativa -51% do habitual; sem Tyrese Haliburton | 01/12/26 5.0 (27.4 min): atípico explicado; tentativas/min -65% da mediana. Violações do teto: 21/10/26 18.0 (33.7 min): atípico explicado; pontos por tentativa +28% do habitual | 28/10/26 18.0 (35.3 min): atípico explicado; tentativas/min +32% da mediana; sem Tyrese Haliburton | 30/10/26 22.0 (30.2 min): atípico explicado; tentativas/min +29% da mediana; pontos por tentativa +25% do habitual; placar elástico (-20); adversário permissivo (cede muito) em pontos; sem Tyrese Haliburton. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 102% do esperado; 87 jogadores de produção semelhante (104 jogos) fizeram +15% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 22.0 em 30.2 min.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Pascal Siakam (32 min/j): presente; Com Tyrese Haliburton (30 min/j): presente. Exposição V3: 32.4. Função habitual e continuidade da redução de volume precisa ser verificado; escalação não publicada.",
+    "11": "Aumento de responsabilidade ofensiva ou recuperação de eficiência. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 17.5 tem sustentação própria de 72,2% em 18 jogos, L10 100,0% e L5 100,0%. forte (cede pouco): 83,3% (n=6); intermediário: 100,0% (n=2); permissivo (cede muito): 66,7% (n=6). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 17.5 como nível esportivo, mantendo Over 11.5 e Under 17.5 como referências separadas. A queda recente de pontos e tentativas sustenta investigar o teto de 17.5; a presença prevista de Haliburton não prova redução adicional.",
+    "14": "V7.1 estima Over 11.5: 65,7%; Over 17.5: 30,0%. Comparar o complemento no Under 17.5 sem confundir projeção com frequência. V3: 13.56.",
+    "15": "Não é possível concluir efeito E1 sobre Andrew Nembhard nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 18; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A queda recente de pontos e tentativas sustenta investigar o teto de 17.5; a presença prevista de Haliburton não prova redução adicional. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A queda recente de pontos e tentativas sustenta investigar o teto de 17.5; a presença prevista de Haliburton não prova redução adicional. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 17.5"
+   ],
+   "a_favor": [
+    "Over 11.5: 77,8% na referência, 70,0% no L10 e 40,0% no L5. Under 17.5: 72,2% / 100,0% / 100,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 102% do esperado; 87 jogadores de produção semelhante (104 jogos) fizeram +15% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 22.0 em 30.2 min.",
+    "tsa: temporada 13,66, L10 12,78, L5 12,46. mudança recente (eficiência) também presente contra os 10 jogos anteriores. A queda recente de pontos e tentativas sustenta investigar o teto de 17.5; a presença prevista de Haliburton não prova redução adicional."
+   ],
+   "contra": [
+    "Aumento de responsabilidade ofensiva ou recuperação de eficiência. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 07/11/26 9.0 (31.2 min): atípico explicado; tentativas/min -28% da mediana; sem Tyrese Haliburton | 28/11/26 9.0 (37.6 min): atípico explicado; pontos por tentativa -51% do habitual; sem Tyrese Haliburton | 01/12/26 5.0 (27.4 min): atípico explicado; tentativas/min -65% da mediana. Violações do teto: 21/10/26 18.0 (33.7 min): atípico explicado; pontos por tentativa +28% do habitual | 28/10/26 18.0 (35.3 min): atípico explicado; tentativas/min +32% da mediana; sem Tyrese Haliburton | 30/10/26 22.0 (30.2 min): atípico explicado; tentativas/min +29% da mediana; pontos por tentativa +25% do habitual; placar elástico (-20); adversário permissivo (cede muito) em pontos; sem Tyrese Haliburton. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Função habitual e continuidade da redução de volume"
+   ],
+   "invalidar_se": [
+    "Aumento de responsabilidade ofensiva ou recuperação de eficiência"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 14.5
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 18
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 11.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 17.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.778
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.722
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "efc8401f1d80bfb1",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "Andrew Nembhard",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 11.5,
+    "Under": 17.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937103|1630174|reb",
+   "respostas": {
+    "1": "Aaron Nesmith: rebotes; centro histórico 3,0 pela mediana, dispersão 2,41 em 19 jogos. mudança recente (minutos + participação) não confirmada contra os 10 jogos anteriores.",
+    "2": "Over 1.5: 78,9% na referência, 90,0% no L10 e 100,0% no L5. Under 4.5: 73,7% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 1.5: vitória: 50,0% (n=6); derrota: 92,3% (n=13). Under 4.5: vitória: 66,7% (n=6); derrota: 76,9% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 1.5: equilibrado (≤ 8): 80,0% (n=10); elástico (≥ 15): 83,3% (n=6). Under 4.5: equilibrado (≤ 8): 80,0% (n=10); elástico (≥ 15): 83,3% (n=6). Over 1.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 100,0% (n=4). Under 4.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 1.5: forte (cede pouco): 80,0% (n=5); intermediário: 100,0% (n=4); permissivo (cede muito): 83,3% (n=6). Under 4.5: forte (cede pouco): 80,0% (n=5); intermediário: 25,0% (n=4); permissivo (cede muito): 83,3% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 1.5: titular: 77,8% (n=18); reserva: 100,0% (n=1). Under 4.5: titular: 72,2% (n=18); reserva: 100,0% (n=1). Over 1.5: 0–24 min: 50,0% (n=6); 24–30 min: 100,0% (n=4); 30–36 min: 87,5% (n=8); 36+ min: 100,0% (n=1). Under 4.5: 0–24 min: 100,0% (n=6); 24–30 min: 50,0% (n=4); 30–36 min: 62,5% (n=8); 36+ min: 100,0% (n=1). Com Andrew Nembhard (33 min/j): presente: 81,2% (n=16); ausente: 66,7% (n=3). Com Pascal Siakam (32 min/j): presente: 79,0% (n=19); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "reb_opp: temporada 50,58, L10 54,39, L5 54,91. mudança recente (minutos + participação) não confirmada contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de rebotes é mais interessante que o teto; exposição recente maior ajuda, mas a defesa restritiva e captura instável impedem extrapolar.",
+    "8": "Falhas do piso: 25/10/26 1.0 (19.4 min): atípico explicado; 19 min (mediana 29); captura -56% do habitual; placar elástico (+27) | 26/10/26 0.0 (20.8 min): atípico explicado; 21 min (mediana 29); captura -100% do habitual; sem Andrew Nembhard | 04/11/26 1.0 (30.3 min): atípico explicado; captura -75% do habitual; adversário forte (cede pouco) em rebotes. Violações do teto: 07/11/26 5.0 (27.2 min): atípico explicado; captura +32% do habitual | 13/11/26 7.0 (32.5 min): atípico explicado; captura +59% do habitual | 20/11/26 10.0 (28.9 min): atípico explicado; captura +162% do habitual. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 97% do esperado; 56 jogadores de produção semelhante (68 jogos) fizeram +0% da própria média contra esta defesa; minutos +0%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 3.0 em 21.0 min.",
+    "10": "Adversário em rebotes (até a véspera): forte (cede pouco); Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Andrew Nembhard (33 min/j): presente; Com Pascal Siakam (32 min/j): presente. Exposição V3: 31.1. Minutos próximos da referência e papel habitual precisa ser verificado; escalação não publicada.",
+    "11": "Redução de exposição ou de participação nos rebotes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 4.5 tem sustentação própria de 73,7% em 19 jogos, L10 60,0% e L5 60,0%. forte (cede pouco): 80,0% (n=5); intermediário: 25,0% (n=4); permissivo (cede muito): 83,3% (n=6). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 1.5 como nível esportivo, mantendo Over 1.5 e Under 4.5 como referências separadas. O piso de rebotes é mais interessante que o teto; exposição recente maior ajuda, mas a defesa restritiva e captura instável impedem extrapolar.",
+    "14": "V7.1 estima Over 1.5: 87,5%; Over 4.5: 39,8%. Comparar o complemento no Under 4.5 sem confundir projeção com frequência. V3: 3.93.",
+    "15": "Não é possível concluir efeito E1 sobre Aaron Nesmith nesta edição: escalação não publicada e nenhum ajuste E1 informado para rebotes. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 19; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O piso de rebotes é mais interessante que o teto; exposição recente maior ajuda, mas a defesa restritiva e captura instável impedem extrapolar. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O piso de rebotes é mais interessante que o teto; exposição recente maior ajuda, mas a defesa restritiva e captura instável impedem extrapolar. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 1.5"
+   ],
+   "a_favor": [
+    "Over 1.5: 78,9% na referência, 90,0% no L10 e 100,0% no L5. Under 4.5: 73,7% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 97% do esperado; 56 jogadores de produção semelhante (68 jogos) fizeram +0% da própria média contra esta defesa; minutos +0%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 3.0 em 21.0 min.",
+    "reb_opp: temporada 50,58, L10 54,39, L5 54,91. mudança recente (minutos + participação) não confirmada contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de rebotes é mais interessante que o teto; exposição recente maior ajuda, mas a defesa restritiva e captura instável impedem extrapolar."
+   ],
+   "contra": [
+    "Redução de exposição ou de participação nos rebotes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 25/10/26 1.0 (19.4 min): atípico explicado; 19 min (mediana 29); captura -56% do habitual; placar elástico (+27) | 26/10/26 0.0 (20.8 min): atípico explicado; 21 min (mediana 29); captura -100% do habitual; sem Andrew Nembhard | 04/11/26 1.0 (30.3 min): atípico explicado; captura -75% do habitual; adversário forte (cede pouco) em rebotes. Violações do teto: 07/11/26 5.0 (27.2 min): atípico explicado; captura +32% do habitual | 13/11/26 7.0 (32.5 min): atípico explicado; captura +59% do habitual | 20/11/26 10.0 (28.9 min): atípico explicado; captura +162% do habitual. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Minutos próximos da referência e papel habitual"
+   ],
+   "invalidar_se": [
+    "Redução de exposição ou de participação nos rebotes"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 3.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 19
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 1.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 4.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.789
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.737
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "f2adf2dc5c2bad69",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "Aaron Nesmith",
+   "metrica": "rebotes",
+   "niveis": {
+    "Over": 1.5,
+    "Under": 4.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937103|1627826|reb",
+   "respostas": {
+    "1": "Ivica Zubac: rebotes; centro histórico 11,0 pela mediana, dispersão 5,19 em 17 jogos. mudança recente (participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 4.5: 70,6% na referência, 80,0% no L10 e 80,0% no L5. Under 13.5: 70,6% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "3": "Over 4.5: vitória: 62,5% (n=8); derrota: 77,8% (n=9). Under 13.5: vitória: 75,0% (n=8); derrota: 66,7% (n=9). São resultados realizados, não previsões de vitória.",
+    "4": "Over 4.5: equilibrado (≤ 8): 66,7% (n=9); elástico (≥ 15): 60,0% (n=5). Under 13.5: equilibrado (≤ 8): 55,6% (n=9); elástico (≥ 15): 80,0% (n=5). Over 4.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 66,7% (n=3). Under 13.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 66,7% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 4.5: forte (cede pouco): 50,0% (n=4); intermediário: 75,0% (n=4); permissivo (cede muito): 83,3% (n=6). Under 13.5: forte (cede pouco): 75,0% (n=4); intermediário: 100,0% (n=4); permissivo (cede muito): 50,0% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 4.5: titular: 70,6% (n=17); reserva: sem observações (n=0). Under 13.5: titular: 70,6% (n=17); reserva: sem observações (n=0). Over 4.5: 0–24 min: 50,0% (n=8); 24–30 min: 80,0% (n=5); 30–36 min: 100,0% (n=4); 36+ min: sem observações (n=0). Under 13.5: 0–24 min: 87,5% (n=8); 24–30 min: 80,0% (n=5); 30–36 min: 25,0% (n=4); 36+ min: sem observações (n=0). Com Andrew Nembhard (33 min/j): presente: 73,3% (n=15); ausente: 50,0% (n=2). Com Pascal Siakam (32 min/j): presente: 70,6% (n=17); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "reb_opp: temporada 45,53, L10 48,0, L5 48,22. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A produção recente de rebotes cresce pela participação; o piso é investigável, mas a defesa restritiva e minutos variáveis limitam a confiança.",
+    "8": "Falhas do piso: 25/10/26 1.0 (7.0 min): atípico explicado; 7 min (mediana 26); captura -60% do habitual; placar elástico (+27) | 04/11/26 4.0 (18.8 min): atípico explicado; 19 min (mediana 26); captura -47% do habitual; adversário forte (cede pouco) em rebotes | 09/11/26 3.0 (27.5 min): atípico explicado; rebotes do jogo em quadra/min (proxy) -23% da mediana; captura -65% do habitual. Violações do teto: 21/10/26 15.0 (33.6 min): atípico explicado; 34 min (mediana 26) | 22/11/26 14.0 (31.3 min): atípico explicado; 31 min (mediana 26) | 23/11/26 15.0 (25.8 min): atípico explicado; captura +22% do habitual; adversário permissivo (cede muito) em rebotes. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 97% do esperado; 13 jogadores de produção semelhante (14 jogos) fizeram -2% da própria média contra esta defesa; minutos -5%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em rebotes (até a véspera): forte (cede pouco); Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Andrew Nembhard (33 min/j): presente; Com Pascal Siakam (32 min/j): presente. Exposição V3: 25.9. Rotação habitual e oportunidades de rebote preservadas precisa ser verificado; escalação não publicada.",
+    "11": "Minutos reduzidos ou queda de captura. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 13.5 tem sustentação própria de 70,6% em 17 jogos, L10 60,0% e L5 40,0%. forte (cede pouco): 75,0% (n=4); intermediário: 100,0% (n=4); permissivo (cede muito): 50,0% (n=6). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 4.5 como nível esportivo, mantendo Over 4.5 e Under 13.5 como referências separadas. A produção recente de rebotes cresce pela participação; o piso é investigável, mas a defesa restritiva e minutos variáveis limitam a confiança.",
+    "14": "V7.1 estima Over 4.5: 93,7%; Over 13.5: 17,1%. Comparar o complemento no Under 13.5 sem confundir projeção com frequência. V3: 10.08.",
+    "15": "Não é possível concluir efeito E1 sobre Ivica Zubac nesta edição: escalação não publicada e nenhum ajuste E1 informado para rebotes. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 17; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A produção recente de rebotes cresce pela participação; o piso é investigável, mas a defesa restritiva e minutos variáveis limitam a confiança. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A produção recente de rebotes cresce pela participação; o piso é investigável, mas a defesa restritiva e minutos variáveis limitam a confiança. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 4.5"
+   ],
+   "a_favor": [
+    "Over 4.5: 70,6% na referência, 80,0% no L10 e 80,0% no L5. Under 13.5: 70,6% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 97% do esperado; 13 jogadores de produção semelhante (14 jogos) fizeram -2% da própria média contra esta defesa; minutos -5%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "reb_opp: temporada 45,53, L10 48,0, L5 48,22. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A produção recente de rebotes cresce pela participação; o piso é investigável, mas a defesa restritiva e minutos variáveis limitam a confiança."
+   ],
+   "contra": [
+    "Minutos reduzidos ou queda de captura. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 25/10/26 1.0 (7.0 min): atípico explicado; 7 min (mediana 26); captura -60% do habitual; placar elástico (+27) | 04/11/26 4.0 (18.8 min): atípico explicado; 19 min (mediana 26); captura -47% do habitual; adversário forte (cede pouco) em rebotes | 09/11/26 3.0 (27.5 min): atípico explicado; rebotes do jogo em quadra/min (proxy) -23% da mediana; captura -65% do habitual. Violações do teto: 21/10/26 15.0 (33.6 min): atípico explicado; 34 min (mediana 26) | 22/11/26 14.0 (31.3 min): atípico explicado; 31 min (mediana 26) | 23/11/26 15.0 (25.8 min): atípico explicado; captura +22% do habitual; adversário permissivo (cede muito) em rebotes. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Rotação habitual e oportunidades de rebote preservadas"
+   ],
+   "invalidar_se": [
+    "Minutos reduzidos ou queda de captura"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 11.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 17
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 4.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 13.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.706
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.706
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "d2590396ffea1d6b",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "Ivica Zubac",
+   "metrica": "rebotes",
+   "niveis": {
+    "Over": 4.5,
+    "Under": 13.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937103|202691|reb",
+   "respostas": {
+    "1": "Klay Thompson: rebotes; centro histórico 1,0 pela mediana, dispersão 1,69 em 20 jogos. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 0.5: 80,0% na referência, 80,0% no L10 e 80,0% no L5. Under 2.5: 70,0% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "3": "Over 0.5: vitória: 84,6% (n=13); derrota: 71,4% (n=7). Under 2.5: vitória: 61,5% (n=13); derrota: 85,7% (n=7). São resultados realizados, não previsões de vitória.",
+    "4": "Over 0.5: equilibrado (≤ 8): 90,9% (n=11); elástico (≥ 15): 57,1% (n=7). Under 2.5: equilibrado (≤ 8): 54,5% (n=11); elástico (≥ 15): 100,0% (n=7). Over 0.5: venceu por ≥ 15: 33,3% (n=3); perdeu por ≥ 15: 75,0% (n=4). Under 2.5: venceu por ≥ 15: 100,0% (n=3); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 0.5: forte (cede pouco): 60,0% (n=5); intermediário: 100,0% (n=3); permissivo (cede muito): 71,4% (n=7). Under 2.5: forte (cede pouco): 80,0% (n=5); intermediário: 33,3% (n=3); permissivo (cede muito): 71,4% (n=7). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 0.5: titular: 80,0% (n=20); reserva: sem observações (n=0). Under 2.5: titular: 70,0% (n=20); reserva: sem observações (n=0). Over 0.5: 0–24 min: 77,8% (n=9); 24–30 min: 85,7% (n=7); 30–36 min: 75,0% (n=4); 36+ min: sem observações (n=0). Under 2.5: 0–24 min: 88,9% (n=9); 24–30 min: 42,9% (n=7); 30–36 min: 75,0% (n=4); 36+ min: sem observações (n=0). Com Davion Mitchell (36 min/j): presente: 80,0% (n=20); ausente: sem observações (n=0). Com Bam Adebayo (34 min/j): presente: 80,0% (n=20); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "reb_opp: temporada 45,01, L10 46,54, L5 49,7. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de um rebote é sustentado apesar da variabilidade; crescimento de exposição e participação contraria o teto histórico.",
+    "8": "Falhas do piso: 30/10/26 0.0 (26.4 min): atípico explicado; captura -100% do habitual; placar elástico (+20) | 05/11/26 0.0 (23.1 min): atípico explicado; captura -100% do habitual; placar elástico (-20); adversário forte (cede pouco) em rebotes | 16/11/26 0.0 (22.4 min): atípico explicado; captura -100% do habitual; adversário forte (cede pouco) em rebotes. Violações do teto: 24/10/26 3.0 (26.9 min): atípico explicado; captura +57% do habitual | 04/11/26 5.0 (35.3 min): atípico explicado; 35 min (mediana 25); captura +88% do habitual; prorrogação | 22/11/26 6.0 (22.5 min): atípico explicado; captura +262% do habitual. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 100% do esperado; 16 jogadores de produção semelhante (22 jogos) fizeram +49% da própria média contra esta defesa; minutos +6%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 0.0 em 26.4 min.",
+    "10": "Adversário em rebotes (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): alto; Mando: fora; Descanso: 2+ dias; Com Davion Mitchell (36 min/j): presente; Com Bam Adebayo (34 min/j): presente. Exposição V3: 26.8. Papel habitual e oportunidades coletivas mantidas precisa ser verificado; escalação não publicada.",
+    "11": "Restrição de minutos ou perda de participação. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 2.5 tem sustentação própria de 70,0% em 20 jogos, L10 60,0% e L5 40,0%. forte (cede pouco): 80,0% (n=5); intermediário: 33,3% (n=3); permissivo (cede muito): 71,4% (n=7). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 0.5 como nível esportivo, mantendo Over 0.5 e Under 2.5 como referências separadas. O piso de um rebote é sustentado apesar da variabilidade; crescimento de exposição e participação contraria o teto histórico.",
+    "14": "V7.1 estima Over 0.5: 83,0%; Over 2.5: 38,3%. Comparar o complemento no Under 2.5 sem confundir projeção com frequência. V3: 2.06.",
+    "15": "Não é possível concluir efeito E1 sobre Klay Thompson nesta edição: escalação não publicada e nenhum ajuste E1 informado para rebotes. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 20; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O piso de um rebote é sustentado apesar da variabilidade; crescimento de exposição e participação contraria o teto histórico. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O piso de um rebote é sustentado apesar da variabilidade; crescimento de exposição e participação contraria o teto histórico. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 0.5"
+   ],
+   "a_favor": [
+    "Over 0.5: 80,0% na referência, 80,0% no L10 e 80,0% no L5. Under 2.5: 70,0% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 100% do esperado; 16 jogadores de produção semelhante (22 jogos) fizeram +49% da própria média contra esta defesa; minutos +6%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 30/10/26: 0.0 em 26.4 min.",
+    "reb_opp: temporada 45,01, L10 46,54, L5 49,7. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de um rebote é sustentado apesar da variabilidade; crescimento de exposição e participação contraria o teto histórico."
+   ],
+   "contra": [
+    "Restrição de minutos ou perda de participação. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 30/10/26 0.0 (26.4 min): atípico explicado; captura -100% do habitual; placar elástico (+20) | 05/11/26 0.0 (23.1 min): atípico explicado; captura -100% do habitual; placar elástico (-20); adversário forte (cede pouco) em rebotes | 16/11/26 0.0 (22.4 min): atípico explicado; captura -100% do habitual; adversário forte (cede pouco) em rebotes. Violações do teto: 24/10/26 3.0 (26.9 min): atípico explicado; captura +57% do habitual | 04/11/26 5.0 (35.3 min): atípico explicado; 35 min (mediana 25); captura +88% do habitual; prorrogação | 22/11/26 6.0 (22.5 min): atípico explicado; captura +262% do habitual. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Papel habitual e oportunidades coletivas mantidas"
+   ],
+   "invalidar_se": [
+    "Restrição de minutos ou perda de participação"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 1.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 20
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 0.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 2.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.8
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.7
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "698b9dcbe0cf3665",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "Klay Thompson",
+   "metrica": "rebotes",
+   "niveis": {
+    "Over": 0.5,
+    "Under": 2.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937103|204456|pts",
+   "respostas": {
+    "1": "T.J. McConnell: pontos; centro histórico 8,0 pela mediana, dispersão 4,05 em 25 jogos. mudança recente (volume) também presente contra os 10 jogos anteriores.",
+    "2": "Over 5.5: 84,0% na referência, 80,0% no L10 e 80,0% no L5. Under 10.5: 76,0% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "3": "Over 5.5: vitória: 100,0% (n=5); derrota: 80,0% (n=20). Under 10.5: vitória: 40,0% (n=5); derrota: 85,0% (n=20). São resultados realizados, não previsões de vitória.",
+    "4": "Over 5.5: equilibrado (≤ 8): 75,0% (n=8); elástico (≥ 15): 90,0% (n=10). Under 10.5: equilibrado (≤ 8): 62,5% (n=8); elástico (≥ 15): 70,0% (n=10). Over 5.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 87,5% (n=8). Under 10.5: venceu por ≥ 15: 0,0% (n=2); perdeu por ≥ 15: 87,5% (n=8). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 5.5: forte (cede pouco): 71,4% (n=7); intermediário: 90,9% (n=11); permissivo (cede muito): 85,7% (n=7). Under 10.5: forte (cede pouco): 71,4% (n=7); intermediário: 72,7% (n=11); permissivo (cede muito): 85,7% (n=7). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 5.5: titular: sem observações (n=0); reserva: 77,8% (n=9). Under 10.5: titular: sem observações (n=0); reserva: 66,7% (n=9). Over 5.5: 0–24 min: 83,3% (n=24); 24–30 min: 100,0% (n=1); 30–36 min: sem observações (n=0); 36+ min: sem observações (n=0). Under 10.5: 0–24 min: 75,0% (n=24); 24–30 min: 100,0% (n=1); 30–36 min: sem observações (n=0); 36+ min: sem observações (n=0). Com Andrew Nembhard (33 min/j): presente: 77,8% (n=18); ausente: 100,0% (n=7). Com Pascal Siakam (32 min/j): presente: 76,5% (n=17); ausente: 100,0% (n=8). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 7,68, L10 7,48, L5 8,78. mudança recente (volume) também presente contra os 10 jogos anteriores. O volume recente favorece o piso de pontos, mas falta projeção de exposição; não transformar histórico em previsão operacional.",
+    "8": "Falhas do piso: 21/03/26 4.0 (16.6 min): atípico explicado; pontos por tentativa -55% do habitual; adversário forte (cede pouco) em pontos | 27/03/26 2.0 (13.5 min): atípico explicado; 13 min (mediana 17); tentativas/min -85% da mediana | 09/11/26 2.0 (8.1 min): atípico explicado; 8 min (mediana 17); tentativas/min -49% da mediana; adversário forte (cede pouco) em pontos. Violações do teto: 23/03/26 13.0 (19.7 min): atípico explicado; 20 min (mediana 17); pontos por tentativa +95% do habitual | 25/03/26 17.0 (14.4 min): atípico explicado; tentativas/min +51% da mediana; pontos por tentativa +47% do habitual | 29/03/26 15.0 (18.3 min): atípico explicado; pontos por tentativa +60% do habitual. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 102% do esperado; 76 jogadores de produção semelhante (90 jogos) fizeram +11% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 29/03/26: 15.0 em 18.3 min.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Andrew Nembhard (33 min/j): presente; Com Pascal Siakam (32 min/j): presente. Exposição V3: indisponível. Confirmação de disponibilidade e rotação comparável precisa ser verificado; escalação não publicada.",
+    "11": "Papel diferente do histórico ou minutos insuficientes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 10.5 tem sustentação própria de 76,0% em 25 jogos, L10 60,0% e L5 40,0%. forte (cede pouco): 71,4% (n=7); intermediário: 72,7% (n=11); permissivo (cede muito): 85,7% (n=7). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 5.5 como nível esportivo, mantendo Over 5.5 e Under 10.5 como referências separadas. O volume recente favorece o piso de pontos, mas falta projeção de exposição; não transformar histórico em previsão operacional.",
+    "14": "Não é possível concluir concordância: V3/V7.1 ausentes neste item. V3: indisponível.",
+    "15": "Não é possível concluir efeito E1 sobre T.J. McConnell nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 25; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. sem projeção do V3/V7.1 (só leitura esportiva). Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O volume recente favorece o piso de pontos, mas falta projeção de exposição; não transformar histórico em previsão operacional. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O volume recente favorece o piso de pontos, mas falta projeção de exposição; não transformar histórico em previsão operacional. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 5.5"
+   ],
+   "a_favor": [
+    "Over 5.5: 84,0% na referência, 80,0% no L10 e 80,0% no L5. Under 10.5: 76,0% / 60,0% / 40,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 102% do esperado; 76 jogadores de produção semelhante (90 jogos) fizeram +11% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 29/03/26: 15.0 em 18.3 min.",
+    "tsa: temporada 7,68, L10 7,48, L5 8,78. mudança recente (volume) também presente contra os 10 jogos anteriores. O volume recente favorece o piso de pontos, mas falta projeção de exposição; não transformar histórico em previsão operacional."
+   ],
+   "contra": [
+    "Papel diferente do histórico ou minutos insuficientes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 21/03/26 4.0 (16.6 min): atípico explicado; pontos por tentativa -55% do habitual; adversário forte (cede pouco) em pontos | 27/03/26 2.0 (13.5 min): atípico explicado; 13 min (mediana 17); tentativas/min -85% da mediana | 09/11/26 2.0 (8.1 min): atípico explicado; 8 min (mediana 17); tentativas/min -49% da mediana; adversário forte (cede pouco) em pontos. Violações do teto: 23/03/26 13.0 (19.7 min): atípico explicado; 20 min (mediana 17); pontos por tentativa +95% do habitual | 25/03/26 17.0 (14.4 min): atípico explicado; tentativas/min +51% da mediana; pontos por tentativa +47% do habitual | 29/03/26 15.0 (18.3 min): atípico explicado; pontos por tentativa +60% do habitual. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Confirmação de disponibilidade e rotação comparável"
+   ],
+   "invalidar_se": [
+    "Papel diferente do histórico ou minutos insuficientes"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 8.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 25
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 5.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 10.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.84
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.76
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "c7bd0984c3987ca7",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:00:00+00:00",
+   "jogador": "T.J. McConnell",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 5.5,
+    "Under": 10.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937104|1642347|pts",
+   "respostas": {
+    "1": "Jamal Shead: pontos; centro histórico 6,0 pela mediana, dispersão 6,47 em 21 jogos. mudança recente (volume) também presente contra os 10 jogos anteriores.",
+    "2": "Over 3.5: 76,2% na referência, 90,0% no L10 e 100,0% no L5. Under 10.5: 71,4% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 3.5: vitória: 75,0% (n=8); derrota: 76,9% (n=13). Under 10.5: vitória: 87,5% (n=8); derrota: 61,5% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 3.5: equilibrado (≤ 8): 66,7% (n=9); elástico (≥ 15): 66,7% (n=6). Under 10.5: equilibrado (≤ 8): 66,7% (n=9); elástico (≥ 15): 66,7% (n=6). Over 3.5: venceu por ≥ 15: 66,7% (n=3); perdeu por ≥ 15: 66,7% (n=3). Under 10.5: venceu por ≥ 15: 66,7% (n=3); perdeu por ≥ 15: 66,7% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 3.5: forte (cede pouco): 71,4% (n=7); intermediário: 100,0% (n=4); permissivo (cede muito): 80,0% (n=5). Under 10.5: forte (cede pouco): 57,1% (n=7); intermediário: 100,0% (n=4); permissivo (cede muito): 60,0% (n=5). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 3.5: titular: 100,0% (n=3); reserva: 72,2% (n=18). Under 10.5: titular: 33,3% (n=3); reserva: 77,8% (n=18). Over 3.5: 0–24 min: 61,5% (n=13); 24–30 min: 100,0% (n=5); 30–36 min: 100,0% (n=2); 36+ min: 100,0% (n=1). Under 10.5: 0–24 min: 92,3% (n=13); 24–30 min: 40,0% (n=5); 30–36 min: 50,0% (n=2); 36+ min: 0,0% (n=1). Com Scottie Barnes (35 min/j): presente: 73,3% (n=15); ausente: 83,3% (n=6). Com RJ Barrett (34 min/j): presente: 71,4% (n=14); ausente: 85,7% (n=7). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 8,36, L10 9,44, L5 9,88. mudança recente (volume) também presente contra os 10 jogos anteriores. Aumento de tentativas sustenta o piso mesmo com ritmo esperado baixo; o teto histórico perde força.",
+    "8": "Falhas do piso: 21/10/26 2.0 (15.8 min): atípico explicado; 16 min (mediana 22); tentativas/min -43% da mediana; pontos por tentativa -30% do habitual; placar elástico (+43) | 30/10/26 2.0 (22.9 min): atípico explicado; tentativas/min -47% da mediana; pontos por tentativa -48% do habitual | 04/11/26 3.0 (20.1 min): atípico explicado; tentativas/min -53% da mediana. Violações do teto: 28/10/26 13.0 (23.2 min): atípico explicado; pontos por tentativa +49% do habitual; placar elástico (+30) | 09/11/26 20.0 (35.7 min): atípico explicado; 36 min (mediana 22); tentativas/min +65% da mediana; foi titular (reserva habitual); sem Scottie Barnes | 15/11/26 19.0 (25.6 min): atípico explicado; tentativas/min +63% da mediana; pontos por tentativa +43% do habitual; prorrogação. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 103% do esperado; 46 jogadores de produção semelhante (68 jogos) fizeram -6% da própria média contra esta defesa; minutos -2%; diferença mais ligada a volume; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): baixo; Mando: casa; Descanso: 2+ dias; Com Scottie Barnes (35 min/j): presente; Com RJ Barrett (34 min/j): presente. Exposição V3: 24.3. Manutenção das tentativas e da rotação precisa ser verificado; escalação não publicada.",
+    "11": "Ritmo baixo combinado com queda de volume individual. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 10.5 tem sustentação própria de 71,4% em 21 jogos, L10 60,0% e L5 60,0%. forte (cede pouco): 57,1% (n=7); intermediário: 100,0% (n=4); permissivo (cede muito): 60,0% (n=5). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 3.5 como nível esportivo, mantendo Over 3.5 e Under 10.5 como referências separadas. Aumento de tentativas sustenta o piso mesmo com ritmo esperado baixo; o teto histórico perde força.",
+    "14": "V7.1 estima Over 3.5: 86,3%; Over 10.5: 41,6%. Comparar o complemento no Under 10.5 sem confundir projeção com frequência. V3: 9.14.",
+    "15": "Não é possível concluir efeito E1 sobre Jamal Shead nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "Aumento de tentativas sustenta o piso mesmo com ritmo esperado baixo; o teto histórico perde força. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "Aumento de tentativas sustenta o piso mesmo com ritmo esperado baixo; o teto histórico perde força. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 3.5"
+   ],
+   "a_favor": [
+    "Over 3.5: 76,2% na referência, 90,0% no L10 e 100,0% no L5. Under 10.5: 71,4% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 103% do esperado; 46 jogadores de produção semelhante (68 jogos) fizeram -6% da própria média contra esta defesa; minutos -2%; diferença mais ligada a volume; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "tsa: temporada 8,36, L10 9,44, L5 9,88. mudança recente (volume) também presente contra os 10 jogos anteriores. Aumento de tentativas sustenta o piso mesmo com ritmo esperado baixo; o teto histórico perde força."
+   ],
+   "contra": [
+    "Ritmo baixo combinado com queda de volume individual. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 21/10/26 2.0 (15.8 min): atípico explicado; 16 min (mediana 22); tentativas/min -43% da mediana; pontos por tentativa -30% do habitual; placar elástico (+43) | 30/10/26 2.0 (22.9 min): atípico explicado; tentativas/min -47% da mediana; pontos por tentativa -48% do habitual | 04/11/26 3.0 (20.1 min): atípico explicado; tentativas/min -53% da mediana. Violações do teto: 28/10/26 13.0 (23.2 min): atípico explicado; pontos por tentativa +49% do habitual; placar elástico (+30) | 09/11/26 20.0 (35.7 min): atípico explicado; 36 min (mediana 22); tentativas/min +65% da mediana; foi titular (reserva habitual); sem Scottie Barnes | 15/11/26 19.0 (25.6 min): atípico explicado; tentativas/min +63% da mediana; pontos por tentativa +43% do habitual; prorrogação. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Manutenção das tentativas e da rotação"
+   ],
+   "invalidar_se": [
+    "Ritmo baixo combinado com queda de volume individual"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 6.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 3.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 10.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.762
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.714
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "6c12bbd906f001d8",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:30:00+00:00",
+   "jogador": "Jamal Shead",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 3.5,
+    "Under": 10.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937104|1641706|fg3m",
+   "respostas": {
+    "1": "Brandon Miller: cestas de 3; centro histórico 3,0 pela mediana, dispersão 1,7 em 18 jogos. mudança recente (volume) também presente contra os 10 jogos anteriores.",
+    "2": "Over 1.5: 72,2% na referência, 60,0% no L10 e 80,0% no L5. Under 4.5: 77,8% / 80,0% / 100,0%. Os dois níveis podem coexistir.",
+    "3": "Over 1.5: vitória: 100,0% (n=4); derrota: 64,3% (n=14). Under 4.5: vitória: 75,0% (n=4); derrota: 78,6% (n=14). São resultados realizados, não previsões de vitória.",
+    "4": "Over 1.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 50,0% (n=4). Under 4.5: equilibrado (≤ 8): 72,7% (n=11); elástico (≥ 15): 100,0% (n=4). Over 1.5: venceu por ≥ 15: sem observações (n=0); perdeu por ≥ 15: 50,0% (n=4). Under 4.5: venceu por ≥ 15: sem observações (n=0); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 1.5: forte (cede pouco): 100,0% (n=4); intermediário: 80,0% (n=5); permissivo (cede muito): 25,0% (n=4). Under 4.5: forte (cede pouco): 50,0% (n=4); intermediário: 100,0% (n=5); permissivo (cede muito): 75,0% (n=4). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 1.5: titular: 72,2% (n=18); reserva: sem observações (n=0). Under 4.5: titular: 77,8% (n=18); reserva: sem observações (n=0). Over 1.5: 0–24 min: 0,0% (n=2); 24–30 min: 0,0% (n=2); 30–36 min: 90,0% (n=10); 36+ min: 100,0% (n=4). Under 4.5: 0–24 min: 100,0% (n=2); 24–30 min: 100,0% (n=2); 30–36 min: 70,0% (n=10); 36+ min: 75,0% (n=4). Com Naz Reid (32 min/j): presente: 77,8% (n=18); ausente: sem observações (n=0). Com Moussa Diabaté (31 min/j): presente: 75,0% (n=16); ausente: 100,0% (n=2). Presença histórica por box score não prova efeito causal.",
+    "7": "fg3a: temporada 9,94, L10 8,8, L5 8,8. mudança recente (volume) também presente contra os 10 jogos anteriores. A queda de tentativas e a defesa restritiva favorecem investigar o teto de quatro cestas; ausência eventual de companheiro pode alterar volume.",
+    "8": "Falhas do piso: 23/10/26 1.0 (22.5 min): atípico explicado; 23 min (mediana 33); 3P% 1/11 (-19% p.p. vs temporada); placar elástico (-47) | 04/11/26 1.0 (26.4 min): atípico explicado; 3P% 1/10 (-18% p.p. vs temporada) | 06/11/26 0.0 (13.8 min): atípico explicado; 14 min (mediana 33); 3PA/min -28% da mediana; 3P% 0/3 (-28% p.p. vs temporada); placar elástico (-39); sem Moussa Diabaté. Violações do teto: 26/10/26 5.0 (36.3 min): atípico explicado; 3P% 5/10 (+22% p.p. vs temporada) | 31/10/26 5.0 (32.6 min): atípico explicado; 3PA/min +22% da mediana | 17/11/26 5.0 (32.4 min): atípico explicado; 3PA/min +23% da mediana; prorrogação; adversário permissivo (cede muito) em cestas de 3. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 91% do esperado; 38 jogadores de produção semelhante (49 jogos) fizeram -6% da própria média contra esta defesa; minutos -6%; diferença mais ligada a minutos; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em cestas de 3 (até a véspera): forte (cede pouco); Ritmo esperado (até a véspera): baixo; Mando: fora; Descanso: 2+ dias; Com Naz Reid (32 min/j): presente; Com Moussa Diabaté (31 min/j): presente. Exposição V3: 32.3. Volume recente reduzido e composição ofensiva mantida precisa ser verificado; escalação não publicada.",
+    "11": "Aumento relevante de tentativas ou mudança de função. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 4.5 tem sustentação própria de 77,8% em 18 jogos, L10 80,0% e L5 100,0%. forte (cede pouco): 50,0% (n=4); intermediário: 100,0% (n=5); permissivo (cede muito): 75,0% (n=4). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 4.5 como nível esportivo, mantendo Over 1.5 e Under 4.5 como referências separadas. A queda de tentativas e a defesa restritiva favorecem investigar o teto de quatro cestas; ausência eventual de companheiro pode alterar volume.",
+    "14": "V7.1 estima Over 1.5: 82,0%; Over 4.5: 24,8%. Comparar o complemento no Under 4.5 sem confundir projeção com frequência. V3: 2.73.",
+    "15": "Não é possível concluir efeito E1 sobre Brandon Miller nesta edição: escalação não publicada e nenhum ajuste E1 informado para cestas de 3. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 18; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A queda de tentativas e a defesa restritiva favorecem investigar o teto de quatro cestas; ausência eventual de companheiro pode alterar volume. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A queda de tentativas e a defesa restritiva favorecem investigar o teto de quatro cestas; ausência eventual de companheiro pode alterar volume. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 4.5"
+   ],
+   "a_favor": [
+    "Over 1.5: 72,2% na referência, 60,0% no L10 e 80,0% no L5. Under 4.5: 77,8% / 80,0% / 100,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 91% do esperado; 38 jogadores de produção semelhante (49 jogos) fizeram -6% da própria média contra esta defesa; minutos -6%; diferença mais ligada a minutos; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "fg3a: temporada 9,94, L10 8,8, L5 8,8. mudança recente (volume) também presente contra os 10 jogos anteriores. A queda de tentativas e a defesa restritiva favorecem investigar o teto de quatro cestas; ausência eventual de companheiro pode alterar volume."
+   ],
+   "contra": [
+    "Aumento relevante de tentativas ou mudança de função. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 23/10/26 1.0 (22.5 min): atípico explicado; 23 min (mediana 33); 3P% 1/11 (-19% p.p. vs temporada); placar elástico (-47) | 04/11/26 1.0 (26.4 min): atípico explicado; 3P% 1/10 (-18% p.p. vs temporada) | 06/11/26 0.0 (13.8 min): atípico explicado; 14 min (mediana 33); 3PA/min -28% da mediana; 3P% 0/3 (-28% p.p. vs temporada); placar elástico (-39); sem Moussa Diabaté. Violações do teto: 26/10/26 5.0 (36.3 min): atípico explicado; 3P% 5/10 (+22% p.p. vs temporada) | 31/10/26 5.0 (32.6 min): atípico explicado; 3PA/min +22% da mediana | 17/11/26 5.0 (32.4 min): atípico explicado; 3PA/min +23% da mediana; prorrogação; adversário permissivo (cede muito) em cestas de 3. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Volume recente reduzido e composição ofensiva mantida"
+   ],
+   "invalidar_se": [
+    "Aumento relevante de tentativas ou mudança de função"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 3.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 18
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 1.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 4.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.722
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.778
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "c81d5025a51bbc6f",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:30:00+00:00",
+   "jogador": "Brandon Miller",
+   "metrica": "cestas de 3",
+   "niveis": {
+    "Over": 1.5,
+    "Under": 4.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937104|1642266|fg3m",
+   "respostas": {
+    "1": "Ja'Kobe Walter: cestas de 3; centro histórico 2,0 pela mediana, dispersão 1,76 em 21 jogos. mudança recente (volume + eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 0.5: 90,5% na referência, 90,0% no L10 e 80,0% no L5. Under 3.5: 85,7% / 90,0% / 100,0%. Os dois níveis podem coexistir.",
+    "3": "Over 0.5: vitória: 75,0% (n=8); derrota: 100,0% (n=13). Under 3.5: vitória: 100,0% (n=8); derrota: 76,9% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 0.5: equilibrado (≤ 8): 88,9% (n=9); elástico (≥ 15): 83,3% (n=6). Under 3.5: equilibrado (≤ 8): 88,9% (n=9); elástico (≥ 15): 83,3% (n=6). Over 0.5: venceu por ≥ 15: 66,7% (n=3); perdeu por ≥ 15: 100,0% (n=3). Under 3.5: venceu por ≥ 15: 100,0% (n=3); perdeu por ≥ 15: 66,7% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 0.5: forte (cede pouco): 100,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 87,5% (n=8). Under 3.5: forte (cede pouco): 100,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 87,5% (n=8). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 0.5: titular: 89,5% (n=19); reserva: 100,0% (n=2). Under 3.5: titular: 84,2% (n=19); reserva: 100,0% (n=2). Over 0.5: 0–24 min: 100,0% (n=3); 24–30 min: 75,0% (n=4); 30–36 min: 92,3% (n=13); 36+ min: 100,0% (n=1). Under 3.5: 0–24 min: 100,0% (n=3); 24–30 min: 100,0% (n=4); 30–36 min: 76,9% (n=13); 36+ min: 100,0% (n=1). Com Scottie Barnes (35 min/j): presente: 86,7% (n=15); ausente: 83,3% (n=6). Com RJ Barrett (34 min/j): presente: 78,6% (n=14); ausente: 100,0% (n=7). Presença histórica por box score não prova efeito causal.",
+    "7": "fg3a: temporada 6,62, L10 6,5, L5 5,0. mudança recente (volume + eficiência) também presente contra os 10 jogos anteriores. A redução de tentativas e eficiência favorece investigar o teto de três cestas, apesar de defesa permissiva; o piso de uma cesta continua possível.",
+    "8": "Falhas do piso: 02/11/26 0.0 (34.8 min): atípico explicado; 3PA/min -60% da mediana; 3P% 0/3 (-34% p.p. vs temporada) | 27/11/26 0.0 (24.1 min): atípico explicado; 24 min (mediana 33); 3P% 0/5 (-34% p.p. vs temporada); placar elástico (+24); sem RJ Barrett. Violações do teto: 25/10/26 5.0 (31.2 min): atípico explicado; 3P% 5/8 (+29% p.p. vs temporada); placar elástico (-23) | 11/11/26 5.0 (35.3 min): atípico explicado; 3PA/min +32% da mediana; 3P% 5/10 (+16% p.p. vs temporada); adversário permissivo (cede muito) em cestas de 3; sem Scottie Barnes | 17/11/26 7.0 (33.3 min): atípico explicado; 3PA/min +68% da mediana; 3P% 7/12 (+25% p.p. vs temporada). São associações observadas, não provas de causa.",
+    "9": "concessão relativa 116% do esperado; 54 jogadores de produção semelhante (78 jogos) fizeram +7% da própria média contra esta defesa; minutos -3%; diferença mais ligada a volume; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em cestas de 3 (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): baixo; Mando: casa; Descanso: 2+ dias; Com Scottie Barnes (35 min/j): presente; Com RJ Barrett (34 min/j): presente. Exposição V3: 30.3. Manutenção do volume recente de três tentativas precisa ser verificado; escalação não publicada.",
+    "11": "Retomada do volume anterior ou mudança ofensiva. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 3.5 tem sustentação própria de 85,7% em 21 jogos, L10 90,0% e L5 100,0%. forte (cede pouco): 100,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 87,5% (n=8). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 3.5 como nível esportivo, mantendo Over 0.5 e Under 3.5 como referências separadas. A redução de tentativas e eficiência favorece investigar o teto de três cestas, apesar de defesa permissiva; o piso de uma cesta continua possível.",
+    "14": "V7.1 estima Over 0.5: 87,2%; Over 3.5: 20,6%. Comparar o complemento no Under 3.5 sem confundir projeção com frequência. V3: 2.17.",
+    "15": "Não é possível concluir efeito E1 sobre Ja'Kobe Walter nesta edição: escalação não publicada e nenhum ajuste E1 informado para cestas de 3. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A redução de tentativas e eficiência favorece investigar o teto de três cestas, apesar de defesa permissiva; o piso de uma cesta continua possível. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A redução de tentativas e eficiência favorece investigar o teto de três cestas, apesar de defesa permissiva; o piso de uma cesta continua possível. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 3.5"
+   ],
+   "a_favor": [
+    "Over 0.5: 90,5% na referência, 90,0% no L10 e 80,0% no L5. Under 3.5: 85,7% / 90,0% / 100,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 116% do esperado; 54 jogadores de produção semelhante (78 jogos) fizeram +7% da própria média contra esta defesa; minutos -3%; diferença mais ligada a volume; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "fg3a: temporada 6,62, L10 6,5, L5 5,0. mudança recente (volume + eficiência) também presente contra os 10 jogos anteriores. A redução de tentativas e eficiência favorece investigar o teto de três cestas, apesar de defesa permissiva; o piso de uma cesta continua possível."
+   ],
+   "contra": [
+    "Retomada do volume anterior ou mudança ofensiva. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 02/11/26 0.0 (34.8 min): atípico explicado; 3PA/min -60% da mediana; 3P% 0/3 (-34% p.p. vs temporada) | 27/11/26 0.0 (24.1 min): atípico explicado; 24 min (mediana 33); 3P% 0/5 (-34% p.p. vs temporada); placar elástico (+24); sem RJ Barrett. Violações do teto: 25/10/26 5.0 (31.2 min): atípico explicado; 3P% 5/8 (+29% p.p. vs temporada); placar elástico (-23) | 11/11/26 5.0 (35.3 min): atípico explicado; 3PA/min +32% da mediana; 3P% 5/10 (+16% p.p. vs temporada); adversário permissivo (cede muito) em cestas de 3; sem Scottie Barnes | 17/11/26 7.0 (33.3 min): atípico explicado; 3PA/min +68% da mediana; 3P% 7/12 (+25% p.p. vs temporada). São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Manutenção do volume recente de três tentativas"
+   ],
+   "invalidar_se": [
+    "Retomada do volume anterior ou mudança ofensiva"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 2.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 0.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 3.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.905
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.857
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "02f1fc86523ef393",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:30:00+00:00",
+   "jogador": "Ja'Kobe Walter",
+   "metrica": "cestas de 3",
+   "niveis": {
+    "Over": 0.5,
+    "Under": 3.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937104|1631217|pts",
+   "respostas": {
+    "1": "Moussa Diabaté: pontos; centro histórico 10,0 pela mediana, dispersão 4,42 em 17 jogos. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 6.5: 82,4% na referência, 90,0% no L10 e 100,0% no L5. Under 10.5: 70,6% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 6.5: vitória: 75,0% (n=4); derrota: 84,6% (n=13). Under 10.5: vitória: 50,0% (n=4); derrota: 76,9% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 6.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 66,7% (n=3). Under 10.5: equilibrado (≤ 8): 63,6% (n=11); elástico (≥ 15): 100,0% (n=3). Over 6.5: venceu por ≥ 15: sem observações (n=0); perdeu por ≥ 15: 66,7% (n=3). Under 10.5: venceu por ≥ 15: sem observações (n=0); perdeu por ≥ 15: 100,0% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 6.5: forte (cede pouco): 100,0% (n=5); intermediário: 50,0% (n=2); permissivo (cede muito): 100,0% (n=5). Under 10.5: forte (cede pouco): 80,0% (n=5); intermediário: 100,0% (n=2); permissivo (cede muito): 60,0% (n=5). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 6.5: titular: 82,3% (n=17); reserva: sem observações (n=0). Under 10.5: titular: 70,6% (n=17); reserva: sem observações (n=0). Over 6.5: 0–24 min: 33,3% (n=3); 24–30 min: 100,0% (n=4); 30–36 min: 100,0% (n=8); 36+ min: 50,0% (n=2). Under 10.5: 0–24 min: 100,0% (n=3); 24–30 min: 75,0% (n=4); 30–36 min: 62,5% (n=8); 36+ min: 50,0% (n=2). Com Naz Reid (32 min/j): presente: 82,3% (n=17); ausente: sem observações (n=0). Com Brandon Miller (32 min/j): presente: 81,2% (n=16); ausente: 100,0% (n=1). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 7,18, L10 7,43, L5 8,21. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. Minutos e oportunidades recentes sustentam o piso de pontos, mas ritmo baixo e variação de eficiência limitam extrapolação.",
+    "8": "Falhas do piso: 23/10/26 5.0 (20.9 min): atípico explicado; 21 min (mediana 31); tentativas/min -36% da mediana; placar elástico (-47) | 24/10/26 4.0 (22.1 min): atípico explicado; 22 min (mediana 31); tentativas/min -37% da mediana | 17/11/26 5.0 (38.1 min): atípico explicado; tentativas/min -65% da mediana; prorrogação. Violações do teto: 21/10/26 17.0 (33.6 min): atípico explicado; tentativas/min +70% da mediana | 26/10/26 11.0 (34.8 min): habitual;  | 15/11/26 12.0 (26.3 min): atípico explicado; tentativas/min +74% da mediana; adversário permissivo (cede muito) em pontos. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 103% do esperado; 40 jogadores de produção semelhante (53 jogos) fizeram +12% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): baixo; Mando: fora; Descanso: 2+ dias; Com Naz Reid (32 min/j): presente; Com Brandon Miller (32 min/j): presente. Exposição V3: 32.0. Rotação próxima de 32 minutos e tentativas preservadas precisa ser verificado; escalação não publicada.",
+    "11": "Queda de tentativas por minuto ou restrição de exposição. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 10.5 tem sustentação própria de 70,6% em 17 jogos, L10 70,0% e L5 60,0%. forte (cede pouco): 80,0% (n=5); intermediário: 100,0% (n=2); permissivo (cede muito): 60,0% (n=5). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 6.5 como nível esportivo, mantendo Over 6.5 e Under 10.5 como referências separadas. Minutos e oportunidades recentes sustentam o piso de pontos, mas ritmo baixo e variação de eficiência limitam extrapolação.",
+    "14": "V7.1 estima Over 6.5: 68,7%; Over 10.5: 41,8%. Comparar o complemento no Under 10.5 sem confundir projeção com frequência. V3: 9.99.",
+    "15": "Não é possível concluir efeito E1 sobre Moussa Diabaté nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 17; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "Minutos e oportunidades recentes sustentam o piso de pontos, mas ritmo baixo e variação de eficiência limitam extrapolação. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "Minutos e oportunidades recentes sustentam o piso de pontos, mas ritmo baixo e variação de eficiência limitam extrapolação. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 6.5"
+   ],
+   "a_favor": [
+    "Over 6.5: 82,4% na referência, 90,0% no L10 e 100,0% no L5. Under 10.5: 70,6% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 103% do esperado; 40 jogadores de produção semelhante (53 jogos) fizeram +12% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "tsa: temporada 7,18, L10 7,43, L5 8,21. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. Minutos e oportunidades recentes sustentam o piso de pontos, mas ritmo baixo e variação de eficiência limitam extrapolação."
+   ],
+   "contra": [
+    "Queda de tentativas por minuto ou restrição de exposição. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 23/10/26 5.0 (20.9 min): atípico explicado; 21 min (mediana 31); tentativas/min -36% da mediana; placar elástico (-47) | 24/10/26 4.0 (22.1 min): atípico explicado; 22 min (mediana 31); tentativas/min -37% da mediana | 17/11/26 5.0 (38.1 min): atípico explicado; tentativas/min -65% da mediana; prorrogação. Violações do teto: 21/10/26 17.0 (33.6 min): atípico explicado; tentativas/min +70% da mediana | 26/10/26 11.0 (34.8 min): habitual;  | 15/11/26 12.0 (26.3 min): atípico explicado; tentativas/min +74% da mediana; adversário permissivo (cede muito) em pontos. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Rotação próxima de 32 minutos e tentativas preservadas"
+   ],
+   "invalidar_se": [
+    "Queda de tentativas por minuto ou restrição de exposição"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 10.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 17
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 6.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 10.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.824
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.706
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "a568f92f9f0a444f",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T00:30:00+00:00",
+   "jogador": "Moussa Diabaté",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 6.5,
+    "Under": 10.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1630172|ast",
+   "respostas": {
+    "1": "Patrick Williams: assistências; centro histórico 1,0 pela mediana, dispersão 1,68 em 25 jogos. mudança recente (participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 0.5: 72,0% na referência, 50,0% no L10 e 40,0% no L5. Under 2.5: 76,0% / 100,0% / 100,0%. Os dois níveis podem coexistir.",
+    "3": "Over 0.5: vitória: 77,8% (n=9); derrota: 68,8% (n=16). Under 2.5: vitória: 77,8% (n=9); derrota: 75,0% (n=16). São resultados realizados, não previsões de vitória.",
+    "4": "Over 0.5: equilibrado (≤ 8): 55,6% (n=9); elástico (≥ 15): 90,0% (n=10). Under 2.5: equilibrado (≤ 8): 77,8% (n=9); elástico (≥ 15): 80,0% (n=10). Over 0.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 87,5% (n=8). Under 2.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 87,5% (n=8). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 0.5: forte (cede pouco): 75,0% (n=8); intermediário: 62,5% (n=8); permissivo (cede muito): 77,8% (n=9). Under 2.5: forte (cede pouco): 62,5% (n=8); intermediário: 100,0% (n=8); permissivo (cede muito): 66,7% (n=9). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 0.5: titular: sem observações (n=0); reserva: 64,3% (n=14). Under 2.5: titular: sem observações (n=0); reserva: 85,7% (n=14). Over 0.5: 0–24 min: 60,0% (n=15); 24–30 min: 85,7% (n=7); 30–36 min: 100,0% (n=2); 36+ min: 100,0% (n=1). Under 2.5: 0–24 min: 100,0% (n=15); 24–30 min: 57,1% (n=7); 30–36 min: 0,0% (n=2); 36+ min: 0,0% (n=1). Com Caleb Wilson (31 min/j): presente: 33,3% (n=3); ausente: 81,8% (n=22). Com Norman Powell (29 min/j): presente: 100,0% (n=6); ausente: 68,4% (n=19). Presença histórica por box score não prova efeito causal.",
+    "7": "ast_opp: temporada 18,23, L10 14,54, L5 13,37. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A queda de participação e de oportunidades coletivas observadas sustenta o teto de duas assistências; defesa permissiva é ressalva.",
+    "8": "Falhas do piso: 28/03/26 0.0 (23.0 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson, Norman Powell | 10/04/26 0.0 (27.4 min): atípico explicado; criação -100% do habitual; placar elástico (-24); adversário forte (cede pouco) em assistências; sem Caleb Wilson, Norman Powell | 16/11/26 0.0 (12.9 min): atípico explicado; 13 min (mediana 21); criação -100% do habitual; sem Caleb Wilson. Violações do teto: 05/04/26 3.0 (24.1 min): atípico explicado; criação +66% do habitual; sem Caleb Wilson, Norman Powell | 07/04/26 6.0 (31.9 min): atípico explicado; 32 min (mediana 21); criação +145% do habitual; placar elástico (+31); adversário permissivo (cede muito) em assistências; sem Caleb Wilson, Norman Powell | 09/04/26 4.0 (39.0 min): atípico explicado; 39 min (mediana 21); criação +37% do habitual; adversário permissivo (cede muito) em assistências; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 107% do esperado; 42 jogadores de produção semelhante (51 jogos) fizeram +20% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 2.0 em 13.3 min.",
+    "10": "Adversário em assistências (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): intermediário; Mando: casa; Descanso: 2+ dias; Com Caleb Wilson (31 min/j): ausente; Com Norman Powell (29 min/j): presente. Exposição V3: 17.8. Exposição reduzida e papel secundário mantidos precisa ser verificado; escalação não publicada.",
+    "11": "Promoção de função ou aumento de oportunidades de criação. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 2.5 tem sustentação própria de 76,0% em 25 jogos, L10 100,0% e L5 100,0%. forte (cede pouco): 62,5% (n=8); intermediário: 100,0% (n=8); permissivo (cede muito): 66,7% (n=9). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 2.5 como nível esportivo, mantendo Over 0.5 e Under 2.5 como referências separadas. A queda de participação e de oportunidades coletivas observadas sustenta o teto de duas assistências; defesa permissiva é ressalva.",
+    "14": "V7.1 estima Over 0.5: 62,0%; Over 2.5: 12,2%. Comparar o complemento no Under 2.5 sem confundir projeção com frequência. V3: 1.06.",
+    "15": "Não é possível concluir efeito E1 sobre Patrick Williams nesta edição: escalação não publicada e nenhum ajuste E1 informado para assistências. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 25; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A queda de participação e de oportunidades coletivas observadas sustenta o teto de duas assistências; defesa permissiva é ressalva. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A queda de participação e de oportunidades coletivas observadas sustenta o teto de duas assistências; defesa permissiva é ressalva. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 2.5"
+   ],
+   "a_favor": [
+    "Over 0.5: 72,0% na referência, 50,0% no L10 e 40,0% no L5. Under 2.5: 76,0% / 100,0% / 100,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 107% do esperado; 42 jogadores de produção semelhante (51 jogos) fizeram +20% da própria média contra esta defesa; minutos -1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 2.0 em 13.3 min.",
+    "ast_opp: temporada 18,23, L10 14,54, L5 13,37. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A queda de participação e de oportunidades coletivas observadas sustenta o teto de duas assistências; defesa permissiva é ressalva."
+   ],
+   "contra": [
+    "Promoção de função ou aumento de oportunidades de criação. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 28/03/26 0.0 (23.0 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson, Norman Powell | 10/04/26 0.0 (27.4 min): atípico explicado; criação -100% do habitual; placar elástico (-24); adversário forte (cede pouco) em assistências; sem Caleb Wilson, Norman Powell | 16/11/26 0.0 (12.9 min): atípico explicado; 13 min (mediana 21); criação -100% do habitual; sem Caleb Wilson. Violações do teto: 05/04/26 3.0 (24.1 min): atípico explicado; criação +66% do habitual; sem Caleb Wilson, Norman Powell | 07/04/26 6.0 (31.9 min): atípico explicado; 32 min (mediana 21); criação +145% do habitual; placar elástico (+31); adversário permissivo (cede muito) em assistências; sem Caleb Wilson, Norman Powell | 09/04/26 4.0 (39.0 min): atípico explicado; 39 min (mediana 21); criação +37% do habitual; adversário permissivo (cede muito) em assistências; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Exposição reduzida e papel secundário mantidos"
+   ],
+   "invalidar_se": [
+    "Promoção de função ou aumento de oportunidades de criação"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 1.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 25
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 0.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 2.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.72
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.76
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "e3428e8ac58e9f2f",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Patrick Williams",
+   "metrica": "assistências",
+   "niveis": {
+    "Over": 0.5,
+    "Under": 2.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1630188|pts",
+   "respostas": {
+    "1": "Jalen Smith: pontos; centro histórico 14,0 pela mediana, dispersão 6,34 em 18 jogos. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 12.5: 72,2% na referência, 80,0% no L10 e 60,0% no L5. Under 17.5: 83,3% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 12.5: vitória: 66,7% (n=6); derrota: 75,0% (n=12). Under 17.5: vitória: 83,3% (n=6); derrota: 83,3% (n=12). São resultados realizados, não previsões de vitória.",
+    "4": "Over 12.5: equilibrado (≤ 8): 88,9% (n=9); elástico (≥ 15): 60,0% (n=5). Under 17.5: equilibrado (≤ 8): 66,7% (n=9); elástico (≥ 15): 100,0% (n=5). Over 12.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 50,0% (n=4). Under 17.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 12.5: forte (cede pouco): 80,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 75,0% (n=4). Under 17.5: forte (cede pouco): 60,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 100,0% (n=4). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 12.5: titular: 72,2% (n=18); reserva: sem observações (n=0). Under 17.5: titular: 83,3% (n=18); reserva: sem observações (n=0). Over 12.5: 0–24 min: 50,0% (n=4); 24–30 min: 77,8% (n=9); 30–36 min: 80,0% (n=5); 36+ min: sem observações (n=0). Under 17.5: 0–24 min: 100,0% (n=4); 24–30 min: 88,9% (n=9); 30–36 min: 60,0% (n=5); 36+ min: sem observações (n=0). Com Caleb Wilson (31 min/j): presente: 70,0% (n=10); ausente: 75,0% (n=8). Com Norman Powell (29 min/j): presente: 72,7% (n=11); ausente: 71,4% (n=7). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 10,76, L10 11,65, L5 11,5. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. O adversário permissivo favorece o piso de pontos, mas o contraste entre centro e dispersão recente impede tratar o crescimento como estável.",
+    "8": "Falhas do piso: 26/10/26 7.0 (20.1 min): atípico explicado; 20 min (mediana 28); pontos por tentativa -38% do habitual; placar elástico (-35) | 30/10/26 5.0 (27.4 min): atípico explicado; tentativas/min -20% da mediana; pontos por tentativa -58% do habitual | 04/11/26 3.0 (7.1 min): atípico explicado; 7 min (mediana 28); pontos por tentativa -25% do habitual; placar elástico (-30); adversário forte (cede pouco) em pontos. Violações do teto: 11/11/26 23.0 (29.7 min): atípico explicado; pontos por tentativa +74% do habitual; sem Norman Powell | 22/11/26 26.0 (33.8 min): atípico explicado; 34 min (mediana 28); pontos por tentativa +39% do habitual; prorrogação; sem Caleb Wilson, Norman Powell | 01/12/26 26.0 (31.2 min): atípico explicado; pontos por tentativa +30% do habitual; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 108% do esperado; 76 jogadores de produção semelhante (90 jogos) fizeram +8% da própria média contra esta defesa; minutos +1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 14.0 em 20.8 min.",
+    "10": "Adversário em pontos (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): intermediário; Mando: casa; Descanso: 2+ dias; Com Caleb Wilson (31 min/j): ausente; Com Norman Powell (29 min/j): presente. Exposição V3: 27.7. Minutos habituais e volume preservado precisa ser verificado; escalação não publicada.",
+    "11": "Queda de eficiência ou redução de tentativas. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 17.5 tem sustentação própria de 83,3% em 18 jogos, L10 70,0% e L5 60,0%. forte (cede pouco): 60,0% (n=5); intermediário: 66,7% (n=3); permissivo (cede muito): 100,0% (n=4). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 12.5 como nível esportivo, mantendo Over 12.5 e Under 17.5 como referências separadas. O adversário permissivo favorece o piso de pontos, mas o contraste entre centro e dispersão recente impede tratar o crescimento como estável.",
+    "14": "V7.1 estima Over 12.5: 57,3%; Over 17.5: 28,4%. Comparar o complemento no Under 17.5 sem confundir projeção com frequência. V3: 15.02.",
+    "15": "Não é possível concluir efeito E1 sobre Jalen Smith nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 18; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O adversário permissivo favorece o piso de pontos, mas o contraste entre centro e dispersão recente impede tratar o crescimento como estável. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O adversário permissivo favorece o piso de pontos, mas o contraste entre centro e dispersão recente impede tratar o crescimento como estável. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 12.5"
+   ],
+   "a_favor": [
+    "Over 12.5: 72,2% na referência, 80,0% no L10 e 60,0% no L5. Under 17.5: 83,3% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 108% do esperado; 76 jogadores de produção semelhante (90 jogos) fizeram +8% da própria média contra esta defesa; minutos +1%; diferença mais ligada a eficiência/participação; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 14.0 em 20.8 min.",
+    "tsa: temporada 10,76, L10 11,65, L5 11,5. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. O adversário permissivo favorece o piso de pontos, mas o contraste entre centro e dispersão recente impede tratar o crescimento como estável."
+   ],
+   "contra": [
+    "Queda de eficiência ou redução de tentativas. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 26/10/26 7.0 (20.1 min): atípico explicado; 20 min (mediana 28); pontos por tentativa -38% do habitual; placar elástico (-35) | 30/10/26 5.0 (27.4 min): atípico explicado; tentativas/min -20% da mediana; pontos por tentativa -58% do habitual | 04/11/26 3.0 (7.1 min): atípico explicado; 7 min (mediana 28); pontos por tentativa -25% do habitual; placar elástico (-30); adversário forte (cede pouco) em pontos. Violações do teto: 11/11/26 23.0 (29.7 min): atípico explicado; pontos por tentativa +74% do habitual; sem Norman Powell | 22/11/26 26.0 (33.8 min): atípico explicado; 34 min (mediana 28); pontos por tentativa +39% do habitual; prorrogação; sem Caleb Wilson, Norman Powell | 01/12/26 26.0 (31.2 min): atípico explicado; pontos por tentativa +30% do habitual; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Minutos habituais e volume preservado"
+   ],
+   "invalidar_se": [
+    "Queda de eficiência ou redução de tentativas"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 14.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 18
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 12.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 17.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.722
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.833
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "6484c80e0775a452",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Jalen Smith",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 12.5,
+    "Under": 17.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1630549|pts",
+   "respostas": {
+    "1": "Day'Ron Sharpe: pontos; centro histórico 8,0 pela mediana, dispersão 4,89 em 21 jogos. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores.",
+    "2": "Over 5.5: 80,9% na referência, 100,0% no L10 e 100,0% no L5. Under 12.5: 71,4% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 5.5: vitória: 83,3% (n=6); derrota: 80,0% (n=15). Under 12.5: vitória: 50,0% (n=6); derrota: 80,0% (n=15). São resultados realizados, não previsões de vitória.",
+    "4": "Over 5.5: equilibrado (≤ 8): 90,0% (n=10); elástico (≥ 15): 87,5% (n=8). Under 12.5: equilibrado (≤ 8): 60,0% (n=10); elástico (≥ 15): 75,0% (n=8). Over 5.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 85,7% (n=7). Under 12.5: venceu por ≥ 15: 0,0% (n=1); perdeu por ≥ 15: 85,7% (n=7). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 5.5: forte (cede pouco): 83,3% (n=6); intermediário: 71,4% (n=7); permissivo (cede muito): 100,0% (n=4). Under 12.5: forte (cede pouco): 66,7% (n=6); intermediário: 71,4% (n=7); permissivo (cede muito): 50,0% (n=4). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 5.5: titular: 81,0% (n=21); reserva: sem observações (n=0). Under 12.5: titular: 71,4% (n=21); reserva: sem observações (n=0). Over 5.5: 0–24 min: 66,7% (n=9); 24–30 min: 90,0% (n=10); 30–36 min: 100,0% (n=2); 36+ min: sem observações (n=0). Under 12.5: 0–24 min: 88,9% (n=9); 24–30 min: 50,0% (n=10); 30–36 min: 100,0% (n=2); 36+ min: sem observações (n=0). Com Julius Randle (34 min/j): presente: 81,0% (n=21); ausente: sem observações (n=0). Com Michael Porter Jr. (34 min/j): presente: 80,0% (n=20); ausente: 100,0% (n=1). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 7,58, L10 8,54, L5 8,59. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. O piso de seis pontos permanece sustentado recentemente, com volume maior; a eficiência também contribui e não deve ser extrapolada.",
+    "8": "Falhas do piso: 27/10/26 4.0 (17.4 min): atípico explicado; 17 min (mediana 26); tentativas/min -21% da mediana; pontos por tentativa -21% do habitual; prorrogação | 30/10/26 3.0 (23.6 min): atípico explicado; tentativas/min -29% da mediana; pontos por tentativa -51% do habitual; adversário forte (cede pouco) em pontos | 02/11/26 4.0 (21.9 min): atípico explicado; pontos por tentativa -46% do habitual. Violações do teto: 01/11/26 15.0 (25.9 min): atípico explicado; tentativas/min +22% da mediana; pontos por tentativa +29% do habitual; adversário permissivo (cede muito) em pontos | 11/11/26 15.0 (19.1 min): atípico explicado; tentativas/min +39% da mediana; pontos por tentativa +53% do habitual; placar elástico (+34); adversário permissivo (cede muito) em pontos | 14/11/26 16.0 (27.8 min): atípico explicado; tentativas/min +83% da mediana; sem Michael Porter Jr.. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 103% do esperado; 56 jogadores de produção semelhante (83 jogos) fizeram -2% da própria média contra esta defesa; minutos -4%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 6.0 em 21.8 min.",
+    "10": "Adversário em pontos (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): intermediário; Mando: fora; Descanso: 2+ dias; Com Julius Randle (34 min/j): presente; Com Michael Porter Jr. (34 min/j): presente. Exposição V3: 26.4. Rotação próxima da referência e volume recente mantido precisa ser verificado; escalação não publicada.",
+    "11": "Redução de exposição ou conversão muito abaixo do habitual. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 12.5 tem sustentação própria de 71,4% em 21 jogos, L10 60,0% e L5 60,0%. forte (cede pouco): 66,7% (n=6); intermediário: 71,4% (n=7); permissivo (cede muito): 50,0% (n=4). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 5.5 como nível esportivo, mantendo Over 5.5 e Under 12.5 como referências separadas. O piso de seis pontos permanece sustentado recentemente, com volume maior; a eficiência também contribui e não deve ser extrapolada.",
+    "14": "V7.1 estima Over 5.5: 76,7%; Over 12.5: 32,3%. Comparar o complemento no Under 12.5 sem confundir projeção com frequência. V3: 10.25.",
+    "15": "Não é possível concluir efeito E1 sobre Day'Ron Sharpe nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O piso de seis pontos permanece sustentado recentemente, com volume maior; a eficiência também contribui e não deve ser extrapolada. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O piso de seis pontos permanece sustentado recentemente, com volume maior; a eficiência também contribui e não deve ser extrapolada. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 5.5"
+   ],
+   "a_favor": [
+    "Over 5.5: 80,9% na referência, 100,0% no L10 e 100,0% no L5. Under 12.5: 71,4% / 60,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 103% do esperado; 56 jogadores de produção semelhante (83 jogos) fizeram -2% da própria média contra esta defesa; minutos -4%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 6.0 em 21.8 min.",
+    "tsa: temporada 7,58, L10 8,54, L5 8,59. mudança recente (minutos + eficiência) também presente contra os 10 jogos anteriores. O piso de seis pontos permanece sustentado recentemente, com volume maior; a eficiência também contribui e não deve ser extrapolada."
+   ],
+   "contra": [
+    "Redução de exposição ou conversão muito abaixo do habitual. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 27/10/26 4.0 (17.4 min): atípico explicado; 17 min (mediana 26); tentativas/min -21% da mediana; pontos por tentativa -21% do habitual; prorrogação | 30/10/26 3.0 (23.6 min): atípico explicado; tentativas/min -29% da mediana; pontos por tentativa -51% do habitual; adversário forte (cede pouco) em pontos | 02/11/26 4.0 (21.9 min): atípico explicado; pontos por tentativa -46% do habitual. Violações do teto: 01/11/26 15.0 (25.9 min): atípico explicado; tentativas/min +22% da mediana; pontos por tentativa +29% do habitual; adversário permissivo (cede muito) em pontos | 11/11/26 15.0 (19.1 min): atípico explicado; tentativas/min +39% da mediana; pontos por tentativa +53% do habitual; placar elástico (+34); adversário permissivo (cede muito) em pontos | 14/11/26 16.0 (27.8 min): atípico explicado; tentativas/min +83% da mediana; sem Michael Porter Jr.. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Rotação próxima da referência e volume recente mantido"
+   ],
+   "invalidar_se": [
+    "Redução de exposição ou conversão muito abaixo do habitual"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 8.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 5.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 12.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.809
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.714
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "404bcbcf6497d928",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Day'Ron Sharpe",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 5.5,
+    "Under": 12.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1641824|pts",
+   "respostas": {
+    "1": "Matas Buzelis: pontos; centro histórico 17,0 pela mediana, dispersão 6,1 em 21 jogos. mudança recente (minutos + volume) também presente contra os 10 jogos anteriores.",
+    "2": "Over 12.5: 71,4% na referência, 90,0% no L10 e 100,0% no L5. Under 21.5: 76,2% / 50,0% / 40,0%. Os dois níveis podem coexistir.",
+    "3": "Over 12.5: vitória: 75,0% (n=8); derrota: 69,2% (n=13). Under 21.5: vitória: 50,0% (n=8); derrota: 92,3% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 12.5: equilibrado (≤ 8): 72,7% (n=11); elástico (≥ 15): 40,0% (n=5). Under 21.5: equilibrado (≤ 8): 72,7% (n=11); elástico (≥ 15): 80,0% (n=5). Over 12.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 25,0% (n=4). Under 21.5: venceu por ≥ 15: 0,0% (n=1); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 12.5: forte (cede pouco): 66,7% (n=6); intermediário: 75,0% (n=4); permissivo (cede muito): 80,0% (n=5). Under 21.5: forte (cede pouco): 83,3% (n=6); intermediário: 50,0% (n=4); permissivo (cede muito): 60,0% (n=5). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 12.5: titular: 71,4% (n=21); reserva: sem observações (n=0). Under 21.5: titular: 76,2% (n=21); reserva: sem observações (n=0). Over 12.5: 0–24 min: 25,0% (n=4); 24–30 min: 57,1% (n=7); 30–36 min: 100,0% (n=9); 36+ min: 100,0% (n=1). Under 21.5: 0–24 min: 100,0% (n=4); 24–30 min: 100,0% (n=7); 30–36 min: 44,4% (n=9); 36+ min: 100,0% (n=1). Com Caleb Wilson (31 min/j): presente: 60,0% (n=10); ausente: 81,8% (n=11). Com Norman Powell (29 min/j): presente: 53,8% (n=13); ausente: 100,0% (n=8). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 13,49, L10 15,79, L5 16,98. mudança recente (minutos + volume) também presente contra os 10 jogos anteriores. Crescimento de minutos e tentativas dá sustentação ao piso de pontos; presença prevista de Powell e derrotas largas são contradições concretas.",
+    "8": "Falhas do piso: 23/10/26 7.0 (17.3 min): atípico explicado; 17 min (mediana 30); pontos por tentativa -47% do habitual | 26/10/26 11.0 (22.4 min): atípico explicado; 22 min (mediana 30); tentativas/min -28% da mediana; placar elástico (-35) | 02/11/26 4.0 (23.2 min): atípico explicado; 23 min (mediana 30); tentativas/min -55% da mediana; pontos por tentativa -34% do habitual; adversário forte (cede pouco) em pontos. Violações do teto: 16/11/26 23.0 (31.4 min): atípico explicado; pontos por tentativa +20% do habitual; adversário permissivo (cede muito) em pontos; sem Caleb Wilson | 18/11/26 25.0 (30.1 min): atípico explicado; pontos por tentativa +22% do habitual; placar elástico (+30); adversário permissivo (cede muito) em pontos; sem Caleb Wilson | 25/11/26 24.0 (33.8 min): habitual; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 108% do esperado; 75 jogadores de produção semelhante (89 jogos) fizeram +8% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 25.0 em 30.1 min.",
+    "10": "Adversário em pontos (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): intermediário; Mando: casa; Descanso: 2+ dias; Com Caleb Wilson (31 min/j): ausente; Com Norman Powell (29 min/j): presente. Exposição V3: 31.3. Manutenção da exposição e do volume ampliado com a composição atual precisa ser verificado; escalação não publicada.",
+    "11": "Powell ou outra alteração de função reduzindo tentativas, ou restrição de minutos. A classificação da defesa favorável não garante exposição nem conversão. [B] Com Norman Powell (29 min/j): hoje: presente — 54% em 13 jogos, abaixo dos 71% gerais (utilizável com ressalvas) [B] Placar final (realizado): elástico (≥ 15): 40% em 5 jogos",
+    "12": "Under 21.5 tem sustentação própria de 76,2% em 21 jogos, L10 50,0% e L5 40,0%. forte (cede pouco): 83,3% (n=6); intermediário: 50,0% (n=4); permissivo (cede muito): 60,0% (n=5). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 12.5 como nível esportivo, mantendo Over 12.5 e Under 21.5 como referências separadas. Crescimento de minutos e tentativas dá sustentação ao piso de pontos; presença prevista de Powell e derrotas largas são contradições concretas.",
+    "14": "V7.1 estima Over 12.5: 74,3%; Over 21.5: 27,5%. Comparar o complemento no Under 21.5 sem confundir projeção com frequência. V3: 17.61.",
+    "15": "Não é possível concluir efeito E1 sobre Matas Buzelis nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "Crescimento de minutos e tentativas dá sustentação ao piso de pontos; presença prevista de Powell e derrotas largas são contradições concretas. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "Crescimento de minutos e tentativas dá sustentação ao piso de pontos; presença prevista de Powell e derrotas largas são contradições concretas. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 12.5"
+   ],
+   "a_favor": [
+    "Over 12.5: 71,4% na referência, 90,0% no L10 e 100,0% no L5. Under 21.5: 76,2% / 50,0% / 40,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 108% do esperado; 75 jogadores de produção semelhante (89 jogos) fizeram +8% da própria média contra esta defesa; minutos +0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 25.0 em 30.1 min.",
+    "tsa: temporada 13,49, L10 15,79, L5 16,98. mudança recente (minutos + volume) também presente contra os 10 jogos anteriores. Crescimento de minutos e tentativas dá sustentação ao piso de pontos; presença prevista de Powell e derrotas largas são contradições concretas."
+   ],
+   "contra": [
+    "Powell ou outra alteração de função reduzindo tentativas, ou restrição de minutos. A classificação da defesa favorável não garante exposição nem conversão. [B] Com Norman Powell (29 min/j): hoje: presente — 54% em 13 jogos, abaixo dos 71% gerais (utilizável com ressalvas) [B] Placar final (realizado): elástico (≥ 15): 40% em 5 jogos",
+    "Falhas do piso: 23/10/26 7.0 (17.3 min): atípico explicado; 17 min (mediana 30); pontos por tentativa -47% do habitual | 26/10/26 11.0 (22.4 min): atípico explicado; 22 min (mediana 30); tentativas/min -28% da mediana; placar elástico (-35) | 02/11/26 4.0 (23.2 min): atípico explicado; 23 min (mediana 30); tentativas/min -55% da mediana; pontos por tentativa -34% do habitual; adversário forte (cede pouco) em pontos. Violações do teto: 16/11/26 23.0 (31.4 min): atípico explicado; pontos por tentativa +20% do habitual; adversário permissivo (cede muito) em pontos; sem Caleb Wilson | 18/11/26 25.0 (30.1 min): atípico explicado; pontos por tentativa +22% do habitual; placar elástico (+30); adversário permissivo (cede muito) em pontos; sem Caleb Wilson | 25/11/26 24.0 (33.8 min): habitual; sem Caleb Wilson, Norman Powell. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Manutenção da exposição e do volume ampliado com a composição atual"
+   ],
+   "invalidar_se": [
+    "Powell ou outra alteração de função reduzindo tentativas, ou restrição de minutos"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 17.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 12.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 21.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.714
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.762
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "0a4e45188314f455",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Matas Buzelis",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 12.5,
+    "Under": 21.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1641824|reb",
+   "respostas": {
+    "1": "Matas Buzelis: rebotes; centro histórico 5,0 pela mediana, dispersão 1,61 em 21 jogos. mudança recente (minutos) também presente contra os 10 jogos anteriores.",
+    "2": "Over 4.5: 76,2% na referência, 80,0% no L10 e 80,0% no L5. Under 5.5: 76,2% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 4.5: vitória: 100,0% (n=8); derrota: 61,5% (n=13). Under 5.5: vitória: 50,0% (n=8); derrota: 92,3% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 4.5: equilibrado (≤ 8): 90,9% (n=11); elástico (≥ 15): 60,0% (n=5). Under 5.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 80,0% (n=5). Over 4.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 50,0% (n=4). Under 5.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 75,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 4.5: forte (cede pouco): 100,0% (n=3); intermediário: 66,7% (n=6); permissivo (cede muito): 66,7% (n=6). Under 5.5: forte (cede pouco): 66,7% (n=3); intermediário: 66,7% (n=6); permissivo (cede muito): 83,3% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 4.5: titular: 76,2% (n=21); reserva: sem observações (n=0). Under 5.5: titular: 76,2% (n=21); reserva: sem observações (n=0). Over 4.5: 0–24 min: 50,0% (n=4); 24–30 min: 85,7% (n=7); 30–36 min: 77,8% (n=9); 36+ min: 100,0% (n=1). Under 5.5: 0–24 min: 100,0% (n=4); 24–30 min: 42,9% (n=7); 30–36 min: 88,9% (n=9); 36+ min: 100,0% (n=1). Com Caleb Wilson (31 min/j): presente: 70,0% (n=10); ausente: 81,8% (n=11). Com Norman Powell (29 min/j): presente: 76,9% (n=13); ausente: 75,0% (n=8). Presença histórica por box score não prova efeito causal.",
+    "7": "reb_opp: temporada 52,37, L10 54,78, L5 55,57. mudança recente (minutos) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A exposição recente ajuda o piso de cinco rebotes; defesa restritiva e a pequena distância entre piso e teto tornam a tese sensível.",
+    "8": "Falhas do piso: 26/10/26 1.0 (22.4 min): atípico explicado; 22 min (mediana 30); captura -76% do habitual; placar elástico (-35) | 02/11/26 3.0 (23.2 min): atípico explicado; 23 min (mediana 30); captura -26% do habitual | 11/11/26 3.0 (30.9 min): atípico explicado; captura -32% do habitual; sem Norman Powell. Violações do teto: 21/10/26 6.0 (24.8 min): atípico explicado; rebotes do jogo em quadra/min (proxy) +21% da mediana; placar elástico (-43) | 13/11/26 6.0 (28.6 min): atípico explicado; captura +20% do habitual; prorrogação; sem Caleb Wilson | 14/11/26 9.0 (29.8 min): atípico explicado; captura +70% do habitual; sem Caleb Wilson. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 96% do esperado; 63 jogadores de produção semelhante (75 jogos) fizeram -7% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 5.0 em 30.1 min.",
+    "10": "Adversário em rebotes (até a véspera): forte (cede pouco); Ritmo esperado (até a véspera): intermediário; Mando: casa; Descanso: 2+ dias; Com Caleb Wilson (31 min/j): ausente; Com Norman Powell (29 min/j): presente. Exposição V3: 31.3. Minutos recentes mantidos e captura habitual precisa ser verificado; escalação não publicada.",
+    "11": "Redução de oportunidades ou de participação nos rebotes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 5.5 tem sustentação própria de 76,2% em 21 jogos, L10 70,0% e L5 60,0%. forte (cede pouco): 66,7% (n=3); intermediário: 66,7% (n=6); permissivo (cede muito): 83,3% (n=6). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 4.5 como nível esportivo, mantendo Over 4.5 e Under 5.5 como referências separadas. A exposição recente ajuda o piso de cinco rebotes; defesa restritiva e a pequena distância entre piso e teto tornam a tese sensível.",
+    "14": "V7.1 estima Over 4.5: 56,6%; Over 5.5: 41,5%. Comparar o complemento no Under 5.5 sem confundir projeção com frequência. V3: 5.03.",
+    "15": "Não é possível concluir efeito E1 sobre Matas Buzelis nesta edição: escalação não publicada e nenhum ajuste E1 informado para rebotes. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A exposição recente ajuda o piso de cinco rebotes; defesa restritiva e a pequena distância entre piso e teto tornam a tese sensível. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A exposição recente ajuda o piso de cinco rebotes; defesa restritiva e a pequena distância entre piso e teto tornam a tese sensível. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 4.5"
+   ],
+   "a_favor": [
+    "Over 4.5: 76,2% na referência, 80,0% no L10 e 80,0% no L5. Under 5.5: 76,2% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 96% do esperado; 63 jogadores de produção semelhante (75 jogos) fizeram -7% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 5.0 em 30.1 min.",
+    "reb_opp: temporada 52,37, L10 54,78, L5 55,57. mudança recente (minutos) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A exposição recente ajuda o piso de cinco rebotes; defesa restritiva e a pequena distância entre piso e teto tornam a tese sensível."
+   ],
+   "contra": [
+    "Redução de oportunidades ou de participação nos rebotes. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 26/10/26 1.0 (22.4 min): atípico explicado; 22 min (mediana 30); captura -76% do habitual; placar elástico (-35) | 02/11/26 3.0 (23.2 min): atípico explicado; 23 min (mediana 30); captura -26% do habitual | 11/11/26 3.0 (30.9 min): atípico explicado; captura -32% do habitual; sem Norman Powell. Violações do teto: 21/10/26 6.0 (24.8 min): atípico explicado; rebotes do jogo em quadra/min (proxy) +21% da mediana; placar elástico (-43) | 13/11/26 6.0 (28.6 min): atípico explicado; captura +20% do habitual; prorrogação; sem Caleb Wilson | 14/11/26 9.0 (29.8 min): atípico explicado; captura +70% do habitual; sem Caleb Wilson. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Minutos recentes mantidos e captura habitual"
+   ],
+   "invalidar_se": [
+    "Redução de oportunidades ou de participação nos rebotes"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 5.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 4.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 5.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.762
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.762
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "e1feed4ff84fbcf9",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Matas Buzelis",
+   "metrica": "rebotes",
+   "niveis": {
+    "Over": 4.5,
+    "Under": 5.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937105|1641824|ast",
+   "respostas": {
+    "1": "Matas Buzelis: assistências; centro histórico 2,0 pela mediana, dispersão 1,25 em 21 jogos. mudança recente (participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 0.5: 76,2% na referência, 60,0% no L10 e 40,0% no L5. Under 3.5: 95,2% / 90,0% / 100,0%. Os dois níveis podem coexistir.",
+    "3": "Over 0.5: vitória: 62,5% (n=8); derrota: 84,6% (n=13). Under 3.5: vitória: 87,5% (n=8); derrota: 100,0% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 0.5: equilibrado (≤ 8): 81,8% (n=11); elástico (≥ 15): 80,0% (n=5). Under 3.5: equilibrado (≤ 8): 100,0% (n=11); elástico (≥ 15): 80,0% (n=5). Over 0.5: venceu por ≥ 15: 100,0% (n=1); perdeu por ≥ 15: 75,0% (n=4). Under 3.5: venceu por ≥ 15: 0,0% (n=1); perdeu por ≥ 15: 100,0% (n=4). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 0.5: forte (cede pouco): 100,0% (n=5); intermediário: 40,0% (n=5); permissivo (cede muito): 80,0% (n=5). Under 3.5: forte (cede pouco): 100,0% (n=5); intermediário: 80,0% (n=5); permissivo (cede muito): 100,0% (n=5). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 0.5: titular: 76,2% (n=21); reserva: sem observações (n=0). Under 3.5: titular: 95,2% (n=21); reserva: sem observações (n=0). Over 0.5: 0–24 min: 100,0% (n=4); 24–30 min: 71,4% (n=7); 30–36 min: 66,7% (n=9); 36+ min: 100,0% (n=1). Under 3.5: 0–24 min: 100,0% (n=4); 24–30 min: 100,0% (n=7); 30–36 min: 88,9% (n=9); 36+ min: 100,0% (n=1). Com Caleb Wilson (31 min/j): presente: 100,0% (n=10); ausente: 90,9% (n=11). Com Norman Powell (29 min/j): presente: 92,3% (n=13); ausente: 100,0% (n=8). Presença histórica por box score não prova efeito causal.",
+    "7": "ast_opp: temporada 21,07, L10 22,83, L5 21,2. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A queda de participação criativa sustenta investigar o teto de três assistências apesar da defesa permissiva.",
+    "8": "Falhas do piso: 21/10/26 0.0 (24.8 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) -24% da mediana; criação -100% do habitual; placar elástico (-43) | 16/11/26 0.0 (31.4 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson | 23/11/26 0.0 (26.9 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson, Norman Powell. Violações do teto: 18/11/26 4.0 (30.1 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) +33% da mediana; criação +69% do habitual; placar elástico (+30); sem Caleb Wilson. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 107% do esperado; 40 jogadores de produção semelhante (49 jogos) fizeram +27% da própria média contra esta defesa; minutos -0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 4.0 em 30.1 min.",
+    "10": "Adversário em assistências (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): intermediário; Mando: casa; Descanso: 2+ dias; Com Caleb Wilson (31 min/j): ausente; Com Norman Powell (29 min/j): presente. Exposição V3: 31.3. Função de finalizador e baixa participação criativa mantidas precisa ser verificado; escalação não publicada.",
+    "11": "Aumento de responsabilidade de organização. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 3.5 tem sustentação própria de 95,2% em 21 jogos, L10 90,0% e L5 100,0%. forte (cede pouco): 100,0% (n=5); intermediário: 80,0% (n=5); permissivo (cede muito): 100,0% (n=5). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 3.5 como nível esportivo, mantendo Over 0.5 e Under 3.5 como referências separadas. A queda de participação criativa sustenta investigar o teto de três assistências apesar da defesa permissiva.",
+    "14": "V7.1 estima Over 0.5: 80,5%; Over 3.5: 15,8%. Comparar o complemento no Under 3.5 sem confundir projeção com frequência. V3: 1.77.",
+    "15": "Não é possível concluir efeito E1 sobre Matas Buzelis nesta edição: escalação não publicada e nenhum ajuste E1 informado para assistências. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 21; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A queda de participação criativa sustenta investigar o teto de três assistências apesar da defesa permissiva. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A queda de participação criativa sustenta investigar o teto de três assistências apesar da defesa permissiva. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 3.5"
+   ],
+   "a_favor": [
+    "Over 0.5: 76,2% na referência, 60,0% no L10 e 40,0% no L5. Under 3.5: 95,2% / 90,0% / 100,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 107% do esperado; 40 jogadores de produção semelhante (49 jogos) fizeram +27% da própria média contra esta defesa; minutos -0%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 18/11/26: 4.0 em 30.1 min.",
+    "ast_opp: temporada 21,07, L10 22,83, L5 21,2. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. A queda de participação criativa sustenta investigar o teto de três assistências apesar da defesa permissiva."
+   ],
+   "contra": [
+    "Aumento de responsabilidade de organização. Uma defesa restritiva não garante queda da produção individual. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 21/10/26 0.0 (24.8 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) -24% da mediana; criação -100% do habitual; placar elástico (-43) | 16/11/26 0.0 (31.4 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson | 23/11/26 0.0 (26.9 min): atípico explicado; criação -100% do habitual; sem Caleb Wilson, Norman Powell. Violações do teto: 18/11/26 4.0 (30.1 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) +33% da mediana; criação +69% do habitual; placar elástico (+30); sem Caleb Wilson. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Função de finalizador e baixa participação criativa mantidas"
+   ],
+   "invalidar_se": [
+    "Aumento de responsabilidade de organização"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 2.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 21
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 0.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 3.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.762
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.952
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "c607aea9cd177e0e",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Matas Buzelis",
+   "metrica": "assistências",
+   "niveis": {
+    "Over": 0.5,
+    "Under": 3.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937106|1629627|pts",
+   "respostas": {
+    "1": "Zion Williamson: pontos; centro histórico 23,0 pela mediana, dispersão 4,87 em 20 jogos. mudança recente (minutos) também presente contra os 10 jogos anteriores.",
+    "2": "Over 21.5: 75,0% na referência, 80,0% no L10 e 80,0% no L5. Under 25.5: 90,0% / 80,0% / 80,0%. Os dois níveis podem coexistir.",
+    "3": "Over 21.5: vitória: 71,4% (n=7); derrota: 76,9% (n=13). Under 25.5: vitória: 85,7% (n=7); derrota: 92,3% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 21.5: equilibrado (≤ 8): 75,0% (n=12); elástico (≥ 15): 60,0% (n=5). Under 25.5: equilibrado (≤ 8): 91,7% (n=12); elástico (≥ 15): 80,0% (n=5). Over 21.5: venceu por ≥ 15: 0,0% (n=2); perdeu por ≥ 15: 100,0% (n=3). Under 25.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 66,7% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 21.5: forte (cede pouco): 66,7% (n=6); intermediário: 33,3% (n=3); permissivo (cede muito): 100,0% (n=6). Under 25.5: forte (cede pouco): 100,0% (n=6); intermediário: 100,0% (n=3); permissivo (cede muito): 66,7% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 21.5: titular: 75,0% (n=20); reserva: sem observações (n=0). Under 25.5: titular: 90,0% (n=20); reserva: sem observações (n=0). Over 21.5: 0–24 min: sem observações (n=0); 24–30 min: 50,0% (n=2); 30–36 min: 71,4% (n=14); 36+ min: 100,0% (n=4). Under 25.5: 0–24 min: sem observações (n=0); 24–30 min: 50,0% (n=2); 30–36 min: 100,0% (n=14); 36+ min: 75,0% (n=4). Com Trey Murphy III (33 min/j): presente: 100,0% (n=13); ausente: 71,4% (n=7). Com Jeremiah Fears (31 min/j): presente: 90,0% (n=20); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 17,01, L10 18,76, L5 19,24. mudança recente (minutos) também presente contra os 10 jogos anteriores. A faixa entre os dois níveis é estreita; o teto de 25.5 tem histórico forte, mas minutos e tentativas crescentes constituem contradição. Não há direção inequívoca.",
+    "8": "Falhas do piso: 24/10/26 17.0 (32.5 min): atípico explicado; tentativas/min -24% da mediana; prorrogação | 31/10/26 15.0 (30.1 min): atípico explicado; tentativas/min -28% da mediana; placar elástico (+22) | 06/11/26 13.0 (35.7 min): atípico explicado; tentativas/min -38% da mediana; pontos por tentativa -16% do habitual; adversário forte (cede pouco) em pontos. Violações do teto: 11/11/26 29.0 (29.9 min): atípico explicado; tentativas/min +27% da mediana; placar elástico (-34); adversário permissivo (cede muito) em pontos; sem Trey Murphy III | 30/11/26 34.0 (38.0 min): atípico explicado; 38 min (mediana 32); adversário permissivo (cede muito) em pontos; sem Trey Murphy III. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 98% do esperado; 38 jogadores de produção semelhante (50 jogos) fizeram -6% da própria média contra esta defesa; minutos +3%; diferença mais ligada a volume; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 16/11/26: 16.0 em 24.9 min.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Trey Murphy III (33 min/j): presente; Com Jeremiah Fears (31 min/j): presente. Exposição V3: 34.3. Exposição e volume sem nova expansão precisa ser verificado; escalação não publicada.",
+    "11": "Aumento do volume ou mudança de função que amplie produção. Uma defesa restritiva não garante queda da produção individual. [D] tendência: mudança recente contra a tese (mudança recente (minutos) também presente contra os 10 jogos anteriores)",
+    "12": "Under 25.5 tem sustentação própria de 90,0% em 20 jogos, L10 80,0% e L5 80,0%. forte (cede pouco): 100,0% (n=6); intermediário: 100,0% (n=3); permissivo (cede muito): 66,7% (n=6). A frequência é descritiva e exige contexto atual compatível.",
+    "13": "Investigar Under 25.5 como nível esportivo, mantendo Over 21.5 e Under 25.5 como referências separadas. A faixa entre os dois níveis é estreita; o teto de 25.5 tem histórico forte, mas minutos e tentativas crescentes constituem contradição. Não há direção inequívoca.",
+    "14": "V7.1 estima Over 21.5: 54,1%; Over 25.5: 33,8%. Comparar o complemento no Under 25.5 sem confundir projeção com frequência. V3: 22.96.",
+    "15": "Não é possível concluir efeito E1 sobre Zion Williamson nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 20; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A faixa entre os dois níveis é estreita; o teto de 25.5 tem histórico forte, mas minutos e tentativas crescentes constituem contradição. Não há direção inequívoca. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A faixa entre os dois níveis é estreita; o teto de 25.5 tem histórico forte, mas minutos e tentativas crescentes constituem contradição. Não há direção inequívoca. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Under 25.5"
+   ],
+   "a_favor": [
+    "Over 21.5: 75,0% na referência, 80,0% no L10 e 80,0% no L5. Under 25.5: 90,0% / 80,0% / 80,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 98% do esperado; 38 jogadores de produção semelhante (50 jogos) fizeram -6% da própria média contra esta defesa; minutos +3%; diferença mais ligada a volume; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 16/11/26: 16.0 em 24.9 min.",
+    "tsa: temporada 17,01, L10 18,76, L5 19,24. mudança recente (minutos) também presente contra os 10 jogos anteriores. A faixa entre os dois níveis é estreita; o teto de 25.5 tem histórico forte, mas minutos e tentativas crescentes constituem contradição. Não há direção inequívoca."
+   ],
+   "contra": [
+    "Aumento do volume ou mudança de função que amplie produção. Uma defesa restritiva não garante queda da produção individual. [D] tendência: mudança recente contra a tese (mudança recente (minutos) também presente contra os 10 jogos anteriores)",
+    "Falhas do piso: 24/10/26 17.0 (32.5 min): atípico explicado; tentativas/min -24% da mediana; prorrogação | 31/10/26 15.0 (30.1 min): atípico explicado; tentativas/min -28% da mediana; placar elástico (+22) | 06/11/26 13.0 (35.7 min): atípico explicado; tentativas/min -38% da mediana; pontos por tentativa -16% do habitual; adversário forte (cede pouco) em pontos. Violações do teto: 11/11/26 29.0 (29.9 min): atípico explicado; tentativas/min +27% da mediana; placar elástico (-34); adversário permissivo (cede muito) em pontos; sem Trey Murphy III | 30/11/26 34.0 (38.0 min): atípico explicado; 38 min (mediana 32); adversário permissivo (cede muito) em pontos; sem Trey Murphy III. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Exposição e volume sem nova expansão"
+   ],
+   "invalidar_se": [
+    "Aumento do volume ou mudança de função que amplie produção"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 23.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 20
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 21.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 25.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.75
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.9
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "0aa86c9e6e6356e8",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Zion Williamson",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 21.5,
+    "Under": 25.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937106|1642847|ast",
+   "respostas": {
+    "1": "Jeremiah Fears: assistências; centro histórico 5,0 pela mediana, dispersão 3,17 em 23 jogos. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 3.5: 78,3% na referência, 100,0% no L10 e 100,0% no L5. Under 7.5: 78,3% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 3.5: vitória: 85,7% (n=7); derrota: 75,0% (n=16). Under 7.5: vitória: 71,4% (n=7); derrota: 81,2% (n=16). São resultados realizados, não previsões de vitória.",
+    "4": "Over 3.5: equilibrado (≤ 8): 69,2% (n=13); elástico (≥ 15): 100,0% (n=7). Under 7.5: equilibrado (≤ 8): 84,6% (n=13); elástico (≥ 15): 71,4% (n=7). Over 3.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 100,0% (n=5). Under 7.5: venceu por ≥ 15: 50,0% (n=2); perdeu por ≥ 15: 80,0% (n=5). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 3.5: forte (cede pouco): 87,5% (n=8); intermediário: 100,0% (n=4); permissivo (cede muito): 100,0% (n=6). Under 7.5: forte (cede pouco): 100,0% (n=8); intermediário: 25,0% (n=4); permissivo (cede muito): 83,3% (n=6). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 3.5: titular: 78,3% (n=23); reserva: sem observações (n=0). Under 7.5: titular: 78,3% (n=23); reserva: sem observações (n=0). Over 3.5: 0–24 min: 0,0% (n=4); 24–30 min: 100,0% (n=6); 30–36 min: 85,7% (n=7); 36+ min: 100,0% (n=6). Under 7.5: 0–24 min: 100,0% (n=4); 24–30 min: 50,0% (n=6); 30–36 min: 85,7% (n=7); 36+ min: 83,3% (n=6). Com Zion Williamson (33 min/j): presente: 75,0% (n=20); ausente: 100,0% (n=3). Com Trey Murphy III (33 min/j): presente: 71,4% (n=14); ausente: 88,9% (n=9). Presença histórica por box score não prova efeito causal.",
+    "7": "ast_opp: temporada 21,5, L10 23,17, L5 25,16. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. Maior exposição e participação criativa sustentam investigar quatro assistências; adversário permissivo e ritmo alto são convergentes, não garantias.",
+    "8": "Falhas do piso: 21/10/26 1.0 (20.9 min): atípico explicado; 21 min (mediana 31); criação -76% do habitual | 23/10/26 1.0 (23.7 min): atípico explicado; 24 min (mediana 31); criação -82% do habitual | 24/10/26 2.0 (23.5 min): atípico explicado; 23 min (mediana 31); criação -63% do habitual; prorrogação. Violações do teto: 29/10/26 13.0 (29.4 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) +32% da mediana; criação +94% do habitual | 09/11/26 8.0 (28.8 min): atípico explicado; criação +100% do habitual; placar elástico (-51); adversário permissivo (cede muito) em assistências; sem Zion Williamson, Trey Murphy III | 16/11/26 10.0 (29.1 min): atípico explicado; criação +76% do habitual; placar elástico (+21); sem Trey Murphy III. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 108% do esperado; 36 jogadores de produção semelhante (42 jogos) fizeram +9% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 09/11/26: 8.0 em 28.8 min; 16/11/26: 10.0 em 29.1 min.",
+    "10": "Adversário em assistências (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Zion Williamson (33 min/j): presente; Com Trey Murphy III (33 min/j): presente. Exposição V3: 34.5. Minutos e participação de criação recentes preservados precisa ser verificado; escalação não publicada.",
+    "11": "Redução da função de organizador ou baixa conversão dos companheiros. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 7.5 tem sustentação própria de 78,3% em 23 jogos, L10 70,0% e L5 60,0%. forte (cede pouco): 100,0% (n=8); intermediário: 25,0% (n=4); permissivo (cede muito): 83,3% (n=6). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 3.5 como nível esportivo, mantendo Over 3.5 e Under 7.5 como referências separadas. Maior exposição e participação criativa sustentam investigar quatro assistências; adversário permissivo e ritmo alto são convergentes, não garantias.",
+    "14": "V7.1 estima Over 3.5: 84,5%; Over 7.5: 31,9%. Comparar o complemento no Under 7.5 sem confundir projeção com frequência. V3: 6.18.",
+    "15": "Não é possível concluir efeito E1 sobre Jeremiah Fears nesta edição: escalação não publicada e nenhum ajuste E1 informado para assistências. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 23; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "Maior exposição e participação criativa sustentam investigar quatro assistências; adversário permissivo e ritmo alto são convergentes, não garantias. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "Maior exposição e participação criativa sustentam investigar quatro assistências; adversário permissivo e ritmo alto são convergentes, não garantias. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 3.5"
+   ],
+   "a_favor": [
+    "Over 3.5: 78,3% na referência, 100,0% no L10 e 100,0% no L5. Under 7.5: 78,3% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 108% do esperado; 36 jogadores de produção semelhante (42 jogos) fizeram +9% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 09/11/26: 8.0 em 28.8 min; 16/11/26: 10.0 em 29.1 min.",
+    "ast_opp: temporada 21,5, L10 23,17, L5 25,16. mudança recente (minutos + participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. Maior exposição e participação criativa sustentam investigar quatro assistências; adversário permissivo e ritmo alto são convergentes, não garantias."
+   ],
+   "contra": [
+    "Redução da função de organizador ou baixa conversão dos companheiros. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 21/10/26 1.0 (20.9 min): atípico explicado; 21 min (mediana 31); criação -76% do habitual | 23/10/26 1.0 (23.7 min): atípico explicado; 24 min (mediana 31); criação -82% do habitual | 24/10/26 2.0 (23.5 min): atípico explicado; 23 min (mediana 31); criação -63% do habitual; prorrogação. Violações do teto: 29/10/26 13.0 (29.4 min): atípico explicado; cestas dos companheiros em quadra/min (proxy) +32% da mediana; criação +94% do habitual | 09/11/26 8.0 (28.8 min): atípico explicado; criação +100% do habitual; placar elástico (-51); adversário permissivo (cede muito) em assistências; sem Zion Williamson, Trey Murphy III | 16/11/26 10.0 (29.1 min): atípico explicado; criação +76% do habitual; placar elástico (+21); sem Trey Murphy III. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Minutos e participação de criação recentes preservados"
+   ],
+   "invalidar_se": [
+    "Redução da função de organizador ou baixa conversão dos companheiros"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 5.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 23
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 3.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 7.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.783
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.783
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "4856e8f3efb1750b",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Jeremiah Fears",
+   "metrica": "assistências",
+   "niveis": {
+    "Over": 3.5,
+    "Under": 7.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937106|1630530|pts",
+   "respostas": {
+    "1": "Trey Murphy III: pontos; centro histórico 18,0 pela mediana, dispersão 6,86 em 25 jogos. mudança recente (volume) também presente contra os 10 jogos anteriores.",
+    "2": "Over 13.5: 72,0% na referência, 80,0% no L10 e 80,0% no L5. Under 23.5: 72,0% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "3": "Over 13.5: vitória: 100,0% (n=9); derrota: 56,2% (n=16). Under 23.5: vitória: 55,6% (n=9); derrota: 81,2% (n=16). São resultados realizados, não previsões de vitória.",
+    "4": "Over 13.5: equilibrado (≤ 8): 62,5% (n=16); elástico (≥ 15): 100,0% (n=5). Under 23.5: equilibrado (≤ 8): 75,0% (n=16); elástico (≥ 15): 60,0% (n=5). Over 13.5: venceu por ≥ 15: 100,0% (n=4); perdeu por ≥ 15: 100,0% (n=1). Under 23.5: venceu por ≥ 15: 75,0% (n=4); perdeu por ≥ 15: 0,0% (n=1). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 13.5: forte (cede pouco): 88,9% (n=9); intermediário: 85,7% (n=7); permissivo (cede muito): 50,0% (n=4). Under 23.5: forte (cede pouco): 77,8% (n=9); intermediário: 71,4% (n=7); permissivo (cede muito): 50,0% (n=4). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 13.5: titular: 61,5% (n=13); reserva: 100,0% (n=1). Under 23.5: titular: 69,2% (n=13); reserva: 100,0% (n=1). Over 13.5: 0–24 min: sem observações (n=0); 24–30 min: 100,0% (n=3); 30–36 min: 60,0% (n=15); 36+ min: 85,7% (n=7). Under 23.5: 0–24 min: sem observações (n=0); 24–30 min: 66,7% (n=3); 30–36 min: 66,7% (n=15); 36+ min: 85,7% (n=7). Com Zion Williamson (33 min/j): presente: 70,8% (n=24); ausente: 100,0% (n=1). Com Jeremiah Fears (31 min/j): presente: 72,0% (n=25); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "tsa: temporada 15,0, L10 15,24, L5 16,8. mudança recente (volume) também presente contra os 10 jogos anteriores. A expansão recente do volume sustenta investigar o piso de pontos; mando historicamente menos favorável e variação de participação são ressalvas.",
+    "8": "Falhas do piso: 21/03/26 10.0 (40.5 min): atípico explicado; tentativas/min -42% da mediana; pontos por tentativa -24% do habitual | 03/04/26 13.0 (31.8 min): atípico explicado; tentativas/min -33% da mediana | 21/10/26 11.0 (31.6 min): atípico explicado; tentativas/min -21% da mediana; pontos por tentativa -21% do habitual. Violações do teto: 08/03/26 24.0 (28.8 min): atípico explicado; tentativas/min +25% da mediana; pontos por tentativa +19% do habitual; placar elástico (+20); adversário permissivo (cede muito) em pontos | 11/03/26 28.0 (33.7 min): atípico explicado; pontos por tentativa +49% do habitual | 19/03/26 27.0 (34.7 min): atípico explicado; pontos por tentativa +19% do habitual. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 98% do esperado; 75 jogadores de produção semelhante (98 jogos) fizeram +1% da própria média contra esta defesa; minutos +4%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "10": "Adversário em pontos (até a véspera): intermediário; Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Zion Williamson (33 min/j): presente; Com Jeremiah Fears (31 min/j): presente. Exposição V3: 33.6. Volume recente preservado com Zion e Fears presentes precisa ser verificado; escalação não publicada.",
+    "11": "Retração das tentativas ou redistribuição de função. A classificação da defesa favorável não garante exposição nem conversão. [B] Mando: hoje: casa — 62% em 13 jogos, abaixo dos 72% gerais (utilizável com ressalvas)",
+    "12": "Under 23.5 tem sustentação própria de 72,0% em 25 jogos, L10 70,0% e L5 60,0%. forte (cede pouco): 77,8% (n=9); intermediário: 71,4% (n=7); permissivo (cede muito): 50,0% (n=4). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 13.5 como nível esportivo, mantendo Over 13.5 e Under 23.5 como referências separadas. A expansão recente do volume sustenta investigar o piso de pontos; mando historicamente menos favorável e variação de participação são ressalvas.",
+    "14": "V7.1 estima Over 13.5: 71,8%; Over 23.5: 21,2%. Comparar o complemento no Under 23.5 sem confundir projeção com frequência. V3: 18.26.",
+    "15": "Não é possível concluir efeito E1 sobre Trey Murphy III nesta edição: escalação não publicada e nenhum ajuste E1 informado para pontos. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 25; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "A expansão recente do volume sustenta investigar o piso de pontos; mando historicamente menos favorável e variação de participação são ressalvas. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "A expansão recente do volume sustenta investigar o piso de pontos; mando historicamente menos favorável e variação de participação são ressalvas. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 13.5"
+   ],
+   "a_favor": [
+    "Over 13.5: 72,0% na referência, 80,0% no L10 e 80,0% no L5. Under 23.5: 72,0% / 70,0% / 60,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 98% do esperado; 75 jogadores de produção semelhante (98 jogos) fizeram +1% da própria média contra esta defesa; minutos +4%; diferença mais ligada a minutos; estabilidade entre metades: instável. Descritivo, não é multiplicador. Confrontos diretos registrados: sem observações.",
+    "tsa: temporada 15,0, L10 15,24, L5 16,8. mudança recente (volume) também presente contra os 10 jogos anteriores. A expansão recente do volume sustenta investigar o piso de pontos; mando historicamente menos favorável e variação de participação são ressalvas."
+   ],
+   "contra": [
+    "Retração das tentativas ou redistribuição de função. A classificação da defesa favorável não garante exposição nem conversão. [B] Mando: hoje: casa — 62% em 13 jogos, abaixo dos 72% gerais (utilizável com ressalvas)",
+    "Falhas do piso: 21/03/26 10.0 (40.5 min): atípico explicado; tentativas/min -42% da mediana; pontos por tentativa -24% do habitual | 03/04/26 13.0 (31.8 min): atípico explicado; tentativas/min -33% da mediana | 21/10/26 11.0 (31.6 min): atípico explicado; tentativas/min -21% da mediana; pontos por tentativa -21% do habitual. Violações do teto: 08/03/26 24.0 (28.8 min): atípico explicado; tentativas/min +25% da mediana; pontos por tentativa +19% do habitual; placar elástico (+20); adversário permissivo (cede muito) em pontos | 11/03/26 28.0 (33.7 min): atípico explicado; pontos por tentativa +49% do habitual | 19/03/26 27.0 (34.7 min): atípico explicado; pontos por tentativa +19% do habitual. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Volume recente preservado com Zion e Fears presentes"
+   ],
+   "invalidar_se": [
+    "Retração das tentativas ou redistribuição de função"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 18.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 25
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 13.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 23.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.72
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.72
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "a6a272a8613aba07",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Trey Murphy III",
+   "metrica": "pontos",
+   "niveis": {
+    "Over": 13.5,
+    "Under": 23.5
+   },
+   "preco": null
+  },
+  {
+   "key": "2026-12-07|espn:401937106|1629627|ast",
+   "respostas": {
+    "1": "Zion Williamson: assistências; centro histórico 2,0 pela mediana, dispersão 1,69 em 20 jogos. mudança recente (participação) também presente contra os 10 jogos anteriores.",
+    "2": "Over 1.5: 90,0% na referência, 80,0% no L10 e 80,0% no L5. Under 4.5: 80,0% / 60,0% / 20,0%. Os dois níveis podem coexistir.",
+    "3": "Over 1.5: vitória: 100,0% (n=7); derrota: 84,6% (n=13). Under 4.5: vitória: 71,4% (n=7); derrota: 84,6% (n=13). São resultados realizados, não previsões de vitória.",
+    "4": "Over 1.5: equilibrado (≤ 8): 91,7% (n=12); elástico (≥ 15): 100,0% (n=5). Under 4.5: equilibrado (≤ 8): 66,7% (n=12); elástico (≥ 15): 100,0% (n=5). Over 1.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 100,0% (n=3). Under 4.5: venceu por ≥ 15: 100,0% (n=2); perdeu por ≥ 15: 100,0% (n=3). Margem final não estabelece tempo em cada estado do placar.",
+    "5": "Over 1.5: forte (cede pouco): 83,3% (n=6); intermediário: 75,0% (n=4); permissivo (cede muito): 100,0% (n=5). Under 4.5: forte (cede pouco): 83,3% (n=6); intermediário: 75,0% (n=4); permissivo (cede muito): 60,0% (n=5). Os recortes defensivos têm cobertura parcial; não são grupos independentes das outras células.",
+    "6": "Over 1.5: titular: 90,0% (n=20); reserva: sem observações (n=0). Under 4.5: titular: 80,0% (n=20); reserva: sem observações (n=0). Over 1.5: 0–24 min: sem observações (n=0); 24–30 min: 100,0% (n=2); 30–36 min: 92,9% (n=14); 36+ min: 75,0% (n=4). Under 4.5: 0–24 min: sem observações (n=0); 24–30 min: 100,0% (n=2); 30–36 min: 85,7% (n=14); 36+ min: 50,0% (n=4). Com Trey Murphy III (33 min/j): presente: 92,3% (n=13); ausente: 85,7% (n=7). Com Jeremiah Fears (31 min/j): presente: 90,0% (n=20); ausente: sem observações (n=0). Presença histórica por box score não prova efeito causal.",
+    "7": "ast_opp: temporada 21,92, L10 20,64, L5 23,04. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de duas assistências tem boa sustentação e a participação recente cresceu; o teto histórico é contradito pela fase recente.",
+    "8": "Falhas do piso: 18/11/26 1.0 (31.9 min): atípico explicado; criação -61% do habitual; adversário forte (cede pouco) em assistências; sem Trey Murphy III | 23/11/26 0.0 (39.6 min): atípico explicado; criação -100% do habitual; prorrogação. Violações do teto: 20/11/26 7.0 (36.5 min): atípico explicado; criação +104% do habitual | 27/11/26 5.0 (30.9 min): atípico explicado; criação +103% do habitual; adversário permissivo (cede muito) em assistências | 30/11/26 5.0 (38.0 min): atípico explicado; 38 min (mediana 32); criação +101% do habitual; adversário permissivo (cede muito) em assistências; sem Trey Murphy III. São associações observadas, não provas de causa.",
+    "9": "concessão relativa 108% do esperado; 45 jogadores de produção semelhante (61 jogos) fizeram +15% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 16/11/26: 2.0 em 24.9 min.",
+    "10": "Adversário em assistências (até a véspera): permissivo (cede muito); Ritmo esperado (até a véspera): alto; Mando: casa; Descanso: 2+ dias; Com Trey Murphy III (33 min/j): presente; Com Jeremiah Fears (31 min/j): presente. Exposição V3: 34.3. Papel de criação mantido e conversão habitual dos companheiros precisa ser verificado; escalação não publicada.",
+    "11": "Redução da participação criativa ou mudança de função. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "12": "Under 4.5 tem sustentação própria de 80,0% em 20 jogos, L10 60,0% e L5 20,0%. forte (cede pouco): 83,3% (n=6); intermediário: 75,0% (n=4); permissivo (cede muito): 60,0% (n=5). A fase recente enfraquece esse teto.",
+    "13": "Investigar Over 1.5 como nível esportivo, mantendo Over 1.5 e Under 4.5 como referências separadas. O piso de duas assistências tem boa sustentação e a participação recente cresceu; o teto histórico é contradito pela fase recente.",
+    "14": "V7.1 estima Over 1.5: 80,8%; Over 4.5: 25,8%. Comparar o complemento no Under 4.5 sem confundir projeção com frequência. V3: 3.23.",
+    "15": "Não é possível concluir efeito E1 sobre Zion Williamson nesta edição: escalação não publicada e nenhum ajuste E1 informado para assistências. Não assumir promoção ou perda de titularidade.",
+    "16": "Amostra de referência 20; L5 e L10 sobrepostos; subconjuntos pequenos e cobertura parcial. ok. Não há trajetória de placar nem comprovação causal ou probabilidade calibrada; confirmar disponibilidade e função.",
+    "17": "O piso de duas assistências tem boa sustentação e a participação recente cresceu; o teto histórico é contradito pela fase recente. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica."
+   },
+   "conclusao_esportiva": "O piso de duas assistências tem boa sustentação e a participação recente cresceu; o teto histórico é contradito pela fase recente. Classificação interpretativa: condicional, para investigação esportiva; sem aprovação econômica.",
+   "niveis_investigar": [
+    "Over 1.5"
+   ],
+   "a_favor": [
+    "Over 1.5: 90,0% na referência, 80,0% no L10 e 80,0% no L5. Under 4.5: 80,0% / 60,0% / 20,0%. Os dois níveis podem coexistir.",
+    "concessão relativa 108% do esperado; 45 jogadores de produção semelhante (61 jogos) fizeram +15% da própria média contra esta defesa; minutos +2%; diferença mais ligada a eficiência/participação; estabilidade entre metades: estável. Descritivo, não é multiplicador. Confrontos diretos registrados: 16/11/26: 2.0 em 24.9 min.",
+    "ast_opp: temporada 21,92, L10 20,64, L5 23,04. mudança recente (participação) também presente contra os 10 jogos anteriores. O indicador de oportunidades é proxy, não tracking individual. O piso de duas assistências tem boa sustentação e a participação recente cresceu; o teto histórico é contradito pela fase recente."
+   ],
+   "contra": [
+    "Redução da participação criativa ou mudança de função. A classificação da defesa favorável não garante exposição nem conversão. Nenhum alerta automático desse lado; isso não elimina incerteza.",
+    "Falhas do piso: 18/11/26 1.0 (31.9 min): atípico explicado; criação -61% do habitual; adversário forte (cede pouco) em assistências; sem Trey Murphy III | 23/11/26 0.0 (39.6 min): atípico explicado; criação -100% do habitual; prorrogação. Violações do teto: 20/11/26 7.0 (36.5 min): atípico explicado; criação +104% do habitual | 27/11/26 5.0 (30.9 min): atípico explicado; criação +103% do habitual; adversário permissivo (cede muito) em assistências | 30/11/26 5.0 (38.0 min): atípico explicado; 38 min (mediana 32); criação +101% do habitual; adversário permissivo (cede muito) em assistências; sem Trey Murphy III. São associações observadas, não provas de causa."
+   ],
+   "confirmar_se": [
+    "Papel de criação mantido e conversão habitual dos companheiros"
+   ],
+   "invalidar_se": [
+    "Redução da participação criativa ou mudança de função"
+   ],
+   "numeros": [
+    {
+     "fato": "mediana_temporada",
+     "valor": 2.0
+    },
+    {
+     "fato": "jogos_temporada",
+     "valor": 20
+    },
+    {
+     "fato": "nivel_over",
+     "valor": 1.5
+    },
+    {
+     "fato": "nivel_under",
+     "valor": 4.5
+    },
+    {
+     "fato": "f_over_temporada",
+     "valor": 0.9
+    },
+    {
+     "fato": "f_under_temporada",
+     "valor": 0.8
+    }
+   ],
+   "fontes": [
+    "curva",
+    "matriz",
+    "excecoes",
+    "identidade",
+    "adversario",
+    "oportunidades",
+    "reacao",
+    "refs_v3_v71",
+    "e1",
+    "disponibilidade"
+   ],
+   "record_id": "5bd4f56cdd61dd1a",
+   "temporal": "prospectivo",
+   "inicio_utc": "2026-12-08T01:00:00+00:00",
+   "jogador": "Zion Williamson",
+   "metrica": "assistências",
+   "niveis": {
+    "Over": 1.5,
+    "Under": 4.5
+   },
+   "preco": null
+  }
+ ]
+}
