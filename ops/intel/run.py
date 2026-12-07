@@ -204,7 +204,7 @@ def importar(pack_path, resp_path, book_dir, day_dir, now=None):
         return out
     doc = _doc(intel)
     if rec["etapa"] == "esporte" and rec["accepted"]:
-        mp = PK.build_market(doc, rec)
+        mp = PK.build_market(doc, sport_union(book_dir, rec))
         mf = day / f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_PACOTE_MERCADO_{rec['edition_stamp']}__{fo.name.split('__')[-1][:-5]}.json"
         mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
         out["pacote_mercado"] = mf.name
@@ -216,6 +216,17 @@ def importar(pack_path, resp_path, book_dir, day_dir, now=None):
         UI.inject_file(src, doc, aud, pg, open_tab=True)
         out["pagina"] = pg.name
     return out
+
+
+def sport_union(book_dir, rec):
+    """Todas as importações esportivas aceitas do MESMO pacote, em ordem de importação (a mais recente vale por caso), cada caso com
+    o próprio registro e horário de importação: uma reimportação parcial gera o pacote de mercado completo, sem duplicar casos."""
+    cur = {}
+    for r in PK.load_ia(book_dir, rec["target_date"]):
+        if r.get("etapa") == "esporte" and r.get("pack_id") == rec["pack_id"]:
+            for it in r.get("items", []):
+                cur[it["key"]] = dict(it, registro=r["record_file"], importada_utc=r["imported_utc"])
+    return dict(rec, items=list(cur.values())) if cur else rec
 
 
 def pack_for(day_dir, pack_id):

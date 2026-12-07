@@ -414,3 +414,57 @@ def test_audit_mechanisms(env, doc, tmp_path):
     S = BK.summarize(A)
     assert S["geral"]["n"] == int((A.played == True).sum())   # noqa: E712
     _ = gzip
+
+
+# ------------------------------------------------------------------ validador: regressão das rejeições de 07/12 (ChatGPT)
+_F0712 = dict(media_temporada=12.75, mediana_temporada=14.0, media_L10=15.9, mediana_L10=16.5, media_L5=15.6, mediana_L5=17.0,
+              minutos_media_temporada=25.15, minutos_mediana_temporada=23.6, escalacao="não publicada")
+
+
+@pytest.mark.parametrize("txt", [
+    "Kelly Oubre Jr.: pontos; centro histórico 14,0 pela mediana, dispersão 5,22 em 20 jogos.",      # dispersão não é mediana
+    "23/11/26 20.0 (28.4 min): atípico explicado; 28 min (mediana 24); pontos por tentativa +25%.",  # mediana de minutos (23,6)
+    "tentativas/min -85% da mediana | 09/11/26 2.0 (8.1 min)",                                         # data depois do '|'
+    "3PA/min +22% da mediana | 17/11/26 5.0 (32.0 min)",
+    "A mediana de 14 pontos e a média de 12,75 descrevem o centro; no L10 a mediana é 16,5.",
+])
+def test_validator_accepts_0712_examples(txt):
+    assert PK.check_text(dict(fatos=_F0712), txt, "esporte") == []
+
+
+@pytest.mark.parametrize("txt,frag", [
+    ("A média de 14,0 pontos mostra o comportamento habitual.", "trocadas"),       # Jenkins: média × mediana
+    ("A mediana de 12,75 pontos mostra o centro.", "trocadas"),
+    ("A mediana de 31 pontos sustenta a tese.", "não confere"),                      # número inventado
+    ("28 min (mediana 40); pontos por tentativa +25%.", "minutos"),                  # mediana de minutos errada
+    ("centro histórico 14,0 pela mediana, mediana 22 em 20 jogos.", "não confere"),
+])
+def test_validator_still_rejects_real_errors(txt, frag):
+    e = PK.check_text(dict(fatos=_F0712), txt, "esporte")
+    assert e and frag in " ".join(e), e
+
+
+def test_partial_reimport_builds_full_market_pack(env, doc, tmp_path):
+    """Reimportação só dos casos rejeitados: o registro original fica, nada é duplicado e o pacote de mercado sai completo."""
+    import copy
+    d = copy.deepcopy(doc)
+    d["edition_stamp"] = "20261210T230000Z"
+    RUN.apply_market(d, env["day"], datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc))
+    BK.write(tmp_path, d, d["edition_stamp"], "prospectivo")
+    pk = PK.build_sport(d)
+    pf = tmp_path / "esporte.json"
+    pf.write_text(json.dumps(H.clean(pk)))
+    a, b = _valid_sport(pk["items"][0]), _valid_sport(pk["items"][1], 1)
+    r1, r2 = tmp_path / "r1.json", tmp_path / "r2.json"
+    r1.write_text(json.dumps(_resp(pk, [a])))
+    r2.write_text(json.dumps(_resp(pk, [b])))
+    f1, rec1 = PK.import_response(pf, r1, tmp_path, now=datetime(2026, 12, 10, 23, 10, tzinfo=timezone.utc))
+    f2, rec2 = PK.import_response(pf, r2, tmp_path, now=datetime(2026, 12, 10, 23, 20, tzinfo=timezone.utc))
+    assert f1.exists() and f2.exists() and rec1["accepted"] == rec2["accepted"] == 1
+    u = RUN.sport_union(tmp_path, rec2)
+    assert sorted(i["key"] for i in u["items"]) == sorted([a["key"], b["key"]])
+    reg = {i["key"]: (i["registro"], i["importada_utc"][:16]) for i in u["items"]}
+    assert reg[a["key"]] == (f1.name, "2026-12-10T23:10") and reg[b["key"]] == (f2.name, "2026-12-10T23:20")
+    mp = PK.build_market(d, u)
+    assert mp["n_items"] == 2
+    assert {i["esportiva_congelada"]["registro"] for i in mp["items"]} == {f1.name, f2.name}
