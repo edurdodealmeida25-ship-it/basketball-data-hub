@@ -27,6 +27,8 @@ sys.path.insert(0, str(HERE.parent))
 import pandas as pd  # noqa: E402
 
 import book as BK  # noqa: E402
+import contexto as CX  # noqa: E402
+import triage as TR  # noqa: E402
 import dossier as DS  # noqa: E402
 import market as MK  # noqa: E402
 import pack as PK  # noqa: E402
@@ -41,13 +43,17 @@ def sport_hash(doc):
     return hashlib.sha256(s.encode()).hexdigest()[:16]
 
 
-def apply_market(doc, day_dir, edition_utc):
-    """Cruza cada tese congelada com as coletas gravadas até o horário da edição. Não altera nenhum campo esportivo."""
+def apply_market(doc, day_dir, edition_utc, keys=None):
+    """Cruza cada tese congelada com as coletas gravadas até `edition_utc` (e antes do início). Não altera nenhum campo esportivo.
+    keys = só esses casos (pacote de mercado gerado depois, com as coletas até a geração)."""
     C = MK.captures(day_dir, before=edition_utc)
     n_mk = 0
+    t = doc["target_date"]
     for gm in doc["games"]:
         for pl in gm["players"]:
             for m, x in (pl.get("metrics") or {}).items():
+                if keys is not None and f"{t}|{gm['id']}|{pl['pid']}|{m}" not in keys:
+                    continue
                 mk = MK.read(C, pl, m, x, gm["start_utc"], edition_utc, x.get("v71_p"))
                 if mk.get("available"):
                     n_mk += 1
@@ -86,6 +92,7 @@ def cmd_pre(z, kind=None):
             print("INTEL: nenhum jogo por começar nesta faixa")
             return None
     doc = DS.build(z.players, z.teams, z.rec_dir, z.day_dir, z.records, z.mode, now=now, dist=z.dist, names=names, only_games=only)
+    CX.attach(doc, CX.load(z.book_dir, doc["target_date"], before=now))   # contexto qualitativo importado ANTES da edição
     frozen_utc = datetime.now(timezone.utc) if not z.now else now
     doc["sport_frozen_utc"] = frozen_utc.isoformat()
     doc["sport_hash"] = sport_hash(doc)
@@ -100,6 +107,9 @@ def cmd_pre(z, kind=None):
             doc["note_started"] = f"{len(started)} jogo(s) já iniciado(s): as teses deles ficam no livro como pós-início e não entram na auditoria pré-jogo."
     doc["kind"] = kind
     doc["edition_stamp"] = stamp
+    decided = TR.run(doc)
+    doc["triage"] = {k: dict(d=v["decision"], r=v["reason"], s=v["score"], w=v["why"][:3]) for k, v in decided.items()}
+    doc["coverage"] = TR.coverage(decided)
     doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, target))   # só 'ai_prev' (edições anteriores, rotuladas); nunca 'ai'
     out = Path(z.day_dir)
     full = out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.json.gz"
@@ -112,9 +122,9 @@ def cmd_pre(z, kind=None):
     with_ia = {r["thesis_id"] for r in recs if r["estado"] == "mantida"} & _interpreted(doc)
     pf = None
     try:
-        pk = PK.build_sport(doc, skip=with_ia)
+        pk = PK.build_sport(doc, skip=with_ia, force=deepen_requests(z.book_dir, target), decided=decided)
         pf = out / f"BDH_{target}_{z.mode}_INTEL_PACOTE_ESPORTE_{stamp}.json"
-        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        pf.write_text(json.dumps(clean(pk), ensure_ascii=False, default=str, allow_nan=False, separators=(",", ":")), encoding="utf-8")
     except Exception as ex:   # noqa: BLE001
         print("::warning::pacote esportivo não gerado", repr(ex))
     audit_prev = latest_audit(z.book_dir, target)
@@ -124,8 +134,19 @@ def cmd_pre(z, kind=None):
         page = UI.inject_file(src, doc, audit_prev, out / f"BDH_{target}_{z.mode}_INTEL_{stamp}.html")
     print(json.dumps(dict(intel=full.name, livro=str(bf), registros=len(recs), pacote=pf and pf.name, pagina=page and Path(page).name,
                           jogos=len(doc["games"]), jogadores=sum(len(g["players"]) for g in doc["games"]), mercado=mkinfo["players_metrics_with_market"],
+                          cobertura=pk.get("cobertura") if pf else doc["coverage"],
                           sport_hash=doc["sport_hash"], tipo=kind), ensure_ascii=False))
     return doc
+
+
+def deepen_requests(book_dir, target):
+    """Casos que a IA pediu para aprofundar na revisão da triagem (qualquer edição anterior do dia)."""
+    out = set()
+    for r in PK.load_ia(book_dir, target):
+        for x in ((r.get("triagem") or {}).get("excecoes") or []):
+            if x.get("decisao") == "aprofundar":
+                out.add(x["key"])
+    return out
 
 
 def _interpreted(doc):
@@ -158,11 +179,29 @@ def cmd_auditar(z):
     A["ia_esporte"] = A.record_id.map(lambda k: bool((ia.get(k) or {}).get("esporte")))
     A["ia_niveis"] = A.record_id.map(lambda k: "|".join(((ia.get(k) or {}).get("esporte") or {}).get("niveis_investigar") or []))
     A["ia_classe"] = A.record_id.map(lambda k: ((ia.get(k) or {}).get("mercado") or {}).get("classe_integrada"))
+    dd = getattr(z, "day_dir", None) or Path(z.book_dir).parent / "reports" / z.day   # checkout da branch de registros: records/reports/<dia>
+    A = BK.clv(A, dd if Path(dd).exists() else None)
+    # tese estruturada da IA (INTEL-1.1): o que foi antecipado × o que aconteceu, separado da auditoria automática
+    ia_items = []
+    for r in PK.load_ia(z.book_dir, z.day):
+        if r.get("etapa") != "esporte":
+            continue
+        for it in r.get("items", []):
+            if not str(it.get("temporal", "")).startswith("pós"):
+                ia_items.append(dict(it, interpreter=r.get("interpreter"), imported_utc=r.get("imported_utc"), resposta_sha256=r.get("resposta_sha256"),
+                                     interpretado_utc=it.get("interpretado_utc") or r.get("interpretado_utc")))
+    AI = BK.audit_ai(ia_items, z.players, z.teams, z.day)
     S = BK.summarize(A)
+    S.update(BK.summarize_v11(A, AI))
     d = Path(z.book_dir) / z.day
     fo = d / f"AUDITORIA_{now:%Y%m%dT%H%M%SZ}.json"
     rows = json.loads(A.to_json(orient="records", force_ascii=False))
-    fo.write_text(json.dumps(clean(dict(day=z.day, generated_utc=now.isoformat(), protocol=PAR["protocol_version"], summary=S, rows=rows,
+    ai_rows = json.loads(AI.to_json(orient="records", force_ascii=False)) if not AI.empty else []
+    if ai_rows:
+        led2 = Path(z.book_dir) / "auditoria_ia_teses.csv"
+        if not (led2.exists() and (pd.read_csv(led2, usecols=["date"]).date.astype(str) == z.day).any()):
+            AI.assign(date=z.day).to_csv(led2, mode="a", header=not led2.exists(), index=False)
+    fo.write_text(json.dumps(clean(dict(day=z.day, generated_utc=now.isoformat(), protocol=PAR["protocol_version"], summary=S, rows=rows, ia_rows=ai_rows,
                                   note="Decomposição descritiva; não prova causalidade. Interpretação, probabilidade e resultado econômico separados.")),
                              ensure_ascii=False, default=str), encoding="utf-8")
     led = Path(z.book_dir) / "auditoria_teses.csv"
@@ -187,6 +226,7 @@ def cmd_pagina(z):
     doc = _doc(z.intel)
     if z.book_dir:
         doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, doc["target_date"]))
+        doc["coverage"] = TR.coverage_ia(doc.get("coverage"), PK.load_ia(z.book_dir, doc["target_date"]), doc["mode"], PK.edition_stamp(doc))
     aud = json.loads(Path(z.audit).read_text(encoding="utf-8")) if z.audit else None
     out = UI.inject_file(z.page, doc, aud, z.out, open_tab=z.abrir)
     print(json.dumps(dict(pagina=str(out)), ensure_ascii=False))
@@ -204,13 +244,16 @@ def importar(pack_path, resp_path, book_dir, day_dir, now=None):
         return out
     doc = _doc(intel)
     if rec["etapa"] == "esporte" and rec["accepted"]:
-        mp = PK.build_market(doc, sport_union(book_dir, rec))
+        t_use = now or datetime.now(timezone.utc)
+        mp = PK.build_market(doc, sport_union(book_dir, rec), refresh=lambda keys: apply_market(doc, day, t_use, keys), now=t_use)
+        doc["market_refreshed_utc"] = t_use.isoformat()
         mf = day / f"BDH_{rec['target_date']}_{rec['mode']}_INTEL_PACOTE_MERCADO_{rec['edition_stamp']}__{fo.name.split('__')[-1][:-5]}.json"
-        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False), encoding="utf-8")
+        mf.write_text(json.dumps(clean(mp), ensure_ascii=False, default=str, allow_nan=False, separators=(",", ":")), encoding="utf-8")
         out["pacote_mercado"] = mf.name
     src = day / f"{base}.html"
     if src.exists() and rec["accepted"]:
         doc = PK.merge_ai(doc, PK.load_ia(book_dir, rec["target_date"]))
+        doc["coverage"] = TR.coverage_ia(doc.get("coverage"), PK.load_ia(book_dir, rec["target_date"]), doc["mode"], PK.edition_stamp(doc))
         aud = _day_audit(book_dir, rec["target_date"]) or latest_audit(book_dir, rec["target_date"])
         pg = day / f"{base}_IA_{rec['etapa'].upper()}_{fo.name.split('__')[-1][:-5]}.html"
         UI.inject_file(src, doc, aud, pg, open_tab=True)
@@ -223,35 +266,46 @@ def sport_union(book_dir, rec):
     o próprio registro e horário de importação: uma reimportação parcial gera o pacote de mercado completo, sem duplicar casos."""
     cur = {}
     for r in PK.load_ia(book_dir, rec["target_date"]):
-        if r.get("etapa") == "esporte" and r.get("pack_id") == rec["pack_id"]:
+        if r.get("etapa") == "esporte" and r.get("pack_id") == rec["pack_id"] and r.get("pack_sha256") == rec.get("pack_sha256"):
             for it in r.get("items", []):
                 cur[it["key"]] = dict(it, registro=r["record_file"], importada_utc=r["imported_utc"])
     return dict(rec, items=list(cur.values())) if cur else rec
 
 
-def pack_for(day_dir, pack_id):
-    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' → arquivo do pacote na pasta do dia (mercado: o mais recente daquela edição)."""
+def pack_for(day_dir, pack_id, sha=None):
+    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' (+ pack_sha256) → arquivo do pacote EXATO interpretado. Com o hash, só o pacote de mesmo
+    pack_sha256 serve (pacotes de mercado da mesma edição compartilham o pack_id); sem hash (respostas INTEL-1.0), o mais recente do pack_id."""
     d, mode, stamp, etapa = pack_id.split("_")
     fs = sorted(Path(day_dir).glob(f"BDH_{d}_{mode}_INTEL_PACOTE_{etapa}_{stamp}*.json"))
-    fs = [f for f in fs if json.loads(f.read_text(encoding="utf-8")).get("pack_id") == pack_id]
-    return fs[-1] if fs else None
+    js = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in fs]
+    js = [(f, j) for f, j in js if j.get("pack_id") == pack_id]
+    if sha:
+        js = [(f, j) for f, j in js if j.get("pack_sha256") == sha]
+    return js[-1][0] if js else None
 
 
 def cmd_importar(z):
     if z.resposta:
-        pk = z.pack or pack_for(z.day_dir, json.loads(Path(z.resposta).read_text(encoding="utf-8"))["pack_id"])
+        rj = json.loads(Path(z.resposta).read_text(encoding="utf-8"))
+        pk = z.pack or pack_for(z.day_dir, rj["pack_id"], rj.get("pack_sha256"))
         print(json.dumps(importar(pk, z.resposta, z.book_dir, z.day_dir), ensure_ascii=False))
         return
     # pendentes: records/intel/<d>/entrada/*.json ainda não importados (por hash da resposta)
     done = {r.get("resposta_sha256") for r in PK.load_ia(z.book_dir, z.day)}
+    done |= {json.loads(f.read_text(encoding="utf-8")).get("resposta_sha256") for f in Path(z.book_dir, z.day).glob("CONTEXTO_*.json")}
     for f in sorted(Path(z.book_dir, z.day, "entrada").glob("*.json")):
         raw = f.read_text(encoding="utf-8")
         if hashlib.sha256(raw.encode()).hexdigest()[:16] in done:
             continue
         try:
-            pk = pack_for(z.day_dir, json.loads(raw)["pack_id"])
+            if json.loads(raw).get("etapa") == "contexto":   # contexto qualitativo (não é resposta de pacote)
+                fo, rec = CX.import_file(f, z.book_dir)
+                print(f.name, json.dumps(dict(contexto=fo.name, aceitos=rec["accepted"], rejeitados=rec["rejected"]), ensure_ascii=False))
+                continue
+            rj = json.loads(raw)
+            pk = pack_for(z.day_dir, rj["pack_id"], rj.get("pack_sha256"))
             if pk is None:
-                print(f"::warning::{f.name}: pacote não encontrado para o pack_id")
+                print(f"::warning::{f.name}: pacote não encontrado para o pack_id/pack_sha256")
                 continue
             print(f.name, json.dumps(importar(pk, f, z.book_dir, z.day_dir), ensure_ascii=False))
         except (Exception, SystemExit) as ex:   # noqa: BLE001
@@ -272,6 +326,7 @@ def main(argv=None):
     a = sub.add_parser("auditar")
     a.add_argument("--players", required=True); a.add_argument("--teams", required=True)
     a.add_argument("--book-dir", required=True); a.add_argument("--day", required=True)
+    a.add_argument("--day-dir", help="pasta reports/<dia> da rodada auditada (CLV pela última captura pré-jogo)")
     a = sub.add_parser("importar", help="sem --resposta: importa os pendentes de records/intel/<dia>/entrada/")
     a.add_argument("--pack"); a.add_argument("--resposta"); a.add_argument("--book-dir", required=True); a.add_argument("--day-dir", required=True)
     a.add_argument("--day")

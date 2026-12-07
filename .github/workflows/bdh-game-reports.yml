@@ -422,6 +422,7 @@ jobs:
           if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
           cd records
           for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/*/IA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in intel/*/CONTEXTO_*.json intel/auditoria_ia_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # INTEL-1.1: contexto qualitativo e auditoria das teses da IA
           if git diff --cached --quiet; then echo "inteligência: nada a registrar"; exit 0; fi
           git commit -q -m "Inteligência esportiva ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

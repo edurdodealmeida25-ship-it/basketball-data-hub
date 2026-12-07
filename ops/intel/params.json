@@ -1,18 +1,138 @@
 {
-  "protocol_version": "INTEL-1.0",
-  "frozen_at": "2026-12-06",
-  "note": "Limiares descritivos da camada de inteligência esportiva (spec Eduardo 06/12, §1–25). Não aprovam aposta, não alimentam V3/V7.1 nem seleções. Mudança exige nova versão do protocolo.",
-  "metrics": ["pts", "reb", "ast", "fg3m"],
-  "history": {"min_games_current": 15, "fallback_games": 25, "min_games_any": 5, "recent_team_games_roster": 15},
-  "curve": {"over_sustained": 0.70, "under_sustained": 0.70, "context_low": 0.35, "context_high": 0.65, "atypical": 0.20, "min_n": 10, "wilson_z": 1.645},
-  "sample_bands": [[0, 0, "inexistente"], [1, 4, "exploratória"], [5, 9, "preliminar"], [10, 19, "utilizável com ressalvas"], [20, 100000, "maior sustentação potencial"]],
-  "contexts": {
-    "margin_close": 8, "margin_elastic": 15, "blowout": 20,
-    "minutes_bands": [0, 24, 30, 36, 99],
-    "teammates_top": 2, "teammate_min_mpg": 20, "teammate_min_games": 5
-  },
-  "exceptions": {"min_low": 0.80, "min_high": 1.15, "vol_low": 0.80, "vol_high": 1.20, "eff_low": 0.85, "eff_high": 1.15, "p3_pp": 0.15, "near_miss": 0.15},
-  "opponent": {"similar_rate_tol": 0.25, "similar_min_mpg": 15, "min_games_similar": 5},
-  "thesis": {"cell_min_n": 5, "cell_fail": 0.50, "today_drop": 0.10, "l5_contradiction": 0.40, "minutes_ok": 0.90, "e1_min_delta": 3.0, "v71_gap": 0.15},
-  "market": {"stale_minutes": 90, "book_stale_minutes": 30, "divergence_alert_pp": 0.15}
+ "protocol_version": "INTEL-1.1",
+ "frozen_at": "2026-12-07",
+ "note": "Limiares descritivos da camada de inteligência esportiva (spec Eduardo 06/12 §1–25; evolução 07/12 P0/P1). Não aprovam aposta, não alimentam V3/V7.1 nem seleções. INTEL-1.1: V3/V7.1 saem da classe esportiva (viram comparação posterior), triagem de todo o universo, mercados combinados descritivos, regimes de produção, contexto qualitativo. Mudança exige nova versão do protocolo.",
+ "metrics": [
+  "pts",
+  "reb",
+  "ast",
+  "fg3m"
+ ],
+ "history": {
+  "min_games_current": 15,
+  "fallback_games": 25,
+  "min_games_any": 5,
+  "recent_team_games_roster": 15
+ },
+ "curve": {
+  "over_sustained": 0.7,
+  "under_sustained": 0.7,
+  "context_low": 0.35,
+  "context_high": 0.65,
+  "atypical": 0.2,
+  "min_n": 10,
+  "wilson_z": 1.645
+ },
+ "sample_bands": [
+  [
+   0,
+   0,
+   "inexistente"
+  ],
+  [
+   1,
+   4,
+   "exploratória"
+  ],
+  [
+   5,
+   9,
+   "preliminar"
+  ],
+  [
+   10,
+   19,
+   "utilizável com ressalvas"
+  ],
+  [
+   20,
+   100000,
+   "maior sustentação potencial"
+  ]
+ ],
+ "contexts": {
+  "margin_close": 8,
+  "margin_elastic": 15,
+  "blowout": 20,
+  "minutes_bands": [
+   0,
+   24,
+   30,
+   36,
+   99
+  ],
+  "teammates_top": 2,
+  "teammate_min_mpg": 20,
+  "teammate_min_games": 5
+ },
+ "exceptions": {
+  "min_low": 0.8,
+  "min_high": 1.15,
+  "vol_low": 0.8,
+  "vol_high": 1.2,
+  "eff_low": 0.85,
+  "eff_high": 1.15,
+  "p3_pp": 0.15,
+  "near_miss": 0.15
+ },
+ "opponent": {
+  "similar_rate_tol": 0.25,
+  "similar_min_mpg": 15,
+  "min_games_similar": 5
+ },
+ "thesis": {
+  "cell_min_n": 5,
+  "cell_fail": 0.5,
+  "today_drop": 0.1,
+  "l5_contradiction": 0.4,
+  "minutes_ok": 0.9,
+  "e1_min_delta": 3.0,
+  "v71_gap": 0.15
+ },
+ "market": {
+  "stale_minutes": 90,
+  "book_stale_minutes": 30,
+  "divergence_alert_pp": 0.15
+ },
+ "combos": {
+  "pr": [
+   "pts",
+   "reb"
+  ],
+  "pa": [
+   "pts",
+   "ast"
+  ],
+  "ra": [
+   "reb",
+   "ast"
+  ],
+  "pra": [
+   "pts",
+   "reb",
+   "ast"
+  ]
+ },
+ "regime": {
+  "min_post": 3,
+  "max_post": 15,
+  "min_pre": 5,
+  "minutes_rel": 0.15,
+  "minutes_abs": 3.0,
+  "rate_rel": 0.2,
+  "share_pp": 0.08,
+  "last_consistent": 3,
+  "mate_min_mpg": 20,
+  "mate_min_absent": 3
+ },
+ "triage": {
+  "deep_per_game": 6,
+  "deep_score": 5,
+  "min_mpg": 8
+ },
+ "redistribution": {
+  "absent_min_mpg": 20,
+  "min_games_without": 3,
+  "min_games_with": 5
+ }
 }

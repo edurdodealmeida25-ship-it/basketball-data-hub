@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 import history as H
-from history import METRICS, PAR, jf
+from history import ALL, COMBOS, METRICS, PAR, jf
 
 ORDER = {"PRELIMINAR": 0, "T60": 1, "T30": 2, "T15": 3}
 
@@ -53,7 +53,8 @@ def previous(book_dir, target, mode, stamp):
 def _side_rec(th, ms):
     return dict(level=th.get("level"), cls=th.get("cls"), f=th.get("f"), f10=th.get("f10"), f5=th.get("f5"), n=th.get("n"), ic90=[th.get("lo"), th.get("hi")],
                 flags=th.get("flags"), market=None if not ms else {k: ms.get(k) for k in ("line", "f_hist", "push", "requirement", "p_house", "v71", "div_pp", "odd",
-                                                                                                  "stale", "offered", "best", "scenarios")},
+                                                                                                  "stale", "offered", "best", "scenarios", "exec_line", "exec_odd",
+                                                                                                  "exec_book", "exec_age_min")},
                 integrated=th.get("integrated"), integrated_why=th.get("integrated_why"))
 
 
@@ -62,7 +63,7 @@ def records(doc, stamp, kind, prev):
     out = []
     for gm in doc["games"]:
         for pl in gm["players"]:
-            for m in METRICS:
+            for m in ALL:
                 x = pl.get("metrics", {}).get(m)
                 tid = thesis_id(target, gm["id"], pl["pid"], m)
                 base = dict(thesis_id=tid, record_id=_rid(tid, mode, stamp), kind=kind, protocol=doc["protocol"], params_hash=doc["params_hash"],
@@ -81,8 +82,9 @@ def records(doc, stamp, kind, prev):
                         today=x.get("today"), refs=dict({k: v for k, v in x["refs"].items() if k != "v71_p_at"}, e1_min=pl.get("e1_min")),
                         sides={s: _side_rec(x["thesis"][s], (mk.get("sides") or {}).get(s)) for s in ("Over", "Under")},
                         market=None if not mk.get("available") else dict(capture_utc=mk.get("capture_utc"), capture_kind=mk.get("capture_kind"), file=mk.get("file"),
-                                                                           line=mk.get("line"), over=mk.get("over"), under=mk.get("under"), nv_over=mk.get("nv_over"),
-                                                                           books=[{k: b[k] for k in ("book", "line", "over", "under")} for b in mk.get("books", [])],
+                                                                           line=mk.get("line"), cons_over=mk.get("cons_over"), cons_under=mk.get("cons_under"), nv_over=mk.get("nv_over"),
+                                                                           books=[{k: b.get(k) for k in ("book", "line", "over", "under", "upd_over", "upd_under", "alt")}
+                                                                                  for b in mk.get("books", [])],
                                                                            first_capture_line=mk.get("first_capture_line"), stale=mk.get("stale")),
                         sport_conclusion=x["answers"].get("17"),
                         evidence_for=[f"{s} {x['thesis'][s]['level']}: {x['thesis'][s].get('f')} em {x['thesis'][s].get('n')} j" for s in ("Over", "Under")
@@ -174,6 +176,8 @@ def realized(p, t, g, day):
     gp = g[g.game_date == d][["game_id", "team_id", "poss"]].rename(columns={"poss": "g_poss"})
     b = b.merge(tt, on=["game_id", "team_id"], how="left").merge(oo, on=["game_id", "opp_team_id"], how="left").merge(gp, on=["game_id", "team_id"], how="left")
     b["margin"] = b.t_pts - b.o_pts
+    for c, parts in COMBOS.items():
+        b[c] = b[list(parts)].sum(axis=1, min_count=len(parts))
     return b.set_index("player_id")
 
 
@@ -217,17 +221,24 @@ def audit(book_dir, day, players, teams, starters=None, market_results=True):
             mech, etype, dev = classify_mechanism(comp, hit, s, sd["cls"], val, L, m)
             errs = etype
             mk = sd.get("market") or {}
-            econ = None
+            # resultado esportivo (nível da tese) ≠ resultado na linha principal da casa ≠ resultado econômico executável.
+            # Econômico só com preço de uma casa (exec_*: melhor odd da última captura, dentro do nível); a odd de consenso da fonte
+            # nunca é tratada como preço. Registros INTEL-1.0 (sem exec_*) ficam sem retorno econômico, sem reclassificação.
+            econ, ex_hit = None, None
+            eln, eod = mk.get("exec_line"), mk.get("exec_odd")
+            if eln is not None and eod:
+                ex_hit = None if val == eln else bool(val > eln if s == "Over" else val < eln)
+                econ = 0.0 if val == eln else (eod - 1 if ex_hit else -1.0)
             ln = mk.get("line")
-            offered = ln is not None and ((s == "Over" and ln <= L) or (s == "Under" and ln >= L))
-            if offered and mk.get("odd"):
-                w = val > ln if s == "Over" else val < ln
-                econ = 0.0 if val == ln else (mk["odd"] - 1 if w else -1.0)
+            offered = bool(mk.get("offered")) if "offered" in mk else (ln is not None and ((s == "Over" and ln <= L) or (s == "Under" and ln >= L)))
             row.update(played=True, real=val, minutes=jf(a.mins, 1), proj_min=proj_min, hit=bool(hit), mechanism=mech, errors=errs,
                        components={k: dict(hab=v[0], real=v[1], st=v[2]) for k, v in comp.items()}, deviations=dev,
                        team_poss=jf(a.g_poss, 1), margin=jf(a.margin, 0),
-                       market_offered=bool(offered), market_line=mk.get("line"), market_odd=mk.get("odd"), p_house=mk.get("p_house"), v71=mk.get("v71"), f_hist=sd.get("f"),
-                       ret_unit=jf(econ, 3), market_hit=(None if mk.get("line") is None else (None if val == mk["line"] else bool(val > mk["line"] if s == "Over" else val < mk["line"]))))
+                       market_offered=offered, market_line=ln, p_house=mk.get("p_house"), v71=mk.get("v71"), f_hist=sd.get("f"),
+                       market_hit=(None if ln is None else (None if val == ln else bool(val > ln if s == "Over" else val < ln))),
+                       exec_line=eln, exec_odd=eod, exec_book=mk.get("exec_book"), exec_age_min=mk.get("exec_age_min"), exec_hit=ex_hit,
+                       ret_unit=jf(econ, 3), econ_src=("preço de casa (última captura)" if econ is not None else
+                                                      "sem preço executável registrado" if "exec_odd" in mk or not mk else "registro INTEL-1.0 (sem preço por casa)"))
             out.append(row)
     return pd.DataFrame(out)
 
@@ -248,6 +259,9 @@ def _parts(df, tm, m):
     if m == "reb":
         opp = tm.t_reb + tm.o_reb
         return opp, df.reb / opp, None
+    if m in COMBOS:   # combinado: só exposição e produção por 36 (componentes auditados em cada métrica)
+        v = df[list(COMBOS[m])].sum(axis=1)
+        return None, v / df.mins.clip(lower=1) * 36, None
     opp = tm.t_fgm - df.fgm
     return opp, df.ast / opp.clip(lower=1), None
 
@@ -293,7 +307,7 @@ def components(HB, p, t, g, day, pid, a, m, proj_min):
 
 
 REL = dict(pts=("exposicao", "participacao", "eficiencia"), fg3m=("exposicao", "participacao", "eficiencia"),
-           reb=("oportunidade", "participacao"), ast=("oportunidade", "participacao"))
+           reb=("oportunidade", "participacao"), ast=("oportunidade", "participacao"), **{c: ("exposicao", "participacao") for c in COMBOS})
 
 
 def _cf(val, C, comps, which):
@@ -359,4 +373,167 @@ def summarize(A):
     S["mecanismos"] = pl.mechanism.value_counts().to_dict()
     S["erros"] = pd.Series([e for es in pl.errors for e in es]).value_counts().to_dict() if len(pl) else {}
     S["nao_jogou"] = int((A.played == False).sum())   # noqa: E712
+    return S
+
+
+# ------------------------------------------------------------------ INTEL-1.1: auditoria do que a IA antecipou (§11) e CLV (§12)
+MECH_COMP = {"exposição": "exposicao", "oportunidade coletiva": "oportunidade", "participação": "participacao", "volume": "participacao",
+             "função": "participacao", "redistribuição": "participacao", "eficiência": "eficiencia", "roteiro": "roteiro"}
+DIR_ST = {"sobe": "acima", "cai": "abaixo", "estável": "normal"}
+RISK_WORDS = dict(exposicao=("minut", "exposi", "rotação", "restri"), participacao=("particip", "arremess", "uso", "função", "volume", "tentativ"),
+                  eficiencia=("efici", "aproveit", "conversão", "%"), oportunidade=("ritmo", "posse", "oportunid"),
+                  roteiro=("placar", "roteiro", "elástic", "blowout", "garbage"))
+
+
+def classify_ai(tz, comp, val, played, status=None):
+    """Classifica a tese estruturada da IA contra o realizado (8 categorias do §11). Bater a linha nunca comprova o mecanismo."""
+    if not played:
+        return ("erro de antecipação do contexto" if status != "out" else "mecanismo não verificável com os dados disponíveis"), None
+    side, L = tz.get("lado"), tz.get("nivel")
+    try:
+        L = float(L)
+    except (TypeError, ValueError):
+        return "mecanismo não verificável com os dados disponíveis", None
+    hit = val > L if side == "Over" else val < L
+    key = MECH_COMP.get(tz.get("mecanismo_principal"))
+    dirs = tz.get("direcoes") or {}
+    st = {k: (v[2] if isinstance(v, (list, tuple)) else v) for k, v in comp.items()}
+    if key == "roteiro":
+        # margem final elástica não comprova o roteiro previsto (pode vir de um único período, de garbage time ou de outro mecanismo):
+        # sem estados de placar/stints na base operacional, o roteiro é não verificável
+        compatible = None
+    elif key:
+        want = DIR_ST.get(dirs.get(key))
+        main_obs = st.get(key)
+        compatible = None if want is None or main_obs in (None, "sem dado", "n/a") else (main_obs == want)
+    else:
+        compatible = None
+    if hit:
+        if compatible is None:
+            return "mecanismo não verificável com os dados disponíveis", True
+        return ("acerto com mecanismo observado compatível" if compatible else "acerto por mecanismo diferente"), True
+    unf = "abaixo" if side == "Over" else "acima"
+    bad = [k for k in ("exposicao", "oportunidade", "participacao", "eficiencia") if st.get(k) == unf]
+    # risco concretizado só com declaração ESTRUTURADA anterior (tese.riscos_componentes) do componente que falhou;
+    # coincidência de palavras no texto livre não basta (fica só como marcação de referência, risk_text_match)
+    declared = {str(c) for c in (tz.get("riscos_componentes") or [])}
+    if any(k in declared for k in bad):
+        return "risco previamente sinalizado que se concretizou", False
+    if not bad:
+        if all(st.get(k) in ("sem dado", "n/a", None) for k in ("exposicao", "participacao")) or st.get("roteiro") == "elástico":
+            return "mecanismo não verificável com os dados disponíveis", False
+        return "variância dentro do comportamento habitual", False
+    if "exposicao" in bad:
+        return "erro de antecipação do contexto", False
+    if "participacao" in bad or "oportunidade" in bad:
+        return "erro de interpretação da função ou participação", False
+    return "erro de produção ou eficiência", False
+
+
+def risk_text_match(tz, comp):
+    """Só referência: o texto livre de contradições/invalidação cita palavras do componente que falhou. Nunca vira categoria."""
+    st = {k: (v[2] if isinstance(v, (list, tuple)) else v) for k, v in comp.items()}
+    unf = "abaixo" if tz.get("lado") == "Over" else "acima"
+    bad = [k for k in ("exposicao", "oportunidade", "participacao", "eficiencia") if st.get(k) == unf]
+    risks = " ".join(map(str, (tz.get("contradicoes") or []) + (tz.get("criterios_invalidacao") or []))).lower()
+    return bool(any(any(w in risks for w in RISK_WORDS[k]) for k in bad))
+
+
+def audit_ai(ia_items, players, teams, day):
+    """Uma linha por tese estruturada da IA (etapa esportiva, pré-jogo): lado, nível, mecanismo, direções × realizado."""
+    items = [it for it in ia_items if isinstance(it.get("tese"), dict) and it["tese"].get("lado") in ("Over", "Under")]
+    if not items:
+        return pd.DataFrame()
+    p, t, g = H.load(players, teams)
+    R = realized(p, t, g, day)
+    HB, out = {}, []
+    for it in items:
+        tz = it["tese"]
+        _, gid, pid, m = it["key"].split("|")
+        pid = int(pid)
+        a = R.loc[pid] if pid in R.index else None
+        if isinstance(a, pd.DataFrame):
+            a = a.iloc[0]
+        played = a is not None and np.isfinite(a.mins) and a.mins > 0
+        comp = components(HB, p, t, g, day, pid, a, m, None) if played else {}
+        val = float(a[m]) if played else None
+        cat, hit = classify_ai(tz, comp, val, played, it.get("status"))
+        out.append(dict(key=it["key"], record_id=it.get("record_id"), game_id=gid, player_id=pid,
+                        interpretation_id=it.get("interpretation_id") or f"{it.get('resposta_sha256') or it.get('imported_utc')}:{it['key']}",
+                        risk_text_match=risk_text_match(tz, comp) if played else None, player=it.get("jogador"), metric=m, side=tz.get("lado"), level=tz.get("nivel"),
+                        mechanism=tz.get("mecanismo_principal"), directions="|".join(f"{k}:{v}" for k, v in (tz.get("direcoes") or {}).items()),
+                        real=val, hit=hit, category=cat, interpreter=it.get("interpreter"), imported_utc=it.get("imported_utc"),
+                        interpreted_utc=it.get("interpretado_utc"), temporal=it.get("temporal"),
+                        observed="|".join(f"{k}:{v[2]}" for k, v in comp.items()) if comp else None))
+    return pd.DataFrame(out)
+
+
+def clv(A, day_dir):
+    """Linha/preço da edição × última captura pré-jogo (proxy de fechamento gravado pelo BDH, não o fechamento oficial)."""
+    if A is None or A.empty or not day_dir or "market_line" not in A:
+        return A
+    import market as MK
+    C = MK.captures(day_dir)
+    if C is None or C.empty:
+        return A
+    rows = []
+    for r in A.itertuples():
+        if not getattr(r, "market_line", None) or pd.isna(r.market_line):
+            rows.append((None, None))
+            continue
+        x = C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
+        if x.empty:
+            rows.append((None, None))
+            continue
+        last = x.iloc[-1]
+        d = (last.line - r.market_line) if last.line is not None else None
+        rows.append((last.line, None if d is None else (d if r.side == "Over" else -d)))
+    A = A.copy()
+    A["close_line"], A["clv_line"] = [a for a, _ in rows], [b for _, b in rows]
+    return A
+
+
+def summarize_v11(A, AI=None):
+    """Recortes separados (§11–12): automáticas × IA, linha esportiva × linha real, prospectivo × reconstruído, jogador-jogo únicos."""
+    S = {}
+    if A is not None and not A.empty:
+        pl = A[A.played == True]   # noqa: E712
+        S["casos_independentes"] = dict(linhas=int(len(pl)), jogador_jogo=int(pl[["player_id", "game_id"]].drop_duplicates().shape[0]) if len(pl) else 0,
+                                        nota="lados, níveis, métricas e edições do mesmo jogador-jogo não são evidências independentes")
+        for kind, grp in pl.groupby("kind"):
+            S[f"tipo: {kind}"] = dict(n=int(len(grp)), hits=int(grp.hit.sum()),
+                                      jogador_jogo=int(grp[["player_id", "game_id"]].drop_duplicates().shape[0]))
+        mk = pl[pl.market_hit.notna()] if "market_hit" in pl else pl.iloc[0:0]
+        S["linha esportiva"] = dict(n=int(len(pl)), hits=int(pl.hit.sum()))
+        S["linha real da casa (mesmo lado)"] = dict(n=int(len(mk)), hits=int(mk.market_hit.astype(bool).sum()) if len(mk) else 0,
+                                                    nota="resultado esportivo na linha principal; não é resultado econômico")
+        ex = pl[pl.ret_unit.notna()] if "ret_unit" in pl else pl.iloc[0:0]
+        S["economico_executavel"] = dict(n=int(len(ex)), retorno_u=jf(ex.ret_unit.sum(), 2) if len(ex) else None,
+                                         nota="só com preço de uma casa na última captura (exec_line/exec_odd/exec_book); odd de consenso nunca é preço")
+        if "clv_line" in pl and pl.clv_line.notna().any():
+            c = pl.clv_line.dropna()
+            S["clv_linha"] = dict(n=int(len(c)), media=jf(c.mean(), 2), favoravel=int((c > 0).sum()), contra=int((c < 0).sum()),
+                                  nota="última captura pré-jogo do BDH como proxy de fechamento")
+        disc = {}
+        for c, grp in pl.groupby("sport_cls"):
+            k = int(grp.hit.sum())
+            lo, hi = H.wilson(k, len(grp))
+            disc[c] = dict(n=int(len(grp)), hits=k, ic90=[lo, hi])
+        S["discriminacao_classes"] = dict(por_classe=disc, nota="acompanhamento; não autoriza inverter ou ajustar parâmetros com esta amostra")
+    if AI is not None and not AI.empty:
+        # cada interpretação mantém id e horário; revisões e edições do mesmo caso NÃO são observações independentes:
+        # conta-se a última interpretação pré-jogo de cada caso (key) e, à parte, os jogador-jogo únicos; prospectivo × reconstruído separados
+        ord_ = AI.assign(_t=AI.interpreted_utc.fillna(AI.imported_utc).astype(str)).sort_values("_t")
+        U = ord_.drop_duplicates("key", keep="last")
+        S["ia_teses"] = dict(interpretacoes=int(len(AI)), casos_unicos=int(len(U)), jogador_jogo=int(U[["player_id", "game_id"]].drop_duplicates().shape[0]),
+                             nota="conta-se a última interpretação pré-jogo de cada caso; revisões e edições não contam como observações independentes")
+        for tmp in ("prospectivo", "reconstruído"):
+            g = U[U.temporal.astype(str) == tmp] if "temporal" in U else U.iloc[0:0]
+            S[f"ia_teses: {tmp}"] = dict(n=int(len(g)), jogador_jogo=int(g[["player_id", "game_id"]].drop_duplicates().shape[0]) if len(g) else 0,
+                                         categorias=g.category.value_counts().to_dict() if len(g) else {},
+                                         hits=int(g.hit.fillna(False).astype(bool).sum()) if len(g) else 0, jogaram=int(g.real.notna().sum()) if len(g) else 0,
+                                         risco_citado_so_no_texto=int(g.risk_text_match.fillna(False).astype(bool).sum()) if len(g) else 0)
+        outros = U[~U.temporal.astype(str).isin(["prospectivo", "reconstruído"])] if "temporal" in U else U.iloc[0:0]
+        if len(outros):
+            S["ia_teses: sem marcação temporal (INTEL-1.0)"] = dict(n=int(len(outros)), categorias=outros.category.value_counts().to_dict())
     return S

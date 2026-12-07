@@ -57,8 +57,8 @@ def classify_side(x, m, side, now):
     pv = v71.get("p_at", {}).get(str(L))
     if pv is not None:
         ps = pv if side == "Over" else 1 - pv
-        if ps < 0.5:
-            flags.append(dict(k="V7.1", t=f"V7.1 dá {pct(ps)} para {side} {n1(L)} (média {n1(v71.get('mean'))})", w="D"))
+        if ps < 0.5:   # INTEL-1.1: comparação posterior com o motor (w="M"), não entra na classe esportiva
+            flags.append(dict(k="V7.1", t=f"V7.1 dá {pct(ps)} para {side} {n1(L)} (média {n1(v71.get('mean'))})", w="M"))
     tr = x["identity"]["trend"]["label"]
     if "também presente" in tr:
         d5 = x["identity"]["windows"]
@@ -83,12 +83,18 @@ def classify_side(x, m, side, now):
         elif c["n"] >= T["cell_min_n"] and f is not None and f < fs - T["today_drop"]:
             flags.append(dict(k=row["title"], t=f"hoje: {lab} — {pct(f)} em {c['n']} jogos, abaixo dos {pct(fs)} gerais ({c['band']})", w="B"))
     pm, mm = now.get("proj_min"), (x["identity"]["minutes"]["temporada"] or {}).get("med")
-    if pm is not None and mm:
-        r = pm / mm
+    # exposição esportiva: minutos do regime vigente (mudança de função/minutos detectada só com dados até a véspera)
+    rm = now.get("regime_min")
+    if rm is not None and mm:
+        r = rm / mm
         if side == "Over" and r < T["minutes_ok"]:
-            flags.append(dict(k="exposição", t=f"V3 projeta {n1(pm, 0)} min contra mediana de {n1(mm, 0)}", w="C"))
+            flags.append(dict(k="exposição", t=f"regime atual: {n1(rm, 0)} min (mediana desde a mudança) contra {n1(mm, 0)} na temporada", w="C"))
         if side == "Under" and r > 2 - T["minutes_ok"]:
-            flags.append(dict(k="exposição", t=f"V3 projeta {n1(pm, 0)} min contra mediana de {n1(mm, 0)}", w="C"))
+            flags.append(dict(k="exposição", t=f"regime atual: {n1(rm, 0)} min (mediana desde a mudança) contra {n1(mm, 0)} na temporada", w="C"))
+    if pm is not None and mm:   # comparação posterior com o V3 (não entra na classe esportiva)
+        r = pm / mm
+        if (side == "Over" and r < T["minutes_ok"]) or (side == "Under" and r > 2 - T["minutes_ok"]):
+            flags.append(dict(k="V3 minutos", t=f"V3 projeta {n1(pm, 0)} min contra mediana de {n1(mm, 0)}", w="M"))
     # B — dependência de roteiro (circunstâncias realizadas) e de disponibilidade
     for row in x["matrix"]:
         if row["kind"] != "realizado" or row["title"].startswith("Minutos"):
@@ -164,12 +170,12 @@ def answers_sport(x, m, now, th):
             if Lo is not None and exc else ("Nenhum jogo abaixo do nível de Over." if Lo is not None else "Sem nível de Over sustentado."))
     A[9] = ((f"Defesa: {lay}. " if lay else "") + (sim.get("txt") or "Sem jogadores semelhantes contra esta defesa."))
     cond = []
-    if now.get("proj_min") is not None:
-        cond.append(f"V3 projeta {n1(now['proj_min'], 0)} min (mediana {n1(mins.get('med'), 0)})")
+    if now.get("regime_min") is not None:
+        cond.append(f"regime atual {n1(now['regime_min'], 0)} min (mediana da temporada {n1(mins.get('med'), 0)})")
     for k, lab in (now.get("cells") or {}).items():
         cond.append(f"{k}: {lab}")
     A[10] = "; ".join(cond) if cond else "Condições atuais indisponíveis."
-    contra = [f["t"] for s in ("Over", "Under") for f in th[s]["flags"] if f["w"] in "CDE"]
+    contra = [f["t"] for s in ("Over", "Under") for f in th[s]["flags"] if f["w"] in ("C", "D", "E")]
     A[11] = "; ".join(contra) if contra else "Nenhuma circunstância contrária identificada nos dados disponíveis."
     A[12] = (f"Sim: Under {n1(Lu)} sustentado em {pct(u['f'])} ({u.get('n')} j), classe {SPORT[u['cls']]}." if Lu is not None
              else "Não há sustentação própria para Under (nenhum degrau com ≥ 70% abaixo).")

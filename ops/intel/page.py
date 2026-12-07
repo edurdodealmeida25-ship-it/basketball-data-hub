@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from history import METRICS, clean
+from history import ALL, clean
 import book as BK
 from pack import QUESTIONS
 
@@ -46,6 +46,9 @@ def compact_metric(x):
     mk = dict(x.get("market") or {})
     if mk.get("available"):
         mk["capture_brt"] = brt(mk.get("capture_utc"))
+        for z in mk.get("ladder", []):
+            z["bo_brt"], z["bu_brt"] = brt(z.get("best_over_utc")), brt(z.get("best_under_utc"))
+            z["ho_brt"], z["hu_brt"] = brt(z.get("hist_over_utc")), brt(z.get("hist_under_utc"))
         mk["sides"] = {s: {k: v for k, v in sv.items()} for s, sv in (mk.get("sides") or {}).items()}
     return dict(
         id=dict(w=I_["windows"], min=I_["minutes"], ms=I_["minutes_stability"], st=I_["starter_rate"], stn=I_["starter_n"], st5=I_["starter_l5"],
@@ -55,31 +58,35 @@ def compact_metric(x):
         lv=x["levels"], mx=[dict(t=r["title"], k=r["kind"], c=[[c["lab"], c["n"], c["band"], c["idx"], c["mean"]] for c in r["cells"]]) for r in x["matrix"]],
         ex=x["exceptions"], op=dict(sim=(x["opp"] or {}).get("similar"), h2h=(x["opp"] or {}).get("h2h")),
         re=x["reaction"], oo=x.get("opportunity"), rf={k: v for k, v in x["refs"].items() if k != "v71_p_at"}, th=x["thesis"], an=x["answers"],
-        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"))
+        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"), cb=bool(x.get("combo")))
 
 
 def compact(doc, audit=None):
     from dossier import ABBR
     games = []
+    TRI = doc.get("triage") or {}
     for gm in doc["games"]:
         ps = []
         for pl in gm["players"]:
+            tri = {m: TRI.get(f"{doc['target_date']}|{gm['id']}|{pl['pid']}|{m}") for m in (pl.get("metrics") or {})}
             ps.append(dict(pid=pl["pid"], tid=pl["tid"], n=pl["n"], team=ABBR.get(pl["tid"], ""), status=pl.get("status"), lineup=pl.get("lineup"), cov=pl.get("coverage"),
                            pm=pl.get("proj_min"), e1=pl.get("e1_min"), proj=pl.get("projected"), log=pl.get("log"),
+                           reg=pl.get("regime"), rv=pl.get("regime_view"), opps=pl.get("opps"), cdep=pl.get("combo_dep"), tri=tri,
                            m={m: dict(compact_metric(pl["metrics"][m]), cf=BK.confirmation(pl["metrics"][m], pl), inv=BK.invalidation(pl["metrics"][m], pl))
-                              for m in METRICS if m in (pl.get("metrics") or {})}))
+                              for m in ALL if m in (pl.get("metrics") or {})}))
         # camadas da defesa adversária: iguais para todos os jogadores da equipe → uma vez por equipe e métrica
         dl = {}
         for pl in gm["players"]:
             for m, x in (pl.get("metrics") or {}).items():
                 dl.setdefault(str(pl["tid"]), {}).setdefault(m, (x.get("opp") or {}).get("layers"))
         games.append(dict(id=gm["id"], an=gm["an"], hn=gm["hn"], home=str(gm["home"]), away=str(gm["away"]), tip=tip(gm["start_utc"]), started=gm["started"],
-                          ctx=gm["context"], teams=gm["teams"], players=ps, dl=dl))
+                          ctx=gm["context"], teams=gm["teams"], players=ps, dl=dl, cq=gm.get("contexto") or []))
     games.sort(key=lambda g: (g["tip"], g["id"]))
     logcols = next((pl["log"]["cols"] for gm in doc["games"] for pl in gm["players"] if pl.get("log")), [])
     meta = dict(date=doc["target_date"], mode=doc["mode"], mode_label=MODE_LBL.get(doc["mode"], doc["mode"]), frozen_brt=brt(doc.get("sport_frozen_utc")),
                 kind=doc.get("kind"), protocol=doc["protocol"], params_hash=doc["params_hash"], sport_hash=doc.get("sport_hash"), sources=doc["sources"],
-                market_info=doc.get("market_info"))
+                market_info=doc.get("market_info"), coverage=doc.get("coverage"), page_utc=datetime.now(SP).isoformat(),
+                page_brt=datetime.now(SP).strftime("%d/%m %Hh%M"), market_refreshed_brt=brt(doc.get("market_refreshed_utc")))
     return dict(meta=meta, games=games, logcols=logcols, q=QUESTIONS, audit=audit)
 
 
