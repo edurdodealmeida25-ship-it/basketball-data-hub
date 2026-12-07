@@ -232,7 +232,8 @@ def build_market(doc, sport_rec):
     """Pacote MERCADO: interpretação esportiva congelada (registro gravado) + coletas da casa da mesma edição."""
     target = doc["target_date"]
     fz = {it["key"]: dict(conclusao=it["conclusao_esportiva"], niveis=it.get("niveis_investigar"), invalidar_se=it.get("invalidar_se"),
-                          registro=sport_rec["record_file"], importada_utc=sport_rec["imported_utc"]) for it in sport_rec["items"]}
+                          registro=it.get("registro") or sport_rec["record_file"], importada_utc=it.get("importada_utc") or sport_rec["imported_utc"])
+          for it in sport_rec["items"]}
     items = [market_item(gm, pl, m, x, target, fz[_key(target, gm, pl, m)]) for gm, pl, m, x in _iter(doc) if _key(target, gm, pl, m) in fz]
     stamp = edition_stamp(doc)
     pk = dict(etapa="mercado", pack_id=f"{target}_{doc['mode']}_{stamp}_MERCADO", sport_pack_id=sport_rec["pack_id"], sport_record=sport_rec["record_file"],
@@ -245,7 +246,15 @@ def build_market(doc, sport_rec):
 
 # ------------------------------------------------------------------ validação
 NUM = r"(\d+(?:[.,]\d+)?)"
-RX_MEAN = re.compile(r"\b(média|mediana)\b[^0-9.;]{0,40}?(?<![VvEe])" + NUM, re.I)   # ignora 'V7.1', 'E1'
+# o número precisa vir no mesmo trecho: não atravessa vírgula, '|' ou parênteses nem outra estatística ('pela mediana, dispersão 5,22')
+RX_MEAN = re.compile(r"\b(média|mediana)\b(?:(?!\b(?:dispers\w*|desvio|amplitude|intervalo|IC)\b)[^0-9.;,|()]){0,40}?(?<![VvEe])" + NUM, re.I)   # ignora 'V7.1', 'E1'
+RX_MIN_CTX = re.compile(r"\bmin(?:utos?)?\b[^0-9;|]{0,4}\(?\s*$", re.I)   # '28 min (mediana 24)': a mediana é de minutos
+
+
+def _tol(val):
+    """Tolerância pela precisão citada: '24' cobre 23,5–24,5; '23,6' cobre ±0,05."""
+    dec = len(re.split(r"[.,]", val)[1]) if re.search(r"[.,]", val) else 0
+    return 0.5 * 10 ** -dec + 0.001
 
 RX_ODD = re.compile(r"(?<![\d.,])([1-9][.,]\d{2,3})(?![\d])")
 RX_CMP = re.compile(r"([1-9][.,]\d{2,3})\s*(?:é\s+|está\s+)?(maior|melhor|superior|acima|menor|pior|inferior|abaixo)\s+(?:que|do que|de)\s+(?:a\s+|o\s+)?(?:odd\s+|preço\s+)?(?:de\s+)?([1-9][.,]\d{2,3})", re.I)
@@ -273,13 +282,21 @@ def check_text(it, text, etapa):
     """Conferências numéricas automáticas do texto livre contra os fatos do item."""
     F = it.get("fatos") or {}
     e = []
-    means = {k: v for k, v in F.items() if "media" in k and "mediana" not in k and isinstance(v, (int, float))}
-    meds = {k: v for k, v in F.items() if "mediana" in k and isinstance(v, (int, float))}
-    for kind, val in RX_MEAN.findall(text):
-        x = _f(val)
+    num = {k: v for k, v in F.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+    mins = {k: v for k, v in num.items() if "minutos" in k}
+    means = {k: v for k, v in num.items() if "media" in k and "mediana" not in k and k not in mins}
+    meds = {k: v for k, v in num.items() if "mediana" in k and k not in mins}
+    for m in RX_MEAN.finditer(text):
+        kind, val = m.group(1), m.group(2)
+        x, tol = _f(val), _tol(val)
+        if RX_MIN_CTX.search(text[max(0, m.start() - 12):m.start()]):   # estatística de minutos: confere com os campos de minutos
+            mown = {k: v for k, v in mins.items() if ("mediana" in k) == (kind.lower() == "mediana")}
+            if mown and not any(abs(x - v) <= tol for v in mown.values()):
+                e.append(f"'{kind} {val}' (minutos) não confere com nenhuma {kind.lower()} de minutos do item")
+            continue
         own, other = (means, meds) if kind.lower() == "média" else (meds, means)
-        if own and not any(abs(x - v) <= 0.051 for v in own.values()):
-            if any(abs(x - v) <= 0.051 for v in other.values()):
+        if own and not any(abs(x - v) <= tol for v in own.values()):
+            if any(abs(x - v) <= tol for v in other.values()):
                 e.append(f"'{kind} {val}' é o valor da {'mediana' if kind.lower() == 'média' else 'média'} (média × mediana trocadas)")
             elif x > 3:   # números pequenos costumam ser diferenças, não a própria média
                 e.append(f"'{kind} {val}' não confere com nenhuma {kind.lower()} do item")
