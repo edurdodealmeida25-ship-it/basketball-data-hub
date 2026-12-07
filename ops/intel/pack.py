@@ -73,25 +73,28 @@ INSTR_MARKET = (
     "ETAPA 2 — MOTORES E MERCADO (perguntas 14, 15 e 18–31). A interpretação esportiva de cada item já está congelada em 'esportiva_congelada' "
     "e NÃO pode ser alterada: compare-a primeiro com V3/V7.1/E1 ('motores') e depois com o mercado gravado. Divergência não é valor. "
     "Sem probabilidade confiável, não declare vantagem econômica. Avalie a linha REAL oferecida pela própria frequência dela ('linhas'), sem "
-    "transportar a sustentação de um nível esportivo mais favorável. 'odd_consenso_*' é a referência da fonte (não é preço de nenhuma casa); "
-    "'melhor_*' é o melhor preço registrado por uma casa, com 'casa_melhor_*' e o horário da captura; veja 'idade_cotacao_min' (idade no momento "
+    "transportar a sustentação de um nível esportivo mais favorável. 'odd_consenso_fonte_nao_e_preco_*' é a referência da fonte (não é preço "
+    "de nenhuma casa); 'melhor_atual_*' é o melhor preço de uma casa na ÚLTIMA captura válida, com 'casa_melhor_atual_*' e a idade da própria "
+    "cotação ('idade_melhor_atual_*_min'); 'melhor_historico_dia_*' é só histórico (pode ter sido retirado) e 'linha_*_retirada' marca linha que "
+    "sumiu da última captura. Sem margem só com os dois lados da mesma casa e linha. Veja 'idade_cotacao_min' (idade da captura no momento "
     "em que este pacote foi gerado). Não invente odds ou linhas alternativas não capturadas: ausência na coleta não é inexistência na casa. "
     "Indique a linha esportiva a buscar mesmo que nenhuma casa a ofereça. Use 'fatos' para odds, casas, horário e direção do movimento "
     "da linha (fatos.direcao_linha); toda odd citada no texto é conferida contra as odds do item, e comparações 'maior/menor que' também. "
     "Em 'numeros' cite pelo menos 2 fatos pela chave exata. 'classe_integrada' é uma de: {cls}. Ela não autoriza aposta. "
     "Responda SOMENTE com um JSON no formato de 'response_schema'.")
 
-SCHEMA_SPORT = {"etapa": "esporte", "protocol": PAR["protocol_version"], "pack_id": "<pack_id do pacote>", "interpreter": "<Claude|ChatGPT + versão>",
+SCHEMA_SPORT = {"etapa": "esporte", "protocol": PAR["protocol_version"], "pack_id": "<pack_id do pacote>", "pack_sha256": "<pack_sha256 do pacote, copiado exatamente>", "interpreter": "<Claude|ChatGPT + versão>",
                 "interpretado_utc": "<horário em que a interpretação foi feita, ISO 8601>",
                 "items": [{"key": "<key do item>", "respostas": {q: "<resposta própria>" for q in SPORT_Q}, "conclusao_esportiva": "<texto>",
                            "niveis_investigar": ["Over 12.5"], "a_favor": ["..."], "contra": ["..."], "confirmar_se": ["..."], "invalidar_se": ["..."],
                            "tese": {"lado": "|".join(SIDES), "nivel": 12.5, "mecanismo_principal": "|".join(MECH),
                                     "direcoes": {c: "|".join(DIRS) for c in COMP}, "condicoes_necessarias": ["..."], "contradicoes": ["..."],
-                                    "criterios_invalidacao": ["..."], "evidencias": ["..."], "dados_ausentes": ["..."]},
+                                    "criterios_invalidacao": ["..."], "evidencias": ["..."], "dados_ausentes": ["..."],
+                                    "riscos_componentes": ["opcional: componentes que podem falhar, entre " + "|".join(COMP + ["roteiro"])]},
                            "numeros": [{"fato": "mediana_temporada", "valor": 14.0}], "fontes": ["curva", "matriz"]}],
                 "triagem": {"revisada": True, "excecoes": [{"key": "<key da triagem>", "decisao": "|".join(TRI_DEC), "lado": "|".join(SIDES), "nivel": 20.5,
                                                              "mecanismo": "|".join(MECH), "motivo": "<uma frase própria>"}]}}
-SCHEMA_MARKET = {"etapa": "mercado", "protocol": PAR["protocol_version"], "pack_id": "<pack_id do pacote de mercado>", "interpreter": "<Claude|ChatGPT + versão>",
+SCHEMA_MARKET = {"etapa": "mercado", "protocol": PAR["protocol_version"], "pack_id": "<pack_id do pacote de mercado>", "pack_sha256": "<pack_sha256 do pacote, copiado exatamente>", "interpreter": "<Claude|ChatGPT + versão>",
                  "items": [{"key": "<key do item>", "respostas": {q: "<resposta própria>" for q in MARKET_Q}, "classe_integrada": INTEGRATED[0],
                             "linha_acompanhar": "Over 12.5 a partir de 1.90 (ou 'nenhuma')", "invalidar_se": ["..."],
                             "origem": {"diferencial": "dados|interpretação|contexto|preço|nenhum", "precificacao": "evidência de erro de preço|apenas divergência|sem divergência"},
@@ -152,31 +155,48 @@ def motor_facts(pl, x):
 
 
 def market_facts(mk, use_utc=None):
+    """Fatos de mercado do item. Preço de casa = só o da ÚLTIMA captura válida (atual), com casa e idade da cotação; o melhor do dia
+    fica à parte como histórico; a odd de consenso da fonte é referência e nunca é apresentada como preço de casa."""
     F = {}
     if not mk.get("available"):
         return F
-    F.update(linha_principal=mk.get("line"), odd_consenso_over=mk.get("over"), odd_consenso_under=mk.get("under"),
-             odd_justa_fonte_over=mk.get("fair_over"), odd_justa_fonte_under=mk.get("fair_under"), sem_margem_over=mk.get("nv_over"),
+    F.update(linha_principal=mk.get("line"), odd_consenso_fonte_nao_e_preco_over=mk.get("cons_over", mk.get("over")),
+             odd_consenso_fonte_nao_e_preco_under=mk.get("cons_under", mk.get("under")),
+             odd_justa_fonte_over=mk.get("fair_over"), odd_justa_fonte_under=mk.get("fair_under"), sem_margem_over_mesma_casa=mk.get("nv_over"),
              casas_na_linha=mk.get("books_same_line"), casas=mk.get("n_books"), captura_utc=mk.get("capture_utc"),
              desatualizada=bool(mk.get("stale")))
     if use_utc is not None and mk.get("capture_utc"):
-        F["idade_cotacao_min"] = round((use_utc - pd_ts(mk["capture_utc"])).total_seconds() / 60)
+        F["idade_captura_min"] = F["idade_cotacao_min"] = round((use_utc - pd_ts(mk["capture_utc"])).total_seconds() / 60)
         F["desatualizada"] = F["idade_cotacao_min"] > PAR["market"]["stale_minutes"]
     mv = mk.get("movement") or {}
     if mv:
-        F.update(linha_inicial_bdh=mv.get("first_line"), odd_over_inicial=mv.get("first_over"), odd_under_inicial=mv.get("first_under"),
-                 captura_inicial_utc=mv.get("first_utc"))
+        F.update(linha_inicial_bdh=mv.get("first_line"), odd_consenso_inicial_over=mv.get("first_cons_over", mv.get("first_over")),
+                 odd_consenso_inicial_under=mv.get("first_cons_under", mv.get("first_under")), captura_inicial_utc=mv.get("first_utc"))
         d = (mv.get("last_line") or 0) - (mv.get("first_line") or 0)
         F["direcao_linha"] = "subiu" if d > 0 else ("caiu" if d < 0 else "estável")
     else:
         F["direcao_linha"] = "sem movimento medido (uma captura)"
+
+    def _age(utc):
+        try:
+            return None if use_utc is None or not utc else round((use_utc - pd_ts(utc)).total_seconds() / 60)
+        except Exception:   # noqa: BLE001
+            return None
     for z in mk.get("ladder", []):
         L = z["L"]
-        F[f"melhor_over_{L}"], F[f"melhor_under_{L}"] = z.get("best_over"), z.get("best_under")
-        F[f"casa_melhor_over_{L}"], F[f"casa_melhor_under_{L}"] = z.get("best_over_book"), z.get("best_under_book")
-        F[f"captura_melhor_over_{L}"], F[f"captura_melhor_under_{L}"] = z.get("best_over_utc"), z.get("best_under_utc")
+        F[f"melhor_atual_over_{L}"], F[f"melhor_atual_under_{L}"] = z.get("best_over"), z.get("best_under")
+        F[f"casa_melhor_atual_over_{L}"], F[f"casa_melhor_atual_under_{L}"] = z.get("best_over_book"), z.get("best_under_book")
+        F[f"idade_melhor_atual_over_{L}_min"], F[f"idade_melhor_atual_under_{L}_min"] = z.get("best_over_age"), z.get("best_under_age")
+        if z.get("hist_over") is not None and z.get("hist_over") != z.get("best_over"):
+            F[f"melhor_historico_dia_over_{L}"], F[f"captura_historico_over_{L}"] = z["hist_over"], z.get("hist_over_utc")
+        if z.get("hist_under") is not None and z.get("hist_under") != z.get("best_under"):
+            F[f"melhor_historico_dia_under_{L}"], F[f"captura_historico_under_{L}"] = z["hist_under"], z.get("hist_under_utc")
+        if not z.get("in_last", True):
+            F[f"linha_{L}_retirada"] = True
     for b in mk.get("books", []):
         F[f"{b['book']}_over_{b['line']}"], F[f"{b['book']}_under_{b['line']}"] = b.get("over"), b.get("under")
+        F[f"{b['book']}_idade_over_{b['line']}_min"] = _age(b.get("upd_over")) if b.get("over") else None
+        F[f"{b['book']}_idade_under_{b['line']}_min"] = _age(b.get("upd_under")) if b.get("under") else None
     return {k: v for k, v in F.items() if v is not None}
 
 
@@ -226,11 +246,13 @@ def market_item(gm, pl, m, x, target, frozen, use_utc=None):
         return dict(base, fatos=sf, mercado="sem mercado gravado até a geração deste pacote (ausência na coleta não é inexistência na casa)")
     return dict(base, fatos=dict(sf, **market_facts(mk, use_utc)), mercado=dict(
         captura=dict(utc=mk.get("capture_utc"), tipo=mk.get("capture_kind"), arquivo=mk.get("file"), capturas_no_dia=mk.get("n_caps")),
-        linhas=[{k: z.get(k) for k in ("L", "main", "in_last", "f_over", "f10", "f5", "push", "n", "v71_over", "nv_over", "best_over", "best_over_book", "best_over_utc",
-                                       "best_under", "best_under_book", "best_under_utc", "books", "ctx_today", "eval_over", "eval_under", "dist_over", "dist_under")}
+        linhas=[{k: z.get(k) for k in ("L", "main", "in_last", "f_over", "f10", "f5", "push", "n", "v71_over", "nv_over", "best_over", "best_over_book", "best_over_age",
+                                       "best_under", "best_under_book", "best_under_age", "hist_over", "hist_over_book", "hist_over_utc", "hist_under",
+                                       "hist_under_book", "hist_under_utc", "books", "books_hist", "ctx_today", "eval_over", "eval_under", "dist_over", "dist_under")}
                 for z in mk.get("ladder", [])],
         movimento=mk.get("movement"), origem=mk.get("origin"),
-        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "div_pp", "odd", "chase_recent", "offered")}
+        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "div_pp", "odd", "chase_recent", "offered",
+                                                                      "exec_line", "exec_odd", "exec_book", "exec_age_min", "scenarios")}
                for s in ("Over", "Under")},
         classe_integrada_automatica={s: th[s].get("integrated") for s in ("Over", "Under")}))
 
@@ -307,7 +329,8 @@ def build_sport(doc, max_per_game=None, skip=None, force=None, decided=None):
                                          indisponivel="assistências potenciais, passes, chances de rebote individuais, tipos de jogada (fonte de tracking inacessível)"),
               note="Triagem esportiva de todo o universo (sem mercado nem motores). Itens completos = casos de maior escore esportivo de cada jogo; "
                    "triagem = revisão por exceção; sem leitura = motivo explícito. Não é ranking de aposta.")
-    pk["pack_sha256"] = _sha(pk["items"])
+    # INTEL-1.1: o hash cobre os itens completos E a lista compacta de triagem (a revisão por exceção também é interpretada)
+    pk["pack_sha256"] = _sha(dict(items=items, triagem=rows))
     blob = json.dumps(dict(i=items, t=rows), default=str).split('"')
     assert not (MARKET_KEYS & set(blob)), "campo de mercado ou de motor no pacote esportivo"
     return pk
@@ -330,14 +353,15 @@ def build_market(doc, sport_rec, refresh=None, now=None):
     refreshed = refresh(set(fz)) if refresh is not None else None   # run.apply_market com as coletas até agora
     items = [market_item(gm, pl, m, x, target, fz[_key(target, gm, pl, m)], now) for gm, pl, m, x in _iter(doc) if _key(target, gm, pl, m) in fz]
     stamp = edition_stamp(doc)
-    pk = dict(etapa="mercado", pack_id=f"{target}_{doc['mode']}_{stamp}_MERCADO", sport_pack_id=sport_rec["pack_id"], sport_record=sport_rec["record_file"],
+    pk = dict(etapa="mercado", pack_id=f"{target}_{doc['mode']}_{stamp}_MERCADO", sport_pack_id=sport_rec["pack_id"], sport_pack_sha256=sport_rec.get("pack_sha256"),
+              sport_record=sport_rec["record_file"],
               protocol=PAR["protocol_version"], target_date=target, mode=doc["mode"], edition_stamp=stamp, kind=doc.get("kind"),
               horarios=dict(edicao_esportiva_utc=doc["generated_utc"], congelamento_esportivo_utc=doc.get("sport_frozen_utc"),
                             interpretacao_esportiva_utc=sport_rec.get("interpretado_utc"), importacao_esportiva_utc=sport_rec.get("imported_utc"),
                             pacote_mercado_utc=now.isoformat(), coletas_relidas=bool(refreshed), coletas=(refreshed or doc.get("market_info") or {}).get("files")),
               generated_utc=now.isoformat(), instructions=INSTR_MARKET.format(cls="; ".join(INTEGRATED)),
               questions={q: QUESTIONS[q] for q in MARKET_Q}, response_schema=SCHEMA_MARKET, sources=SOURCES, n_items=len(items), items=items)
-    pk["pack_sha256"] = _sha(pk["items"])
+    pk["pack_sha256"] = _sha(dict(items=items, gerado=pk["generated_utc"]))   # pacotes de mercado da mesma edição compartilham o pack_id
     return pk
 
 
@@ -400,7 +424,7 @@ def check_text(it, text, etapa):
     if RX_CONF.search(text) and F.get("escalacao") != "confirmada":
         e.append(f"texto diz escalação/titularidade confirmada, mas o dado é '{F.get('escalacao', 'não publicada')}'")
     if etapa == "mercado":
-        odds = [v for k, v in F.items() if isinstance(v, (int, float)) and ("odd" in k or "melhor_" in k or "_over_" in k or "_under_" in k)]
+        odds = [v for k, v in F.items() if isinstance(v, (int, float)) and ("odd" in k or "melhor_" in k or "_over_" in k or "_under_" in k) and "idade" not in k]
         for o in RX_ODD.findall(text):
             x = _f(o)
             if 1.0 < x < 10 and odds and not any(abs(x - v) <= 0.006 for v in odds):
@@ -435,6 +459,10 @@ def validate(pack, resp):
         errs.append(f"etapa '{resp.get('etapa')}' ≠ '{etapa}'")
     if resp.get("pack_id") != pack["pack_id"]:
         errs.append(f"pack_id {resp.get('pack_id')} ≠ {pack['pack_id']} (edição diferente)")
+    # INTEL-1.1: a resposta fica presa ao pacote exato interpretado (pacotes de mercado da mesma edição compartilham o pack_id).
+    # Pacotes INTEL-1.0 não exigem o hash (compatibilidade, sem reclassificar registros antigos).
+    if v11 and pack.get("pack_sha256") and resp.get("pack_sha256") != pack["pack_sha256"]:
+        errs.append(f"pack_sha256 {resp.get('pack_sha256')} ≠ {pack['pack_sha256']} (outro pacote ou hash ausente)")
     if not str(resp.get("interpreter") or "").strip() or str(resp.get("interpreter", "")).startswith("<"):
         errs.append("intérprete não informado")
     if errs:
@@ -620,6 +648,7 @@ def import_response(pack_path, resp_path, book_dir, now=None):
         now = now + timedelta(seconds=1)
         fo = d / f"IA_{etapa.upper()}_{mode}_{stamp}__{now:%Y%m%dT%H%M%SZ}.json"
     BR = _book_records(book_dir, target, mode, stamp)
+    rsha = hashlib.sha256(raw.encode()).hexdigest()[:16]
     P = {it["key"]: it for it in pack["items"]}
     items = []
     for it in ok:
@@ -628,10 +657,15 @@ def import_response(pack_path, resp_path, book_dir, now=None):
         temporal = "reconstruído" if pack.get("kind") == "reconstruído" else ("prospectivo" if now < start else "pós-início (não entra na auditoria pré-jogo)")
         F = p.get("fatos") or {}
         ctx = dict(niveis={s: (br.get("sides") or {}).get(s, {}).get("level") for s in ("Over", "Under")},
-                   preco=None if etapa == "esporte" else dict(linha=F.get("linha_principal"), odd_over=F.get("odd_over", F.get("odd_consenso_over")),
-                                                               odd_under=F.get("odd_under", F.get("odd_consenso_under")), captura_utc=F.get("captura_utc"),
+                   preco=None if etapa == "esporte" else dict(linha=F.get("linha_principal"), captura_utc=F.get("captura_utc"),
+                                                               melhor_atual_over=F.get(f"melhor_atual_over_{F.get('linha_principal')}"),
+                                                               casa_over=F.get(f"casa_melhor_atual_over_{F.get('linha_principal')}"),
+                                                               melhor_atual_under=F.get(f"melhor_atual_under_{F.get('linha_principal')}"),
+                                                               casa_under=F.get(f"casa_melhor_atual_under_{F.get('linha_principal')}"),
+                                                               consenso_fonte_nao_e_preco=[F.get("odd_consenso_fonte_nao_e_preco_over", F.get("odd_consenso_over")),
+                                                                                           F.get("odd_consenso_fonte_nao_e_preco_under", F.get("odd_consenso_under"))],
                                                                idade_cotacao_min=F.get("idade_cotacao_min", F.get("minutos_desde_captura"))))
-        items.append(dict(it, record_id=br.get("record_id"), temporal=temporal, inicio_utc=p["inicio_utc"], jogador=p["jogador"], metrica=p["metrica"], **ctx))
+        items.append(dict(it, record_id=br.get("record_id"), interpretation_id=f"{rsha}:{it['key']}", temporal=temporal, inicio_utc=p["inicio_utc"], jogador=p["jogador"], metrica=p["metrica"], **ctx))
     rec = dict(etapa=etapa, pack_id=pack["pack_id"], pack_sha256=pack.get("pack_sha256"), resposta_sha256=hashlib.sha256(raw.encode()).hexdigest()[:16],
                protocol=pack["protocol"], target_date=target, mode=mode, edition_stamp=stamp, kind=pack.get("kind"), sport_pack_id=pack.get("sport_pack_id"),
                sport_record=pack.get("sport_record"), interpreter=resp.get("interpreter"), imported_utc=now.isoformat(), pack_file=Path(pack_path).name,

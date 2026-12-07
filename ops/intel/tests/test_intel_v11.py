@@ -103,7 +103,7 @@ def test_market_pack_age_measured_at_generation(env, doc, tmp_path):
     late = datetime(2026, 12, 10, 16, 12, tzinfo=timezone.utc)
     mp = PK.build_market(d, rec, now=late)                                # sem reler: cotação da manhã, idade medida às 16h12
     F = mp["items"][0]["fatos"]
-    assert F["idade_cotacao_min"] > 300 and F["desatualizada"] is True and "odd_consenso_over" in F
+    assert F["idade_cotacao_min"] > 300 and F["desatualizada"] is True and "odd_consenso_fonte_nao_e_preco_over" in F and "odd_over" not in F
     d2 = copy.deepcopy(d)
     mp2 = PK.build_market(d2, rec, refresh=lambda keys: RUN.apply_market(d2, env["day"], datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc), keys),
                           now=datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc))
@@ -121,7 +121,17 @@ def test_ai_audit_categories():
               participacao="sobe", eficiencia="estável"), contradicoes=["eficiência abaixo do habitual pode derrubar"], criterios_invalidacao=["menos minutos"])
     assert BK.classify_ai(tz, C("normal", "acima", "normal"), 25, True)[0] == "acerto com mecanismo observado compatível"
     assert BK.classify_ai(tz, C("acima", "normal", "acima"), 25, True)[0] == "acerto por mecanismo diferente"
-    assert BK.classify_ai(tz, C("normal", "normal", "abaixo"), 15, True)[0] == "risco previamente sinalizado que se concretizou"
+    # palavra-chave no texto livre não basta: sem declaração estruturada do componente, é erro (e fica só a marcação de referência)
+    assert BK.classify_ai(tz, C("normal", "normal", "abaixo"), 15, True)[0] == "erro de produção ou eficiência"
+    assert BK.risk_text_match(tz, C("normal", "normal", "abaixo")) is True
+    tzr = dict(tz, riscos_componentes=["eficiencia"])
+    assert BK.classify_ai(tzr, C("normal", "normal", "abaixo"), 15, True)[0] == "risco previamente sinalizado que se concretizou"
+    # roteiro: margem final elástica não comprova o roteiro previsto
+    tzs = dict(tz, mecanismo_principal="roteiro")
+    Cr = C("normal", "normal", "normal")
+    Cr["roteiro"] = ["—", 25, "elástico"]
+    assert BK.classify_ai(tzs, Cr, 25, True)[0] == "mecanismo não verificável com os dados disponíveis"
+    assert BK.classify_ai(dict(tz, contradicoes=[], criterios_invalidacao=[]), Cr, 15, True)[0] == "mecanismo não verificável com os dados disponíveis"
     tz2 = dict(tz, contradicoes=[], criterios_invalidacao=[])
     assert BK.classify_ai(tz2, C("abaixo", "normal", "normal"), 15, True)[0] == "erro de antecipação do contexto"
     assert BK.classify_ai(tz2, C("normal", "abaixo", "normal"), 15, True)[0] == "erro de interpretação da função ou participação"
@@ -186,7 +196,137 @@ def test_alt_lines_parsed_and_counted_apart():
               altLines=[dict(odds="-200", overUnder="12.5", available=True), dict(odds="+150", overUnder="17.5", available=True),
                         dict(odds="-110", overUnder="14.5"), dict(odds="+300", overUnder="20.5", available=False)])
     uo = dict(odds="-110", overUnder="14.5", altLines=[dict(odds="+160", overUnder="12.5"), dict(odds="-190", overUnder="17.5")])
-    alt = MK.alt_lines("fanduel", bo, uo)
-    assert [(a["line"], a["alt"]) for a in alt] == [(12.5, True), (17.5, True)]       # principal e indisponível ficam fora
-    assert alt[0]["over"] == pytest.approx(1.5) and alt[0]["under"] == pytest.approx(2.6)
-    assert MK.alt_lines("x", dict(odds="-110", overUnder="10.5"), {}) == []          # sem altLines: nada muda
+    bl = {b["line"]: b for b in MK.book_lines("fanduel", bo, uo)}
+    assert sorted(bl) == [12.5, 14.5, 17.5] and not bl[14.5]["alt"] and bl[12.5]["alt"]          # indisponível (20.5) fica fora
+    assert bl[12.5]["over"] == pytest.approx(1.5) and bl[12.5]["under"] == pytest.approx(2.6)
+    assert [b["line"] for b in MK.book_lines("x", dict(odds="-110", overUnder="10.5"), {})] == [10.5]   # sem altLines: só a principal
+
+
+# ------------------------------------------------------------------ regressões da auditoria do PR 56 (mercado)
+def _ou(side, line, odds, books, opp):
+    return dict(oddID=f"{side}1", betTypeID="ou", periodID="game", statID="points", sideID=side, statEntityID="P1", opposingOddID=opp,
+                bookOverUnder=str(line), bookOdds=odds, byBookmaker=books)
+
+
+def _cap(day, stamp, over_books, under_books, line=14.5):
+    ev = dict(eventID="E1", status=dict(startsAt="2026-12-11T00:00:00Z"), players=dict(P1=dict(name="Jogador Teste")),
+              odds=dict(o1=_ou("over", line, "-110", over_books, "u1"), u1=_ou("under", line, "-110", under_books, "o1")))
+    t = datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+    (day / f"BDH_2026-12-10_ODDS_RAW_{stamp}.json").write_text(json.dumps(dict(fetched_at_utc=t.isoformat(), data=[ev])))
+
+
+def _mk_read(day, ed=ED):
+    import market as MK
+    x = dict(vals=[12, 15, 16, 10, 20, 14, 13, 18, 11, 17], matrix=[],
+             identity=dict(windows=dict(temporada=dict(med=14.5, mean=14.6), L10=dict(med=14.5), L5=dict(mean=15))))
+    C = MK.captures(day, before=ed)
+    return MK, x, MK.read(C, dict(n="Jogador Teste"), "pts", x, "2026-12-11T00:00:00+00:00", ed)
+
+
+def _bk(o_line, o_odds, alts=(), upd="2026-12-10T21:50:00Z", available=True):
+    return dict(odds=o_odds, overUnder=str(o_line), available=available, lastUpdatedAt=upd,
+                altLines=[dict(odds=od, overUnder=str(ln), available=True, lastUpdatedAt=upd) for ln, od in alts])
+
+
+def test_withdrawn_line_and_older_higher_price_not_current(tmp_path):
+    # 20h: fanduel Over 12.5 a +150 (2,50) e Over 14.5 a +120 (2,20); 22h: 12.5 retirada, 14.5 caiu para -110 (1,91)
+    _cap(tmp_path, "20261210T200000Z", dict(fanduel=_bk(14.5, "+120", [(12.5, "+150")], upd="2026-12-10T19:55:00Z")),
+         dict(fanduel=_bk(14.5, "-140", upd="2026-12-10T19:55:00Z")))
+    _cap(tmp_path, "20261210T220000Z", dict(fanduel=_bk(14.5, "-110")), dict(fanduel=_bk(14.5, "-110")))
+    MK, x, mk = _mk_read(tmp_path)
+    lad = {z["L"]: z for z in mk["ladder"]}
+    assert lad[12.5]["in_last"] is False and lad[12.5]["best_over"] is None and lad[12.5]["hist_over"] == pytest.approx(2.5)
+    assert lad[14.5]["best_over"] == pytest.approx(1.909, abs=0.01) and lad[14.5]["hist_over"] == pytest.approx(2.2)   # preço maior antigo fica no histórico
+    assert lad[14.5]["best_over_age"] == 70                                  # idade da própria cotação (21h50 → edição 23h)
+    sv = MK.side_view(mk, x, "Over", 14.5, "B")
+    assert 12.5 not in sv["offered"] and sv["exec_line"] == 14.5 and sv["exec_odd"] == pytest.approx(1.909, abs=0.01) and sv["exec_book"] == "fanduel"
+
+
+def test_under_only_alternative_and_unavailable_side(tmp_path):
+    # draftkings: Under 16.5 só no Under (sem Over na linha); Over principal indisponível
+    _cap(tmp_path, "20261210T220000Z",
+         dict(draftkings=_bk(14.5, "-110", available=False)),
+         dict(draftkings=dict(_bk(14.5, "-110"), altLines=[dict(odds="+105", overUnder="16.5", available=True, lastUpdatedAt="2026-12-10T21:50:00Z")])))
+    MK, x, mk = _mk_read(tmp_path)
+    lad = {z["L"]: z for z in mk["ladder"]}
+    assert 16.5 in lad and lad[16.5]["best_under"] == pytest.approx(2.05) and lad[16.5]["best_over"] is None     # alternativa só do Under entra
+    assert lad[14.5]["best_over"] is None and lad[14.5]["best_under"] is not None                                # lado indisponível sem preço
+    b = next(b for b in mk["books"] if b["line"] == 14.5)
+    assert b["over"] is None and b["nv_over"] is None and mk["nv_over"] is None       # sem margem só com os dois lados válidos da mesma casa
+    sv_o = MK.side_view(mk, x, "Over", 15.5, "B")
+    assert sv_o["offered"] == [] and sv_o["exec_odd"] is None                         # Over não é "oferecido" sem preço válido do Over
+    sv_u = MK.side_view(mk, x, "Under", 15.5, "B")
+    assert sv_u["offered"] == [16.5] and sv_u["exec_line"] == 16.5
+    assert all(sc["line"] == 16.5 for sc in sv_u["scenarios"])                        # equilíbrio na linha do preço, não na principal
+    assert "Under 16.5 a 2.05 (draftkings" in sv_u["answers"]["23"]
+
+
+# ------------------------------------------------------------------ regressões da auditoria do PR 56 (integridade, cobertura, auditoria)
+def test_pack_sha_binds_exact_pack(env, doc, tmp_path):
+    d = copy.deepcopy(doc)
+    d["edition_stamp"] = "20261210T230000Z"
+    RUN.apply_market(d, env["day"], ED)
+    BK.write(tmp_path, d, d["edition_stamp"], "prospectivo")
+    pk = PK.build_sport(d)
+    assert pk["triagem"]["linhas"]
+    pk_t = copy.deepcopy(pk)
+    pk_t["triagem"]["linhas"] = pk_t["triagem"]["linhas"][1:]
+    assert PK.build_sport(d)["pack_sha256"] == pk["pack_sha256"]                    # determinístico
+    assert PK._sha(dict(items=pk_t["items"], triagem=pk_t["triagem"]["linhas"])) != pk["pack_sha256"]   # triagem entra no hash
+    pf = tmp_path / "esporte.json"
+    pf.write_text(json.dumps(H.clean(pk)))
+    it = _valid_sport(pk["items"][0])
+    r = _resp(pk, [it])
+    r.pop("pack_sha256")
+    rf = tmp_path / "sem_hash.json"
+    rf.write_text(json.dumps(r))
+    _, rec = PK.import_response(pf, rf, tmp_path, now=datetime(2026, 12, 10, 23, 5, tzinfo=timezone.utc))
+    assert rec["accepted"] == 0 and "pack_sha256" in " ".join(rec["rejected"])     # INTEL-1.1 exige o hash do pacote interpretado
+    rf2 = tmp_path / "com_hash.json"
+    rf2.write_text(json.dumps(_resp(pk, [it])))
+    _, rec2 = PK.import_response(pf, rf2, tmp_path, now=datetime(2026, 12, 10, 23, 6, tzinfo=timezone.utc))
+    assert rec2["accepted"] == 1 and rec2["items"][0]["interpretation_id"].endswith(it["key"])
+    # dois pacotes de mercado da mesma edição: mesmo pack_id, hashes diferentes; a resposta escolhe o pacote exato
+    day = tmp_path / "day"
+    day.mkdir()
+    m1 = PK.build_market(d, rec2, now=datetime(2026, 12, 10, 23, 7, tzinfo=timezone.utc))
+    m2 = PK.build_market(d, rec2, now=datetime(2026, 12, 10, 23, 30, tzinfo=timezone.utc))
+    assert m1["pack_id"] == m2["pack_id"] and m1["pack_sha256"] != m2["pack_sha256"] and m1["sport_pack_sha256"] == pk["pack_sha256"]
+    base = f"BDH_{d['target_date']}_{d['mode']}_INTEL_PACOTE_MERCADO_{d['edition_stamp']}"
+    (day / f"{base}__a.json").write_text(json.dumps(H.clean(m1)))
+    (day / f"{base}__b.json").write_text(json.dumps(H.clean(m2)))
+    assert RUN.pack_for(day, m1["pack_id"], m1["pack_sha256"]).name.endswith("__a.json")
+    assert RUN.pack_for(day, m1["pack_id"], m2["pack_sha256"]).name.endswith("__b.json")
+    assert RUN.pack_for(day, m1["pack_id"], "0" * 16) is None
+    assert RUN.pack_for(day, m1["pack_id"]).name.endswith("__b.json")              # resposta INTEL-1.0 sem hash: compatível
+
+
+def test_intel10_pack_does_not_require_hash():
+    pk = dict(etapa="esporte", protocol="INTEL-1.0", pack_id="p", pack_sha256="abc", items=[], questions=PK.SPORT_Q)
+    ok, errs = PK.validate(pk, dict(etapa="esporte", protocol="INTEL-1.0", pack_id="p", interpreter="x", items=[]))
+    assert not any("pack_sha256" in e for e in errs)
+
+
+def test_coverage_layers_separate_automatic_from_ai():
+    dec = {f"k{i}": dict(decision=("aprofundar" if i < 2 else "triagem" if i < 8 else "sem leitura"), reason="r") for i in range(10)}
+    cov = TR.coverage(dec)
+    assert cov["cobertura_automatica"] == 0.8 and cov["disponibilizados_triagem"] == 6 and "aprofundados_aceitos_ia" not in cov
+    recs = [dict(etapa="esporte", mode="T60", edition_stamp="S", items=[dict(key="k0")],
+                 triagem=dict(revisada=True, excecoes=[dict(key="k3"), dict(key="k0")])),
+            dict(etapa="esporte", mode="T60", edition_stamp="OUTRA", items=[dict(key="k1")])]
+    c2 = TR.coverage_ia(cov, recs, "T60", "S")
+    assert c2["aprofundados_aceitos_ia"] == 1 and c2["revisao_excecao_registrada"] and c2["excecoes_registradas"] == 1
+    assert c2["nao_interpretados_ia"] == 8 and c2["cobertura_ia"] == 0.2 and c2["cobertura_automatica"] == 0.8
+
+
+def test_ai_summary_splits_temporal_and_dedups_revisions():
+    AI = pd.DataFrame([
+        dict(key="a", game_id="g", player_id=1, temporal="prospectivo", interpreted_utc="2026-12-10T20:00", imported_utc="x", category="erro de produção ou eficiência", hit=False, real=10.0, risk_text_match=True),
+        dict(key="a", game_id="g", player_id=1, temporal="prospectivo", interpreted_utc="2026-12-10T22:00", imported_utc="x", category="acerto por mecanismo diferente", hit=True, real=10.0, risk_text_match=False),
+        dict(key="b", game_id="g", player_id=1, temporal="prospectivo", interpreted_utc="2026-12-10T22:00", imported_utc="x", category="variância dentro do comportamento habitual", hit=False, real=3.0, risk_text_match=False),
+        dict(key="c", game_id="h", player_id=2, temporal="reconstruído", interpreted_utc="2026-12-11T10:00", imported_utc="x", category="acerto por mecanismo diferente", hit=True, real=9.0, risk_text_match=False)])
+    S = BK.summarize_v11(None, AI)
+    assert S["ia_teses"]["interpretacoes"] == 4 and S["ia_teses"]["casos_unicos"] == 3 and S["ia_teses"]["jogador_jogo"] == 2
+    p, r = S["ia_teses: prospectivo"], S["ia_teses: reconstruído"]
+    assert p["n"] == 2 and p["jogador_jogo"] == 1 and p["hits"] == 1 and p["risco_citado_so_no_texto"] == 0   # vale a última interpretação de 'a'
+    assert r["n"] == 1 and r["hits"] == 1

@@ -48,6 +48,7 @@ def compact_metric(x):
         mk["capture_brt"] = brt(mk.get("capture_utc"))
         for z in mk.get("ladder", []):
             z["bo_brt"], z["bu_brt"] = brt(z.get("best_over_utc")), brt(z.get("best_under_utc"))
+            z["ho_brt"], z["hu_brt"] = brt(z.get("hist_over_utc")), brt(z.get("hist_under_utc"))
         mk["sides"] = {s: {k: v for k, v in sv.items()} for s, sv in (mk.get("sides") or {}).items()}
     return dict(
         id=dict(w=I_["windows"], min=I_["minutes"], ms=I_["minutes_stability"], st=I_["starter_rate"], stn=I_["starter_n"], st5=I_["starter_l5"],

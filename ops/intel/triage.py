@@ -94,7 +94,9 @@ def run(doc):
 
 
 def coverage(decided, interpreted=None):
-    """Resumo mensurável: universo, aprofundados, triados, sem leitura (por motivo) e, depois da importação, interpretados."""
+    """Cobertura em camadas separadas (nunca somadas como interpretação da IA):
+    automática (dossiê + tese automática), disponibilizada para triagem, aprofundada no pacote; depois da importação, a revisão por
+    exceção REGISTRADA, os aprofundados ACEITOS pela IA e os casos não interpretados pela IA."""
     n = len(decided)
     c = {"aprofundar": 0, "triagem": 0, "sem leitura": 0}
     reasons = {}
@@ -103,9 +105,31 @@ def coverage(decided, interpreted=None):
         if v["decision"] == "sem leitura":
             reasons[v["reason"]] = reasons.get(v["reason"], 0) + 1
     out = dict(universo=n, aprofundados=c["aprofundar"], triados=c["triagem"], sem_leitura=c["sem leitura"], sem_leitura_motivos=reasons,
-               cobertura_estruturada=round((c["aprofundar"] + c["triagem"]) / n, 3) if n else None,
-               cobertura_profunda=round(c["aprofundar"] / n, 3) if n else None)
+               cobertura_automatica=round((c["aprofundar"] + c["triagem"]) / n, 3) if n else None,
+               disponibilizados_triagem=c["triagem"], disponibilizados_aprofundamento=c["aprofundar"],
+               cobertura_profunda=round(c["aprofundar"] / n, 3) if n else None,
+               nota="cobertura automática = leitura esportiva automática estruturada (aprofundados + triados); NÃO é interpretação da IA")
+    out["cobertura_estruturada"] = out["cobertura_automatica"]   # nome INTEL-1.1 anterior (compatibilidade de leitura)
     if interpreted is not None:
         out["interpretados_ia"] = len(interpreted)
         out["cobertura_ia"] = round(len(interpreted) / n, 3) if n else None
+    return out
+
+
+def coverage_ia(cov, recs, mode, stamp):
+    """Acrescenta à cobertura da edição o que a IA de fato registrou (etapa esportiva da MESMA edição; última importação por caso)."""
+    if not cov:
+        return cov
+    acc, exc, revised = set(), set(), False
+    for r in recs or []:
+        if r.get("etapa") != "esporte" or r.get("mode") != mode or r.get("edition_stamp") != stamp:
+            continue
+        acc |= {it["key"] for it in r.get("items", [])}
+        t = r.get("triagem") or {}
+        revised = revised or bool(t.get("revisada"))
+        exc |= {x["key"] for x in t.get("excecoes") or []}
+    n = cov.get("universo") or 0
+    out = dict(cov, aprofundados_aceitos_ia=len(acc), revisao_excecao_registrada=revised, excecoes_registradas=len(exc - acc),
+               nao_interpretados_ia=max(n - len(acc | exc), 0))
+    out["cobertura_ia"] = round(len(acc | exc) / n, 3) if n else None
     return out

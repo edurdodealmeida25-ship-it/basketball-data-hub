@@ -225,7 +225,7 @@ def test_market_capture_rules(env):
     assert any(b["stale"] for b in mk["books"])                     # fanduel sem atualização desde 09h
     assert {z["L"] for z in mk["ladder"] if z["in_last"]} == {14.5, 15.5}   # linha alternativa de outra casa (última captura)
     old = [z for z in mk["ladder"] if not z["in_last"]]
-    assert [z["L"] for z in old] == [13.5] and old[0]["best_over_utc"] < mk["capture_utc"]   # linha que só existiu antes fica marcada
+    assert [z["L"] for z in old] == [13.5] and old[0]["best_over"] is None and old[0]["hist_over_utc"] < mk["capture_utc"]   # linha retirada: sem preço atual, só histórico
     late = datetime(2026, 12, 11, 2, 0, tzinfo=timezone.utc)
     assert MK.read(C, dict(n="Casa 0"), "pts", x, "2026-12-11T00:00:00+00:00", late)["stale"] is True
 
@@ -266,7 +266,7 @@ def _valid_sport(it, i=0):
 
 
 def _resp(pk, items, etapa="esporte"):
-    return dict(etapa=etapa, protocol=pk["protocol"], pack_id=pk["pack_id"], interpreter="ChatGPT teste", items=items)
+    return dict(etapa=etapa, protocol=pk["protocol"], pack_id=pk["pack_id"], pack_sha256=pk.get("pack_sha256"), interpreter="ChatGPT teste", items=items)
 
 
 def test_sport_pack_has_no_market(env, doc):

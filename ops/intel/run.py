@@ -188,7 +188,7 @@ def cmd_auditar(z):
             continue
         for it in r.get("items", []):
             if not str(it.get("temporal", "")).startswith("pós"):
-                ia_items.append(dict(it, interpreter=r.get("interpreter"), imported_utc=r.get("imported_utc"),
+                ia_items.append(dict(it, interpreter=r.get("interpreter"), imported_utc=r.get("imported_utc"), resposta_sha256=r.get("resposta_sha256"),
                                      interpretado_utc=it.get("interpretado_utc") or r.get("interpretado_utc")))
     AI = BK.audit_ai(ia_items, z.players, z.teams, z.day)
     S = BK.summarize(A)
@@ -226,6 +226,7 @@ def cmd_pagina(z):
     doc = _doc(z.intel)
     if z.book_dir:
         doc = PK.merge_ai(doc, PK.load_ia(z.book_dir, doc["target_date"]))
+        doc["coverage"] = TR.coverage_ia(doc.get("coverage"), PK.load_ia(z.book_dir, doc["target_date"]), doc["mode"], PK.edition_stamp(doc))
     aud = json.loads(Path(z.audit).read_text(encoding="utf-8")) if z.audit else None
     out = UI.inject_file(z.page, doc, aud, z.out, open_tab=z.abrir)
     print(json.dumps(dict(pagina=str(out)), ensure_ascii=False))
@@ -252,6 +253,7 @@ def importar(pack_path, resp_path, book_dir, day_dir, now=None):
     src = day / f"{base}.html"
     if src.exists() and rec["accepted"]:
         doc = PK.merge_ai(doc, PK.load_ia(book_dir, rec["target_date"]))
+        doc["coverage"] = TR.coverage_ia(doc.get("coverage"), PK.load_ia(book_dir, rec["target_date"]), doc["mode"], PK.edition_stamp(doc))
         aud = _day_audit(book_dir, rec["target_date"]) or latest_audit(book_dir, rec["target_date"])
         pg = day / f"{base}_IA_{rec['etapa'].upper()}_{fo.name.split('__')[-1][:-5]}.html"
         UI.inject_file(src, doc, aud, pg, open_tab=True)
@@ -264,23 +266,28 @@ def sport_union(book_dir, rec):
     o próprio registro e horário de importação: uma reimportação parcial gera o pacote de mercado completo, sem duplicar casos."""
     cur = {}
     for r in PK.load_ia(book_dir, rec["target_date"]):
-        if r.get("etapa") == "esporte" and r.get("pack_id") == rec["pack_id"]:
+        if r.get("etapa") == "esporte" and r.get("pack_id") == rec["pack_id"] and r.get("pack_sha256") == rec.get("pack_sha256"):
             for it in r.get("items", []):
                 cur[it["key"]] = dict(it, registro=r["record_file"], importada_utc=r["imported_utc"])
     return dict(rec, items=list(cur.values())) if cur else rec
 
 
-def pack_for(day_dir, pack_id):
-    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' → arquivo do pacote na pasta do dia (mercado: o mais recente daquela edição)."""
+def pack_for(day_dir, pack_id, sha=None):
+    """pack_id '<d>_<MODO>_<stamp>_<ETAPA>' (+ pack_sha256) → arquivo do pacote EXATO interpretado. Com o hash, só o pacote de mesmo
+    pack_sha256 serve (pacotes de mercado da mesma edição compartilham o pack_id); sem hash (respostas INTEL-1.0), o mais recente do pack_id."""
     d, mode, stamp, etapa = pack_id.split("_")
     fs = sorted(Path(day_dir).glob(f"BDH_{d}_{mode}_INTEL_PACOTE_{etapa}_{stamp}*.json"))
-    fs = [f for f in fs if json.loads(f.read_text(encoding="utf-8")).get("pack_id") == pack_id]
-    return fs[-1] if fs else None
+    js = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in fs]
+    js = [(f, j) for f, j in js if j.get("pack_id") == pack_id]
+    if sha:
+        js = [(f, j) for f, j in js if j.get("pack_sha256") == sha]
+    return js[-1][0] if js else None
 
 
 def cmd_importar(z):
     if z.resposta:
-        pk = z.pack or pack_for(z.day_dir, json.loads(Path(z.resposta).read_text(encoding="utf-8"))["pack_id"])
+        rj = json.loads(Path(z.resposta).read_text(encoding="utf-8"))
+        pk = z.pack or pack_for(z.day_dir, rj["pack_id"], rj.get("pack_sha256"))
         print(json.dumps(importar(pk, z.resposta, z.book_dir, z.day_dir), ensure_ascii=False))
         return
     # pendentes: records/intel/<d>/entrada/*.json ainda não importados (por hash da resposta)
@@ -295,9 +302,10 @@ def cmd_importar(z):
                 fo, rec = CX.import_file(f, z.book_dir)
                 print(f.name, json.dumps(dict(contexto=fo.name, aceitos=rec["accepted"], rejeitados=rec["rejected"]), ensure_ascii=False))
                 continue
-            pk = pack_for(z.day_dir, json.loads(raw)["pack_id"])
+            rj = json.loads(raw)
+            pk = pack_for(z.day_dir, rj["pack_id"], rj.get("pack_sha256"))
             if pk is None:
-                print(f"::warning::{f.name}: pacote não encontrado para o pack_id")
+                print(f"::warning::{f.name}: pacote não encontrado para o pack_id/pack_sha256")
                 continue
             print(f.name, json.dumps(importar(pk, f, z.book_dir, z.day_dir), ensure_ascii=False))
         except (Exception, SystemExit) as ex:   # noqa: BLE001

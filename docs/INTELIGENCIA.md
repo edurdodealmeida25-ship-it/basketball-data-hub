@@ -22,6 +22,14 @@ O que mudou em relação ao 1.0 (V3, V7.1, seleções, E1, sombras, P2, múltipl
 | Origem da divergência (§10) | Perguntas 26–31 na etapa 2 + indicadores automáticos (percentil da linha, fase recente, casas em linhas distintas, amplitude de preço, movimento). |
 | Auditoria (§11–12) | Tese estruturada obrigatória na resposta esportiva (lado, nível, mecanismo, direções, condições, contradições, invalidação, evidências, dados ausentes). Auditoria em 8 categorias (`auditoria_ia_teses.csv`), separada da automática; CLV de linha pela última captura pré-jogo; recortes prospectivo × reconstruído, linha esportiva × linha real, jogador-jogo únicos e discriminação das classes (só acompanhamento). |
 
+**Correções da auditoria do PR 56 (07/12):** preço de casa = só a última captura válida (por casa, linha e lado, com a idade de cada
+cotação); o melhor do dia fica como histórico e linha retirada não é preço atual; alternativas = união Over/Under (inclusive de um lado só);
+sem margem só com os dois lados válidos da mesma casa e linha; cenários de equilíbrio na linha do preço, com devolução. A resposta da IA
+copia o `pack_sha256` do pacote (o hash esportivo inclui a triagem; pacotes de mercado da mesma edição têm hashes próprios); respostas
+INTEL-1.0 seguem válidas sem hash. Auditoria da IA: roteiro e "risco concretizado" só com evidência estruturada (`tese.riscos_componentes`),
+senão "mecanismo não verificável"/erro; última interpretação de cada caso, prospectivo × reconstruído separados; resultado econômico só com
+preço de casa (`exec_*`), separado do resultado esportivo. Cobertura automática ≠ cobertura da IA (aceitos, exceções registradas, não interpretados).
+
 Modelo do arquivo de contexto qualitativo: `ops/intel/contexto.py` (`MODELO`).
 
 Pendências (registradas, não implementadas): perfil por zonas e reação durante o jogo (dados de coordenadas e stints só na base de pesquisa
