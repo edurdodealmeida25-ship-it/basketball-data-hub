@@ -79,6 +79,7 @@ jobs:
                   print(k, "FALHOU", type(ex).__name__, str(ex)[:120], f"{time.time()-t:.1f}s")
           PY
       - name: SportsGameOdds — linhas alternativas no plano gratuito? (1 requisição, limit=1)
+        if: false   # verificado nos runs 47939933304 e 47941421075 (2 objetos no total): altLines presentes no plano gratuito
         continue-on-error: true
         env:
           KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
@@ -107,6 +108,7 @@ jobs:
               print("campos por casa:", sorted(keys), "| mercados com altLines:", alt, "| props de jogador:", len(lines), "| com >1 linha entre casas:", sum(len(v) > 1 for v in lines.values()))
           PY
       - name: Parser 1.1 sobre o evento real com altLines
+        if: false
         continue-on-error: true
         run: |
           cd ops_src/ops/intel && python - <<'PY'
@@ -126,6 +128,17 @@ jobs:
           b = next(b for b in o["byBookmaker"].values() if b.get("altLines"))
           print("formato altLines:", json.dumps(b["altLines"])[:400])
           PY
+      - name: Enviar a reconstrução ao Drive (pasta Versões; nomes marcados como RECONSTRUCAO)
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          mkdir -p up
+          for f in art/BDH_*_INTEL_*.html art/BDH_*_PACOTE_ESPORTE_*.json; do cp "$f" "up/$(basename "$f" | sed 's/^BDH_/BDH_RECONSTRUCAO_INTEL11_/')"; done
+          cp art/AUDITORIA_*.json up/BDH_RECONSTRUCAO_INTEL11_2026-12-06_AUDITORIA.json
+          ls -la up
+          python scripts/sync_drive.py --folder versoes --run-id "$GITHUB_RUN_ID" up/*
       - uses: actions/upload-artifact@v4
         with:
           name: intel-v11-exemplo
