@@ -1,0 +1,20 @@
+{
+ "status": "ok",
+ "target_date": "2026-12-07",
+ "projetados": 101,
+ "nao_jogaram": 19,
+ "taxa_dnp": 0.18811881188118806,
+ "minutos_fantasma_v3": 311.918670691594,
+ "dnp_por_status": {
+  "out": 13,
+  "unverified": 6
+ },
+ "dnp_marcados_fora": 13,
+ "dnp_sem_aviso": 6,
+ "livro": {
+  "rodadas": 9,
+  "n": 994,
+  "minimo_para_decidir": 3000,
+  "pode_decidir": false
+ }
+}

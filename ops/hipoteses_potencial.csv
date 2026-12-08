@@ -39,3 +39,11 @@ target_date,hyp,reading,n,value
 2026-12-04,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
 2026-12-04,H15,em 0 de 1 seleções o ambiente desviou no mesmo sentido do resultado,1,0.0
 2026-12-04,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 0 acerto(s),1,0.0
+2026-12-07,H9,0 dessas com alta apoiada em mais minutos (função/rotação); 0 acerto(s),0,
+2026-12-07,H10,"ambiente explica 39% do desvio absoluto (minutos 21%, participação 40%)",1,0.3944973946267377
+2026-12-07,H11,sem seleções de assistências,0,
+2026-12-07,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,2,0.0
+2026-12-07,H13,"6 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): T.J. McConnell (IND), Tyrese Haliburton (IND), Simone Fontecchio (MIA), Dennis Schröder (CHA), Jaylin Sellers (CHI), Stephen Curry (GSW); efeito nos companheiros no bloco 4",6,6.0
+2026-12-07,H14,1 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),1,0.0
+2026-12-07,H15,em 0 de 2 seleções o ambiente desviou no mesmo sentido do resultado,2,0.0
+2026-12-07,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 0 acerto(s),1,0.0
