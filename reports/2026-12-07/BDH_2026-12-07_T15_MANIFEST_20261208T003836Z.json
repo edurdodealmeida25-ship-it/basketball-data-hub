@@ -1,0 +1,40 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-07",
+ "generated_at_utc": "2026-12-08T00:38:36.365930+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "2326125bf35d92453e82cb1ca7b396e1360435ec",
+ "projection_run_id": "20261208T003834Z_6a0c84fd",
+ "rec_dir": "records/prospective/2026-12-07/20261208T003735Z",
+ "games_in_calendar": 2,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401937105",
+   "matchup": "BKN@CHI",
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "start_sp": "2026-12-07 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-07_BKN-CHI_espn401937105_T15_20261208T003836Z.html",
+   "sha256": "0c4fedbe7d7dd03c1079465a64464a0ee7b5055c32ef3680ba4f6b29ed088ddf",
+   "players": 26,
+   "generated_at_utc": "2026-12-08T00:38:36.872037+00:00",
+   "minutes_before_tip": 21.4
+  },
+  {
+   "game_id": "espn:401937106",
+   "matchup": "GSW@NOP",
+   "start_utc": "2026-12-08T01:00:00+00:00",
+   "start_sp": "2026-12-07 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-07_GSW-NOP_espn401937106_T15_20261208T003836Z.html",
+   "sha256": "25e542b910e1e74cc776cc5d53073ff24e2bf9c66e1ed4d8abe29e415d3e4a0f",
+   "players": 27,
+   "generated_at_utc": "2026-12-08T00:38:37.388185+00:00",
+   "minutes_before_tip": 21.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-07 19:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47955285805"
+}
