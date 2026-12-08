@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-07",
+ "generated_at_utc": "2026-12-08T00:08:02.312645+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "2326125bf35d92453e82cb1ca7b396e1360435ec",
+ "projection_run_id": "20261208T000800Z_7fb3b265",
+ "rec_dir": "records/prospective/2026-12-07/20261208T000720Z",
+ "games_in_calendar": 3,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401937104",
+   "matchup": "CHA@TOR",
+   "start_utc": "2026-12-08T00:30:00+00:00",
+   "start_sp": "2026-12-07 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-07_CHA-TOR_espn401937104_T15_20261208T000802Z.html",
+   "sha256": "1566f40b0181bf7c6b7460e2c0b06e7ee18fc13cc2c8492e572b5a87e1aea0da",
+   "players": 24,
+   "generated_at_utc": "2026-12-08T00:08:02.621049+00:00",
+   "minutes_before_tip": 22.0
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-07 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/47950679086"
+}
