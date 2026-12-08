@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-08",
+ "generated_at_utc": "2026-12-08T23:17:29.893775+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "2326125bf35d92453e82cb1ca7b396e1360435ec",
+ "projection_run_id": "20261208T231728Z_3177a580",
+ "rec_dir": "records/prospective/2026-12-08/20261208T231647Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401937079",
+   "matchup": "BOS@ATL",
+   "start_utc": "2026-12-09T00:00:00+00:00",
+   "start_sp": "2026-12-08 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-08_BOS-ATL_espn401937079_T30_20261208T231729Z.html",
+   "sha256": "1a0d86c3a5a52ce8a383278cc9998c3ee43dd52940f7acd9d5f957202ea9505f",
+   "players": 24,
+   "generated_at_utc": "2026-12-08T23:17:30.199319+00:00",
+   "minutes_before_tip": 42.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-08 18:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/48184955305"
+}
