@@ -146,7 +146,7 @@ def http(fonte, url, item, expect_json=False):
         r = requests.get(url, headers=UA, timeout=TIMEOUT)
         time.sleep(PAUSE)
         body = r.text[:200000]
-        info = dict(url=url, status=r.status_code, bytes=len(r.content), tipo=r.headers.get("content-type", ""))
+        info = dict(url=url, http=r.status_code, bytes=len(r.content), tipo=r.headers.get("content-type", ""))
         if expect_json:
             try:
                 j = r.json()
@@ -168,6 +168,8 @@ def http(fonte, url, item, expect_json=False):
 
 def pilot_sites():
     pilot_cdn()
+    # mesmo host do NBA Stats, arquivo estático já usado pela operação (escalações): separa "host inacessível" de "API sem resposta"
+    http("NBA Stats (arquivo estático)", "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261207.json", "escalações 07/12 (estático)", expect_json=True)
     for u in ("https://nbahouse.net/robots.txt", "https://nbahouse.net/tracking", "https://nbahouse.net/tracking/rebound-chances",
               "https://nbahouse.net/tracking/screen-assists", "https://nbahouse.net/trae-young", "https://nbahouse.net/terms"):
         http("NBA House", u, u.split(".net")[1] or "/")
