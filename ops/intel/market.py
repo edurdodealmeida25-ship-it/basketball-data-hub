@@ -32,7 +32,7 @@ def _utc(x):
 
 def captures(day_dir, before=None):
     """Todas as capturas gravadas no dia (até `before`). Uma linha por evento × jogador × métrica × captura."""
-    rows = []
+    rows, seen = [], []
     fs = []
     for kind in KIND:
         fs += glob.glob(str(Path(day_dir) / f"BDH_*_{kind}_*.json"))
@@ -51,6 +51,7 @@ def captures(day_dir, before=None):
             st = (ev.get("status") or {}).get("startsAt")
             if not st or ft >= _utc(st):
                 continue
+            seen.append((ft, ev.get("eventID")))   # o evento estava nesta captura (com ou sem a oferta de cada jogador)
             pl, O = ev.get("players") or {}, ev.get("odds") or {}
             for o in O.values():
                 if (o.get("betTypeID") != "ou" or o.get("periodID") != "game" or o.get("statID") not in STAT
@@ -69,7 +70,36 @@ def captures(day_dir, before=None):
                                  fair_over=american_to_decimal(o.get("fairOdds")), fair_under=american_to_decimal(u.get("fairOdds")),
                                  fair_line=jf(pd.to_numeric(o.get("fairOverUnder"), errors="coerce"), 1),
                                  open_line=jf(pd.to_numeric(o.get("openBookOverUnder"), errors="coerce"), 1), books=books))
-    return pd.DataFrame(rows)
+    C = pd.DataFrame(rows)
+    C.attrs["seen"] = seen
+    return C
+
+
+def offer_state(C, event, last_fetched):
+    """Presença efetiva da oferta (INTEL-1.2, §19): retirada se uma captura POSTERIOR do mesmo evento não a traz;
+    'evento ausente' se capturas posteriores não trouxeram o evento (falha de captura ou atualização parcial)."""
+    seen = (C.attrs.get("seen") if C is not None else None) or []
+    later = [(t, e) for t, e in seen if t > last_fetched]
+    if any(e == event for _, e in later):
+        return "retirada: o evento aparece numa captura posterior sem esta oferta"
+    if later:
+        return "evento ausente das capturas posteriores (falha de captura ou atualização parcial); vale a idade de cada cotação"
+    return "presente na última captura do evento"
+
+
+def exec_reason(price, age, cap_stale, withdrawn, max_age):
+    """None = cotação executável; senão o motivo da exclusão da mesa (o preço fica preservado como histórico)."""
+    if not price:
+        return "sem preço"
+    if withdrawn:
+        return "oferta retirada"
+    if cap_stale:
+        return "captura desatualizada"
+    if age is None:
+        return "idade desconhecida da cotação"
+    if age > max_age:
+        return f"cotação vencida ({age:.0f} min > {max_age} min)"
+    return None
 
 
 def _side_prices(b):
@@ -139,12 +169,18 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
             return (ref - _utc(ts)).total_seconds() / 60 if ts else None
         except Exception:   # noqa: BLE001
             return None
+    state = offer_state(C, last.event, last.fetched)
+    withdrawn, cap_stale = state.startswith("retirada"), bool(age > T["stale_minutes"])
     books = []
     for b in last.books:
         nv = no_vig(b.get("over"), b.get("under"))   # só com os dois lados válidos, mesma casa e mesma linha
         upd_age = _age(b.get("upd"), last.fetched)
+        a_o, a_u = _age(b.get("upd_over"), edition_utc), _age(b.get("upd_under"), edition_utc)
+        # INTEL-1.2: elegibilidade por casa × jogador × métrica × linha × LADO, pela idade da própria cotação na edição
+        xo = exec_reason(b.get("over"), a_o, cap_stale, withdrawn, T["book_stale_minutes"])
+        xu = exec_reason(b.get("under"), a_u, cap_stale, withdrawn, T["book_stale_minutes"])
         books.append(dict(b, nv_over=jf(nv, 3), upd_age=jf(upd_age, 0), stale=bool(upd_age is not None and upd_age > T["book_stale_minutes"]),
-                          age_over=jf(_age(b.get("upd_over"), edition_utc), 0), age_under=jf(_age(b.get("upd_under"), edition_utc), 0)))
+                          age_over=jf(a_o, 0), age_under=jf(a_u, 0), exec_over=xo is None, exec_under=xu is None, excl_over=xo, excl_under=xu))
     main = last.line
     # histórico do dia: TODAS as cotações de todas as capturas até agora (referência; pode ter sido retirada ou ter caído);
     # linha que só existiu numa captura anterior fica marcada (in_last = False)
@@ -167,13 +203,15 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
             pv, pp = DS.v71_prob(dict(p=dist_p), L)
         bk = [b for b in books if b["line"] == L]      # só a ÚLTIMA captura válida: é o que está na mesa agora
         hb = [v for v in hist if v["line"] == L]
-        bo = max((b for b in bk if b.get("over")), key=lambda b: b["over"], default=None)
-        bu = max((b for b in bk if b.get("under")), key=lambda b: b["under"], default=None)
+        bo = max((b for b in bk if b.get("over") and b["exec_over"]), key=lambda b: b["over"], default=None)     # só cotações executáveis
+        bu = max((b for b in bk if b.get("under") and b["exec_under"]), key=lambda b: b["under"], default=None)
         ho = max((b for b in hb if b.get("over")), key=lambda b: (b["over"], b["fetched"]), default=None)   # histórico do dia (referência)
         hu = max((b for b in hb if b.get("under")), key=lambda b: (b["under"], b["fetched"]), default=None)
         ladder.append(dict(L=L, main=bool(L == main), in_last=bool(L in last_lines), n=s["n"], over=s["over"], under=s["under"], push=s["push"],
                            f_over=s["f_over"], f10=s10["f_over"], f5=s5["f_over"], v71_over=jf(pv, 3), v71_push=jf(pp, 3),
                            books=sorted({v["book"] for v in bk}), books_hist=sorted({v["book"] for v in hb}),
+                           excl_over=[dict(book=b["book"], odd=b["over"], motivo=b["excl_over"]) for b in bk if b.get("over") and not b["exec_over"]],
+                           excl_under=[dict(book=b["book"], odd=b["under"], motivo=b["excl_under"]) for b in bk if b.get("under") and not b["exec_under"]],
                            best_over=bo and bo["over"], best_over_book=bo and bo["book"], best_over_utc=bo and last.fetched.isoformat(),
                            best_over_age=bo and bo.get("age_over"), best_under=bu and bu["under"], best_under_book=bu and bu["book"],
                            best_under_utc=bu and last.fetched.isoformat(), best_under_age=bu and bu.get("age_under"),
@@ -192,7 +230,8 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
     spread = jf(float(np.std([b["line"] for b in books if b["line"] is not None and not b.get("alt")] or [np.nan])), 2) if books else None
     origin = origin_view(x, main, books, ladder, mv)
     return dict(available=True, event=last.event, name_src=last["name"], capture_utc=last.fetched.isoformat(), capture_kind=KIND[last.kind], file=last.file,
-                age_min=jf(age, 0), age_ref_utc=edition_utc.isoformat(), stale=bool(age > T["stale_minutes"]), line=main, cons_over=last.over, cons_under=last.under,
+                age_min=jf(age, 0), age_ref_utc=edition_utc.isoformat(), stale=cap_stale, offer_state=state,
+                n_excluded=sum((not b["exec_over"] and bool(b.get("over"))) + (not b["exec_under"] and bool(b.get("under"))) for b in books), line=main, cons_over=last.over, cons_under=last.under,
                 fair_over=getattr(last, "fair_over", None), fair_under=getattr(last, "fair_under", None), fair_line=getattr(last, "fair_line", None),
                 n_caps=int(len(caps)), origin=origin,
                 nv_over=nv_cons, cons_raw_over=jf(1 / last.over, 3) if last.over else None, cons_raw_under=jf(1 / last.under, 3) if last.under else None,
@@ -203,6 +242,8 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
                 note="‘Primeira captura’ = primeira coleta gravada pelo BDH (não é a abertura oficial). Sem margem só com os dois lados da mesma casa na mesma linha. "
                      "Odd de consenso = referência da fonte (bookOdds), não é preço de casa; odd justa = fairOdds da fonte; melhor preço = maior odd registrada "
                      "por uma casa naquela linha e lado NA ÚLTIMA CAPTURA válida (o melhor do dia fica à parte, como histórico), com a idade da cotação de cada casa. "
+                     f"INTEL-1.2: só é executável a cotação com idade própria ≤ {T['book_stale_minutes']} min na edição, numa captura com até {T['stale_minutes']} min, "
+                     "e cuja oferta não foi retirada numa captura posterior do mesmo evento; as demais ficam em excl_* com o motivo. "
                      "Linhas alternativas Over e Under vêm de altLines (includeAltLines, disponível no plano gratuito sem custo extra), inclusive as oferecidas de um lado só; "
                      "ausência na coleta não é inexistência na casa.")
 
@@ -282,9 +323,12 @@ def side_view(mk, x, side, level, sport_cls):
     p_house = nv if over else (1 - nv if nv is not None else None)
     v71 = r.get("v71_over")
     v71_side = None if v71 is None else (v71 if over else 1 - v71 - (r.get("v71_push") or 0))
+    # INTEL-1.2: a casa sem margem é condicional a não haver devolução; o V7.1 é comparado na MESMA definição
+    vpush = r.get("v71_push") or 0
+    v71_np = None if v71_side is None else (v71_side / (1 - vpush) if vpush < 1 else None)
     # preço executável = melhor odd de uma casa na ÚLTIMA captura (nunca a odd de consenso da fonte)
     odd_side = r.get("best_over") if over else r.get("best_under")
-    div = jf(v71_side - p_house, 3) if v71_side is not None and p_house is not None else None
+    div = jf(v71_np - p_house, 3) if v71_np is not None and p_house is not None else None
     W = x["identity"]["windows"]
     S, L5 = W["temporada"] or {}, W["L5"] or {}
     req = ("sem histórico" if f is None else "habitual" if f >= 0.65 else ("dependente de contexto" if f >= 0.35 else "atípica"))
@@ -324,13 +368,13 @@ def side_view(mk, x, side, level, sport_cls):
     A["19"] = f"Linha {L}: exige produção {req} para {side} (histórico {('—' if f is None else f'{100 * f:.0f}%')} em {r.get('n', 0)} jogos; devoluções {push})."
     A["20"] = ("Linha mais perto do L5 do que da mediana da temporada, com fase recente ≥ 15% diferente: possível reação à fase recente." if chase else
                "Linha mais perto da mediana da temporada do que do L5." if chase is False else "Sem fase recente marcada (diferença L5 × temporada < 15%).")
-    A["21"] = (f"V7.1 {100 * v71_side:.0f}% × casa sem margem {100 * p_house:.0f}% ({100 * div:+.0f} p.p.)." if div is not None else
+    A["21"] = (f"V7.1 {100 * v71_np:.0f}% × casa sem margem {100 * p_house:.0f}% ({100 * div:+.0f} p.p.; ambos sem devolução)." if div is not None else
                "Sem V7.1 ou sem os dois lados da casa para medir a divergência.") + " Divergência não é vantagem."
     A["22"] = (f"{mk['books_same_line']} de {mk['n_books']} casas na linha {L} (desvio das linhas {mk['line_sd']}); captura {mk['capture_kind']} há {mk['age_min']} min"
                + (" — DESATUALIZADA" if mk["stale"] else "") + (f"; {sum(1 for b in mk['books'] if b['stale'])} casa(s) sem atualização recente" if any(b["stale"] for b in mk["books"]) else "") + ".")
     A["23"] = (f"Acompanhar {side} {best[0]} a {best[1]} ({best[2]}, cotação com {best[3]} min; melhor preço da última captura). Cenários de equilíbrio na linha {best[0]}: " +
                "; ".join(f"{s['src']} → odd {s['odd_eq']}" for s in scen) + "." if best else "Nenhuma linha/preço dentro do nível esportivo merece acompanhamento agora.")
     A["24"] = ("Invalida: mudança de linha para fora do nível, cotação desatualizada, mudança de disponibilidade/escalação, ou preço abaixo do equilíbrio do cenário escolhido.")
-    return dict(available=True, line=L, f_hist=jf(f, 3), push=push, requirement=req, p_house=jf(p_house, 3), v71=jf(v71_side, 3), div_pp=div, odd=odd_side,
+    return dict(available=True, line=L, f_hist=jf(f, 3), push=push, requirement=req, p_house=jf(p_house, 3), v71=jf(v71_side, 3), v71_sem_devolucao=jf(v71_np, 3), div_pp=div, odd=odd_side,
                 stale=mk["stale"], chase_recent=chase, offered=[z["L"] for z in offered], scenarios=scen, best=best, answers=A, pw_hist=jf(pw_hist, 3),
                 exec_line=best and best[0], exec_odd=best and best[1], exec_book=best and best[2], exec_age_min=best and best[3])

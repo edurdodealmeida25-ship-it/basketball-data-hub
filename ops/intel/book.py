@@ -37,8 +37,14 @@ def _rid(tid, mode, stamp):
     return hashlib.sha1(f"{tid}|{mode}|{stamp}".encode()).hexdigest()[:16]
 
 
-def previous(book_dir, target, mode, stamp):
-    """Último registro de cada thesis_id em edições ANTERIORES do mesmo dia."""
+def _kind(x):
+    """Tipo do registro; INTEL-1.0 sem marcação conta como prospectivo (era o único gerado pela rotina)."""
+    return x or "prospectivo"
+
+
+def previous(book_dir, target, mode, stamp, kind=None):
+    """Último registro de cada thesis_id em edições ANTERIORES do mesmo dia e do MESMO tipo (INTEL-1.2: uma reconstrução nunca
+    é 'revisada' por um prospectivo nem o contrário)."""
     out = {}
     for f in sorted(glob.glob(str(Path(book_dir) / target / "TESES_*.jsonl.gz")), key=lambda q: Path(q).name.split("_")[-1]):
         if Path(f).name.split("_")[-1].split(".")[0] >= stamp:
@@ -46,7 +52,8 @@ def previous(book_dir, target, mode, stamp):
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             for ln in fh:
                 r = json.loads(ln)
-                out[r["thesis_id"]] = r
+                if kind is None or _kind(r.get("kind")) == _kind(kind):
+                    out[r["thesis_id"]] = r
     return out
 
 
@@ -137,7 +144,7 @@ def write(book_dir, doc, stamp, kind):
     f = d / f"TESES_{mode}_{stamp}.jsonl.gz"
     if f.exists():
         raise SystemExit(f"{f} já existe; nada foi sobrescrito")
-    recs = records(doc, stamp, kind, previous(book_dir, target, mode, stamp))
+    recs = records(doc, stamp, kind, previous(book_dir, target, mode, stamp, kind))
     with gzip.open(f, "wt", encoding="utf-8") as fh:
         for r in recs:
             fh.write(json.dumps(H.clean(r), ensure_ascii=False, default=str, allow_nan=False) + "\n")
@@ -154,12 +161,13 @@ def load_day(book_dir, day):
 
 # ------------------------------------------------------------------ auditoria
 def last_pregame(rows):
-    """Por thesis_id: versão da manhã e a última gerada antes do início (a que vale)."""
+    """Por thesis_id E tipo: versão da manhã e a última gerada antes do início (a que vale). INTEL-1.2: prospectivo e reconstruído
+    são separados ANTES de escolher a última versão; uma reconstrução nunca substitui o registro prospectivo."""
     by = {}
     for r in rows:
         if pd.Timestamp(r["generated_utc"]) >= pd.Timestamp(r["start_utc"]):
             continue
-        k = r["thesis_id"]
+        k = r["thesis_id"] if _kind(r.get("kind")) == "prospectivo" else f"{r['thesis_id']}#{_kind(r.get('kind'))}"
         by.setdefault(k, []).append(r)
     out = {}
     for k, v in by.items():
@@ -207,7 +215,7 @@ def audit(book_dir, day, players, teams, starters=None, market_results=True):
             if sd.get("level") is None:
                 continue
             L = sd["level"]
-            row = dict(thesis_id=k, record_id=r["record_id"], kind=r["kind"], mode=r["mode"], date=day, game_id=r["game_id"], player_id=pid, player=r["player"],
+            row = dict(thesis_id=r["thesis_id"], record_id=r["record_id"], kind=r["kind"], mode=r["mode"], date=day, game_id=r["game_id"], player_id=pid, player=r["player"],
                        metric=m, side=s, level=L, sport_cls=sd["cls"], integrated=sd.get("integrated"), editions=v["n"],
                        morning_cls=((v["first"].get("sides") or {}).get(s) or {}).get("cls"))
             if a is None or not np.isfinite(a.mins) or a.mins <= 0:
@@ -357,8 +365,14 @@ def classify_mechanism(C, hit, side, cls, val=None, L=None, m="pts"):
 def summarize(A):
     if A is None or A.empty:
         return {}
+    # INTEL-1.2: o resumo geral é só do prospectivo; reconstruções ficam à parte e nunca se misturam
+    rec = A[A["kind"].map(_kind) != "prospectivo"] if "kind" in A else A.iloc[0:0]
+    A = A[A["kind"].map(_kind) == "prospectivo"] if "kind" in A else A
     pl = A[A.played == True]   # noqa: E712
     S = {}
+    if len(rec):
+        rp = rec[rec.played == True]   # noqa: E712
+        S["reconstruído (à parte)"] = dict(n=int(len(rp)), hits=int(rp.hit.sum()) if len(rp) else 0, nota="reconstrução: não entra no resumo prospectivo")
     for key, grp in (("geral", pl), *[(f"classe {c}", v) for c, v in pl.groupby("sport_cls")], *[(f"integrada: {c}", v) for c, v in pl.groupby("integrated", dropna=True)]):
         n, k = len(grp), int(grp.hit.sum()) if len(grp) else 0
         lo, hi = H.wilson(k, n)
@@ -524,7 +538,8 @@ def summarize_v11(A, AI=None):
         # cada interpretação mantém id e horário; revisões e edições do mesmo caso NÃO são observações independentes:
         # conta-se a última interpretação pré-jogo de cada caso (key) e, à parte, os jogador-jogo únicos; prospectivo × reconstruído separados
         ord_ = AI.assign(_t=AI.interpreted_utc.fillna(AI.imported_utc).astype(str)).sort_values("_t")
-        U = ord_.drop_duplicates("key", keep="last")
+        tcol = ord_.temporal.astype(str) if "temporal" in ord_ else pd.Series("", index=ord_.index)
+        U = ord_.assign(_tp=tcol).drop_duplicates(["_tp", "key"], keep="last")   # INTEL-1.2: deduplica DENTRO de cada tipo temporal
         S["ia_teses"] = dict(interpretacoes=int(len(AI)), casos_unicos=int(len(U)), jogador_jogo=int(U[["player_id", "game_id"]].drop_duplicates().shape[0]),
                              nota="conta-se a última interpretação pré-jogo de cada caso; revisões e edições não contam como observações independentes")
         for tmp in ("prospectivo", "reconstruído"):

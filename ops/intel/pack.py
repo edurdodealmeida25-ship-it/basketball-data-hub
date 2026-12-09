@@ -164,7 +164,8 @@ def market_facts(mk, use_utc=None):
              odd_consenso_fonte_nao_e_preco_under=mk.get("cons_under", mk.get("under")),
              odd_justa_fonte_over=mk.get("fair_over"), odd_justa_fonte_under=mk.get("fair_under"), sem_margem_over_mesma_casa=mk.get("nv_over"),
              casas_na_linha=mk.get("books_same_line"), casas=mk.get("n_books"), captura_utc=mk.get("capture_utc"),
-             desatualizada=bool(mk.get("stale")))
+             desatualizada=bool(mk.get("stale")), estado_oferta=mk.get("offer_state"),
+             cotacoes_fora_da_mesa=mk.get("n_excluded"))   # INTEL-1.2: vencidas, retiradas ou de idade desconhecida (só histórico)
     if use_utc is not None and mk.get("capture_utc"):
         F["idade_captura_min"] = F["idade_cotacao_min"] = round((use_utc - pd_ts(mk["capture_utc"])).total_seconds() / 60)
         F["desatualizada"] = F["idade_cotacao_min"] > PAR["market"]["stale_minutes"]
@@ -696,8 +697,11 @@ def merge_ai(doc, recs):
     """Interpretações da MESMA edição entram como 'ai' (esporte + mercado, última importação de cada etapa).
     Interpretações de edições anteriores NÃO são associadas: aparecem como 'ai_prev', rotuladas com a edição de origem."""
     target, stamp = doc["target_date"], edition_stamp(doc)
+    dk = doc.get("kind") or "prospectivo"
     cur, prev = {}, {}
     for r in recs or []:
+        if (r.get("kind") or "prospectivo") != dk:   # INTEL-1.2: interpretação de reconstrução nunca entra no prospectivo (nem o contrário)
+            continue
         for it in r.get("items", []):
             v = dict(it, etapa=r["etapa"], interpreter=r.get("interpreter"), imported_utc=r.get("imported_utc"), edicao=f"{r['mode']} {r['edition_stamp']}",
                      registro=r.get("record_file"))
