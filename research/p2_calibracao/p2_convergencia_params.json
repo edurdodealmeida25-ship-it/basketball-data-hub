@@ -1,0 +1,11 @@
+{
+  "versao": "P2C-2026-12-09",
+  "exploratorio": {"de": "2026-12-03", "ate": "2026-12-09"},
+  "prospectivo": {"de": "2026-12-10", "ate": "2026-12-19"},
+  "faixas_chance": [0.55, 0.59, 0.63, 0.67],
+  "metricas": ["pts", "reb", "ast", "fg3m"],
+  "bootstrap": 4000,
+  "bootstrap_secundario": 1000,
+  "semente": 20261209,
+  "decisao": {"min_conv": 40, "min_rodadas": 7, "efeito_pp": 10, "refuta_pp": 5}
+}
