@@ -66,7 +66,7 @@ def v71_prob(v, line):
     return (p[i] if 0 <= i < len(p) else (1.0 if i < 0 else 0.0)), 0.0
 
 
-def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, names=None, only_games=None):
+def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, names=None, only_games=None, pbp_dir=None):
     now = now or datetime.now(timezone.utc)
     rec_dir, day_dir = Path(rec_dir), Path(day_dir)
     man = json.loads((rec_dir / "manifest.json").read_text())
@@ -120,6 +120,17 @@ def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, 
     for pid, gs in p[p.mins > 0].groupby("player_id").game_id:
         H.MATE_GAMES[int(pid)] = set(gs)
     OPP = H.Opp(p, g, target)
+    # INTEL-1.2: zonas de arremesso (pbp ESPN em cache) — descritivas; fonte ausente não interrompe nada
+    ZN, ZR, ZNT = None, {}, 0
+    try:
+        import zonas as ZZ
+        season = str(g.season_label.iloc[-1]) if len(g) else None
+        ZN = ZZ.Zones(pbp_dir, p, target, season, names=names) if pbp_dir and season else None
+        if ZN is not None and ZN.ok:
+            ZR, ZNT = ZN.ranks(sorted(set(g[g.season_label == season].team_id.astype(int))))
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::zonas indisponíveis", repr(ex))
+        ZN = None
     lg = OPP.lg
     lgt = H.PT.league_team_table(g, target)
     games = []
@@ -151,13 +162,30 @@ def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, 
                     import traceback
                     traceback.print_exc()
                     pl = dict(pid=pid, tid=tid, n=names.get(pid, str(pid)), coverage="falha no cálculo", error=repr(ex), metrics={})
+                if ZN is not None and ZN.ok:
+                    try:
+                        prof = ZN.player(pid)
+                        pl["zonas"] = dict(perfil=prof, compat=ZZ.compat(prof, ZN.defense(oid), ZR.get(oid), ZNT))
+                    except Exception as ex:   # noqa: BLE001
+                        print("::warning::zonas do jogador", pid, repr(ex))
                 gm["players"].append(pl)
+        if ZN is not None and ZN.ok:   # sentido inverso: o que cada defesa cede e quem do outro lado mais arremessa ali
+            for tid, oid in ((h, a), (a, h)):
+                try:
+                    dfn = ZN.defense(tid)
+                    opp_pl = [(q["pid"], q["n"]) for q in gm["players"] if q["tid"] == oid]
+                    prof = {q["pid"]: ((q.get("zonas") or {}).get("perfil")) for q in gm["players"] if q["tid"] == oid}
+                    gm["teams"][str(tid)]["defesa_zonas"] = dict(perfil=dfn, rank=ZR.get(tid), n_times=ZNT,
+                                                                vulneraveis=ZZ.vulnerabilities(dfn, opp_pl, prof))
+                except Exception as ex:   # noqa: BLE001
+                    print("::warning::zonas da defesa", tid, repr(ex))
         games.append(gm)
     return dict(target_date=target, mode=mode, generated_utc=now.isoformat(), protocol=PAR["protocol_version"],
                 params_hash=params_hash(), sources=dict(rec_dir=str(rec_dir.name), manifest_run=man.get("run_id"), escalacao=esc_f and Path(esc_f).name,
                                                           sombrae1=e1_f and Path(e1_f).name, selecoes=sel_f and Path(sel_f).name,
                                                           v71_dist=bool(V71), titularidade_cobertura=jf(cov, 3),
-                                                          base_ultima_data=str(p.game_date.max().date()) if len(p) else None),
+                                                          base_ultima_data=str(p.game_date.max().date()) if len(p) else None,
+                                                          zonas=(ZN.cover if ZN is not None and ZN.ok else (ZN.why if ZN is not None else "sem cache de pbp"))),
                 games=games)
 
 
@@ -345,6 +373,7 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
                         rel_v=lay.get("rel") if lay else None, p100_rel=lay.get("p100_rel") if lay else None,
                         similar=OPP.similar(pid, oid, m), h2h=OPP.h2h(fr, oid, m))
         x["reaction"] = H.reaction(fr, m)
+        x["agenda"] = H.agenda(fr, m)   # INTEL-1.2: adversários anteriores (concessão até a véspera de cada jogo)
         x["opportunity"] = opportunity(pot, tid, oid, m, fr)
         if v71:
             v71 = dict(mean=jf(v71["mean"], 2), median=jf(v71["median"], 2), p=v71["p"],

@@ -223,7 +223,7 @@ def _mk_read(day, ed=ED):
     return MK, x, MK.read(C, dict(n="Jogador Teste"), "pts", x, "2026-12-11T00:00:00+00:00", ed)
 
 
-def _bk(o_line, o_odds, alts=(), upd="2026-12-10T21:50:00Z", available=True):
+def _bk(o_line, o_odds, alts=(), upd="2026-12-10T22:50:00Z", available=True):
     return dict(odds=o_odds, overUnder=str(o_line), available=available, lastUpdatedAt=upd,
                 altLines=[dict(odds=od, overUnder=str(ln), available=True, lastUpdatedAt=upd) for ln, od in alts])
 
@@ -237,7 +237,7 @@ def test_withdrawn_line_and_older_higher_price_not_current(tmp_path):
     lad = {z["L"]: z for z in mk["ladder"]}
     assert lad[12.5]["in_last"] is False and lad[12.5]["best_over"] is None and lad[12.5]["hist_over"] == pytest.approx(2.5)
     assert lad[14.5]["best_over"] == pytest.approx(1.909, abs=0.01) and lad[14.5]["hist_over"] == pytest.approx(2.2)   # preço maior antigo fica no histórico
-    assert lad[14.5]["best_over_age"] == 70                                  # idade da própria cotação (21h50 → edição 23h)
+    assert lad[14.5]["best_over_age"] == 10                                  # idade da própria cotação (22h50 → edição 23h; INTEL-1.2: > 30 min deixa de ser executável)
     sv = MK.side_view(mk, x, "Over", 14.5, "B")
     assert 12.5 not in sv["offered"] and sv["exec_line"] == 14.5 and sv["exec_odd"] == pytest.approx(1.909, abs=0.01) and sv["exec_book"] == "fanduel"
 
@@ -246,7 +246,7 @@ def test_under_only_alternative_and_unavailable_side(tmp_path):
     # draftkings: Under 16.5 só no Under (sem Over na linha); Over principal indisponível
     _cap(tmp_path, "20261210T220000Z",
          dict(draftkings=_bk(14.5, "-110", available=False)),
-         dict(draftkings=dict(_bk(14.5, "-110"), altLines=[dict(odds="+105", overUnder="16.5", available=True, lastUpdatedAt="2026-12-10T21:50:00Z")])))
+         dict(draftkings=dict(_bk(14.5, "-110"), altLines=[dict(odds="+105", overUnder="16.5", available=True, lastUpdatedAt="2026-12-10T22:50:00Z")])))
     MK, x, mk = _mk_read(tmp_path)
     lad = {z["L"]: z for z in mk["ladder"]}
     assert 16.5 in lad and lad[16.5]["best_under"] == pytest.approx(2.05) and lad[16.5]["best_over"] is None     # alternativa só do Under entra

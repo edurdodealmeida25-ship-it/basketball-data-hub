@@ -1,0 +1,139 @@
+{
+ "kind": "reconstruído",
+ "protocol": "INTEL-1.2",
+ "zonas": {
+  "jogos": 340,
+  "ultima_data": "2026-12-07",
+  "arremessos": 59926,
+  "zona_desconhecida": 0.0,
+  "jogadores_casados": 0.963
+ },
+ "jogos": 2,
+ "contagens": {
+  "jogadores": 61,
+  "com_perfil_zonas": 47,
+  "com_compat": 47,
+  "metricas": 480,
+  "com_agenda": 399,
+  "mercado": 259,
+  "exec": 121,
+  "excluidas": 5614,
+  "retiradas": 0,
+  "estado_oferta": {
+   "presente na última captura do evento": 140,
+   "evento ausente das capturas posteriores ": 119
+  },
+  "motivos": {
+   "captura desatualizada": 5614
+  }
+ },
+ "exemplos": [
+  {
+   "jogador": "CJ McCollum",
+   "compat": "curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (31% dos arremessos): defesa dentro do hábito (freq. 97% do hábito dos adversários, FG -0.2 p.p.); 3 frontal (above the break) (24% dos arremessos): defesa misto: cede volume, mas restringe a conversão (freq. 114% do hábito dos adversários, FG -4.1 p.p.); aro (< 4 pés) (16% dos arremessos): defesa restringe volume (freq. 80% do hábito dos adversários, FG -2.8 p.p.). Perfil: 0% em zonas favoráveis, 16% contrárias, 24% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -11% contra a temporada. Exposição: minutos -7%; por 36 min -9%. Calendário: os adversários do L5 cederam 103% da mediana da liga (temporada 101%), calendário parecido com o da temporada; pela referência proporcional, +2% da variação acompanha o calendário e -14% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  },
+  {
+   "jogador": "Jock Landale",
+   "compat": "aro (< 4 pés) (35% dos arremessos): defesa restringe volume (freq. 80% do hábito dos adversários, FG -2.8 p.p.); 3 frontal (above the break) (24% dos arremessos): defesa misto: cede volume, mas restringe a conversão (freq. 114% do hábito dos adversários, FG -4.1 p.p.); curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (18% dos arremessos): defesa dentro do hábito (freq. 97% do hábito dos adversários, FG -0.2 p.p.). Perfil: 0% em zonas favoráveis, 35% contrárias, 24% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -32% contra a temporada. Exposição: minutos -38%; por 36 min -8%. Calendário: os adversários do L5 cederam 103% da mediana da liga (temporada 101%), calendário parecido com o da temporada; pela referência proporcional, +2% da variação acompanha o calendário e -34% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  },
+  {
+   "jogador": "Luka Garza",
+   "compat": "3 frontal (above the break) (36% dos arremessos): defesa dentro do hábito (freq. 103% do hábito dos adversários, FG -1.5 p.p.); curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (24% dos arremessos): defesa restringe volume e eficiência (freq. 87% do hábito dos adversários, FG -4.4 p.p.); aro (< 4 pés) (23% dos arremessos): defesa cede volume (eficiência habitual) (freq. 121% do hábito dos adversários, FG +1.4 p.p.). Perfil: 23% em zonas favoráveis, 36% contrárias, 0% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -45% contra a temporada. Exposição: minutos -25%; por 36 min -34%. Calendário: os adversários do L5 cederam 97% da mediana da liga (temporada 101%), calendário parecido com o da temporada; pela referência proporcional, -4% da variação acompanha o calendário e -42% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  },
+  {
+   "jogador": "Cameron Boozer",
+   "compat": "curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (27% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); aro (< 4 pés) (27% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.); 3 frontal (above the break) (26% dos arremessos): defesa dentro do hábito (freq. 92% do hábito dos adversários, FG +2.9 p.p.). Perfil: 0% em zonas favoráveis, 54% contrárias, 0% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 +9% contra a temporada. Exposição: minutos -10%; por 36 min +18%. Calendário: os adversários do L5 cederam 102% da mediana da liga (temporada 102%), calendário parecido com o da temporada; pela referência proporcional, +0% da variação acompanha o calendário e +8% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  },
+  {
+   "jogador": "Jerami Grant",
+   "compat": "aro (< 4 pés) (25% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.); curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (21% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); 3 da zona morta, lado B (16% dos arremessos): defesa restringe volume e eficiência (freq. 81% do hábito dos adversários, FG -4.0 p.p.). Perfil: 0% em zonas favoráveis, 75% contrárias, 0% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 +4% contra a temporada. Exposição: minutos -15%; por 36 min +18%. Calendário: os adversários do L5 cederam 102% da mediana da liga (temporada 102%), calendário parecido com o da temporada; pela referência proporcional, +0% da variação acompanha o calendário e +3% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  },
+  {
+   "jogador": "Javon Small",
+   "compat": "curta distância, 4–14 pés (faixa radial, aproxima o garrafão) (33% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); 3 frontal (above the break) (30% dos arremessos): defesa dentro do hábito (freq. 92% do hábito dos adversários, FG +2.9 p.p.); aro (< 4 pés) (18% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.). Perfil: 0% em zonas favoráveis, 51% contrárias, 0% mistas (volume e conversão em direções opostas), 0% sem informação suficiente. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -15% contra a temporada. Exposição: minutos -26%; por 36 min +18%. Calendário: os adversários do L5 cederam 96% da mediana da liga (temporada 100%), calendário parecido com o da temporada; pela referência proporcional, -4% da variação acompanha o calendário e -11% não é associado a ele (não é efeito individual). Associação descritiva, não causa."
+  }
+ ],
+ "defesas": {
+  "BOS@ATL": {
+   "1610612737": [
+    [
+     "aro (< 4 pés)",
+     "cede volume (eficiência habitual)",
+     [
+      "Jayson Tatum",
+      "Neemias Queta",
+      "Mitchell Robinson"
+     ]
+    ]
+   ],
+   "1610612738": [
+    [
+     "média curta (14–18 pés)",
+     "cede volume e eficiência",
+     [
+      "CJ McCollum",
+      "Nickeil Alexander-Walker",
+      "Kingston Flemings"
+     ]
+    ],
+    [
+     "3 da zona morta, lado B",
+     "cede volume (eficiência habitual)",
+     [
+      "Nickeil Alexander-Walker",
+      "Aaron Wiggins",
+      "Luguentz Dort"
+     ]
+    ]
+   ]
+  },
+  "SAS@MEM": {
+   "1610612763": [],
+   "1610612759": []
+  }
+ },
+ "auditoria": {
+  "geral": {
+   "n": 0,
+   "hits": 0,
+   "rate": null,
+   "ic90": [
+    null,
+    null
+   ],
+   "f_hist": null,
+   "market_n": 0,
+   "ret": null,
+   "p_house": null
+  },
+  "reconstruído (à parte)": {
+   "n": 596,
+   "hits": 450,
+   "nota": "reconstrução: não entra no resumo prospectivo"
+  },
+  "economico_executavel": {
+   "n": 149,
+   "retorno_u": -13.49,
+   "nota": "só com preço de uma casa na última captura (exec_line/exec_odd/exec_book); odd de consenso nunca é preço"
+  },
+  "clv_linha": {
+   "n": 469,
+   "media": -0.0,
+   "favoravel": 47,
+   "contra": 48,
+   "nota": "última captura pré-jogo do BDH como proxy de fechamento"
+  },
+  "casos_independentes": {
+   "linhas": 596,
+   "jogador_jogo": 41,
+   "nota": "lados, níveis, métricas e edições do mesmo jogador-jogo não são evidências independentes"
+  }
+ },
+ "pacote_esporte_kb": 223
+}

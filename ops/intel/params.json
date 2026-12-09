@@ -1,7 +1,7 @@
 {
- "protocol_version": "INTEL-1.1",
- "frozen_at": "2026-12-07",
- "note": "Limiares descritivos da camada de inteligência esportiva (spec Eduardo 06/12 §1–25; evolução 07/12 P0/P1). Não aprovam aposta, não alimentam V3/V7.1 nem seleções. INTEL-1.1: V3/V7.1 saem da classe esportiva (viram comparação posterior), triagem de todo o universo, mercados combinados descritivos, regimes de produção, contexto qualitativo. Mudança exige nova versão do protocolo.",
+ "protocol_version": "INTEL-1.2",
+ "frozen_at": "2026-12-09",
+ "note": "Limiares descritivos da camada de inteligência esportiva (spec Eduardo 06/12 §1–25; evolução 07/12 P0/P1). Não aprovam aposta, não alimentam V3/V7.1 nem seleções. INTEL-1.1: V3/V7.1 saem da classe esportiva (viram comparação posterior), triagem de todo o universo, mercados combinados descritivos, regimes de produção, contexto qualitativo. Mudança exige nova versão do protocolo. INTEL-1.2 (diretriz 09/12): elegibilidade de preço por cotação (idade, retirada, captura), reconstrução isolada do prospectivo, zonas de arremesso e compatibilidade descritiva (pbp ESPN), calendário dos adversários anteriores, Radar de Tendências. Nada disso alimenta V3/V7.1/E1, seleções nem a classe esportiva.",
  "metrics": [
   "pts",
   "reb",
@@ -134,5 +134,13 @@
   "absent_min_mpg": 20,
   "min_games_without": 3,
   "min_games_with": 5
+ },
+ "zonas": {
+  "min_share": 0.1,
+  "min_shots_def": 60,
+  "freq_rel": 0.08,
+  "eff_pp": 0.03,
+  "min_player_shots": 40,
+  "min_habit_shots": 200
  }
 }

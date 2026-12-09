@@ -58,7 +58,7 @@ def compact_metric(x):
         lv=x["levels"], mx=[dict(t=r["title"], k=r["kind"], c=[[c["lab"], c["n"], c["band"], c["idx"], c["mean"]] for c in r["cells"]]) for r in x["matrix"]],
         ex=x["exceptions"], op=dict(sim=(x["opp"] or {}).get("similar"), h2h=(x["opp"] or {}).get("h2h")),
         re=x["reaction"], oo=x.get("opportunity"), rf={k: v for k, v in x["refs"].items() if k != "v71_p_at"}, th=x["thesis"], an=x["answers"],
-        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"), cb=bool(x.get("combo")))
+        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"), cb=bool(x.get("combo")), ag=x.get("agenda"))
 
 
 def compact(doc, audit=None):
@@ -71,7 +71,7 @@ def compact(doc, audit=None):
             tri = {m: TRI.get(f"{doc['target_date']}|{gm['id']}|{pl['pid']}|{m}") for m in (pl.get("metrics") or {})}
             ps.append(dict(pid=pl["pid"], tid=pl["tid"], n=pl["n"], team=ABBR.get(pl["tid"], ""), status=pl.get("status"), lineup=pl.get("lineup"), cov=pl.get("coverage"),
                            pm=pl.get("proj_min"), e1=pl.get("e1_min"), proj=pl.get("projected"), log=pl.get("log"),
-                           reg=pl.get("regime"), rv=pl.get("regime_view"), opps=pl.get("opps"), cdep=pl.get("combo_dep"), tri=tri,
+                           reg=pl.get("regime"), rv=pl.get("regime_view"), opps=pl.get("opps"), cdep=pl.get("combo_dep"), tri=tri, zn=pl.get("zonas"),
                            m={m: dict(compact_metric(pl["metrics"][m]), cf=BK.confirmation(pl["metrics"][m], pl), inv=BK.invalidation(pl["metrics"][m], pl))
                               for m in ALL if m in (pl.get("metrics") or {})}))
         # camadas da defesa adversária: iguais para todos os jogadores da equipe → uma vez por equipe e métrica

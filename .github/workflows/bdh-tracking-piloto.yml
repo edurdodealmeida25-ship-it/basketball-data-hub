@@ -1,0 +1,30 @@
+name: BDH piloto de tracking (pesquisa, só leitura)
+# Diretriz 09/12 §5–6: sondagem limitada de fontes de tracking. Roda só nesta branch; não toca na operação nem nos registros.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-oiq0ow]
+    paths: ['research/tracking/fase2.py', '.github/workflows/bdh-tracking-piloto.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-tracking-piloto
+  cancel-in-progress: true
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt nba_api lxml html5lib
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Fase 2 (≤ 8 páginas públicas permitidas pelo robots; termos de uso; validação contra o box)
+        run: python research/tracking/fase2.py
+      - name: Gravar resultado na branch
+        run: |
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/tracking/out
+          git commit -m "piloto de tracking: resultado ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}

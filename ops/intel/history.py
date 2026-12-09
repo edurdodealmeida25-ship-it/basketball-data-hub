@@ -112,6 +112,62 @@ def _tercile(tab, date, team, invert=False):
     return 0 if r <= 1 / 3 else (2 if r > 2 / 3 else 1)
 
 
+def _relv(tab, date, team):
+    """Concessão do adversário até a véspera ÷ mediana das equipes naquela data (1,10 = cede 10% acima da mediana)."""
+    if tab is None or date not in tab.index:
+        return np.nan
+    row = tab.loc[date].dropna()
+    if team not in row.index or len(row) < 10 or not row.median():
+        return np.nan
+    return float(row[team] / row.median())
+
+
+AG_MIN_L5, AG_MIN_T = 4, 10
+
+
+def agenda(fr, m):
+    """Adversários anteriores (diretriz 09/12 §4): quanto da mudança recente acompanha a dificuldade do calendário. Descritivo e sem
+    vazamento (concessão de cada adversário até a véspera do jogo). Não separa causa: 'parte associada ao calendário' é uma conta
+    proporcional simples (a produção acompanharia a concessão do adversário), uma referência, não um efeito estimado."""
+    parts = COMBOS.get(m, (m,))
+    if not all(f"oppr_{c}" in fr for c in parts) or len(fr) < 8:
+        return None
+    if len(parts) > 1:   # combinado: média dos componentes ponderada pelo peso de cada um na temporada
+        w = np.array([max(fr[c].mean(), 1e-9) for c in parts])
+        rel = sum(wi * fr[f"oppr_{c}"] for wi, c in zip(w, parts)) / w.sum()
+    else:
+        rel = fr[f"oppr_{m}"]
+    out = {}
+    S = fr.assign(_r=rel)
+    for lab, w in (("temporada", S), ("L10", S.tail(10)), ("L5", S.tail(5))):
+        out[lab] = dict(n=int(len(w)), media=jf(w[m].mean(), 2), min=jf(w.mins.mean(), 1), por36=jf((w[m] / w.mins.clip(lower=1) * 36).mean(), 2),
+                        adv_rel=jf(w._r.mean(), 3), adv_n=int(w._r.notna().sum()),
+                        adv_fortes=int((w._r < 0.95).sum()), adv_permissivos=int((w._r > 1.05).sum()))
+    T, L = out["temporada"], out["L5"]
+    # INTEL-1.2: cobertura mínima de adversários com concessão conhecida (L5 ≥ 4 de 5; temporada ≥ 10 e ≥ 60%)
+    cov_ok = L["adv_n"] >= AG_MIN_L5 and T["adv_n"] >= AG_MIN_T and T["adv_n"] >= 0.6 * T["n"]
+    out["cobertura_ok"] = bool(cov_ok)
+    if not cov_ok:
+        out["txt"] = (f"Cobertura insuficiente da concessão dos adversários anteriores (L5 {L['adv_n']}/{L['n']}, temporada {T['adv_n']}/{T['n']}): "
+                      "sem leitura de calendário.")
+        return out
+    if not (T["media"] and T["media"] >= 1 and T["adv_rel"] and L["adv_rel"] and L["media"] is not None):   # média < 1: variação % sem sentido
+        out["txt"] = "Média da temporada baixa demais para variação percentual: sem leitura de calendário."
+        return out
+    obs = L["media"] / T["media"] - 1
+    cal = L["adv_rel"] / T["adv_rel"] - 1
+    mn = (L["min"] / T["min"] - 1) if T["min"] else None
+    p36 = (L["por36"] / T["por36"] - 1) if T["por36"] else None
+    out["L5_var"], out["L5_cal"], out["L5_resto"], out["L5_min_var"], out["L5_por36_var"] = jf(obs, 3), jf(cal, 3), jf(obs - cal, 3), jf(mn, 3), jf(p36, 3)
+    lab = ("calendário mais fácil" if cal >= 0.05 else "calendário mais difícil" if cal <= -0.05 else "calendário parecido com o da temporada")
+    out["txt"] = (f"L5 {obs:+.0%} contra a temporada. Exposição: minutos {mn:+.0%}" if mn is not None else f"L5 {obs:+.0%} contra a temporada. Exposição: minutos —")
+    out["txt"] += ((f"; por 36 min {p36:+.0%}" if p36 is not None else "") +
+                   f". Calendário: os adversários do L5 cederam {L['adv_rel']:.0%} da mediana da liga (temporada {T['adv_rel']:.0%}), {lab}; "
+                   f"pela referência proporcional, {cal:+.0%} da variação acompanha o calendário e {obs - cal:+.0%} não é associado a ele "
+                   "(não é efeito individual). Associação descritiva, não causa.")
+    return out
+
+
 OPP_LBL = {0: "forte (cede pouco)", 1: "intermediário", 2: "permissivo (cede muito)"}
 PACE_LBL = {0: "baixo", 1: "intermediário", 2: "alto"}
 
@@ -170,6 +226,8 @@ def player_games(p, t, g, pid, tid, date, pre_tabs, rest, starters):
     x["ast_opp"] = x.mates_fgm * x.mins / x.glen         # cestas dos companheiros enquanto em quadra (proxy)
     x["rest"] = [rest.get((a, b), np.nan) for a, b in zip(x.game_id, x.team_id)]
     x["home"] = x.home.map({True: 1, False: 0, 1: 1, 0: 0})
+    for m in METRICS:   # INTEL-1.2: concessão relativa NUMÉRICA do adversário até a véspera daquele jogo (sem vazamento)
+        x["oppr_" + m] = [_relv(pre_tabs.get(s, {}).get("conc_" + m), d, o) for s, d, o in zip(x.season_label, x.game_date, x.opp_team_id)]
     for m in METRICS:
         x["opp_" + m] = [_tercile(pre_tabs.get(s, {}).get("conc_" + m), d, o) for s, d, o in zip(x.season_label, x.game_date, x.opp_team_id)]
     pace_t = [_tercile(pre_tabs.get(s, {}).get("pace"), d, a) for s, d, a in zip(x.season_label, x.game_date, x.team_id)]

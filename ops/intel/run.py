@@ -91,7 +91,8 @@ def cmd_pre(z, kind=None):
         if not only:
             print("INTEL: nenhum jogo por começar nesta faixa")
             return None
-    doc = DS.build(z.players, z.teams, z.rec_dir, z.day_dir, z.records, z.mode, now=now, dist=z.dist, names=names, only_games=only)
+    pbp = getattr(z, "pbp_dir", None) or str(Path(z.book_dir) / "pbp")
+    doc = DS.build(z.players, z.teams, z.rec_dir, z.day_dir, z.records, z.mode, now=now, dist=z.dist, names=names, only_games=only, pbp_dir=pbp)
     CX.attach(doc, CX.load(z.book_dir, doc["target_date"], before=now))   # contexto qualitativo importado ANTES da edição
     frozen_utc = datetime.now(timezone.utc) if not z.now else now
     doc["sport_frozen_utc"] = frozen_utc.isoformat()
@@ -323,6 +324,7 @@ def main(argv=None):
         a.add_argument("--book-dir", required=True); a.add_argument("--mode", default="PRELIMINAR")
         a.add_argument("--dist"); a.add_argument("--page"); a.add_argument("--now")
         a.add_argument("--no-names", action="store_true")
+        a.add_argument("--pbp-dir", help="cache de arremessos ESPN (padrão: <book-dir>/pbp); ausente = sem zonas")
     a = sub.add_parser("auditar")
     a.add_argument("--players", required=True); a.add_argument("--teams", required=True)
     a.add_argument("--book-dir", required=True); a.add_argument("--day", required=True)

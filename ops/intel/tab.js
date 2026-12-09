@@ -46,6 +46,7 @@ function mesa(){
   const nP = I.games.reduce((a,g)=>a+g.players.length,0), nNo = I.games.reduce((a,g)=>a+g.players.filter(p=>!p.proj).length,0);
   const nMk = I.meta.market_info ? I.meta.market_info.players_metrics_with_market : 0;
   let h = `<h1>Inteligência esportiva</h1><p class="lead">${E(I.meta.date)} · ${E(I.meta.mode_label)} · linha esportiva congelada às ${E(I.meta.frozen_brt)} (Brasília) e cruzada depois com o mercado gravado · ${E(I.meta.kind)} · protocolo ${E(I.meta.protocol)}</p>`;
+  h += `<div class="itop"><button class="ibtn on" id="iradar">Radar de Tendências</button></div>`;
   h += figs([[nP,"jogadores analisados"],[nNo,"sem projeção do V7.1"],[nMk,"jogador × métrica com casa"],[cnt(ORDER[0]),"fundamentadas"],[cnt(ORDER[1]),"condicionais"],[cnt(ORDER[2]),"experimentais"],[cnt(ORDER[3]),"alertas"],[cnt(ORDER[4]),"inconclusivas"],[all.filter(z=>iaSt(z.x)==="ia1"||iaSt(z.x)==="ia2").length,"lados com interpretação da IA"]]);
   const cv = I.meta.coverage;
   if (cv) h += `<div class="sec"><h3>Cobertura da investigação</h3>${figs([[cv.universo,"jogador × métrica no universo"],[pc(cv.cobertura_automatica??cv.cobertura_estruturada),"cobertura automática (não é IA)"],[cv.disponibilizados_triagem??cv.triados,"disponibilizados para triagem"],[cv.disponibilizados_aprofundamento??cv.aprofundados,"enviados para aprofundamento"],[cv.sem_leitura,"sem leitura (motivo explícito)"]])}${cv.aprofundados_aceitos_ia!=null?figs([[cv.aprofundados_aceitos_ia,"aprofundados aceitos pela IA"],[cv.revisao_excecao_registrada?`sim · ${cv.excecoes_registradas} exceções`:"não registrada","revisão por exceção da triagem"],[cv.nao_interpretados_ia,"não interpretados pela IA"],[pc(cv.cobertura_ia),"cobertura da IA"]]):`<p class="mu">Interpretação da IA ainda não registrada para esta edição.</p>`}<p class="mu">Cobertura automática = leitura esportiva automática (aprofundados + triados), não interpretação da IA. Triagem só esportiva (sem mercado, sem V3/V7.1). Sem leitura: ${Object.entries(cv.sem_leitura_motivos||{}).map(([k,v])=>`${E(k)} ${v}`).join(" · ")||"—"}. ${K.calc}</p></div>`;
@@ -63,6 +64,7 @@ function mesa(){
   if (I.audit) h += auditBlock();
   el.innerHTML = h;
   el.querySelectorAll("[data-g]").forEach(r => r.onclick = () => go({v:"jogo", g:r.dataset.g}));
+  $i("iradar").onclick = () => go({v:"radar"});
   const upd = () => { ["fg","fm","fs","fsc","fc","fia"].forEach(k => S[k] = $i("i"+k).value); S.q = $i("iq").value; list(all); };
   ["ifg","ifm","ifs","ifsc","ifc","ifia"].forEach(i => $i(i).onchange = upd); $i("iq").oninput = upd; list(all);
 }
@@ -167,6 +169,7 @@ function ficha(){
   h += `<div class="sec"><h3>Interação com o adversário</h3>${lay?`<div class="tw"><table><tr><th>Camada</th><th>Valor</th><th>Ranking</th><th>Nota</th></tr>${lay.map(l=>`<tr><td>${E(l.lab)}</td><td>${E(l.val)}</td><td>${E(l.rank)}</td><td>${E(l.note)}</td></tr>`).join("")}</table></div>`:""}
     <p class="qa"><b>Funções semelhantes contra esta defesa:</b> ${E((op.sim||{}).txt||"—")} ${K.calc}</p><p class="qa"><b>Confrontos diretos na amostra:</b> ${op.h2h&&op.h2h.length?op.h2h.map(r=>`${E(r.d)}: ${n1(r.v,0)} (${n1(r.min,0)} min)`).join(" · "):"nenhum"}</p>
     <p class="mu">Concessão absoluta e influência relativa ficam separadas; nenhuma vira multiplicador da projeção.</p></div>`;
+  h += zoneBlock(g, p, x);
   const oo = x.oo;
   h += `<div class="sec"><h3>Oportunidades e roteiro</h3>${oo?`<div class="tw"><table><tr><th>Componente</th><th>Valor</th><th>Previsibilidade</th></tr>${oo.rows.map(r=>`<tr><td>${E(r.lab)}</td><td>${n1(r.v)}</td><td>${E(r.tier)}</td></tr>`).join("")}<tr><td>${E(oo.part.lab)}</td><td>${pc(oo.part.v)}</td><td>participação</td></tr></table></div><p class="mu">${E(oo.note)}</p>`:""}
     <div class="tw"><table><tr><th>Placar final</th><th>Jogos</th><th>Min</th><th>${MKs[S.m]}</th><th>Por 36 min</th><th>FGA</th></tr>${x.re.groups.map(r=>`<tr><td>${E(r.lab)}</td><td>${r.n} <span class="mu">${E(r.band)}</span></td><td>${n1(r.mins)}</td><td>${n1(r.v)}</td><td>${n1(r.rate)}</td><td>${n1(r.fga)}</td></tr>`).join("")}</table></div><p class="mu">${E(x.re.note)} Roteiro de hoje (referência de risco, não previsão): ${E(g.ctx.script||"—")}.</p></div>`;
@@ -246,7 +249,102 @@ function regBlock(g, p, x){
   if (cq.length) h += `<p class="qa"><b>Contexto qualitativo importado ${K.int}:</b></p><ul>${cq.map(c=>`<li><b>${E(c.status)}</b> · ${E(c.tipo)} · ${E(c.informacao)} — ${E(c.interpretacao)} <span class="mu">(${E(c.fonte)}, ${E(c.publicado_utc||c.coletado_utc)}, confiança ${E(c.confianca)}; não altera projeções)</span></li>`).join("")}</ul>`;
   return h + `</div>`;
 }
-function render(){ if (S.v==="jogo") jogo(); else if (S.v==="ficha") ficha(); else mesa(); }
+// ------------------------------------------------------------------ INTEL-1.2: Radar de Tendências (§17) — triagem visual do universo, sem pontuação
+const ODMIN = 1.50;   // filtro de investigação configurável na tela; não é aprovação econômica
+function radarRows(){
+  const out = [];
+  for (const g of I.games) for (const p of g.players) for (const [m,x] of Object.entries(p.m||{})) {
+    if (!p.log) continue;
+    const v = vals(p,m), mk = x.mk||{};
+    for (const s of ["Over","Under"]) {
+      const t = x.th[s]; if (t.level==null) continue;
+      const sv = (mk.sides||{})[s]||{};
+      const L = sv.exec_line ?? (mk.available ? mk.line : t.level);
+      const all = fAt(v,L,s), l10 = fAt(v.slice(-10),L,s), l5 = fAt(v.slice(-5),L,s);
+      const seq = v.slice(-10).map(a => a===L ? "=" : ((s==="Over"?a>L:a<L) ? "✓" : "✗"));
+      const h2h = ((x.op||{}).h2h||[]);
+      const h2hk = h2h.filter(r => s==="Over" ? r.v>L : r.v<L).length;
+      const id = x.id||{}, mins = id.min||{};
+      const mL10 = (mins.L10||{}).mean, mT = (mins.temporada||{}).mean;
+      const dMin = mL10!=null && mT ? mL10/mT-1 : null;
+      const regs = ((p.reg||{}).changes||[]).filter(c=>!String(c.current||"").startsWith("encerrada"));
+      // zonas só nas métricas de arremesso; em 3PM só as zonas de 3 (nunca a compatibilidade do perfil inteiro)
+      const Z3 = ["c3_a","c3_b","ab3"], zcAll = (p.zn||{}).compat;
+      const zr = zcAll && ["pts","fg3m","pr","pa","pra"].includes(m) ? zcAll.zonas.filter(q => m!=="fg3m" || Z3.includes(q.z)) : null;
+      // INTEL-1.2: favorável/contrário só pelas leituras inequívocas (misto e sem referência ficam fora)
+      const ZF = ["cede volume e eficiência","cede volume (eficiência habitual)","cede eficiência (volume habitual)"], ZR = ["restringe volume e eficiência","restringe volume","restringe eficiência"];
+      const zw = f => zr.filter(q=>f(q.leitura)).reduce((a,q)=>a+(q.share_jogador||0),0);
+      const zc = zr ? {peso_cede: zw(l=>ZF.includes(l)), peso_restringe: zw(l=>ZR.includes(l)), peso_misto: zw(l=>l.startsWith("misto")),
+                       peso_insuficiente: zw(l=>l.startsWith("informação")||l.includes("sem referência"))} : null;
+      const contra = t.flags.filter(f=>"CD".includes(f.w)).length;
+      out.push({g,p,m,x,s,t,L,house: !!mk.available, odd: sv.exec_odd ?? null, book: sv.exec_book, age: sv.exec_age_min, all, l10, l5, seq, h2h, h2hk, mL10, mT, dMin,
+        proj: p.e1 ?? p.pm, st5: id.st5, regs, zc, contra, ag: x.ag, ia: iaSt(x), tri: ((p.tri||{})[m]||{}).d, rel: (x.op||{}).rel_v});
+    }
+  }
+  return out;
+}
+function radar(){
+  const R = radarRows();
+  let h = `<div class="itop"><button class="ibtn" data-mesa>← Mesa</button></div><h1>Radar de Tendências</h1>
+  <p class="lead">Todo o universo com nível esportivo (inclusive fora das seleções do V7.1). Linha = a da casa quando há preço executável; senão, a principal da casa; sem casa, o nível esportivo. Frequência histórica não é probabilidade. Não há pontuação: a ordem é só a frequência no L10.</p>
+  <div class="gl">${K.calc} triagem automática · ${K.int} interpretação da IA (coluna "Análise"). Preço = melhor cotação EXECUTÁVEL (idade própria dentro do limite); vencidas e retiradas não aparecem aqui. Odd mínima ${ODMIN.toFixed(2).replace(".",",")} é filtro de investigação, não aprovação.</div>
+  <div class="itop"><select id="rg"><option value="all">Todos os jogos</option>${I.games.map(g=>`<option value="${E(g.id)}">${E(gname(g))}</option>`).join("")}</select>
+  <select id="rm"><option value="all">Todos os mercados</option>${Object.entries(MK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+  <select id="rs"><option value="all">Over e Under</option><option>Over</option><option>Under</option></select>
+  <select id="rf"><option value="0">Freq. L10: qualquer</option><option value="0.6">L10 ≥ 60%</option><option value="0.7" selected>L10 ≥ 70%</option><option value="0.8">L10 ≥ 80%</option></select>
+  <label class="mu">odd ≥ <input id="ro" type="number" step="0.05" value="${ODMIN}" style="width:5em"></label>
+  <select id="rp"><option value="house" selected>Com linha da casa</option><option value="yes">Só com preço executável</option><option value="all">Todo o universo (inclui níveis sem casa)</option></select>
+  <select id="rx"><option value="all">Matchup: todos</option><option value="cede">Zonas: defesa cede o perfil</option><option value="rest">Zonas: defesa restringe</option><option value="perm">Concessão relativa ≥ 105%</option><option value="forte">Concessão relativa ≤ 95%</option></select>
+  <select id="rmin"><option value="all">Minutos: todos</option><option value="up">L10 ≥ +8% vs temporada</option><option value="down">L10 ≤ −8%</option></select>
+  <select id="rr"><option value="all">Regime: todos</option><option value="reg">Com mudança em vigor</option><option value="tit">Titularidade mudou (L5 × temporada)</option></select>
+  <select id="rc"><option value="all">Contradições: todas</option><option value="0">Sem contradição</option><option value="1">Com contradição</option></select>
+  <select id="ria"><option value="all">Análise: todas</option>${Object.entries(IAL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+  <input class="q" id="rq" type="search" placeholder="Jogador ou time"></div><p class="mu" id="rn"></p><div class="tw" id="rl"></div>`;
+  el.innerHTML = h; bindTop();
+  const val = id => $i(id).value;
+  const draw = () => {
+    const q = val("rq").trim().toLowerCase(), fmin = +val("rf"), omin = +val("ro")||0;
+    let z = R.filter(r => (val("rg")==="all"||r.g.id===val("rg")) && (val("rm")==="all"||r.m===val("rm")) && (val("rs")==="all"||r.s===val("rs"))
+      && (r.l10.f??0) >= fmin && (val("rp")!=="house" || r.house) && (r.odd==null ? val("rp")!=="yes" : r.odd >= omin)
+      && (val("rx")==="all" || (val("rx")==="cede" && r.zc && (r.zc.peso_cede||0) >= 0.3) || (val("rx")==="rest" && r.zc && (r.zc.peso_restringe||0) >= 0.3)
+          || (val("rx")==="perm" && r.rel!=null && r.rel>=1.05) || (val("rx")==="forte" && r.rel!=null && r.rel<=0.95))
+      && (val("rmin")==="all" || (val("rmin")==="up" && r.dMin!=null && r.dMin>=0.08) || (val("rmin")==="down" && r.dMin!=null && r.dMin<=-0.08))
+      && (val("rr")==="all" || (val("rr")==="reg" && r.regs.length) || (val("rr")==="tit" && r.st5!=null && r.x.id && r.x.id.st!=null && Math.abs(r.st5-r.x.id.st)>=0.4))
+      && (val("rc")==="all" || (val("rc")==="0" ? !r.contra : r.contra>0)) && (val("ria")==="all" || r.ia===val("ria"))
+      && (!q || (r.p.n+" "+r.p.team+" "+gname(r.g)).toLowerCase().includes(q)));
+    z.sort((a,b)=>(b.l10.f??0)-(a.l10.f??0) || (b.all.f??0)-(a.all.f??0));
+    $i("rn").textContent = `${z.length} de ${R.length} lados. Toque numa linha para abrir a origem da tendência.`;
+    $i("rl").innerHTML = `<table><tr><th>Jogador</th><th>Mercado</th><th>Lado · linha</th><th>Odd (casa · idade)</th><th>Últimos 10</th><th>Temp · L10 · L5</th><th>H2H</th><th>Min L10 / temp · proj.</th><th>Tit. L5</th><th>Matchup</th><th>Calendário L5</th><th>Regime</th><th>Contra</th><th>Análise</th></tr>` +
+      z.slice(0,300).map((r,i)=>`<tr class="row" data-ri="${R.indexOf(r)}"${r.g.started?' style="opacity:.55"':""}><td><b>${E(r.p.n)}</b><br><span class="mu">${E(r.p.team)} · ${E(gname(r.g))} ${E(r.g.tip)}</span></td><td>${MKs[r.m]}</td>
+        <td>${r.s==="Over"?"Mais":"Menos"} de ${n1(r.L)}${r.L!==r.t.level?`<br><span class="mu">nível esp. ${n1(r.t.level)}</span>`:""}</td>
+        <td>${r.odd?`<b>${od(r.odd)}</b><br><span class="mu">${E(r.book||"")} · ${r.age??"–"} min</span>`:'<span class="mu">sem preço executável</span>'}</td>
+        <td style="font-family:monospace;white-space:nowrap">${r.seq.join("")}</td>
+        <td>${pc(r.all.f)} · <b>${pc(r.l10.f)}</b> · ${pc(r.l5.f)}<br><span class="mu">${r.all.k}/${r.all.d}</span></td>
+        <td>${r.h2h.length?`${r.h2hk}/${r.h2h.length}<br><span class="mu">${r.h2h.map(q=>n1(q.v,0)).join(" ")}</span>`:"–"}</td>
+        <td>${n1(r.mL10,0)} / ${n1(r.mT,0)}${r.dMin!=null?` <span class="mu">(${r.dMin>0?"+":""}${Math.round(100*r.dMin)}%)</span>`:""}<br><span class="mu">proj. ${n1(r.proj,0)}</span></td>
+        <td>${pc(r.st5)}</td>
+        <td>${r.rel!=null?`conc. ${pc(r.rel)}`:""}${r.zc?`<br><span class="mu">zonas: cede ${pc(r.zc.peso_cede)} · restringe ${pc(r.zc.peso_restringe)} · misto ${pc(r.zc.peso_misto)} · sem ref. ${pc(r.zc.peso_insuficiente)}</span>`:""}</td>
+        <td>${r.ag&&r.ag.L5_var!=null?`${r.ag.L5_var>0?"+":""}${Math.round(100*r.ag.L5_var)}% <span class="mu">(calend. ${r.ag.L5_cal>0?"+":""}${Math.round(100*r.ag.L5_cal)}%)</span>`:"–"}</td>
+        <td>${r.regs.length?E(r.regs.map(c=>c.kind).join(", ")):"–"}</td><td>${r.contra||"–"}</td><td>${iab(r.x)}<br><span class="mu">${E(r.tri||"")}</span></td></tr>`).join("") + `</table>${z.length>300?`<p class="mu">Mostrando 300 de ${z.length}; refine os filtros.</p>`:""}`;
+    $i("rl").querySelectorAll("[data-ri]").forEach(tr => tr.onclick = () => { const r = R[+tr.dataset.ri]; go({v:"ficha", g:r.g.id, p:r.p.pid, m:r.m, lv:r.L}); });
+  };
+  ["rg","rm","rs","rf","ro","rp","rx","rmin","rr","rc","ria"].forEach(i => $i(i).onchange = draw); $i("rq").oninput = draw; $i("ro").oninput = draw; draw();
+}
+function zoneBlock(g, p, x){
+  const zn = p.zn, ag = x.ag;
+  let h = "";
+  if (ag && ag.txt) h += `<div class="sec"><h3>Adversários anteriores (calendário) ${K.calc}</h3><div class="tw"><table><tr><th></th><th>Jogos</th><th>Média</th><th>Min</th><th>Por 36</th><th>Concessão dos adversários (mediana = 100%)</th><th>Fortes / permissivos</th></tr>${["temporada","L10","L5"].map(k=>{const w=ag[k]; return w?`<tr><td>${k}</td><td>${w.n}</td><td>${n1(w.media)}</td><td>${n1(w.min,0)}</td><td>${n1(w.por36)}</td><td>${pc(w.adv_rel)} <span class="mu">(${w.adv_n} com dado)</span></td><td>${w.adv_fortes} / ${w.adv_permissivos}</td></tr>`:"";}).join("")}</table></div><p class="qa">${E(ag.txt)}</p><p class="mu">Concessão de cada adversário até a véspera daquele jogo (sem vazamento). Referência proporcional, não efeito estimado.</p></div>`;
+  if (zn && zn.perfil && zn.perfil.zonas) {
+    const pf = zn.perfil, c = zn.compat;
+    const dz = (((g.teams||{})[String(p.tid===+g.home?g.away:g.home)]||{}).defesa_zonas||{}).perfil;
+    const D = dz ? Object.fromEntries(dz.zonas.map(z=>[z.z,z])) : {};
+    h += `<div class="sec"><h3>Zonas de arremesso × defesa de hoje ${K.obs}</h3><p class="mu">Play-by-play da ESPN até a véspera (${pf.n} arremessos em ${pf.jogos} jogos). Defesa = arremessos dos adversários contra ela × hábito desses adversários contra os outros times (só adversários com referência). Arremessos sem coordenada válida ficam em zona desconhecida (${pc((pf.cobertura||{}).zona_desconhecida)} da base). Descritivo: não é multiplicador.</p>
+      <div class="tw"><table><tr><th>Zona</th><th>Tent./jogo</th><th>% do perfil (L10)</th><th>FG% (liga)</th><th>Pts/arremesso</th><th>Defesa: freq. relativa</th><th>Defesa: FG − esperado</th><th>Amostra def.</th><th>Leitura</th></tr>${pf.zonas.map(z=>{const d=D[z.z]||{}; const cr=((c||{}).zonas||[]).find(q=>q.z===z.z); return `<tr${(z.share||0)>=0.1?' style="font-weight:600"':""}><td>${E(z.lbl)}</td><td>${n1(z.fga_j)}</td><td>${pc(z.share)} (${pc(z.share_l10)})</td><td>${pc(z.fg)} (${pc(z.fg_liga)})</td><td>${n1(z.pps,2)}</td><td>${pc(d.freq_rel)}</td><td>${d.eff_pp!=null?(d.eff_pp>0?"+":"")+n1(100*d.eff_pp)+" p.p.":"–"}</td><td>${d.n??"–"}${d.cobertura_ref!=null?` <span class="mu">(${pc(d.cobertura_ref)} c/ ref.)</span>`:""}</td><td>${E(cr?cr.leitura:"")}</td></tr>`;}).join("")}</table></div>
+      ${c?`<p class="qa">${E(c.txt)}</p>`:""}<p class="mu">Rótulos da ESPN no perfil: ${Object.entries(pf.rotulos_espn||{}).map(([k,v])=>`${E(k)} ${pc(v)}`).join(" · ")}. ${E(pf.nota)}.</p></div>`;
+  } else if (zn && zn.perfil && zn.perfil.txt) h += `<div class="sec"><h3>Zonas de arremesso</h3><p class="mu">${E(zn.perfil.txt)}</p></div>`;
+  return h;
+}
+function render(){ if (S.v==="jogo") jogo(); else if (S.v==="ficha") ficha(); else if (S.v==="radar") radar(); else mesa(); }
 // aba na barra de guias da interface
 const tabs = document.getElementById("tabs");
 if (tabs && !tabs.querySelector('[data-k="intel"]')) { const a = document.createElement("a"); a.href = "#intel"; a.dataset.k = "intel"; a.innerHTML = `Inteligência<small>${sides().filter(z=>z.t.integrated===ORDER[0]).length} fund.</small>`; tabs.appendChild(a); }

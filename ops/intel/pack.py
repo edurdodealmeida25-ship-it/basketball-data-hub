@@ -38,7 +38,8 @@ QUESTIONS = {
     "28": "Existe evidência de precificação inadequada ou apenas divergência?", "29": "O diferencial está nos dados, na interpretação, no contexto ou no preço?",
     "30": "Qual é a principal evidência contrária?", "31": "Como podemos verificar prospectivamente essa hipótese?"}
 
-SOURCES = ["curva", "matriz", "excecoes", "identidade", "adversario", "oportunidades", "reacao", "refs_v3_v71", "e1", "disponibilidade", "mercado"]
+SOURCES = ["curva", "matriz", "excecoes", "identidade", "adversario", "oportunidades", "reacao", "refs_v3_v71", "e1", "disponibilidade", "mercado",
+           "zonas", "adversarios_anteriores"]   # INTEL-1.2: zonas (pbp ESPN, descritivo) e calendário dos adversários anteriores
 
 # INTEL-1.1: 14 (V7.1) e 15 (E1) saem da leitura esportiva e vão para a etapa 2 (comparação com motores e mercado), depois do congelamento
 SPORT_Q = [str(i) for i in range(1, 14)] + ["16", "17"]
@@ -75,7 +76,8 @@ INSTR_MARKET = (
     "Sem probabilidade confiável, não declare vantagem econômica. Avalie a linha REAL oferecida pela própria frequência dela ('linhas'), sem "
     "transportar a sustentação de um nível esportivo mais favorável. 'odd_consenso_fonte_nao_e_preco_*' é a referência da fonte (não é preço "
     "de nenhuma casa); 'melhor_atual_*' é o melhor preço de uma casa na ÚLTIMA captura válida, com 'casa_melhor_atual_*' e a idade da própria "
-    "cotação ('idade_melhor_atual_*_min'); 'melhor_historico_dia_*' é só histórico (pode ter sido retirado) e 'linha_*_retirada' marca linha que "
+    "cotação ('idade_melhor_atual_*_min'); só entram cotações executáveis (idade própria dentro do limite, oferta não retirada: 'estado_oferta', 'cotacoes_fora_da_mesa'); "
+    "'melhor_historico_dia_*' é só histórico (pode ter sido retirado) e 'linha_*_retirada' marca linha que "
     "sumiu da última captura. Sem margem só com os dois lados da mesma casa e linha. Veja 'idade_cotacao_min' (idade da captura no momento "
     "em que este pacote foi gerado). Não invente odds ou linhas alternativas não capturadas: ausência na coleta não é inexistência na casa. "
     "Indique a linha esportiva a buscar mesmo que nenhuma casa a ofereça. Use 'fatos' para odds, casas, horário e direção do movimento "
@@ -164,7 +166,8 @@ def market_facts(mk, use_utc=None):
              odd_consenso_fonte_nao_e_preco_under=mk.get("cons_under", mk.get("under")),
              odd_justa_fonte_over=mk.get("fair_over"), odd_justa_fonte_under=mk.get("fair_under"), sem_margem_over_mesma_casa=mk.get("nv_over"),
              casas_na_linha=mk.get("books_same_line"), casas=mk.get("n_books"), captura_utc=mk.get("capture_utc"),
-             desatualizada=bool(mk.get("stale")))
+             desatualizada=bool(mk.get("stale")), estado_oferta=mk.get("offer_state"),
+             cotacoes_fora_da_mesa=mk.get("n_excluded"))   # INTEL-1.2: vencidas, retiradas ou de idade desconhecida (só histórico)
     if use_utc is not None and mk.get("capture_utc"):
         F["idade_captura_min"] = F["idade_cotacao_min"] = round((use_utc - pd_ts(mk["capture_utc"])).total_seconds() / 60)
         F["desatualizada"] = F["idade_cotacao_min"] > PAR["market"]["stale_minutes"]
@@ -230,7 +233,26 @@ def sport_item(gm, pl, m, x, target):
         redistribuicao=[dict(ausente=z["n"], situacao=z.get("situacao"), jogos_sem=z.get("n_without"), este_jogador=next((r for r in z["rows"] if r["pid"] == pl["pid"]), None))
                         for z in (gm["teams"].get(str(pl["tid"])) or {}).get("redistribution", [])],
         dependencia_componentes=(pl.get("combo_dep") or {}).get(m) if x.get("combo") else None,
+        adversarios_anteriores=x.get("agenda"),
+        zonas=zone_view(pl, m),
         contexto_qualitativo=[c for c in (gm.get("contexto") or []) if c.get("jogador") in (None, "", pl["n"]) and c.get("equipe") in (None, "", gm["an"] if pl["tid"] == gm["away"] else gm["hn"])])
+
+
+ZONE_METRICS = {"pts": None, "pr": None, "pa": None, "pra": None, "fg3m": ("c3_a", "c3_b", "ab3")}
+
+
+def zone_view(pl, m):
+    """Zonas e compatibilidade com a defesa de hoje (INTEL-1.2): só para métricas de arremesso; descritivo, sem multiplicador."""
+    if m not in ZONE_METRICS or not pl.get("zonas"):
+        return None
+    c = (pl["zonas"] or {}).get("compat")
+    if not c:
+        return dict(txt=((pl["zonas"].get("perfil") or {}).get("txt") or "sem perfil de zonas suficiente"))
+    keep = ZONE_METRICS[m]
+    rows = [{k: r[k] for k in ("lbl", "share_jogador", "share_l10", "fg_jogador", "fg_liga", "defesa_freq_rel", "defesa_eff_pp", "defesa_n", "leitura", "rank")}
+            for r in c["zonas"] if keep is None or r["z"] in keep]
+    tags = (pl["zonas"].get("perfil") or {}).get("rotulos_espn")
+    return dict(compat=rows, txt=c["txt"], rotulos_espn=tags, fonte="pbp ESPN até a véspera; rótulos = texto da jogada, não tracking")
 
 
 def market_item(gm, pl, m, x, target, frozen, use_utc=None):
@@ -251,7 +273,7 @@ def market_item(gm, pl, m, x, target, frozen, use_utc=None):
                                        "hist_under_book", "hist_under_utc", "books", "books_hist", "ctx_today", "eval_over", "eval_under", "dist_over", "dist_under")}
                 for z in mk.get("ladder", [])],
         movimento=mk.get("movement"), origem=mk.get("origin"),
-        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "div_pp", "odd", "chase_recent", "offered",
+        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "v71_sem_devolucao", "div_pp", "odd", "chase_recent", "offered",
                                                                       "exec_line", "exec_odd", "exec_book", "exec_age_min", "scenarios")}
                for s in ("Over", "Under")},
         classe_integrada_automatica={s: th[s].get("integrated") for s in ("Over", "Under")}))
@@ -665,6 +687,8 @@ def import_response(pack_path, resp_path, book_dir, now=None):
                                                                consenso_fonte_nao_e_preco=[F.get("odd_consenso_fonte_nao_e_preco_over", F.get("odd_consenso_over")),
                                                                                            F.get("odd_consenso_fonte_nao_e_preco_under", F.get("odd_consenso_under"))],
                                                                idade_cotacao_min=F.get("idade_cotacao_min", F.get("minutos_desde_captura"))))
+        if ctx["preco"]:
+            ctx["preco"].update(price_age_at_import(F, pack.get("generated_utc"), now))
         items.append(dict(it, record_id=br.get("record_id"), interpretation_id=f"{rsha}:{it['key']}", temporal=temporal, inicio_utc=p["inicio_utc"], jogador=p["jogador"], metrica=p["metrica"], **ctx))
     rec = dict(etapa=etapa, pack_id=pack["pack_id"], pack_sha256=pack.get("pack_sha256"), resposta_sha256=hashlib.sha256(raw.encode()).hexdigest()[:16],
                protocol=pack["protocol"], target_date=target, mode=mode, edition_stamp=stamp, kind=pack.get("kind"), sport_pack_id=pack.get("sport_pack_id"),
@@ -675,6 +699,21 @@ def import_response(pack_path, resp_path, book_dir, now=None):
                triagem=tri, cobertura=pack.get("cobertura"))
     fo.write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return fo, rec
+
+
+def price_age_at_import(F, pack_utc, now):
+    """INTEL-1.2: idade de CADA cotação (melhor atual da linha principal) no pacote e na importação. Cotação que passa do limite
+    entre a geração do pacote e a importação (ou de idade desconhecida) não é executável na importação: fica só como histórico."""
+    ln = F.get("linha_principal")
+    gap = (now - pd_ts(pack_utc)).total_seconds() / 60 if pack_utc else None
+    out = {}
+    for sd in ("over", "under"):
+        a = F.get(f"idade_melhor_atual_{sd}_{ln}_min")
+        ai = None if a is None or gap is None else round(a + gap)
+        out[f"idade_{sd}_no_pacote_min"], out[f"idade_{sd}_na_importacao_min"] = a, ai
+        out[f"executavel_{sd}_na_importacao"] = (None if F.get(f"melhor_atual_{sd}_{ln}") is None else
+                                                bool(ai is not None and 0 <= ai <= PAR["market"]["book_stale_minutes"]))
+    return out
 
 
 def pd_ts(s):
@@ -696,8 +735,11 @@ def merge_ai(doc, recs):
     """Interpretações da MESMA edição entram como 'ai' (esporte + mercado, última importação de cada etapa).
     Interpretações de edições anteriores NÃO são associadas: aparecem como 'ai_prev', rotuladas com a edição de origem."""
     target, stamp = doc["target_date"], edition_stamp(doc)
+    dk = doc.get("kind") or "prospectivo"
     cur, prev = {}, {}
     for r in recs or []:
+        if (r.get("kind") or "prospectivo") != dk:   # INTEL-1.2: interpretação de reconstrução nunca entra no prospectivo (nem o contrário)
+            continue
         for it in r.get("items", []):
             v = dict(it, etapa=r["etapa"], interpreter=r.get("interpreter"), imported_utc=r.get("imported_utc"), edicao=f"{r['mode']} {r['edition_stamp']}",
                      registro=r.get("record_file"))
