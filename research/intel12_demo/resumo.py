@@ -30,6 +30,11 @@ for gm in doc["games"]:
             if mk.get("available"):
                 n["mercado"] += 1
                 n["excluidas"] += mk.get("n_excluded") or 0
+                for z in mk.get("ladder", []):
+                    for e in (z.get("excl_over") or []) + (z.get("excl_under") or []):
+                        mot = e["motivo"].split(" (")[0]
+                        n.setdefault("motivos", {})[mot] = n.setdefault("motivos", {}).get(mot, 0) + 1
+                n.setdefault("estado_oferta", {})[mk.get("offer_state", "")[:40]] = n.setdefault("estado_oferta", {}).get(mk.get("offer_state", "")[:40], 0) + 1
                 n["retiradas"] += str(mk.get("offer_state", "")).startswith("retirada")
                 n["exec"] += any(sv.get("exec_odd") for sv in (mk.get("sides") or {}).values())
         if z.get("compat") and len(ex) < 6 and pl.get("metrics", {}).get("pts"):

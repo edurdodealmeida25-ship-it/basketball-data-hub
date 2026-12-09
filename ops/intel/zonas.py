@@ -95,7 +95,7 @@ class Zones:
     """Perfis até a véspera de `target`. Jogos/jogadores ESPN casados com os IDs da NBA: time pela sigla; jogador pelo nome no MESMO
     jogo e time, confirmado pelo número de arremessos de quadra igual ao box do BDH (nunca só pelo nome)."""
 
-    def __init__(self, pbp_dir, p, target, season):
+    def __init__(self, pbp_dir, p, target, season, names=None):
         self.ok, self.why = False, None
         C = load_cache(pbp_dir, season) if pbp_dir else None
         if C is None:
@@ -116,18 +116,20 @@ class Zones:
         S["team"], S["opp"] = S.team.astype(int), S.opp.astype(int)
         self.S, self.target = S, pd.Timestamp(target)
         self.cover = dict(jogos=int(G.game_id.nunique()), ultima_data=str(G.date.max().date()) if len(G) else None, arremessos=int(len(S)))
-        self._link(C["players"], p, G)
+        self._link(C["players"], p, G, names)
         self.lg = self._rates(S)
         self.ok = True
         self._def = {}
 
     # ---------------------------------------------------------------- vínculo de jogadores
-    def _link(self, PL, p, G):
+    def _link(self, PL, p, G, names=None):
         self.a2p = {}
+        if "player_name" not in p and names:   # o box da billmill não tem nome: usa o registro de nomes da rotina (player_id → nome)
+            p = p.assign(player_name=p.player_id.map(lambda i: names.get(int(i))))
         if "player_name" not in p:
             self.cover["jogadores"] = "box sem nome: perfil individual indisponível"
             return
-        box = p[(p.game_date < self.target) & (p.mins > 0)][["player_id", "player_name", "team_id", "game_date", "fga"]].copy()
+        box = p[(p.game_date < self.target) & (p.mins > 0)][["player_id", "player_name", "team_id", "game_date", "fga"]].dropna(subset=["player_name"]).copy()
         box["k"] = box.player_name.map(norm)
         PL = PL.merge(G[["game_id", "date"]], on="game_id")
         PL["k"] = PL.name.map(norm)

@@ -231,3 +231,10 @@ def test_dossier_attaches_zones_and_agenda(env, zenv):
     # sem cache: a camada segue sem zonas (fonte complementar ausente não interrompe)
     d0 = DS.build(zenv["pp"], env["t"], env["rec"], env["day"], None, "T30", now=now, names=env["names"], pbp_dir="/nao/existe")
     assert "zonas" not in d0["games"][0]["players"][0] and d0["sources"]["zonas"].startswith("cache")
+
+
+def test_zones_link_with_name_registry_when_box_has_no_names(zenv):
+    p = zenv["p"].rename(columns={"minutes_numeric": "mins"}).drop(columns=["player_name"])
+    names = {int(i): f"Jogador {i}" for i in p.player_id.unique()}
+    zn = ZZ.Zones(zenv["pbp"], p, "2026-12-10", "2026-27", names=names)
+    assert zn.cover["jogadores_casados"] > 0.9 and zn.player(int(p.player_id.iloc[0]))["n"] > 0

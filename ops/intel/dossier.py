@@ -125,7 +125,7 @@ def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, 
     try:
         import zonas as ZZ
         season = str(g.season_label.iloc[-1]) if len(g) else None
-        ZN = ZZ.Zones(pbp_dir, p, target, season) if pbp_dir and season else None
+        ZN = ZZ.Zones(pbp_dir, p, target, season, names=names) if pbp_dir and season else None
         if ZN is not None and ZN.ok:
             ZR, ZNT = ZN.ranks(sorted(set(g[g.season_label == season].team_id.astype(int))))
     except Exception as ex:   # noqa: BLE001
