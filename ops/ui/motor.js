@@ -18,15 +18,26 @@ const STL = {available:"disponível",probable:"provável",questionable:"em dúvi
 const SECS = ["Contexto esportivo","Identidade","Interação entre as equipes","Roteiro provável","Minutos, rotações e oportunidades",
   "Projeções e probabilidades","Inteligência de mercado","Oportunidades identificadas","Fundamentação das seleções","Riscos e ressalvas"];
 const SHORT = ["Contexto","Identidade","Interação","Roteiro","Minutos","Projeções","Mercado","Oportunidades","Fundamentação","Riscos"];
-const TEAMS = {ATL:["Atlanta Hawks","atl"],BOS:["Boston Celtics","bos"],BKN:["Brooklyn Nets","bkn"],CHA:["Charlotte Hornets","cha"],CHI:["Chicago Bulls","chi"],
-  CLE:["Cleveland Cavaliers","cle"],DAL:["Dallas Mavericks","dal"],DEN:["Denver Nuggets","den"],DET:["Detroit Pistons","det"],GSW:["Golden State Warriors","gs"],
-  HOU:["Houston Rockets","hou"],IND:["Indiana Pacers","ind"],LAC:["LA Clippers","lac"],LAL:["Los Angeles Lakers","lal"],MEM:["Memphis Grizzlies","mem"],
-  MIA:["Miami Heat","mia"],MIL:["Milwaukee Bucks","mil"],MIN:["Minnesota Timberwolves","min"],NOP:["New Orleans Pelicans","no"],NYK:["New York Knicks","ny"],
-  OKC:["Oklahoma City Thunder","okc"],ORL:["Orlando Magic","orl"],PHI:["Philadelphia 76ers","phi"],PHX:["Phoenix Suns","phx"],POR:["Portland Trail Blazers","por"],
-  SAC:["Sacramento Kings","sac"],SAS:["San Antonio Spurs","sa"],TOR:["Toronto Raptors","tor"],UTA:["Utah Jazz","utah"],WAS:["Washington Wizards","wsh"]};
-const tname = ab => (TEAMS[ab]||[ab])[0];
-// escudo: arquivo estático público da ESPN; sem acesso, fica a sigla
-const logo = (ab, cls="") => `<span class="mb-logo ${cls}" data-ab="${E(ab)}">${TEAMS[ab]?`<img alt="" loading="lazy" src="https://a.espncdn.com/i/teamlogos/nba/500/${TEAMS[ab][1]}.png" onerror="this.remove()">`:""}<i>${E(ab)}</i></span>`;
+// identidade das franquias: id oficial da NBA, nome, cor primária e secundária (só identidade; nunca sinal de confiança ou risco)
+const TEAMS = {ATL:[1610612737,"Atlanta Hawks","#E03A3E","#C1D32F"],BOS:[1610612738,"Boston Celtics","#007A33","#BA9653"],BKN:[1610612751,"Brooklyn Nets","#000000","#A1A1A4"],
+  CHA:[1610612766,"Charlotte Hornets","#1D1160","#00788C"],CHI:[1610612741,"Chicago Bulls","#CE1141","#000000"],CLE:[1610612739,"Cleveland Cavaliers","#860038","#FDBB30"],
+  DAL:[1610612742,"Dallas Mavericks","#00538C","#B8C4CA"],DEN:[1610612743,"Denver Nuggets","#0E2240","#FEC524"],DET:[1610612765,"Detroit Pistons","#C8102E","#1D42BA"],
+  GSW:[1610612744,"Golden State Warriors","#1D428A","#FFC72C"],HOU:[1610612745,"Houston Rockets","#CE1141","#C4CED4"],IND:[1610612754,"Indiana Pacers","#002D62","#FDBB30"],
+  LAC:[1610612746,"LA Clippers","#C8102E","#1D428A"],LAL:[1610612747,"Los Angeles Lakers","#552583","#FDB927"],MEM:[1610612763,"Memphis Grizzlies","#5D76A9","#12173F"],
+  MIA:[1610612748,"Miami Heat","#98002E","#F9A01B"],MIL:[1610612749,"Milwaukee Bucks","#00471B","#EEE1C6"],MIN:[1610612750,"Minnesota Timberwolves","#0C2340","#236192"],
+  NOP:[1610612740,"New Orleans Pelicans","#0C2340","#C8102E"],NYK:[1610612752,"New York Knicks","#006BB6","#F58426"],OKC:[1610612760,"Oklahoma City Thunder","#007AC1","#EF3B24"],
+  ORL:[1610612753,"Orlando Magic","#0077C0","#C4CED4"],PHI:[1610612755,"Philadelphia 76ers","#006BB6","#ED174C"],PHX:[1610612756,"Phoenix Suns","#1D1160","#E56020"],
+  POR:[1610612757,"Portland Trail Blazers","#E03A3E","#000000"],SAC:[1610612758,"Sacramento Kings","#5A2D81","#63727A"],SAS:[1610612759,"San Antonio Spurs","#000000","#C4CED4"],
+  TOR:[1610612761,"Toronto Raptors","#CE1141","#000000"],UTA:[1610612762,"Utah Jazz","#002B5C","#F9A01B"],WAS:[1610612764,"Washington Wizards","#002B5C","#E31837"]};
+const tname = ab => (TEAMS[ab]||[0,ab])[1];
+const c1 = ab => (TEAMS[ab]||[])[2] || "#555", c2 = ab => (TEAMS[ab]||[])[3] || "#999";
+const tv = ab => `--tc:${c1(ab)};--tc2:${c2(ab)}`;
+// escudo oficial servido pelo CDN público da NBA no navegador de quem abre a página (nada é copiado nem guardado);
+// sem conexão, fica o monograma nas cores da franquia
+const logo = (ab, cls="") => `<span class="mb-logo ${cls}" style="${tv(ab)}" title="${E(tname(ab))}">${TEAMS[ab]?`<img alt="${E(ab)}" loading="lazy" src="https://cdn.nba.com/logos/nba/${TEAMS[ab][0]}/global/L/logo.svg" onerror="this.parentNode.classList.add('nol');this.remove()">`:""}<i>${E(ab)}</i></span>`;
+const tchip = ab => `<span class="mb-tchip" style="${tv(ab)}">${logo(ab,"xs")}${E(ab)}</span>`;
+// barra horizontal só para comparar valores já gravados (escala = maior valor exibido); nunca representa chance
+const hbar = (v, max, ab, lab="") => ok(v) && max > 0 ? `<span class="mb-hb" style="${tv(ab)}"><i style="width:${Math.max(2, Math.min(100, 100*v/max)).toFixed(1)}%"></i></span>${lab}` : lab;
 
 // ------------------------------------------------------------------ nomenclatura única (só texto exibido)
 const REN = [[/média V7\.1 \(([\d.,]+); V3 ([\d.,]+)\)/g,"média do Motor BDH ($1; projeção $2)"],[/motor congelado \(V3 \+ V7\.1\)/g,"Motor BDH"],[/\(V3 \+ V7\.1\)/g,"(Motor BDH)"],[/V3 \+ V7\.1/g,"Motor BDH"],[/V3\/V7\.1/g,"Motor BDH"],
@@ -66,6 +77,10 @@ const gameKey = gd => `${gd.away}@${gd.home}`;
 const PICKS = D.games.flatMap(gd => (gd.picks||[]).map(p => Object.assign({}, p, {gd, b: bOf(p.n, p.m, p.side, p.line)})));
 const isPick = (n, m) => PICKS.some(p => p.n === n && (!m || p.m === m));
 
+// g.dl vem indexado pela equipe de QUEM ATACA: g.dl[tid] = camadas da defesa que tid enfrenta hoje (a do adversário).
+// Conferido na edição de 08/12: g.dl[ATL].pts traz 106,1 por 100 posses = defesa de BOS. Nunca indexar pelo adversário.
+const defFaced = (g, attackerTid, m) => { const L = g && g.dl ? g.dl[String(attackerTid)] : null; return m ? (L && L[m]) || null : L; };
+
 // ------------------------------------------------------------------ peças de interface
 const tbl = (hd, rows, cls="") => `<div class="mb-tw"><table class="mb-t ${cls}"><thead><tr>${hd.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 const tr = (cells, cls="", at="") => `<tr${at}${cls?` class="${cls}"`:""}>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
@@ -79,6 +94,7 @@ function situ(b){
   return `<span class="mb-sit none">Sem stake</span><small>${E(b.mot||b.dec||"")}</small>`;
 }
 const stake = b => b && ok(b.u) ? `${n1(b.u,2)} u` : "–";
+const oddReq = b => b && ok(b.om) ? od(b.om) : "–";
 const avail = b => b && ok(b.odd) ? `${od(b.odd)} <small>${E(b.casa||"")}</small>` : `<small>sem preço na linha</small>`;
 const sec = (gid, i, body) => `<section class="mb-s" id="g-${gid}-s${i}" data-sec="${i}"><h2><span class="mb-n">${i}</span>${E(SECS[i-1])}</h2>${body}</section>`;
 
@@ -87,7 +103,6 @@ function dossier(gd, n, m){
   const g = ig(gd), pl = g && g.players.find(x => x.n === n), x = pl && pl.m && pl.m[m], s = SX.get(n), sm = s && s.m && s.m[m];
   const pk = PICKS.find(p => p.gd === gd && p.n === n && p.m === m);
   const opp = pl ? (String(pl.tid) === String(g.home) ? g.an : g.hn) : (s && s.o) || "";
-  const oppId = pl ? (String(pl.tid) === String(g.home) ? g.away : g.home) : null;
   const P = [];
   // 1. produção habitual e recente
   if (x && x.id && x.id.w) {
@@ -100,25 +115,32 @@ function dossier(gd, n, m){
   if (pl && pl.log && pl.log.rows && pl.log.rows.length) {
     const C = pl.log.cols, ix = k => C.indexOf(k), rows = pl.log.rows.slice(-10).reverse();
     const cols = ["d","opp","h","min","pts","reb","ast","fg3m","fga","fg3a","fta","mar"];
-    P.push(["Últimos 10 jogos", tbl(["Data","Adv.","Local","Min","Pts","Reb","Ast","3PM","FGA","3PA","FTA","Placar"],
+    const val = r => BASE.includes(m) ? r[ix(m)] : null;
+    const vs = rows.slice().reverse().map(r => [r, val(r)]), mx = Math.max(1, ...vs.map(([,v]) => v).filter(ok), pk ? pk.line : 0);
+    const chart = BASE.includes(m) ? `<div class="mb-l10" style="${tv(pl.team)}">${pk ? `<span class="mb-ln" style="bottom:${(100*pk.line/mx).toFixed(1)}%" title="linha ${n1(pk.line)}"></span>` : ""}${vs.map(([r,v]) => `<span class="mb-col"><i style="height:${ok(v) ? Math.max(2, 100*v/mx).toFixed(1) : 0}%"></i><b>${n0(v)}</b><small>${E(r[ix("opp")])}</small></span>`).join("")}</div>${pk ? note(`Tracejado: linha da seleção (${n1(pk.line)}).`) : ""}` : "";
+    P.push(["Últimos 10 jogos", chart + tbl(["Data","Adv.","Local","Min","Pts","Reb","Ast","3PM","FGA","3PA","FTA","Placar"],
       rows.map(r => tr(cols.map(k => { const v = r[ix(k)]; if (k === "h") return v ? "casa" : "fora"; if (k === "mar") return sg(v,0);
         if (k === "min") return n1(v); if (["d","opp"].includes(k)) return E(v); const hi = (BASE.includes(m) && k === m) || (m.length > 2 && m.includes(k[0]) && ["pts","reb","ast"].includes(k));
         return hi ? `<b>${n0(v)}</b>` : n0(v); }))), "mb-num")]);
   }
-  // 3. histórico de confrontos
+  // 3. histórico de confrontos: duas janelas diferentes, cada uma com período, jogos e abrangência
   const h2 = (x && x.op && x.op.h2h) || [];
-  P.push(["Histórico contra " + E(opp), h2.length ? tbl(["Data","Valor","Minutos"], h2.map(r => tr([E(r.d), `<b>${n1(r.v)}</b>`, n1(r.min)]))) +
-    (pk && pk.h2h && pk.h2h.length ? note(`Na linha da seleção: bateu ${pk.h2h.filter(r => r[2]).length} de ${pk.h2h.length}.`) : "")
-    : empty("Sem jogo anterior contra este adversário na base.")]);
-  // 4. adversários semelhantes
+  const yr = d => { const m = /\/(\d{2})\*?$/.exec(String(d)); return m ? "20" + m[1] : ""; };
+  const H = [`<h4>Temporada atual <small>análise detalhada · ${h2.length} jogo${h2.length === 1 ? "" : "s"} · valor de ${E(MK1[m]||m)} contra ${E(opp)}</small></h4>` +
+    (h2.length ? tbl(["Data","Valor","Minutos"], h2.map(r => tr([E(r.d), `<b>${n1(r.v)}</b>`, n1(r.min)]))) : empty("Nenhum jogo contra este adversário nesta temporada."))];
+  if (pk && pk.h2h && pk.h2h.length) H.push(`<h4>Últimos ${pk.h2h.length} confrontos, incluindo temporadas anteriores <small>base da seleção · na linha ${sideTxt(pk.side).toLowerCase()} ${n1(pk.line)} · bateu ${pk.h2h.filter(r => r[2]).length} de ${pk.h2h.length}</small></h4>` +
+    tbl(["Mês/ano","Valor","Na linha da seleção"], pk.h2h.map(r => tr([`${E(String(r[1]).replace("*",""))}${String(r[1]).includes("*") ? " <small>esta temporada</small>" : ""}`, `<b>${n1(r[0])}</b>`, r[2] ? "bateu" : "não bateu"]))));
+  P.push(["Histórico contra " + E(tname(opp)), H.join("") + note("As duas janelas são diferentes: a da análise detalhada cobre só a temporada atual; a da seleção inclui confrontos de temporadas anteriores.")]);
+  // 4. adversários semelhantes: liga inteira × o próprio jogador
   const sim = x && x.op && x.op.sim;
-  P.push(["Contra adversários semelhantes", (sim ? `<p>${E(sim.txt)}</p>` + tbl(["Jogadores","Jogos","Relação com a própria média","Minutos","Volume","Estabilidade"],
-      [tr([n0(sim.players), n0(sim.n), pc(sim.ratio), pc(sim.r_min), pc(sim.r_vol), E(sim.stability||"–")])]) : "") +
-    (pk && pk.sim && pk.sim.rows && pk.sim.rows.length ? `<h4>Defesas parecidas que ele enfrentou</h4>` + tbl(["Data","Adversário","Valor"], pk.sim.rows.map(r => tr(r.map(E)))) : "") ||
-    empty("Sem leitura de adversários semelhantes para este mercado.")]);
+  const S4 = [];
+  if (sim) S4.push(`<h4>Jogadores de produção semelhante contra esta defesa <small>liga, temporada atual · ${n0(sim.players)} jogadores · ${n0(sim.n)} jogos</small></h4><p>${E(sim.txt)}</p>` + tbl(["Jogadores","Jogos","Relação com a própria média","Minutos","Volume","Estabilidade"],
+      [tr([n0(sim.players), n0(sim.n), pc(sim.ratio), pc(sim.r_min), pc(sim.r_vol), E(sim.stability||"–")])]));
+  if (pk && pk.sim && pk.sim.rows && pk.sim.rows.length) S4.push(`<h4>O próprio jogador contra defesas parecidas <small>base da seleção · ${n0(pk.sim.n)} jogo${pk.sim.n === 1 ? "" : "s"} · média ${n1(pk.sim.mean)} · bateu ${n0(pk.sim.hits)} de ${n0(pk.sim.n)}</small></h4>` + tbl(["Data","Adversário","Valor"], pk.sim.rows.map(r => tr(r.map(E)))));
+  P.push(["Contra adversários semelhantes", S4.join("") || empty("Sem leitura de adversários semelhantes para este mercado.")]);
   // 5. defesa atual
-  const L = g && g.dl && oppId && g.dl[oppId] && g.dl[oppId][m];
-  P.push([`Defesa de ${E(opp)} neste mercado`, L && L.length ? tbl(["Camada","Leitura","Posição"], L.map(l => tr([E(l.lab), `${E(l.val)}${l.note?`<br><small>${E(l.note)}</small>`:""}`, `<b>${E(l.rank)}</b>`])))
+  const L = g && pl ? defFaced(g, pl.tid, m) : null;
+  P.push([`Defesa de ${E(tname(opp))} neste mercado`, L && L.length ? `<div data-defp="${E(opp)}" data-m="${E(m)}">` + tbl(["Camada","Leitura","Posição"], L.map(l => tr([E(l.lab), `${E(l.val)}${l.note?`<br><small>${E(l.note)}</small>`:""}`, `<b>${E(l.rank)}</b>`]))) + `</div>`
     + (pk && pk.rank ? note(pk.rank.map(r => `${E(r[0])}: ${E(r[1])}`).join(" · ") + " (por posição)") : "") : empty("Sem leitura da defesa para este mercado.")]);
   // 6. minutos e oportunidades
   if (pl && pl.opps) {
@@ -150,17 +172,19 @@ function dossier(gd, n, m){
   // 9. linhas e preços
   const LP = [];
   const lad = (sm && sm.lad) || [];
-  if (lad.length) LP.push(`<h4>Escada de linhas do Motor BDH <small>(chance não validada)</small></h4>` + tbl(["Linha","Chance de mais de","Odd mínima (mais)","Chance de menos de","Odd mínima (menos)"],
+  if (lad.length) LP.push(`<h4>Escada de linhas do Motor BDH <small>(chance não validada)</small></h4>` + tbl(["Linha","Chance de mais de","Odd teórica do motor (mais)","Chance de menos de","Odd teórica do motor (menos)"],
     lad.map(([l, p]) => { const b1 = bOf(n, m, "Over", l), b2 = bOf(n, m, "Under", l);
       return tr([`<b>${n1(l)}</b>`, pc(p), od(1/p), pc(1-p), od(1/(1-p))], (pk && Number(pk.line) === Number(l)) ? "mb-hl" : ""); })));
   const mk = x && x.mk;
   if (mk && mk.available) LP.push(`<h4>Mercado</h4>` + tbl(["Linha principal da casa","Consenso mais / menos","Linha justa","Justa mais / menos","Idade da cotação","Capturas"],
     [tr([n1(mk.line), `${od(mk.cons_over)} / ${od(mk.cons_under)}`, n1(mk.fair_line), `${od(mk.fair_over)} / ${od(mk.fair_under)}`, ok(mk.age_min) ? `${n0(mk.age_min)} min` : "–", n0(mk.n_caps)])]));
   const bb = B.filter(b => b.n === n && b.m === m);
-  if (bb.length) LP.push(`<h4>Banca</h4>` + tbl(["Linha","Odd exigida","Odd disponível","Stake","Situação"], bb.map(b => tr([`${sideTxt(b.s)} ${n1(b.l)}`, od(b.om), avail(b), stake(b), situ(b)]))));
+  if (bb.length) LP.push(`<h4>Banca</h4>` + tbl(["Linha","Odd exigida pela banca","Odd disponível na casa","Stake","Situação"], bb.map(b => tr([`${sideTxt(b.s)} ${n1(b.l)}`, od(b.om), avail(b), stake(b), situ(b)]))));
   P.push(["Linhas e preços", LP.join("") || empty("Sem linhas registradas para este mercado.")]);
-  const head = `<div class="mb-dh"><b>${E(n)}</b> <span>${E(pl ? pl.team : (s && s.t) || "")} contra ${E(opp)} · ${E(MK[m]||m)}${pk ? ` · seleção: ${E(pk.txt)}` : ""}</span></div>`;
-  return head + `<div class="mb-dg">${P.map(([t,b]) => `<div class="mb-p"><h3>${t}</h3>${b}</div>`).join("")}</div>`;
+  const tm = pl ? pl.team : (s && s.t) || "";
+  const head = `<div class="mb-dh" style="${tv(tm)}">${logo(tm,"md")}<div><b>${E(n)}</b><span>${E(tname(tm))} contra ${E(tname(opp))} · ${E(MK[m]||m)}${pk ? ` · seleção: ${E(pk.txt)}` : ""}</span></div></div>`;
+  const mob = matchMedia("(max-width: 720px)").matches;
+  return head + `<div class="mb-dg">${P.map(([t,b],i) => `<details class="mb-p"${!mob || i < 1 ? " open" : ""}><summary><h3>${t}</h3></summary>${b}</details>`).join("")}</div>`;
 }
 // linha expansível: clique abre o dossiê logo abaixo
 document.addEventListener("click", e => {
@@ -173,36 +197,46 @@ document.addEventListener("click", e => {
 });
 const dx = (gd, n, m) => ` data-dx='${E(JSON.stringify([gd.id, n, m]))}'`;
 
+const form = l5 => `<span class="mb-form">${String(l5||"").split("").map(c => `<i class="${c==="V"?"w":"l"}">${c}</i>`).join("")}</span>`;
+const gteam = gd => { const T = ((gd.head||{}).teams)||[]; return ab => T.find(x => x.ab === ab) || {}; };
+// odds do jogo: só reorganiza o texto já gravado
+function godds(gd){ const t = (gd.head||{}).godds || ""; const m = /Vencedor:\s*(\w+)\s+([\d,]+)\s*·\s*(\w+)\s+([\d,]+)(?:\s*·\s*Handicap:\s*([^·]+?))?(?:\s*·\s*Total de pontos:\s*([\d,]+))?\s*—/.exec(t);
+  if (!m) return t ? `<small>${E(t)}</small>` : "";
+  return `<span class="mb-odds"><span><small>Vencedor</small>${E(m[1])} ${E(m[2])} · ${E(m[3])} ${E(m[4])}</span>${m[5]?`<span><small>Handicap</small>${E(m[5].trim())}</span>`:""}${m[6]?`<span><small>Total</small>${E(m[6])}</span>`:""}</span>`; }
+function matchCard(gd){ const t = gteam(gd), np = (gd.picks||[]).length;
+  const side = ab => `<div class="mb-mt" style="${tv(ab)}">${logo(ab,"lg")}<div><b>${E(tname(ab))}</b><small>${E(t(ab).record||"")} · ${E(t(ab).rank||"")}</small>${form(t(ab).last5)}</div></div>`;
+  return `<a class="mb-match${gd.started ? " done" : ""}" href="#m-jogo-${E(gd.id)}" style="--ta:${c1(gd.away)};--th:${c1(gd.home)}">
+    <div class="mb-band"></div><div class="mb-mrow">${side(gd.away)}<div class="mb-mc"><b>${E(gd.tip)}</b><small>${gd.started ? "iniciado" : "Brasília"}</small><small>${np} seleç${np === 1 ? "ão" : "ões"}</small></div>${side(gd.home).replace('class="mb-mt"','class="mb-mt r"')}</div>
+    <div class="mb-mfoot">${godds(gd)}</div></a>`; }
+
 // ------------------------------------------------------------------ visão geral
 function overview(){
   const ap = B.filter(b => b.orig === "selecao" && b.dec === "aprovada").length, cd = B.filter(b => b.orig === "selecao" && b.dec === "condicional").length;
   const fig = (v, l) => `<div class="mb-fig"><b>${v}</b><span>${l}</span></div>`;
-  const conf = D.games.map(gd => { const h = gd.head || {}, T = h.teams || [];
-    const t = ab => T.find(x => x.ab === ab) || {};
-    return `<a class="mb-game${gd.started ? " done" : ""}" href="#m-jogo-${E(gd.id)}">
-      <div class="mb-gt">${[gd.away, gd.home].map(ab => `<div class="mb-team">${logo(ab)}<div><b>${E(tname(ab))}</b><small>${E(t(ab).record||"")} · ${E(t(ab).rank||"")} · ${E(t(ab).venue||"")}</small></div></div>`).join(`<span class="mb-at">@</span>`)}</div>
-      <div class="mb-gm"><b>${E(gd.tip)}</b><small>${gd.started ? "iniciado" : "início (Brasília)"}</small><small>${(gd.picks||[]).length} seleç${(gd.picks||[]).length === 1 ? "ão" : "ões"}</small></div></a>`; }).join("");
-  const rows = PICKS.map(p => tr([`${logo(p.t,"sm")} <a href="#m-jogo-${E(p.gd.id)}">${E(gameKey(p.gd))}</a> <small>${E(p.gd.tip)}</small>`,
-    `<b>${E(p.n)}</b> <small>${E(p.t)}</small>`, E(MK[p.m]||p.m), `${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), `${p.prob}%`, E(p.odd),
-    avail(p.b), stake(p.b), situ(p.b)], "mb-x" + (p.gd.started ? " done" : ""), dx(p.gd, p.n, p.m)));
+  const conf = D.games.map(matchCard).join("");
+  const rows = PICKS.map(p => tr([`<a class="mb-gl" href="#m-jogo-${E(p.gd.id)}">${logo(p.gd.away,"xs")}${logo(p.gd.home,"xs")} ${E(gameKey(p.gd))}</a> <small>${E(p.gd.tip)}</small>`,
+    `<b>${E(p.n)}</b> ${tchip(p.t)}`, E(MK[p.m]||p.m), `${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), `${p.prob}%`, E(p.odd),
+    oddReq(p.b), avail(p.b), stake(p.b), situ(p.b)], "mb-x" + (p.gd.started ? " done" : ""), dx(p.gd, p.n, p.m)));
   const ch = (D.changes||[]).length ? `<div class="mb-box"><b>Boletim: ${D.changes.length} mudança${D.changes.length>1?"s":""} desde a manhã</b>${tbl(["Jogador","Equipe","Jogo","Antes","Agora"],
     D.changes.map(c => tr([E(c.n), E(c.t), E(c.g), E(STL[c.de]||c.de), stx(c.para)])))}</div>` : "";
   return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>${E(D.meta.date)} · Edição ${E(String(D.meta.kind||"").split(" · ")[0])}</h1>
     <p class="mb-sub">Atualizado às ${E(D.meta.gen)} (Brasília) · ${E(String(D.meta.kind||"").split(" · ").slice(1).join(" · ")||"")}</p></header>
     <div class="mb-figs">${fig(D.games.length, "jogos")}${fig(PICKS.length, "seleções esportivas")}${fig(ap, "aprovadas pela banca")}${fig(cd, "condicionais")}</div>
+    <h2 class="mb-h2">Confrontos</h2><div class="mb-games">${conf}</div>
     ${ch}
     <h2 class="mb-h2">Seleções da edição</h2>
     <p class="mb-legend"><span class="mb-sit ap">Aprovada pela banca</span> stake definido · <span class="mb-sit cd">Condicional</span> só entra se a casa pagar a odd indicada · <span class="mb-sit none">Sem stake</span> seleção esportiva sem aposta, com o motivo · Chance do Motor BDH ainda não validada.</p>
-    ${PICKS.length ? tbl(["Jogo","Jogador","Mercado","Linha","Projeção","Chance (não validada)","Odd mínima","Odd disponível","Stake","Situação"], rows, "mb-sel") : empty("Nenhuma seleção esportiva nesta edição.")}
+    <p class="mb-legend"><b>Três odds diferentes:</b> <b>odd teórica do motor</b> = 1 ÷ chance do Motor BDH (equilíbrio do modelo, não é preço nem regra de entrada) · <b>odd exigida pela banca</b> = a menor odd com que a banca aceita a aposta (é a que vale para a decisão) · <b>odd disponível na casa</b> = cotação real coletada, com a casa.</p>
+    ${PICKS.length ? tbl(["Jogo","Jogador","Mercado","Linha","Projeção","Chance (não validada)","Odd teórica do motor","Odd exigida pela banca","Odd disponível na casa","Stake","Situação"], rows, "mb-sel") : empty("Nenhuma seleção esportiva nesta edição.")}
     ${note("Toque numa linha para abrir a ficha do jogador: produção, confrontos, adversários semelhantes, defesa, minutos, fundamentação, riscos e preços.")}
-    <h2 class="mb-h2">Confrontos</h2><div class="mb-games">${conf}</div>`;
+`;
 }
 
 // ------------------------------------------------------------------ jogo: dez seções
 function s1(gd, g){
   const h = gd.head || {}, T = h.teams || [];
   const t = ab => T.find(x => x.ab === ab) || {};
-  const tt = tbl(["", ...[gd.away, gd.home].map(ab => `${logo(ab,"sm")} ${E(ab)}`)], [["Mando","venue"],["Campanha","record"],["Posição","rank"],["Últimos 5","last5"],["Sequência","streak"]]
+  const tt = tbl(["", ...[gd.away, gd.home].map(ab => tchip(ab))], [["Mando","venue"],["Campanha","record"],["Posição","rank"],["Últimos 5","last5"],["Sequência","streak"]]
     .map(([l,k]) => tr([l, ...[gd.away, gd.home].map(ab => k === "last5" ? `<span class="mb-form">${String(t(ab)[k]||"").split("").map(c => `<i class="${c==="V"?"w":"l"}">${c}</i>`).join("")}</span>` : E(t(ab)[k]||"–"))])), "mb-cmp");
   const abs = g ? [[gd.away, g.away], [gd.home, g.home]].flatMap(([ab, id]) => ((g.teams[id]||{}).absences||[]).map(a => { const p = g.players.find(x => x.pid === a.pid);
     return tr([E(ab), E(a.n), stx(a.st), p && ok(p.pm) ? n1(p.pm) : "–"]); })) : [];
@@ -217,18 +251,19 @@ function s1(gd, g){
 function s2(gd, g){
   if (!g) return empty("Sem análise detalhada nesta edição.");
   const T = [[g.away, gd.away], [g.home, gd.home]].map(([id, ab]) => [ab, g.teams[id] || {}]);
-  const row = (lab, k, k10, f=n1) => tr([lab, ...T.flatMap(([,t]) => [f(t[k]), k10 ? f(t[k10]) : ""])]);
-  return tbl(["", ...T.flatMap(([ab]) => [`${E(ab)} temporada`, `${E(ab)} últimos 10`])], [
-    tr(["Campanha (vitórias / jogos)", ...T.flatMap(([,t]) => [`${t.w ?? "–"} / ${t.n ?? "–"}`, ""])]),
+  const cmp = (k, f) => { const v = T.map(([,t]) => t[k]); const mx = Math.max(...v.filter(ok)); return `<div class="mb-cb">${T.map(([ab,t]) => hbar(t[k], mx, ab)).join("")}</div>`; };
+  const row = (lab, k, k10, f=n1) => tr([lab, ...T.flatMap(([,t]) => [`<b>${f(t[k])}</b>`, k10 ? f(t[k10]) : ""]), cmp(k)]);
+  return tbl(["", ...T.flatMap(([ab]) => [`${tchip(ab)} temporada`, "últimos 10"]), "Comparação"], [
+    tr(["Campanha (vitórias / jogos)", ...T.flatMap(([,t]) => [`<b>${t.w ?? "–"} / ${t.n ?? "–"}</b>`, ""]), ""]),
     row("Ritmo (posses por 48 min)", "pace", "pace10"), row("Ataque (pontos por 100 posses)", "ortg", "ortg10"), row("Defesa (pontos cedidos por 100)", "drtg", "drtg10"),
-    row("Tentativas de 3 por jogo", "fg3a"), row("Cestas assistidas", "ast_rate", null, pc), row("Rebote ofensivo", "oreb", null, pc), row("Perdas de bola por jogo", "tov")], "mb-cmp mb-num")
-    + note("Comportamento habitual das equipes (dado observado).");
+    row("Tentativas de 3 por jogo", "fg3a"), row("Cestas assistidas", "ast_rate", null, pc), row("Rebote ofensivo", "oreb", null, pc), row("Perdas de bola por jogo", "tov")], "mb-cmp mb-id2")
+    + note("Comportamento habitual das equipes (dado observado). As barras só comparam os dois valores da temporada.");
 }
 function s3(gd, g){
   if (!g || !g.dl) return empty("Sem leitura da defesa adversária nesta edição.");
   const Zc = {peso_cede:"defesa favorável", peso_restringe:"defesa contrária", peso_misto:"leitura mista", peso_insuficiente:"informação insuficiente"};
   return `<div class="mb-cols">${[[g.away, gd.away, g.home, gd.home], [g.home, gd.home, g.away, gd.away]].map(([id, ab, oid, oab]) => {
-    const L = g.dl[oid] || {}, layers = [...new Set(BASE.flatMap(m => (L[m]||[]).map(l => l.k)))];
+    const L = defFaced(g, id) || {}, layers = [...new Set(BASE.flatMap(m => (L[m]||[]).map(l => l.k)))];
     const lab = k => { for (const m of BASE) { const l = (L[m]||[]).find(x => x.k === k); if (l) return String(l.lab).replace(/\s*\(.*\)$/, ""); } return k; };
     const rows = BASE.filter(m => (L[m]||[]).length).map(m => tr([E(MK[m]), ...layers.map(k => { const l = (L[m]||[]).find(x => x.k === k);
       return l ? `<b>${E(l.rank)}</b><br><small>${E(String(l.val).replace(/do que esses ataques costumavam produzir/,"do habitual dos ataques"))}</small>` : "–"; })]));
@@ -236,7 +271,7 @@ function s3(gd, g){
     for (const p of pls) { const c = p.zn && p.zn.compat; const ws = c ? Object.keys(Zc).map(k => [k, c[k]]).filter(([,v]) => ok(v)) : [];
       if (!ws.length) { sem++; continue; } const [k] = ws.sort((a,b) => b[1]-a[1])[0]; cnt[k] = (cnt[k]||0) + 1; }
     const z = Object.keys(Zc).filter(k => cnt[k]).map(k => tr([Zc[k], n0(cnt[k])]));
-    return `<div><h3>${logo(ab,"sm")} ${E(ab)} ataca a defesa de ${E(oab)}</h3>${rows.length ? tbl(["Mercado", ...layers.map(k => E(lab(k)))], rows) : empty("Sem amostra.")}
+    return `<div class="mb-tside" style="${tv(ab)}" data-att="${E(ab)}" data-def="${E(oab)}"><h3>${logo(ab,"sm")} ${E(tname(ab))} <small>ataca a defesa de ${E(oab)}</small></h3>${rows.length ? tbl(["Mercado", ...layers.map(k => E(lab(k)))], rows) : empty("Sem amostra.")}
       <h4>Zonas de arremesso</h4>${z.length ? tbl(["Leitura das zonas","Jogadores"], z.concat(sem ? [tr(["sem dado de zonas", n0(sem)])] : [])) : empty("Informação insuficiente: sem dado de zonas nesta edição.")}</div>`; }).join("")}</div>
     ${note("Posição na concessão do adversário. Uma defesa permissiva não favorece automaticamente todos os jogadores: veja a ficha de cada jogador.")}`;
 }
@@ -256,7 +291,7 @@ function s5(gd, g){
     const out = P.filter(p => p.status === "out"), act = P.filter(p => p.status !== "out");
     const role = p => (lu.starters||[]).includes(p.n) ? (conf ? "Titular confirmado" : "Titular esperado") : "Reserva";
     const o = p => p.opps || {}, mm = (p, w) => (o(p)[w]||{}).min;
-    const rows = act.sort((a,b) => (role(a) === "Reserva") - (role(b) === "Reserva") || (b.pm||0) - (a.pm||0)).map(p => tr([`<b>${E(p.n)}</b>`, role(p), stx(p.status), `<b>${n1(p.pm)}</b>`, n1(mm(p,"temporada")), n1(mm(p,"L10")),
+    const rows = act.sort((a,b) => (role(a) === "Reserva") - (role(b) === "Reserva") || (b.pm||0) - (a.pm||0)).map(p => tr([`<b>${E(p.n)}</b>`, role(p), stx(p.status), hbar(p.pm, 48, ab, ` <b>${n1(p.pm)}</b>`), n1(mm(p,"temporada")), n1(mm(p,"L10")),
       p.rv && p.rv.kind ? `${E(p.rv.kind)} <small>desde ${E(p.rv.start)}, ${n0(p.rv.n_post)} j</small>` : "–"]));
     const outs = out.map(p => tr([`<b>${E(p.n)}</b>`, `<span class="mb-st s-out">fora</span>`, n1(p.pm), n1(mm(p,"temporada")), n1(mm(p,"L10"))]));
     const red = (t.redistribution||[]);
@@ -266,7 +301,7 @@ function s5(gd, g){
       return `<h4>Sem ${E(nm)} <small>${n1(r.mpg)} min por jogo · ${n0(r.n_without)} jogos da equipe sem ele</small></h4>` +
         tbl(["Companheiro","Jogos com","Jogos sem","Δ Min","Δ Pts","Δ Reb","Δ Ast","Δ FGA","Δ 3PA","Δ FTA"], r.rows.map(x => tr([E(x.n), n0(x.n_with), x.n_without < 3 ? `${n0(x.n_without)} <small>amostra curta</small>` : n0(x.n_without),
           sg(x.d_mins), sg(x.d_pts), sg(x.d_reb), sg(x.d_ast), sg(x.d_fga), sg(x.d_fg3a), sg(x.d_fta)])), "mb-num"); }).join("");
-    return `<h3>${logo(ab,"sm")} ${E(tname(ab))} <small>escalação ${conf ? "confirmada" : lu.starters && lu.starters.length ? "esperada" : "não divulgada"}</small></h3>
+    return `<h3 class="mb-th3" style="${tv(ab)}">${logo(ab,"sm")} ${E(tname(ab))} <small>escalação ${conf ? "confirmada" : lu.starters && lu.starters.length ? "esperada" : "não divulgada"}</small></h3>
       ${tbl(["Jogador","Função hoje","Boletim","Min projetados","Min temporada","Min últimos 10","Mudança de regime"], rows, "mb-min")}
       ${outs.length ? `<h4>Desfalques <small>fora da rotação de hoje; projeção original preservada só para consulta</small></h4>${tbl(["Jogador","Situação","Min projetados (original)","Min temporada","Min últimos 10"], outs, "mb-min2 mb-out")}` : ""}
       ${absN.length ? `<h4 class="mb-sub4">Redistribuição pelos desfalques</h4>${redHtml}` : ""}`; }).join("<hr>")
@@ -276,7 +311,7 @@ function s6(gd){
   const ps = (D.search||[]).filter(s => s.g === `${gd.away} @ ${gd.home}`);
   const cell = (s, k) => { const m = s.m && s.m[k]; if (!m) return "–"; const AI = {pts:1,reb:2,ast:3,fg3m:4}; const aj = s.a ? s.a[AI[k]] : null;
     return `<b>${n1(m.v3)}</b>${ok(aj) && Math.abs(aj - m.v3) >= 0.05 ? ` <small class="mb-aj">aj. ${n1(aj)}</small>` : ""}<br><small>${n1(m.p10)}–${n1(m.p90)}</small>`; };
-  const row = s => tr([`<b>${E(s.n)}</b> <small>${E(s.t)}</small>${isPick(s.n) ? ` <span class="mb-dot" title="tem seleção">seleção</span>` : ""}`, stx(s.s), `${n1(s.mn)}${s.a && ok(s.a[0]) && Math.abs(s.a[0]-s.mn) >= 0.05 ? ` <small class="mb-aj">aj. ${n1(s.a[0])}</small>` : ""}`, ...BASE.map(k => cell(s, k))]);
+  const row = s => tr([`${logo(s.t,"xs")} <b>${E(s.n)}</b> <small>${E(s.t)}</small>${isPick(s.n) ? ` <span class="mb-dot" title="tem seleção">seleção</span>` : ""}`, stx(s.s), `${n1(s.mn)}${s.a && ok(s.a[0]) && Math.abs(s.a[0]-s.mn) >= 0.05 ? ` <small class="mb-aj">aj. ${n1(s.a[0])}</small>` : ""}`, ...BASE.map(k => cell(s, k))]);
   const act = ps.filter(s => s.s !== "out").sort((a,b) => (b.mn||0) - (a.mn||0)), out = ps.filter(s => s.s === "out");
   const hd = ["Jogador","Boletim","Min","Pontos","Rebotes","Assistências","Cestas de 3"];
   return note("Projeção do Motor BDH e faixa de 80% (10–90%). \"aj.\" = cenário ajustado aos desfalques, só informação. A chance de cada linha (não validada) está na ficha do jogador e no explorador.")
@@ -294,13 +329,13 @@ function s7(gd, g){
   return (gd.head && gd.head.godds ? `<p>${E(gd.head.godds)}</p>` : "")
     + (rows.length ? `<h3>Linhas das seleções nas casas</h3>${tbl(["Jogador","Seleção","Linha principal da casa","Consenso mais / menos","Linha justa","Idade da cotação"], rows)}` : "")
     + (mr.length ? `<h3>Leitura do mercado</h3>${tbl([...mt.tHead.rows[0].cells].map(c => E(c.textContent)), mr.map(r => `<tr>${[...r.cells].map(c => `<td>${c.innerHTML}</td>`).join("")}</tr>`), "mb-clone")}` : "")
-    + `<h3>Banca neste jogo</h3>${bb.length ? tbl(["Jogador","Mercado","Linha","Odd exigida","Odd disponível","Stake","Situação"], bb.map(b => tr([`<b>${E(b.n)}</b>${b.multi ? ` <small>múltipla ${E(b.multi)}</small>` : ""}`, E(MK[b.m]||b.m), `${sideTxt(b.s)} ${n1(b.l)}`, od(b.om), avail(b), stake(b), situ(b)]))) : empty("Nenhuma linha deste jogo passou pela banca.")}`
+    + `<h3>Banca neste jogo</h3>${bb.length ? tbl(["Jogador","Mercado","Linha","Odd exigida pela banca","Odd disponível na casa","Stake","Situação"], bb.map(b => tr([`<b>${E(b.n)}</b>${b.multi ? ` <small>múltipla ${E(b.multi)}</small>` : ""}`, E(MK[b.m]||b.m), `${sideTxt(b.s)} ${n1(b.l)}`, od(b.om), avail(b), stake(b), situ(b)]))) : empty("Nenhuma linha deste jogo passou pela banca.")}`
     + note("A leitura esportiva fica congelada antes da comparação com o mercado. Divergência com a casa não é, sozinha, oportunidade.");
 }
 function s8(gd){
   const ps = PICKS.filter(p => p.gd === gd);
-  return (ps.length ? tbl(["Jogador","Mercado","Linha","Projeção","Mediana","Min","Chance (não validada)","Odd mínima","Odd disponível","Stake","Situação"],
-    ps.map(p => tr([`<b>${E(p.n)}</b> <small>${E(p.t)}</small>`, E(MK[p.m]), `${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), n1(p.med), n1(p.mn), `${p.prob}%`, E(p.odd), avail(p.b), stake(p.b), situ(p.b)], "mb-x", dx(gd, p.n, p.m))), "mb-sel") : empty("Sem seleção neste jogo."))
+  return (ps.length ? tbl(["Jogador","Mercado","Linha","Projeção","Mediana","Min","Chance (não validada)","Odd teórica do motor","Odd exigida pela banca","Odd disponível na casa","Stake","Situação"],
+    ps.map(p => tr([`<b>${E(p.n)}</b> <small>${E(p.t)}</small>`, E(MK[p.m]), `${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), n1(p.med), n1(p.mn), `${p.prob}%`, E(p.odd), oddReq(p.b), avail(p.b), stake(p.b), situ(p.b)], "mb-x", dx(gd, p.n, p.m))), "mb-sel") : empty("Sem seleção neste jogo."))
     + note(`Toque numa seleção para abrir a ficha completa. Para investigar outros jogadores e mercados deste jogo, use o <a href="#m-explorar-${E(gd.id)}">explorador</a>.`);
 }
 function s9(gd, g){
@@ -330,7 +365,9 @@ function gameView(gd){
     return new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5])).toLocaleTimeString("pt-BR", {timeZone:"America/Sao_Paulo", hour:"2-digit", minute:"2-digit"}).replace(":", "h"); };
   const orig = g && g.origem ? `<p class="mb-orig">Análise detalhada da edição <b>${E(g.origem.edicao)}</b> das ${E(brt(g.origem.stamp))} (Brasília), a última gravada antes do início deste jogo.</p>` : "";
   return `<div class="mb-gv${gd.started ? " done" : ""}" id="g-${E(gd.id)}" data-mbg="${E(gd.id)}">
-    <header class="mb-ghead">${[gd.away, gd.home].map(ab => `<div class="mb-team big">${logo(ab)}<div><b>${E(tname(ab))}</b><small>${E(t(ab).record||"")} · ${E(t(ab).rank||"")}</small></div></div>`).join(`<div class="mb-vs"><b>${E(gd.tip)}</b><small>${gd.started ? "iniciado" : "Brasília"}</small></div>`)}</header>
+    <header class="mb-hero-g" style="--ta:${c1(gd.away)};--th:${c1(gd.home)}"><div class="mb-band"></div><div class="mb-mrow">
+      ${[gd.away, gd.home].map((ab,i) => `<div class="mb-mt big${i?" r":""}" style="${tv(ab)}">${logo(ab,"xl")}<div><small class="mb-ven">${E(t(ab).venue||"")}</small><b>${E(tname(ab))}</b><small>${E(t(ab).record||"")} · ${E(t(ab).rank||"")} · ${E(t(ab).streak||"")}</small>${form(t(ab).last5)}</div></div>`).join(`<div class="mb-mc"><b>${E(gd.tip)}</b><small>${gd.started ? "iniciado" : "Brasília"}</small></div>`)}
+      </div><div class="mb-mfoot">${godds(gd)}</div></header>
     <p class="mb-sub">${E(gd.ed||"")} · ${(gd.picks||[]).length} seleç${(gd.picks||[]).length === 1 ? "ão" : "ões"}</p>${orig}
     <nav class="mb-nav">${SHORT.map((s,i) => `<a href="#g-${E(gd.id)}-s${i+1}" data-mbj="${i+1}"><b>${i+1}</b> ${E(s)}</a>`).join("")}</nav>
     ${sec(gd.id,1,s1(gd,g))}${sec(gd.id,2,s2(gd,g))}${sec(gd.id,3,s3(gd,g))}${sec(gd.id,4,s4(gd,g))}${sec(gd.id,5,s5(gd,g))}
@@ -347,7 +384,7 @@ function explorer(){
   const m = EX.m, teams = [...new Set(all.filter(r => !EX.g || r.gd.id === EX.g).map(r => r.pl ? r.pl.team : r.s && r.s.t).filter(Boolean))];
   const rows = L.map(r => { const x = r.pl && r.pl.m && r.pl.m[m], sm = r.s && r.s.m && r.s.m[m], W = x && x.id && x.id.w || {}, mk = x && x.mk, pk = PICKS.find(p => p.gd === r.gd && p.n === r.n && p.m === m);
     const st = (r.pl && r.pl.status) || (r.s && r.s.s);
-    return [ (st === "out") ? 1 : 0, -((r.pl && r.pl.pm) || (r.s && r.s.mn) || 0), tr([`<b>${E(r.n)}</b>${pk ? ` <span class="mb-dot">seleção</span>` : ""}`, E((r.pl && r.pl.team) || (r.s && r.s.t) || ""), E(gameKey(r.gd)),
+    return [ (st === "out") ? 1 : 0, -((r.pl && r.pl.pm) || (r.s && r.s.mn) || 0), tr([`<b>${E(r.n)}</b>${pk ? ` <span class="mb-dot">seleção</span>` : ""}`, tchip((r.pl && r.pl.team) || (r.s && r.s.t) || ""), `${logo(r.gd.away,"xs")}${logo(r.gd.home,"xs")} ${E(gameKey(r.gd))}`,
       st === "out" ? "Fora" : E(r.pl ? fn(r.pl.lineup) : "–"), stx(st), n1((r.pl && r.pl.pm) ?? (r.s && r.s.mn)),
       sm ? `<b>${n1(sm.v3)}</b>` : x && x.rf ? `<b>${n1(x.rf.v3)}</b>` : "–", sm ? `${n1(sm.p10)}–${n1(sm.p90)}` : "–",
       n1((W.temporada||{}).mean), n1((W.L10||{}).mean), n1((W.L5||{}).mean), mk && mk.available ? n1(mk.line) : "–",
@@ -379,11 +416,11 @@ const app = document.createElement("div"); app.id = "mb-app";
 const orig = document.createElement("div"); orig.id = "mb-orig";
 [...document.body.childNodes].forEach(n => { if (!(n.nodeType === 1 && n.tagName === "SCRIPT")) orig.appendChild(n); });
 document.body.prepend(orig); document.body.prepend(app);
-const tabs = [["visao","Visão geral"], ...D.games.map(gd => [`jogo-${gd.id}`, `${gameKey(gd)} <small>${E(gd.tip)}</small>`, gd.started]), ["explorar","Explorar jogadores"], ["mercado","Mercado e banca"]]
+const tabs = [["visao","Visão geral"], ...D.games.map(gd => [`jogo-${gd.id}`, `${logo(gd.away,"xs")}${logo(gd.home,"xs")} ${gameKey(gd)} <small>${E(gd.tip)}</small>`, gd.started]), ["explorar","Explorar jogadores"], ["mercado","Mercado e banca"]]
   .concat(D.multi ? [["multi","Múltipla (simulação)"]] : []).concat([["completa","Edição completa"]]);
 app.innerHTML = `<nav class="mb-top"><span class="mb-logo-t">Motor BDH</span>${tabs.map(([k,l,st]) => `<a href="#m-${E(k)}" data-tab="${E(k)}"${st?' class="done"':""}>${l}</a>`).join("")}</nav>
   ${SEM ? `<div class="mb-aviso"><b>Análise detalhada indisponível nesta execução.</b> ${IX && IX.games && IX.games.length ? "Jogos já iniciados mostram a última análise gravada antes do início; nos demais, " : ""}identidade, interação, roteiro, minutos e fundamentação ficam sem dados; projeções, seleções e mercado são os desta execução.</div>` : ""}
-  <main id="mb-main"></main><footer class="mb-foot">Números do Motor BDH, sem alteração. Chance do Motor BDH não validada. Odd mínima = odd teórica de equilíbrio do modelo, não é cotação de casa. Confronto direto, adversários semelhantes e histórico são contexto e não entram na projeção. Fonte: ${E(D.file||"")}.</footer>`;
+  <main id="mb-main"></main><footer class="mb-foot">Números do Motor BDH, sem alteração. Chance do Motor BDH não validada. Odd teórica do motor = equilíbrio do modelo (1 ÷ chance), não é cotação nem a odd exigida pela banca. Confronto direto, adversários semelhantes e histórico são contexto e não entram na projeção. Fonte: ${E(D.file||"")}.</footer>`;
 const main = $("mb-main");
 // as guias de jogo ficam montadas (a conferência e os links internos dependem delas); as demais vistas são montadas ao abrir
 const views = {};
