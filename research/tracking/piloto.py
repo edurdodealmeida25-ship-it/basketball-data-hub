@@ -24,6 +24,7 @@ OUT = Path(__file__).resolve().parent / "out"
 UA = {"User-Agent": "Mozilla/5.0 (BDH piloto; pesquisa; baixo volume)"}
 PAUSE, TIMEOUT = 2.0, 30
 LOG: list[dict] = []
+FAILS = {"seq": 0}   # disjuntor: 3 falhas seguidas do NBA Stats → as demais consultas ao host são registradas como não testadas
 
 
 def _rec(fonte, item, **k):
@@ -51,6 +52,8 @@ def nba(endpoint, want, item):
     if cls is None:
         return _rec("NBA Stats (nba_api)", item, endpoint=endpoint, status="endpoint inexistente na versão instalada"), None
     kw, sig = _kw(cls, want)
+    if FAILS["seq"] >= 3:
+        return _rec("NBA Stats (nba_api)", item, endpoint=endpoint, params=kw, status="não testado (host sem resposta em 3 consultas seguidas)"), None
     for tent in (1, 2):
         t0 = time.time()
         try:
@@ -58,10 +61,12 @@ def nba(endpoint, want, item):
             dfs = r.get_data_frames()
             time.sleep(PAUSE)
             info = [dict(linhas=len(d), colunas=list(d.columns)) for d in dfs]
+            FAILS["seq"] = 0
             return _rec("NBA Stats (nba_api)", item, endpoint=endpoint, params=kw, status="ok", segundos=round(time.time() - t0, 1), tabelas=info), dfs
         except Exception as ex:   # noqa: BLE001
             err = repr(ex)[:300]
             time.sleep(PAUSE * 2)
+    FAILS["seq"] += 1
     return _rec("NBA Stats (nba_api)", item, endpoint=endpoint, params=kw, status="falha", erro=err, tentativas=2), None
 
 
@@ -162,6 +167,7 @@ def http(fonte, url, item, expect_json=False):
 
 
 def pilot_sites():
+    pilot_cdn()
     for u in ("https://nbahouse.net/robots.txt", "https://nbahouse.net/tracking", "https://nbahouse.net/tracking/rebound-chances",
               "https://nbahouse.net/tracking/screen-assists", "https://nbahouse.net/trae-young", "https://nbahouse.net/terms"):
         http("NBA House", u, u.split(".net")[1] or "/")
@@ -173,6 +179,23 @@ def pilot_sites():
         http("Statyx", u, u.split("statyx.io")[1])
     http("Statyx", "https://api.statyx.io/v1/nba/shot-zone-defense", "API sem chave (espera 401/403)", expect_json=True)
     http("BALLDONTLIE", "https://api.balldontlie.io/nba/v1/stats/tracking", "API sem chave (espera 401)", expect_json=True)
+
+
+def pilot_cdn():
+    """CDN pública da NBA (liveData): box por jogo, inclusive campos além do tradicional, sem o host stats.nba.com."""
+    for u in ("https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",):
+        rec, body = http("NBA CDN (liveData)", u, "placar do dia", expect_json=True)
+        try:
+            gid = json.loads(body)["scoreboard"]["games"][0]["gameId"]
+        except Exception:   # noqa: BLE001
+            gid = None
+        if gid:
+            rec2, b2 = http("NBA CDN (liveData)", f"https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{gid}.json", "box por jogo", expect_json=True)
+            try:
+                st = json.loads(b2)["game"]["homeTeam"]["players"][0]["statistics"]
+                rec2["campos_jogador"] = sorted(st)
+            except Exception:   # noqa: BLE001
+                pass
 
 
 def main(day="12/07/2026", season="2026-27"):
