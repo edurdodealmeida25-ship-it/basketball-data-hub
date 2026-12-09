@@ -1,20 +1,20 @@
 experimento,recorte,rodadas,n,jogos,ref,alt,dif,lo,hi,medida
-A,pts: companheiros na janela de retorno,6,30,6,4.211883333333334,3.9522833333333334,-0.2596,-0.3930761904761904,-0.18381212121212137,erro absoluto médio (alt − V7.1)
-A,reb: companheiros na janela de retorno,6,32,6,1.7045,1.6383500000000002,-0.0661499999999999,-0.09453258620689652,-0.04997999999999988,erro absoluto médio (alt − V7.1)
-A,ast: companheiros na janela de retorno,6,31,6,0.947567741935484,0.912158064516129,-0.035409677419354836,-0.0746454545454545,-0.010663636363636333,erro absoluto médio (alt − V7.1)
-A,fg3m: companheiros na janela de retorno,6,38,6,0.764442105263158,0.7266605263157895,-0.0377815789473684,-0.05200610483870965,-0.02710263157894734,erro absoluto médio (alt − V7.1)
-B,"pts, V3 ≥ 15 min",6,206,24,5.102935436893204,5.00824854368932,-0.09468689320388345,-0.2104507354041916,-0.004232844016594519,erro absoluto médio (alt − V7.1)
-A,seleções: Brier,6,12,9,0.2433601841666667,0.24532961499999997,0.001969430833333332,0.0,0.0070899509999999945,Brier (alt − produção)
-B,seleções: Brier,6,5,5,0.17528918,0.156509308,-0.018779872000000024,-0.05810478000000002,0.013839449999999993,Brier (alt − produção)
-C,mantidas pela regra C,6,11,8,0.6238272727272727,0.6363636363636364,0.012536363636363679,0.35379677689163724,0.8483377638586862,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-C,excluídas pela regra C,6,1,1,0.6438,0.0,-0.6438,0.0,0.7934567085261071,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,principal: time elevado (todas as leituras),6,152,17,,,-0.14051447368421058,-0.5031050212096334,0.14509483486943117,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
-D,principal: time reduzido (todas as leituras),6,314,27,,,-0.4971149681528662,-1.1174306505991705,0.056993249903368785,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
-D,secundário: time elevado (todas as leituras),6,242,26,,,-0.06232851239669419,-0.3875925869565218,0.2565332429070861,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
-D,secundário: time reduzido (todas as leituras),6,217,23,,,-0.1410543778801843,-0.5363275447828034,0.23850105527638157,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
-D,seleções principal: conflito,6,4,4,0.645275,0.75,0.10472499999999996,0.3006360524426366,0.9544139373553637,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,seleções principal: apoio,6,1,1,0.6623,1.0,0.3377,0.20654329147389294,1.0,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,seleções principal: neutro,6,1,1,0.6108,1.0,0.3892,0.20654329147389294,1.0,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,seleções secundário: conflito,6,0,0,,,,,,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,seleções secundário: apoio,6,5,3,0.60158,0.4,-0.20157999999999998,0.1176182311592533,0.769280067791163,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
-D,seleções secundário: neutro,6,1,1,0.6438,0.0,-0.6438,0.0,0.7934567085261071,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+A,pts: companheiros na janela de retorno,7,30,6,4.211883333333334,3.9522833333333334,-0.2596,-0.3930761904761904,-0.18381212121212132,erro absoluto médio (alt − V7.1)
+A,reb: companheiros na janela de retorno,7,32,6,1.7045,1.6383500000000002,-0.0661499999999999,-0.09453258620689652,-0.04997999999999988,erro absoluto médio (alt − V7.1)
+A,ast: companheiros na janela de retorno,7,31,6,0.947567741935484,0.912158064516129,-0.035409677419354836,-0.0746454545454545,-0.010663636363636333,erro absoluto médio (alt − V7.1)
+A,fg3m: companheiros na janela de retorno,7,38,6,0.764442105263158,0.7266605263157895,-0.0377815789473684,-0.05200610483870965,-0.02710263157894734,erro absoluto médio (alt − V7.1)
+B,"pts, V3 ≥ 15 min",7,223,25,4.956560089686098,4.870815695067264,-0.08574439461883403,-0.1954670925781684,-0.001619154857397435,erro absoluto médio (alt − V7.1)
+A,seleções: Brier,7,12,9,0.2433601841666667,0.24532961499999997,0.001969430833333332,0.0,0.0070899509999999945,Brier (alt − produção)
+B,seleções: Brier,7,5,5,0.17528918,0.156509308,-0.018779872000000024,-0.05810478000000002,0.013839449999999993,Brier (alt − produção)
+C,mantidas pela regra C,7,11,8,0.6238272727272727,0.6363636363636364,0.012536363636363679,0.35379677689163724,0.8483377638586862,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+C,excluídas pela regra C,7,1,1,0.6438,0.0,-0.6438,0.0,0.7934567085261071,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,principal: time elevado (todas as leituras),7,154,18,,,-0.13081363636363644,-0.488634250057857,0.13745522996440837,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
+D,principal: time reduzido (todas as leituras),7,336,28,,,-0.5874764880952382,-1.208632155263158,-0.04500932907910552,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
+D,secundário: time elevado (todas as leituras),7,253,27,,,-0.03501818181818175,-0.3570508240188772,0.26047901444798227,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
+D,secundário: time reduzido (todas as leituras),7,217,23,,,-0.1410543778801843,-0.5363275447828034,0.23850105527638157,"resíduo médio real − V7.1 (sinal esperado: + elevado, − reduzido)"
+D,seleções principal: conflito,7,4,4,0.645275,0.75,0.10472499999999996,0.3006360524426366,0.9544139373553637,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,seleções principal: apoio,7,1,1,0.6623,1.0,0.3377,0.20654329147389294,1.0,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,seleções principal: neutro,7,1,1,0.6108,1.0,0.3892,0.20654329147389294,1.0,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,seleções secundário: conflito,7,0,0,,,,,,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,seleções secundário: apoio,7,5,3,0.60158,0.4,-0.20157999999999998,0.1176182311592533,0.769280067791163,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
+D,seleções secundário: neutro,7,1,1,0.6438,0.0,-0.6438,0.0,0.7934567085261071,taxa de acerto (alt) × chance média (ref); IC de Wilson da taxa
