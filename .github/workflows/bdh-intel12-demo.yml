@@ -1,0 +1,62 @@
+name: BDH INTEL-1.2 demonstração (reconstrução isolada, só leitura dos registros)
+# Diretriz 09/12 §23: demonstração de ponta a ponta com dados reais, marcada como RECONSTRUÇÃO, num livro temporário (/tmp/book).
+# Nunca grava em bdh/prospective-records; só o resultado da demonstração volta para esta branch (research/intel12_demo/out).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-oiq0ow]
+    paths: ['ops/intel/**', '.github/workflows/bdh-intel12-demo.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-intel12-demo
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DAY: '2026-12-08'
+      REC: '20261208T222253Z'
+      NOW: '2026-12-08T22:25:00+00:00'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: |
+            prospective/2026-12-08
+            reports/2026-12-08
+            intel/2026-12-08
+            ops/e1_tit
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
+      - name: Testes de regressão (operação + inteligência)
+        run: python -m pytest ops/tests ops/intel/tests -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Cache de arremessos da ESPN (semente da pesquisa + incremental real até a véspera)
+        run: |
+          Z=/tmp/pbp/2026-27; mkdir -p $Z
+          git fetch -q --depth=1 origin claude/project-thread-ph9tpd
+          for k in shots players games; do git show FETCH_HEAD:research/data/pbp/2026-27_$k.csv.gz > $Z/${k}_0semente.csv.gz; done
+          python ops/intel/pbp.py --cache /tmp/pbp --season 2026-27 --until 2026-12-07 --max-days 10
+      - name: Reconstrução T-60 de 08/12 (livro temporário; marcada 'reconstruído')
+        run: |
+          H=$(sha256sum records/intel/$DAY/TESES_*.jsonl.gz | sha256sum)
+          mkdir -p /tmp/day /tmp/book && cp records/reports/$DAY/* /tmp/day/
+          python ops/intel/run.py reconstruir --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --rec-dir records/prospective/$DAY/$REC --day-dir /tmp/day --records records --book-dir /tmp/book --mode T60 --now "$NOW" --pbp-dir /tmp/pbp | tee /tmp/pre.json
+          python ops/intel/run.py auditar --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --book-dir /tmp/book --day $DAY --day-dir /tmp/day | tee /tmp/aud.json
+          H2=$(sha256sum records/intel/$DAY/TESES_*.jsonl.gz | sha256sum)
+          [ "$H" = "$H2" ] && echo "livro prospectivo intacto" | tee /tmp/iso.txt
+          python research/intel12_demo/resumo.py /tmp/book /tmp/day $DAY research/intel12_demo/out
+      - name: Gravar resultado na branch
+        run: |
+          cp /tmp/pre.json /tmp/aud.json /tmp/iso.txt research/intel12_demo/out/ 2>/dev/null || true
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/intel12_demo/out
+          git commit -m "INTEL-1.2: demonstração reconstruída ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}

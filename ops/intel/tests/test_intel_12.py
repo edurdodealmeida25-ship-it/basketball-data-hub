@@ -148,3 +148,86 @@ def test_clv_ignores_other_event_of_same_player(tmp_path):
     A = pd.DataFrame([dict(player="Jogador Teste", metric="pts", side="Over", market_line=14.5, start_utc="2026-12-11T00:00:00+00:00")])
     out = BK.clv(A, tmp_path)
     assert out.close_line.iloc[0] == 14.5 and out.clv_line.iloc[0] == 0      # antes: 30.5 do jogo seguinte (CLV −16)
+
+
+# ------------------------------------------------------------------ 5. zonas (pbp ESPN) e calendário dos adversários — descritivos, sem vazamento
+import zonas as ZZ  # noqa: E402
+import dossier as DS  # noqa: E402
+
+INV = {v: k for k, v in ZZ.ESPN_NBA.items()}
+
+
+def _pbp_cache(p, root):
+    """Cache ESPN sintético a partir do box: um arremesso por FGA, 3 pontos de canto para os jogadores pares, frontal para os ímpares."""
+    d = root / "pbp" / "2026-27"
+    d.mkdir(parents=True)
+    G, S, PL = [], [], []
+    for (gid0, dt), x in p.groupby(["game_id", "game_date"]):
+        gid = f"{gid0}{dt:%m%d}"   # o box sintético repete o game_id no dia da rodada; na ESPN cada jogo tem id próprio
+        h = x[x.home.astype(bool)].team_id.iloc[0]
+        a = x[~x.home.astype(bool)].team_id.iloc[0]
+        G.append(dict(game_id="e" + gid, date=str(x.game_date.iloc[0].date()), home=INV[int(h)], away=INV[int(a)], home_id=str(h - 1610612700), away_id=str(a - 1610612700)))
+        seq = 0
+        for r in x.itertuples():
+            PL.append(dict(game_id="e" + gid, team_id=str(r.team_id - 1610612700), athlete=str(r.player_id + 5000000), name=f"Jogador {r.player_id}", pos="G", starter=True, dnp=False))
+            for k in range(int(r.fga)):
+                seq += 1
+                three = k < r.fg3a
+                made = int(k < r.fg3m) if three else int(k - r.fg3a < r.fgm - r.fg3m)
+                xx, yy = ((2, 3) if r.player_id % 2 == 0 else (25, 26)) if three else ((25, 2) if k % 2 else (25, 16))
+                S.append(dict(game_id="e" + gid, seq=seq, period=1, clock="1:00", team_id=str(r.team_id - 1610612700), type="Jump Shot",
+                              athlete=str(r.player_id + 5000000), made=made, value=3 if three else 2, x=xx, y=yy,
+                              text=("makes" if made else "misses") + (" 24-foot three point jumper" if three else " jumper")))
+    for kind, rows in (("games", G), ("shots", S), ("players", PL)):
+        pd.DataFrame(rows).to_csv(d / f"{kind}_0semente.csv.gz", index=False)
+    return root / "pbp"
+
+
+@pytest.fixture(scope="module")
+def zenv(env, tmp_path_factory):
+    root = tmp_path_factory.mktemp("zon")
+    p = pd.read_parquet(env["p"])
+    p["player_name"] = p.player_id.map(lambda i: f"Jogador {i}")
+    p.to_parquet(root / "players.parquet")
+    return dict(p=p, pp=root / "players.parquet", pbp=_pbp_cache(p, root))
+
+
+def test_zones_link_profile_and_no_leak(zenv):
+    p = zenv["p"].rename(columns={"minutes_numeric": "mins"})
+    zn = ZZ.Zones(zenv["pbp"], p, "2026-12-10", "2026-27")
+    assert zn.ok and zn.cover["jogadores_casados"] > 0.9
+    assert zn.S.date.max() < pd.Timestamp("2026-12-10")                       # jogo do dia (box com 999) não entra
+    pid = int(p.player_id.iloc[0])
+    pr = zn.player(pid)
+    pre = p[(p.player_id == pid) & (p.game_date < "2026-12-10")]
+    assert pr["n"] == int(pre.fga.sum())                                     # todo arremesso do box casado (pelo vetor, não só nome)
+    three = {z["z"]: z for z in pr["zonas"]}
+    assert (three["c3_a"]["share"] or 0) + (three["ab3"]["share"] or 0) > 0  # canto (x < 25) ou frontal conforme a coordenada
+
+
+def test_defense_profile_uses_opponents_shots_only(zenv):
+    p = zenv["p"].rename(columns={"minutes_numeric": "mins"})
+    zn = ZZ.Zones(zenv["pbp"], p, "2026-12-10", "2026-27")
+    tid = int(p.team_id.iloc[0])
+    d = zn.defense(tid)
+    pre = p[(p.game_date < "2026-12-10") & (p.opp_team_id == tid)]
+    assert d["arremessos"] == int(pre.fga.sum())                             # arremessos dos ADVERSÁRIOS contra ela (nunca os dela)
+    c = ZZ.compat(zn.player(int(p[p.team_id != tid].player_id.iloc[0])), d)
+    assert c and all("leitura" in r for r in c["zonas"]) and "multiplicador" in c["txt"]
+
+
+def test_dossier_attaches_zones_and_agenda(env, zenv):
+    now = datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc)
+    d = DS.build(zenv["pp"], env["t"], env["rec"], env["day"], None, "T30", now=now, names=env["names"], pbp_dir=zenv["pbp"])
+    gm = d["games"][0]
+    assert all("defesa_zonas" in t for t in gm["teams"].values())
+    pl = next(q for q in gm["players"] if q.get("metrics"))
+    assert pl["zonas"]["compat"] is not None
+    ag = pl["metrics"]["pts"]["agenda"]
+    assert ag["temporada"]["adv_rel"] is not None and "Associação, não causa" in ag["txt"]
+    it = PK.sport_item(gm, pl, "pts", pl["metrics"]["pts"], d["target_date"])
+    assert it["zonas"]["compat"] and it["adversarios_anteriores"]["L5"]
+    assert PK.sport_item(gm, pl, "reb", pl["metrics"]["reb"], d["target_date"])["zonas"] is None   # rebote não usa zonas de arremesso
+    # sem cache: a camada segue sem zonas (fonte complementar ausente não interrompe)
+    d0 = DS.build(zenv["pp"], env["t"], env["rec"], env["day"], None, "T30", now=now, names=env["names"], pbp_dir="/nao/existe")
+    assert "zonas" not in d0["games"][0]["players"][0] and d0["sources"]["zonas"].startswith("cache")

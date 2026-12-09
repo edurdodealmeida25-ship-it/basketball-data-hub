@@ -38,7 +38,8 @@ QUESTIONS = {
     "28": "Existe evidência de precificação inadequada ou apenas divergência?", "29": "O diferencial está nos dados, na interpretação, no contexto ou no preço?",
     "30": "Qual é a principal evidência contrária?", "31": "Como podemos verificar prospectivamente essa hipótese?"}
 
-SOURCES = ["curva", "matriz", "excecoes", "identidade", "adversario", "oportunidades", "reacao", "refs_v3_v71", "e1", "disponibilidade", "mercado"]
+SOURCES = ["curva", "matriz", "excecoes", "identidade", "adversario", "oportunidades", "reacao", "refs_v3_v71", "e1", "disponibilidade", "mercado",
+           "zonas", "adversarios_anteriores"]   # INTEL-1.2: zonas (pbp ESPN, descritivo) e calendário dos adversários anteriores
 
 # INTEL-1.1: 14 (V7.1) e 15 (E1) saem da leitura esportiva e vão para a etapa 2 (comparação com motores e mercado), depois do congelamento
 SPORT_Q = [str(i) for i in range(1, 14)] + ["16", "17"]
@@ -232,7 +233,26 @@ def sport_item(gm, pl, m, x, target):
         redistribuicao=[dict(ausente=z["n"], situacao=z.get("situacao"), jogos_sem=z.get("n_without"), este_jogador=next((r for r in z["rows"] if r["pid"] == pl["pid"]), None))
                         for z in (gm["teams"].get(str(pl["tid"])) or {}).get("redistribution", [])],
         dependencia_componentes=(pl.get("combo_dep") or {}).get(m) if x.get("combo") else None,
+        adversarios_anteriores=x.get("agenda"),
+        zonas=zone_view(pl, m),
         contexto_qualitativo=[c for c in (gm.get("contexto") or []) if c.get("jogador") in (None, "", pl["n"]) and c.get("equipe") in (None, "", gm["an"] if pl["tid"] == gm["away"] else gm["hn"])])
+
+
+ZONE_METRICS = {"pts": None, "pr": None, "pa": None, "pra": None, "fg3m": ("c3_a", "c3_b", "ab3")}
+
+
+def zone_view(pl, m):
+    """Zonas e compatibilidade com a defesa de hoje (INTEL-1.2): só para métricas de arremesso; descritivo, sem multiplicador."""
+    if m not in ZONE_METRICS or not pl.get("zonas"):
+        return None
+    c = (pl["zonas"] or {}).get("compat")
+    if not c:
+        return dict(txt=((pl["zonas"].get("perfil") or {}).get("txt") or "sem perfil de zonas suficiente"))
+    keep = ZONE_METRICS[m]
+    rows = [{k: r[k] for k in ("lbl", "share_jogador", "share_l10", "fg_jogador", "fg_liga", "defesa_freq_rel", "defesa_eff_pp", "defesa_n", "leitura", "rank")}
+            for r in c["zonas"] if keep is None or r["z"] in keep]
+    tags = (pl["zonas"].get("perfil") or {}).get("rotulos_espn")
+    return dict(compat=rows, txt=c["txt"], rotulos_espn=tags, fonte="pbp ESPN até a véspera; rótulos = texto da jogada, não tracking")
 
 
 def market_item(gm, pl, m, x, target, frozen, use_utc=None):
@@ -253,7 +273,7 @@ def market_item(gm, pl, m, x, target, frozen, use_utc=None):
                                        "hist_under_book", "hist_under_utc", "books", "books_hist", "ctx_today", "eval_over", "eval_under", "dist_over", "dist_under")}
                 for z in mk.get("ladder", [])],
         movimento=mk.get("movement"), origem=mk.get("origin"),
-        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "div_pp", "odd", "chase_recent", "offered",
+        lados={s: {k: (mk.get("sides") or {}).get(s, {}).get(k) for k in ("line", "requirement", "f_hist", "p_house", "v71", "v71_sem_devolucao", "div_pp", "odd", "chase_recent", "offered",
                                                                       "exec_line", "exec_odd", "exec_book", "exec_age_min", "scenarios")}
                for s in ("Over", "Under")},
         classe_integrada_automatica={s: th[s].get("integrated") for s in ("Over", "Under")}))
