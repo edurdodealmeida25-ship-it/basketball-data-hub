@@ -398,8 +398,7 @@ jobs:
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
           Z=records/intel/pbp/2026-27; mkdir -p "$Z"
           if [ ! -f "$Z/games_0semente.csv.gz" ]; then   # semente única: base de pesquisa já coletada (ESPN, até 01/12/2026)
-            git -C ops_src fetch -q --depth=1 origin claude/project-thread-ph9tpd && for k in shots players games; do
-              git -C ops_src show FETCH_HEAD:research/data/pbp/2026-27_$k.csv.gz > "$Z/${k}_0semente.csv.gz"; done || rm -f "$Z"/*_0semente.csv.gz
+            for k in shots players games; do cp "ops_src/ops/intel/semente/2026-27_$k.csv.gz" "$Z/${k}_0semente.csv.gz"; done || rm -f "$Z"/*_0semente.csv.gz
           fi
           python ops_src/ops/intel/pbp.py --cache records/intel/pbp --season 2026-27 --until "$PREV" --max-days 10
       - name: Inteligência esportiva e mercado v1.0 (camada opcional e isolada; não altera motor, seleções, relatórios nem sombras)

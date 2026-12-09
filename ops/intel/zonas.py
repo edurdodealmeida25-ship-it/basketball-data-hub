@@ -284,7 +284,9 @@ def compat(prof, dfn, rank=None, n_teams=None):
         txt = "Jogador sem zona com ≥ 10% dos arremessos na amostra."
     else:
         parts = [f"{r['lbl']} ({r['share_jogador'] * 100:.0f}% dos arremessos): defesa {r['leitura']}"
-                 + (f" (freq. {r['defesa_freq_rel'] * 100:.0f}% do hábito dos adversários, FG {(r['defesa_eff_pp'] or 0) * 100:+.1f} p.p.)" if r["defesa_freq_rel"] else "")
+                 + (f" (freq. {r['defesa_freq_rel'] * 100:.0f}% do hábito dos adversários, FG "
+                    + (f"{r['defesa_eff_pp'] * 100:+.1f} p.p." if r["defesa_eff_pp"] is not None else "sem referência") + ")"
+                    if r["defesa_freq_rel"] is not None else "")
                  for r in rows[:3]]
         txt = "; ".join(parts) + (f". Perfil: {w_fav * 100:.0f}% em zonas favoráveis, {w_res * 100:.0f}% contrárias, {w_mix * 100:.0f}% mistas"
                                   f" (volume e conversão em direções opostas), {w_ins * 100:.0f}% sem informação suficiente."

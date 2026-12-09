@@ -371,3 +371,10 @@ def test_quote_age_rechecked_at_import():
     assert r["executavel_under_na_importacao"] is True
     F["idade_melhor_atual_under_14.5_min"] = None
     assert PK.price_age_at_import(F, "2026-12-10T23:00:00+00:00", now)["executavel_under_na_importacao"] is False
+
+
+def test_compat_text_never_shows_unknown_efficiency_as_zero():
+    prof = dict(zonas=[dict(z="aro", lbl="aro", share=0.6, share_l10=0.6, fg=0.6, fg_liga=0.6)])
+    dfn = dict(zonas=[dict(_dz(1.2, None), z="aro")] + [dict(_dz(None, None), z=k) for k in ZZ.ZONES if k != "aro"])
+    t = ZZ.compat(prof, dfn)["txt"]
+    assert "FG sem referência" in t and "+0.0 p.p." not in t

@@ -35,12 +35,13 @@ jobs:
       - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
       - name: Testes de regressão (operação + inteligência)
         run: python -m pytest ops/tests ops/intel/tests -q
+      - name: Prova de que motor, seleções e parâmetros congelados não mudam
+        run: bash research/intel12_demo/prova_inalterado.sh | tee research/intel12_demo/out/PROVA_INALTERADO.txt
       - run: python scripts/normalize_cloud.py > /dev/null
       - name: Cache de arremessos da ESPN (semente da pesquisa + incremental real até a véspera)
         run: |
           Z=/tmp/pbp/2026-27; mkdir -p $Z
-          git fetch -q --depth=1 origin claude/project-thread-ph9tpd
-          for k in shots players games; do git show FETCH_HEAD:research/data/pbp/2026-27_$k.csv.gz > $Z/${k}_0semente.csv.gz; done
+          for k in shots players games; do cp ops/intel/semente/2026-27_$k.csv.gz $Z/${k}_0semente.csv.gz; done
           python ops/intel/pbp.py --cache /tmp/pbp --season 2026-27 --until 2026-12-07 --max-days 10
       - name: Reconstrução T-60 de 08/12 (livro temporário; marcada 'reconstruído')
         run: |
