@@ -268,9 +268,13 @@ function radarRows(){
       const mL10 = (mins.L10||{}).mean, mT = (mins.temporada||{}).mean;
       const dMin = mL10!=null && mT ? mL10/mT-1 : null;
       const regs = ((p.reg||{}).changes||[]).filter(c=>!String(c.current||"").startsWith("encerrada"));
-      const zc = (p.zn||{}).compat;
+      // zonas só nas métricas de arremesso; em 3PM só as zonas de 3 (nunca a compatibilidade do perfil inteiro)
+      const Z3 = ["c3_a","c3_b","ab3"], zcAll = (p.zn||{}).compat;
+      const zr = zcAll && ["pts","fg3m","pr","pa","pra"].includes(m) ? zcAll.zonas.filter(q => m!=="fg3m" || Z3.includes(q.z)) : null;
+      const zc = zr ? {peso_cede: zr.filter(q=>q.leitura.startsWith("cede")).reduce((a,q)=>a+(q.share_jogador||0),0),
+                       peso_restringe: zr.filter(q=>q.leitura.startsWith("restringe")||q.leitura.startsWith("limita")).reduce((a,q)=>a+(q.share_jogador||0),0)} : null;
       const contra = t.flags.filter(f=>"CD".includes(f.w)).length;
-      out.push({g,p,m,x,s,t,L,odd: sv.exec_odd ?? null, book: sv.exec_book, age: sv.exec_age_min, all, l10, l5, seq, h2h, h2hk, mL10, mT, dMin,
+      out.push({g,p,m,x,s,t,L,house: !!mk.available, odd: sv.exec_odd ?? null, book: sv.exec_book, age: sv.exec_age_min, all, l10, l5, seq, h2h, h2hk, mL10, mT, dMin,
         proj: p.e1 ?? p.pm, st5: id.st5, regs, zc, contra, ag: x.ag, ia: iaSt(x), tri: ((p.tri||{})[m]||{}).d, rel: (x.op||{}).rel_v});
     }
   }
@@ -286,7 +290,7 @@ function radar(){
   <select id="rs"><option value="all">Over e Under</option><option>Over</option><option>Under</option></select>
   <select id="rf"><option value="0">Freq. L10: qualquer</option><option value="0.6">L10 ≥ 60%</option><option value="0.7" selected>L10 ≥ 70%</option><option value="0.8">L10 ≥ 80%</option></select>
   <label class="mu">odd ≥ <input id="ro" type="number" step="0.05" value="${ODMIN}" style="width:5em"></label>
-  <select id="rp"><option value="all">Com e sem preço</option><option value="yes">Só com preço executável</option></select>
+  <select id="rp"><option value="house" selected>Com linha da casa</option><option value="yes">Só com preço executável</option><option value="all">Todo o universo (inclui níveis sem casa)</option></select>
   <select id="rx"><option value="all">Matchup: todos</option><option value="cede">Zonas: defesa cede o perfil</option><option value="rest">Zonas: defesa restringe</option><option value="perm">Concessão relativa ≥ 105%</option><option value="forte">Concessão relativa ≤ 95%</option></select>
   <select id="rmin"><option value="all">Minutos: todos</option><option value="up">L10 ≥ +8% vs temporada</option><option value="down">L10 ≤ −8%</option></select>
   <select id="rr"><option value="all">Regime: todos</option><option value="reg">Com mudança em vigor</option><option value="tit">Titularidade mudou (L5 × temporada)</option></select>
@@ -298,7 +302,7 @@ function radar(){
   const draw = () => {
     const q = val("rq").trim().toLowerCase(), fmin = +val("rf"), omin = +val("ro")||0;
     let z = R.filter(r => (val("rg")==="all"||r.g.id===val("rg")) && (val("rm")==="all"||r.m===val("rm")) && (val("rs")==="all"||r.s===val("rs"))
-      && (r.l10.f??0) >= fmin && (r.odd==null ? val("rp")!=="yes" : r.odd >= omin)
+      && (r.l10.f??0) >= fmin && (val("rp")!=="house" || r.house) && (r.odd==null ? val("rp")!=="yes" : r.odd >= omin)
       && (val("rx")==="all" || (val("rx")==="cede" && r.zc && (r.zc.peso_cede||0) >= 0.3) || (val("rx")==="rest" && r.zc && (r.zc.peso_restringe||0) >= 0.3)
           || (val("rx")==="perm" && r.rel!=null && r.rel>=1.05) || (val("rx")==="forte" && r.rel!=null && r.rel<=0.95))
       && (val("rmin")==="all" || (val("rmin")==="up" && r.dMin!=null && r.dMin>=0.08) || (val("rmin")==="down" && r.dMin!=null && r.dMin<=-0.08))

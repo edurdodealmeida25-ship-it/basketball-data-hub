@@ -141,7 +141,7 @@ def agenda(fr, m):
                         adv_rel=jf(w._r.mean(), 3), adv_n=int(w._r.notna().sum()),
                         adv_fortes=int((w._r < 0.95).sum()), adv_permissivos=int((w._r > 1.05).sum()))
     T, L = out["temporada"], out["L5"]
-    if not (T["media"] and T["adv_rel"] and L["adv_rel"] and L["media"] is not None):
+    if not (T["media"] and T["media"] >= 1 and T["adv_rel"] and L["adv_rel"] and L["media"] is not None):   # média < 1: variação % sem sentido
         out["txt"] = "Sem concessão dos adversários anteriores suficiente para contextualizar."
         return out
     obs = L["media"] / T["media"] - 1
