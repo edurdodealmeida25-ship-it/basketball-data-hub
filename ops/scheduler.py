@@ -15,6 +15,7 @@ import argparse
 import glob
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -78,6 +79,17 @@ def plan(fx, records, date, now, inflight=frozenset()):
     sp_now = now.tz_convert(SP)
     if not has_pre and len(upcoming) and ((sp_now.hour, sp_now.minute) >= (MORNING_HOUR_SP, MORNING_MIN_SP) or (first is not None and (first - now).total_seconds() < 4 * 3600)):
         jobs.insert(0, dict(mode="PRELIMINAR", window_min=0))
+    elif not has_pre and not len(upcoming) and (sp_now.hour, sp_now.minute) >= (MORNING_HOUR_SP, MORNING_MIN_SP) \
+            and ("auditoria", "PRELIMINAR") not in inflight:
+        # dia sem jogos (ou todos já iniciados): a manhã roda só a auditoria (Eduardo 09/12). Vale a UNIÃO das pendências de
+        # seleções, sombras e teses, tirada dos artefatos (não do marcador); até MAX_TENTATIVAS execuções por dia.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pendentes as PE
+        left = PE.pending_all(records, date)
+        if left and PE.attempts(records, date) < PE.MAX_TENTATIVAS:
+            jobs.insert(0, dict(mode="PRELIMINAR", window_min=0))
+            sla.append(dict(game_id="auditoria", matchup="auditoria " + "; ".join(f"{k}: {' '.join(v)}" for k, v in left.items()),
+                            mode="PRELIMINAR", due_utc=now.isoformat(), status="DISPATCHED"))
     return jobs, sla
 
 
