@@ -1,0 +1,623 @@
+{
+ "gerado_utc": "20261209T172828Z",
+ "dia": "12/07/2026",
+ "temporada": "2026-27",
+ "nba_api": "1.12.0",
+ "registros": [
+  {
+   "jogos": 2,
+   "game_ids": [
+    "0022601212",
+    "0022601213"
+   ],
+   "nba_api_versao": "1.12.0",
+   "fonte": "BDH",
+   "item": "box do dia (billmill)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Passing",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "falha",
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)\"))",
+   "tentativas": 2,
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Passing (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Team",
+    "pt_measure_type": "Passing",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "falha",
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)\"))",
+   "tentativas": 2,
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Team Passing (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Rebounding",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "falha",
+   "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)\"))",
+   "tentativas": 2,
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Rebounding (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Team",
+    "pt_measure_type": "Rebounding",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Team Rebounding (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "CatchShoot",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player CatchShoot (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Team",
+    "pt_measure_type": "CatchShoot",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Team CatchShoot (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "PullUpShot",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player PullUpShot (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Team",
+    "pt_measure_type": "PullUpShot",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Team PullUpShot (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Drives",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Drives (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Team",
+    "pt_measure_type": "Drives",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Team Drives (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Possessions",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Possessions (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Defense",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Defense (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Efficiency",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Efficiency (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "PaintTouch",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player PaintTouch (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "SpeedDistance",
+    "per_mode_simple": "Totals",
+    "season": "2026-27",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player SpeedDistance (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "BoxScorePlayerTrackV3",
+   "params": {
+    "game_id": "0022601212"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "BoxScorePlayerTrackV3 0022601212"
+  },
+  {
+   "endpoint": "BoxScorePlayerTrackV3",
+   "params": {
+    "game_id": "0022601213"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "BoxScorePlayerTrackV3 0022601213"
+  },
+  {
+   "endpoint": "LeagueDashPlayerShotLocations",
+   "params": {
+    "season": "2026-27",
+    "per_mode_detailed": "Totals",
+    "distance_range": "By Zone",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPlayerShotLocations por zona (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashTeamShotLocations",
+   "params": {
+    "season": "2026-27",
+    "per_mode_detailed": "Totals",
+    "distance_range": "By Zone",
+    "measure_type_simple": "Opponent",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashTeamShotLocations Opponent por zona (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "ShotChartDetail",
+   "params": {
+    "team_id": 0,
+    "player_id": 0,
+    "game_id_nullable": "0022601212",
+    "context_measure_simple": "FGA",
+    "season_nullable": "2026-27"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "ShotChartDetail jogo 0022601212 (todas as tentativas)"
+  },
+  {
+   "endpoint": "LeagueDashPtTeamDefend",
+   "params": {
+    "season": "2026-27",
+    "per_mode_simple": "Totals",
+    "defense_category": "Overall",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtTeamDefend (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "LeagueDashPtDefend",
+   "params": {
+    "season": "2026-27",
+    "per_mode_simple": "Totals",
+    "defense_category": "Less Than 6Ft",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtDefend <6 ft (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "SynergyPlayTypes",
+   "params": {
+    "season": "2026-27",
+    "play_type_nullable": "Isolation",
+    "player_or_team_abbreviation": "P",
+    "type_grouping_nullable": "offensive",
+    "per_mode_simple": "Totals"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "SynergyPlayTypes Isolation (só temporada?)"
+  },
+  {
+   "endpoint": "BoxScoreHustleV2",
+   "params": {
+    "game_id": "0022601212"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "BoxScoreHustleV2 0022601212"
+  },
+  {
+   "endpoint": "BoxScoreMatchupsV3",
+   "params": {
+    "game_id": "0022601212"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "BoxScoreMatchupsV3 0022601212"
+  },
+  {
+   "endpoint": "PlayerDashPtPass",
+   "params": {
+    "player_id": 1631107,
+    "team_id": 1610612748,
+    "season": "2026-27",
+    "per_mode_simple": "Totals",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "PlayerDashPtPass jogador 1631107 (destinatários)"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Passing",
+    "per_mode_simple": "Totals",
+    "season": "2024-25",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "01/15/2025",
+    "date_to_nullable": "01/15/2025",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Passing histórico 01/15/2025"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Rebounding",
+    "per_mode_simple": "Totals",
+    "season": "2024-25",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "01/15/2025",
+    "date_to_nullable": "01/15/2025",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Rebounding histórico 01/15/2025"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Passing",
+    "per_mode_simple": "Totals",
+    "season": "2019-20",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "01/15/2020",
+    "date_to_nullable": "01/15/2020",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Passing histórico 01/15/2020"
+  },
+  {
+   "endpoint": "LeagueDashPtStats",
+   "params": {
+    "player_or_team": "Player",
+    "pt_measure_type": "Rebounding",
+    "per_mode_simple": "Totals",
+    "season": "2019-20",
+    "season_type_all_star": "Regular Season",
+    "date_from_nullable": "01/15/2020",
+    "date_to_nullable": "01/15/2020",
+    "last_n_games": 0
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueDashPtStats Player Rebounding histórico 01/15/2020"
+  },
+  {
+   "endpoint": "LeagueHustleStatsPlayer",
+   "params": {
+    "season": "2026-27",
+    "per_mode_time": "Totals",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "LeagueHustleStatsPlayer (DateFrom=DateTo)"
+  },
+  {
+   "endpoint": "PlayerDashPtReb",
+   "params": {
+    "player_id": 203994,
+    "team_id": 0,
+    "season": "2026-27",
+    "per_mode_simple": "Totals",
+    "date_from_nullable": "12/07/2026",
+    "date_to_nullable": "12/07/2026"
+   },
+   "status": "não testado (host sem resposta em 3 consultas seguidas)",
+   "fonte": "NBA Stats (nba_api)",
+   "item": "PlayerDashPtReb (rebotes contestados/distância)"
+  },
+  {
+   "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA CDN (liveData)",
+   "item": "placar do dia"
+  },
+  {
+   "url": "https://nbahouse.net/robots.txt",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/robots.txt"
+  },
+  {
+   "url": "https://nbahouse.net/tracking",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/tracking"
+  },
+  {
+   "url": "https://nbahouse.net/tracking/rebound-chances",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/tracking/rebound-chances"
+  },
+  {
+   "url": "https://nbahouse.net/tracking/screen-assists",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/tracking/screen-assists"
+  },
+  {
+   "url": "https://nbahouse.net/trae-young",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/trae-young"
+  },
+  {
+   "url": "https://nbahouse.net/terms",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "NBA House",
+   "item": "/terms"
+  },
+  {
+   "url": "https://courtsketch.com/robots.txt",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/robots.txt"
+  },
+  {
+   "url": "https://courtsketch.com/tracking",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/tracking"
+  },
+  {
+   "url": "https://courtsketch.com/game-finder",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/game-finder"
+  },
+  {
+   "url": "https://courtsketch.com/tracking-pbp",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/tracking-pbp"
+  },
+  {
+   "url": "https://courtsketch.com/statboard",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/statboard"
+  },
+  {
+   "url": "https://www.courtsketch.com/scoring_composition",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "CourtSketch",
+   "item": "/scoring_composition"
+  },
+  {
+   "url": "https://statyx.io/robots.txt",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "/robots.txt"
+  },
+  {
+   "url": "https://statyx.io/nba-props/data-lab",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "/nba-props/data-lab"
+  },
+  {
+   "url": "https://statyx.io/nba-matchup",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "/nba-matchup"
+  },
+  {
+   "url": "https://api.statyx.io/docs.html",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "/docs.html"
+  },
+  {
+   "url": "https://statyx.io/terms",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "/terms"
+  },
+  {
+   "url": "https://api.statyx.io/v1/nba/shot-zone-defense",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "Statyx",
+   "item": "API sem chave (espera 401/403)"
+  },
+  {
+   "url": "https://api.balldontlie.io/nba/v1/stats/tracking",
+   "status": "falha",
+   "erro": "TypeError(\"__main__._rec() got multiple values for keyword argument 'status'\")",
+   "fonte": "BALLDONTLIE",
+   "item": "API sem chave (espera 401)"
+  }
+ ]
+}
