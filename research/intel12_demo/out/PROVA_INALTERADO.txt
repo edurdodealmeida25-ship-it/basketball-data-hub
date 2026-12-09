@@ -1,0 +1,15 @@
+base bdh/game-reports = 2326125bf35d92453e82cb1ca7b396e1360435ec
+commit do PR          = 09dbddb94a2fd67e508f9b6c10d2d1baadc46674
+
+== 1. Arquivos alterados FORA de ops/intel/ e research/ (esperado: só workflows, com linhas apenas acrescentadas)
+14	0	.github/workflows/bdh-game-reports.yml
+63	0	.github/workflows/bdh-intel12-demo.yml
+30	0	.github/workflows/bdh-tracking-piloto.yml
+arquivos fora de ops/intel, research e workflows: 0 (esperado 0)
+
+== 2. Linhas REMOVIDAS no workflow operacional (esperado: nenhuma fora do passo de zonas)
+(nenhuma)
+
+== 3. Hash dos arquivos do motor, da seleção e dos parâmetros congelados (base × PR)
+80 arquivos do motor/seleção/parâmetros conferidos; diferentes: 0 (0 = todos idênticos)
+RESULTADO: motor, seleções, projeções, probabilidades e parâmetros congelados INALTERADOS
