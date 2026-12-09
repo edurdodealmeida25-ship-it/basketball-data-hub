@@ -3,9 +3,6 @@ name: BDH INTEL-1.2 demonstração (reconstrução isolada, só leitura dos regi
 # Nunca grava em bdh/prospective-records; só o resultado da demonstração volta para esta branch (research/intel12_demo/out).
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-oiq0ow]
-    paths: ['ops/intel/**', 'research/intel12_demo/resumo.py', '.github/workflows/bdh-intel12-demo.yml']
 permissions:
   contents: write
 concurrency:

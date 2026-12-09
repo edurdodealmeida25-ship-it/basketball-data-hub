@@ -2,9 +2,6 @@ name: BDH piloto de tracking (pesquisa, só leitura)
 # Diretriz 09/12 §5–6: sondagem limitada de fontes de tracking. Roda só nesta branch; não toca na operação nem nos registros.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-oiq0ow]
-    paths: ['research/tracking/fase2.py', '.github/workflows/bdh-tracking-piloto.yml']
 permissions:
   contents: write
 concurrency:
