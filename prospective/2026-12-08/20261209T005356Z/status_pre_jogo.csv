@@ -1,0 +1,11 @@
+player_id,team_id,status,observed_at,source,matchup,player
+202699,1610612759,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Harris, Tobias"
+1628436,1610612759,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Kornet, Luke"
+1643519,1610612759,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Quaintance, Jayden"
+1643409,1610612763,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Boozer, Cameron"
+1642907,1610612763,questionable,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Coward, Cedric"
+203924,1610612763,questionable,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Grant, Jerami"
+1641713,1610612763,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Jackson, GG"
+1629660,1610612763,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Jerome, Ty"
+1643510,1610612763,out,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Lopez, Karim"
+1630590,1610612763,questionable,2026-12-09T00:45:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-08_07_45PM.pdf,SAS@MEM,"Pippen Jr., Scotty"
