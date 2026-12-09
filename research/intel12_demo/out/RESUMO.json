@@ -5,45 +5,99 @@
   "jogos": 340,
   "ultima_data": "2026-12-07",
   "arremessos": 59926,
-  "jogadores": "box sem nome: perfil individual indisponível"
+  "jogadores_casados": 0.963
  },
  "jogos": 2,
  "contagens": {
   "jogadores": 61,
-  "com_perfil_zonas": 0,
-  "com_compat": 0,
+  "com_perfil_zonas": 47,
+  "com_compat": 47,
   "metricas": 480,
   "com_agenda": 460,
   "mercado": 259,
   "exec": 121,
   "excluidas": 5614,
-  "retiradas": 0
+  "retiradas": 0,
+  "estado_oferta": {
+   "presente na última captura do evento": 140,
+   "evento ausente das capturas posteriores ": 119
+  },
+  "motivos": {
+   "captura desatualizada": 5614
+  }
  },
- "exemplos": [],
+ "exemplos": [
+  {
+   "jogador": "CJ McCollum",
+   "compat": "garrafão (4–14 pés) (31% dos arremessos): defesa dentro do hábito (freq. 97% do hábito dos adversários, FG -0.2 p.p.); 3 frontal (above the break) (24% dos arremessos): defesa cede volume, mas contesta a conversão (freq. 114% do hábito dos adversários, FG -4.1 p.p.); aro (< 4 pés) (16% dos arremessos): defesa restringe volume (freq. 80% do hábito dos adversários, FG -2.8 p.p.). 24% do perfil em zonas que esta defesa cede, 16% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -11% contra a temporada; os adversários do L5 cederam 103% da mediana da liga (temporada 101%): calendário parecido com o da temporada. Referência proporcional: +2% acompanha o calendário, -14% fica sem essa explicação; minutos -7%. Associação, não causa."
+  },
+  {
+   "jogador": "Jock Landale",
+   "compat": "aro (< 4 pés) (35% dos arremessos): defesa restringe volume (freq. 80% do hábito dos adversários, FG -2.8 p.p.); 3 frontal (above the break) (24% dos arremessos): defesa cede volume, mas contesta a conversão (freq. 114% do hábito dos adversários, FG -4.1 p.p.); garrafão (4–14 pés) (18% dos arremessos): defesa dentro do hábito (freq. 97% do hábito dos adversários, FG -0.2 p.p.). 24% do perfil em zonas que esta defesa cede, 35% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -32% contra a temporada; os adversários do L5 cederam 103% da mediana da liga (temporada 101%): calendário parecido com o da temporada. Referência proporcional: +2% acompanha o calendário, -34% fica sem essa explicação; minutos -38%. Associação, não causa."
+  },
+  {
+   "jogador": "Luka Garza",
+   "compat": "3 frontal (above the break) (36% dos arremessos): defesa dentro do hábito (freq. 103% do hábito dos adversários, FG -1.5 p.p.); garrafão (4–14 pés) (24% dos arremessos): defesa restringe volume e eficiência (freq. 87% do hábito dos adversários, FG -4.4 p.p.); aro (< 4 pés) (23% dos arremessos): defesa cede volume (eficiência habitual ou menor) (freq. 121% do hábito dos adversários, FG +1.4 p.p.). 23% do perfil em zonas que esta defesa cede, 36% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -45% contra a temporada; os adversários do L5 cederam 97% da mediana da liga (temporada 101%): calendário parecido com o da temporada. Referência proporcional: -4% acompanha o calendário, -42% fica sem essa explicação; minutos -25%. Associação, não causa."
+  },
+  {
+   "jogador": "Cameron Boozer",
+   "compat": "garrafão (4–14 pés) (27% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); aro (< 4 pés) (27% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.); 3 frontal (above the break) (26% dos arremessos): defesa dentro do hábito (freq. 92% do hábito dos adversários, FG +2.9 p.p.). 0% do perfil em zonas que esta defesa cede, 54% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 +9% contra a temporada; os adversários do L5 cederam 102% da mediana da liga (temporada 102%): calendário parecido com o da temporada. Referência proporcional: +0% acompanha o calendário, +8% fica sem essa explicação; minutos -10%. Associação, não causa."
+  },
+  {
+   "jogador": "Jerami Grant",
+   "compat": "aro (< 4 pés) (25% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.); garrafão (4–14 pés) (21% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); 3 da zona morta, lado B (16% dos arremessos): defesa restringe volume e eficiência (freq. 81% do hábito dos adversários, FG -4.0 p.p.). 0% do perfil em zonas que esta defesa cede, 75% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 +4% contra a temporada; os adversários do L5 cederam 102% da mediana da liga (temporada 102%): calendário parecido com o da temporada. Referência proporcional: +0% acompanha o calendário, +3% fica sem essa explicação; minutos -15%. Associação, não causa."
+  },
+  {
+   "jogador": "Javon Small",
+   "compat": "garrafão (4–14 pés) (33% dos arremessos): defesa restringe eficiência (freq. 107% do hábito dos adversários, FG -4.8 p.p.); 3 frontal (above the break) (30% dos arremessos): defesa dentro do hábito (freq. 92% do hábito dos adversários, FG +2.9 p.p.); aro (< 4 pés) (18% dos arremessos): defesa restringe eficiência (freq. 100% do hábito dos adversários, FG -4.0 p.p.). 0% do perfil em zonas que esta defesa cede, 51% em zonas que ela restringe. Descritivo: não é multiplicador nem probabilidade.",
+   "agenda": "L5 -15% contra a temporada; os adversários do L5 cederam 96% da mediana da liga (temporada 100%): calendário parecido com o da temporada. Referência proporcional: -4% acompanha o calendário, -11% fica sem essa explicação; minutos -26%. Associação, não causa."
+  }
+ ],
  "defesas": {
   "BOS@ATL": {
    "1610612737": [
     [
      "aro (< 4 pés)",
      "cede volume (eficiência habitual ou menor)",
-     []
+     [
+      "Jayson Tatum",
+      "Neemias Queta",
+      "Mitchell Robinson"
+     ]
     ]
    ],
    "1610612738": [
     [
      "média curta (14–18 pés)",
      "cede volume e eficiência",
-     []
+     [
+      "CJ McCollum",
+      "Nickeil Alexander-Walker",
+      "Kingston Flemings"
+     ]
     ],
     [
      "3 da zona morta, lado B",
      "cede volume (eficiência habitual ou menor)",
-     []
+     [
+      "Nickeil Alexander-Walker",
+      "Aaron Wiggins",
+      "Luguentz Dort"
+     ]
     ],
     [
      "3 frontal (above the break)",
      "cede volume, mas contesta a conversão",
-     []
+     [
+      "Nickeil Alexander-Walker",
+      "Onyeka Okongwu",
+      "Aaron Wiggins"
+     ]
     ]
    ]
   },
@@ -53,7 +107,11 @@
     [
      "média curta (14–18 pés)",
      "cede volume, mas contesta a conversão",
-     []
+     [
+      "Ty Jerome",
+      "Cam Spencer",
+      "Jerami Grant"
+     ]
     ]
    ]
   }
@@ -95,5 +153,5 @@
    "nota": "lados, níveis, métricas e edições do mesmo jogador-jogo não são evidências independentes"
   }
  },
- "pacote_esporte_kb": 214
+ "pacote_esporte_kb": 220
 }
