@@ -1,0 +1,451 @@
+{
+ "versao": "mercado-portatil-0.1",
+ "gerado_em_utc": "2026-12-09T21:59:26Z",
+ "apostas": [
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:cestas_de_3|Derrick White|under|2.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:cestas_de_3|Derrick White|under|2.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:cestas_de_3",
+    "jogador": "Derrick White",
+    "jogador_bdh": "Derrick White",
+    "player_id": 1628401,
+    "metric": "fg3m",
+    "selecao": "under",
+    "linha": 2.5,
+    "chance_modelo": 0.6893,
+    "odd_min_bdh": 1.46,
+    "odd": 1.549,
+    "casa": "caesars",
+    "preco_coleta_utc": "2026-12-08T10:36:35Z",
+    "registrado_em_utc": "2026-12-08T10:36:35Z",
+    "multi_id": "D"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "ok",
+    "chance": 0.61,
+    "fonte": "consenso de 4 casas",
+    "odd_justa": 1.638,
+    "odd_fechamento_casa": 1.5495,
+    "odd_fechamento_melhor": 1.5495
+   },
+   "situacao": "ok",
+   "clv": -0.055,
+   "clv_mesma_casa": 0.0
+  },
+  {
+   "chave": "2026-12-08|SAS@MEM|prop:pontos|Julian Champagnie|over|8.5",
+   "aposta": {
+    "id": "2026-12-08|SAS@MEM|prop:pontos|Julian Champagnie|over|8.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Memphis Grizzlies",
+    "visitante": "San Antonio Spurs",
+    "evento_id": "7IuWXWOPnETnMt7unjh4",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T02:30:00Z",
+    "jogo": "SAS@MEM",
+    "tip": "23h30",
+    "mercado": "prop:pontos",
+    "jogador": "Julian Champagnie",
+    "jogador_bdh": "Julian Champagnie",
+    "player_id": 1630577,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 8.5,
+    "chance_modelo": 0.6613,
+    "odd_min_bdh": 1.52,
+    "odd": 1.787,
+    "casa": "caesars",
+    "preco_coleta_utc": "2026-12-08T10:36:35Z",
+    "registrado_em_utc": "2026-12-08T10:36:35Z",
+    "multi_id": "D"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "7IuWXWOPnETnMt7unjh4",
+    "mandante": "Memphis Grizzlies",
+    "visitante": "San Antonio Spurs",
+    "inicio_utc": "2026-12-09T02:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 953
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|23.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|23.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Nickeil Alexander-Walker",
+    "jogador_bdh": "Nickeil Alexander-Walker",
+    "player_id": 1629638,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 23.5,
+    "chance_modelo": 0.6509,
+    "odd_min_bdh": 1.54,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-08T10:36:20Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "linha mudou",
+    "linha_principal_fechamento": 19.5,
+    "pontos_a_favor": 4.0
+   },
+   "situacao": "aposta sem odd (linha estimada)",
+   "clv_pontos": 4.0
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|22.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|22.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Nickeil Alexander-Walker",
+    "jogador_bdh": "Nickeil Alexander-Walker",
+    "player_id": 1629638,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 22.5,
+    "chance_modelo": 0.6041,
+    "odd_min_bdh": 1.66,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-08T10:36:20Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "linha mudou",
+    "linha_principal_fechamento": 19.5,
+    "pontos_a_favor": 3.0
+   },
+   "situacao": "aposta sem odd (linha estimada)",
+   "clv_pontos": 3.0
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|21.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:pontos|Nickeil Alexander-Walker|under|21.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Nickeil Alexander-Walker",
+    "jogador_bdh": "Nickeil Alexander-Walker",
+    "player_id": 1629638,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 21.5,
+    "chance_modelo": 0.5587,
+    "odd_min_bdh": 1.79,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-08T10:36:20Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "linha mudou",
+    "linha_principal_fechamento": 19.5,
+    "pontos_a_favor": 2.0
+   },
+   "situacao": "aposta sem odd (linha estimada)",
+   "clv_pontos": 2.0
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:cestas_de_3|Nickeil Alexander-Walker|under|3.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:cestas_de_3|Nickeil Alexander-Walker|under|3.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:cestas_de_3",
+    "jogador": "Nickeil Alexander-Walker",
+    "jogador_bdh": "Nickeil Alexander-Walker",
+    "player_id": 1629638,
+    "metric": "fg3m",
+    "selecao": "under",
+    "linha": 3.5,
+    "chance_modelo": 0.5905,
+    "odd_min_bdh": 1.7,
+    "odd": 1.877,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-08T10:36:35Z",
+    "registrado_em_utc": "2026-12-08T10:36:35Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "ok",
+    "chance": 0.556,
+    "fonte": "consenso de 6 casas",
+    "odd_justa": 1.797,
+    "odd_fechamento_casa": 1.7092,
+    "odd_fechamento_melhor": 1.7092
+   },
+   "situacao": "ok",
+   "clv": 0.044,
+   "clv_mesma_casa": 0.098
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:pontos|Onyeka Okongwu|under|15.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:pontos|Onyeka Okongwu|under|15.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Onyeka Okongwu",
+    "jogador_bdh": "Onyeka Okongwu",
+    "player_id": 1630168,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 15.5,
+    "chance_modelo": 0.6381,
+    "odd_min_bdh": 1.57,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-08T10:36:20Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "linha mudou",
+    "linha_principal_fechamento": 12.5,
+    "pontos_a_favor": 3.0
+   },
+   "situacao": "aposta sem odd (linha estimada)",
+   "clv_pontos": 3.0
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:pontos|Onyeka Okongwu|under|14.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:pontos|Onyeka Okongwu|under|14.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Onyeka Okongwu",
+    "jogador_bdh": "Onyeka Okongwu",
+    "player_id": 1630168,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 14.5,
+    "chance_modelo": 0.5809,
+    "odd_min_bdh": 1.73,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-08T10:36:20Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "linha mudou",
+    "linha_principal_fechamento": 12.5,
+    "pontos_a_favor": 2.0
+   },
+   "situacao": "aposta sem odd (linha estimada)",
+   "clv_pontos": 2.0
+  },
+  {
+   "chave": "2026-12-08|BOS@ATL|prop:rebotes|Neemias Queta|over|6.5",
+   "aposta": {
+    "id": "2026-12-08|BOS@ATL|prop:rebotes|Neemias Queta|over|6.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "jogo": "BOS@ATL",
+    "tip": "21h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Neemias Queta",
+    "jogador_bdh": "Neemias Queta",
+    "player_id": 1629674,
+    "metric": "reb",
+    "selecao": "over",
+    "linha": 6.5,
+    "chance_modelo": 0.5696,
+    "odd_min_bdh": 1.76,
+    "odd": 1.8,
+    "casa": "bovada",
+    "preco_coleta_utc": "2026-12-08T10:36:35Z",
+    "registrado_em_utc": "2026-12-08T10:36:35Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "kNLhyZWLABV8VPNhws3M",
+    "mandante": "Atlanta Hawks",
+    "visitante": "Boston Celtics",
+    "inicio_utc": "2026-12-09T00:00:00Z",
+    "capturas": 3
+   },
+   "fechamento": {
+    "min_antes": 42,
+    "capturado_utc": "2026-12-08T23:18:00Z",
+    "situacao": "ok",
+    "chance": 0.554,
+    "fonte": "consenso de 1 casas",
+    "odd_justa": 1.804,
+    "odd_fechamento_casa": null,
+    "odd_fechamento_melhor": 1.7042
+   },
+   "situacao": "ok",
+   "clv": -0.003
+  }
+ ],
+ "resumo": {
+  "todas": {
+   "n": 3,
+   "clv_medio": -0.005,
+   "clv_mediano": -0.003,
+   "positivos": 1,
+   "taxa_positivos": 0.333
+  },
+  "por_mercado": {
+   "prop": {
+    "n": 3,
+    "clv_medio": -0.005,
+    "clv_mediano": -0.003,
+    "positivos": 1,
+    "taxa_positivos": 0.333
+   }
+  },
+  "clv_em_pontos": {
+   "n": 5,
+   "clv_medio": 2.8,
+   "clv_mediano": 3.0,
+   "positivos": 5,
+   "taxa_positivos": 1.0
+  },
+  "situacoes": {
+   "ok": 3,
+   "sem captura de fechamento": 1,
+   "aposta sem odd (linha estimada)": 5
+  }
+ },
+ "data": "2026-12-08"
+}

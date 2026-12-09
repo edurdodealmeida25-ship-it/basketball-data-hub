@@ -1,0 +1,46 @@
+{
+ "versao": "banca-portatil-0.1",
+ "sem_filtro_1u": {
+  "n": 4,
+  "apostado_u": 4.0,
+  "lucro_u": -0.57,
+  "roi": -0.144,
+  "clv_medio": -0.005,
+  "n_clv": 3
+ },
+ "com_filtro_1u": {
+  "n": 0,
+  "apostado_u": 0.0,
+  "lucro_u": 0.0,
+  "roi": null,
+  "clv_medio": null,
+  "n_clv": 0
+ },
+ "com_filtro_stake": {
+  "n": 0,
+  "apostado_u": 0.0,
+  "lucro_u": 0.0,
+  "roi": null,
+  "clv_medio": null,
+  "n_clv": 0
+ },
+ "cortadas_por_motivo_1u": {
+  "mercado contra": {
+   "n": 4,
+   "apostado_u": 4.0,
+   "lucro_u": -0.57,
+   "roi": -0.144,
+   "clv_medio": -0.005,
+   "n_clv": 3
+  },
+  "limite do jogo": {
+   "n": 0,
+   "apostado_u": 0.0,
+   "lucro_u": 0.0,
+   "roi": null,
+   "clv_medio": null,
+   "n_clv": 0
+  }
+ },
+ "data": "2026-12-08"
+}
