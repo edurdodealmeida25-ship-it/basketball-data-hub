@@ -1,0 +1,99 @@
+{
+ "kind": "reconstruído",
+ "protocol": "INTEL-1.2",
+ "zonas": {
+  "jogos": 340,
+  "ultima_data": "2026-12-07",
+  "arremessos": 59926,
+  "jogadores": "box sem nome: perfil individual indisponível"
+ },
+ "jogos": 2,
+ "contagens": {
+  "jogadores": 61,
+  "com_perfil_zonas": 0,
+  "com_compat": 0,
+  "metricas": 480,
+  "com_agenda": 460,
+  "mercado": 259,
+  "exec": 121,
+  "excluidas": 5614,
+  "retiradas": 0
+ },
+ "exemplos": [],
+ "defesas": {
+  "BOS@ATL": {
+   "1610612737": [
+    [
+     "aro (< 4 pés)",
+     "cede volume (eficiência habitual ou menor)",
+     []
+    ]
+   ],
+   "1610612738": [
+    [
+     "média curta (14–18 pés)",
+     "cede volume e eficiência",
+     []
+    ],
+    [
+     "3 da zona morta, lado B",
+     "cede volume (eficiência habitual ou menor)",
+     []
+    ],
+    [
+     "3 frontal (above the break)",
+     "cede volume, mas contesta a conversão",
+     []
+    ]
+   ]
+  },
+  "SAS@MEM": {
+   "1610612763": [],
+   "1610612759": [
+    [
+     "média curta (14–18 pés)",
+     "cede volume, mas contesta a conversão",
+     []
+    ]
+   ]
+  }
+ },
+ "auditoria": {
+  "geral": {
+   "n": 0,
+   "hits": 0,
+   "rate": null,
+   "ic90": [
+    null,
+    null
+   ],
+   "f_hist": null,
+   "market_n": 0,
+   "ret": null,
+   "p_house": null
+  },
+  "reconstruído (à parte)": {
+   "n": 596,
+   "hits": 450,
+   "nota": "reconstrução: não entra no resumo prospectivo"
+  },
+  "economico_executavel": {
+   "n": 149,
+   "retorno_u": -13.49,
+   "nota": "só com preço de uma casa na última captura (exec_line/exec_odd/exec_book); odd de consenso nunca é preço"
+  },
+  "clv_linha": {
+   "n": 469,
+   "media": -0.0,
+   "favoravel": 47,
+   "contra": 48,
+   "nota": "última captura pré-jogo do BDH como proxy de fechamento"
+  },
+  "casos_independentes": {
+   "linhas": 596,
+   "jogador_jogo": 41,
+   "nota": "lados, níveis, métricas e edições do mesmo jogador-jogo não são evidências independentes"
+  }
+ },
+ "pacote_esporte_kb": 214
+}
