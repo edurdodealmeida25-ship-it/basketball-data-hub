@@ -423,6 +423,20 @@ jobs:
           DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
           python ops_src/ops/intel/run.py pre $B --rec-dir "$D" --day-dir "records/reports/$TARGET" --records records \
             --book-dir records/intel --mode "$MODE" $DIST
+      - name: Relatório único do Motor BDH (Eduardo 09/12; reorganiza a página da edição em 10 seções; não recalcula nem muda seleções)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/ui/motor.py --day-dir "records/reports/$TARGET" --target "$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --since daily.log
+          F=$(find records/reports -newer daily.log -type f -name 'BDH_*_MOTOR_*.html')
+          if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
       - name: Gravar registros da inteligência (commit próprio)
         if: always()
         continue-on-error: true
@@ -436,6 +450,7 @@ jobs:
           cd records
           for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/*/IA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           for f in intel/*/CONTEXTO_*.json intel/auditoria_ia_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # INTEL-1.1: contexto qualitativo e auditoria das teses da IA
+          for f in reports/*/BDH_*_MOTOR_*.html; do if [ -f "$f" ]; then git add "$f"; fi; done   # relatório único do Motor BDH
           for f in intel/pbp/*/*.csv.gz; do if [ -f "$f" ]; then git add "$f"; fi; done   # INTEL-1.2: cache de arremessos (arquivos por data, nunca reescritos)
           if git diff --cached --quiet; then echo "inteligência: nada a registrar"; exit 0; fi
           git commit -q -m "Inteligência esportiva ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
