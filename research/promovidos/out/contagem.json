@@ -1,66 +1,66 @@
 {
- "gerado_utc": "2026-12-07T11:14:36.350432+00:00",
- "rodadas_no_livro": 1,
+ "gerado_utc": "2026-12-09T17:03:10.910349+00:00",
+ "rodadas_no_livro": 3,
  "promovidos_no_t15": {
-  "identificados": 8,
-  "confirmados": 8,
-  "jogaram": 8,
+  "identificados": 11,
+  "confirmados": 11,
+  "jogaram": 10,
   "ausentes": 0,
   "erro_de_confirmacao": 0,
-  "aguardando_resultado": 0,
-  "com_mercado": 8,
-  "com_mercado_valido": 8
+  "aguardando_resultado": 1,
+  "com_mercado": 10,
+  "com_mercado_valido": 9
  },
  "rebaixados_no_t15": {
-  "identificados": 9,
-  "confirmados": 9,
-  "jogaram": 7,
-  "ausentes": 2,
+  "identificados": 14,
+  "confirmados": 14,
+  "jogaram": 10,
+  "ausentes": 3,
   "erro_de_confirmacao": 0,
-  "aguardando_resultado": 0,
-  "com_mercado": 6,
-  "com_mercado_valido": 6
+  "aguardando_resultado": 1,
+  "com_mercado": 8,
+  "com_mercado_valido": 7
  },
  "regua": {
-  "promovidos_identificados": 8,
-  "promovidos_que_jogaram": 8,
-  "promovidos_com_linha_valida": 8,
-  "rodadas": 1
+  "promovidos_identificados": 11,
+  "promovidos_que_jogaram": 10,
+  "promovidos_com_linha_valida": 9,
+  "rodadas": 2
  },
  "por_horario": {
   "PRELIMINAR": {
-   "promovido": 3,
-   "rebaixado": 10,
-   "inativo": 0,
-   "confirmados": 0
+   "promovido": 5,
+   "rebaixado": 17,
+   "inativo": 1,
+   "confirmados": 5
   },
   "T60": {
-   "promovido": 6,
-   "rebaixado": 10,
+   "promovido": 8,
+   "rebaixado": 20,
    "inativo": 2,
-   "confirmados": 10
+   "confirmados": 13
   },
   "T30": {
-   "promovido": 5,
-   "rebaixado": 7,
-   "inativo": 4,
-   "confirmados": 23
+   "promovido": 8,
+   "rebaixado": 12,
+   "inativo": 10,
+   "confirmados": 39
   },
   "T15": {
-   "promovido": 8,
-   "rebaixado": 9,
-   "inativo": 5,
-   "confirmados": 26
+   "promovido": 11,
+   "rebaixado": 14,
+   "inativo": 11,
+   "confirmados": 42
   }
  },
  "mercados": {
-  "total": 268,
-  "validos": 71,
+  "total": 440,
+  "validos": 94,
   "invalidos_por_motivo": {
-   "sem registro prévio da projeção": 129,
-   "coleta de odds de outra execução (projeções não correspondem)": 51,
-   "sem mercado para o jogador": 28,
-   "odd anterior à escalação ou às projeções": 9,
+   "sem registro prévio da projeção": 214,
+   "coleta de odds de outra execução (projeções não correspondem)": 74,
+   "odd anterior à escalação ou às projeções": 50,
+   "sem mercado para o jogador": 43,
    "escalação ainda não confirmada": 8
   }
  },
