@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-oiq0ow]
-    paths: ['research/tracking/piloto.py', '.github/workflows/bdh-tracking-piloto.yml']
+    paths: ['research/tracking/fase2.py', '.github/workflows/bdh-tracking-piloto.yml']
 permissions:
   contents: write
 concurrency:
@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -r requirements.txt nba_api
+      - run: pip install -r requirements.txt nba_api lxml html5lib
       - run: python scripts/normalize_cloud.py > /dev/null
-      - name: Piloto (poucas requisições, timeout curto, 1 nova tentativa)
-        run: python research/tracking/piloto.py 12/07/2026 2026-27
+      - name: Fase 2 (≤ 8 páginas públicas permitidas pelo robots; termos de uso; validação contra o box)
+        run: python research/tracking/fase2.py
       - name: Gravar resultado na branch
         run: |
           git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
