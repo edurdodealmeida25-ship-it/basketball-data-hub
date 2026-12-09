@@ -52,7 +52,10 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"; WIN="${{ github.event.inputs.window_min || '0' }}"
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
-          if [ -z "$D" ]; then echo "::error::nenhum registro prospectivo nesta execução (sem jogos futuros?)"; exit 1; fi
+          if [ -z "$D" ]; then
+            if [ "$(python -c "import json;print(json.load(open('fx.json'))['games'])")" = "0" ]; then echo "::notice::sem jogos hoje: só auditoria das rodadas pendentes"; exit 0; fi
+            echo "::error::nenhum registro prospectivo nesta execução (sem jogos futuros?)"; exit 1
+          fi
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           OUT="records/reports/$TARGET"; mkdir -p "$OUT"
           python ops_src/ops/report_game.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
@@ -120,8 +123,15 @@ jobs:
         continue-on-error: true
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
-          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET"
+          # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          # todas as rodadas pendentes da janela (ex.: 08/12 depois de um dia sem jogos), uma vez cada (idempotente)
+          P=$(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind selecoes); echo "rodadas pendentes: ${P:-nenhuma}"
+          for d in $P; do
+            python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET" --day "$d" || echo "::warning::auditoria de $d falhou"
+          done
+          mkdir -p "records/ops/$TARGET"; M="records/ops/$TARGET/auditoria_manha.csv"
+          [ -f "$M" ] || echo "run_id,checked_utc,rodadas" > "$M"; echo "$GITHUB_RUN_ID,$(date -u +%Y-%m-%dT%H:%M:%SZ),${P:-nenhuma}" >> "$M"
       - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
@@ -134,7 +144,8 @@ jobs:
         continue-on-error: true
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
-          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
           python ops_src/ops/routine.py entrega --records records --day "$PREV"
       - name: Conferência das referências externas da véspera (só auditoria; nada entra no motor)
@@ -265,7 +276,9 @@ jobs:
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: |
           if [ -z "$GDRIVE_REFRESH_TOKEN" ]; then echo "DRIVE: sem credenciais — relatórios ficam na branch bdh/prospective-records"; exit 0; fi
-          F=$(find records/reports -newer daily.log -type f \( -name '*.html' -o -name '*.json' -o -name '*.csv' \)); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F
+          # Motor BDH (09/12): só a página do Motor BDH (passo próprio) e a auditoria vão para a pasta de relatórios; os demais arquivos
+          # da edição ficam só na branch de registros, para rastreabilidade, sem virar entrega concorrente
+          F=$(find records/reports -newer daily.log -type f -name 'BDH_*_AUDITORIA_*.html'); [ -n "$F" ] && python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true
       - name: Experimentos em sombra A, B, C e D (registro pré-jogo separado; não altera V3/V7.1, seleções nem relatórios)
         # Eduardo 02/12: A = alerta de retorno de jogador-chave; B = redistribuição por desfalque declarado (pontos);
         # C = regra sem Under 'forte' e sem gatilho por função; D = leitura coletiva (potencial do time × lado da seleção). Parâmetros congelados em ops/shadow_experiments.json.
@@ -305,7 +318,7 @@ jobs:
       - name: Sombra M5 arremesso de 3 de recepção × defesa (pré-registrada em 03/12; não muda cartão, limiar nem motor)
         # Eduardo 03/12: ideia do gráfico 'Catch & Shoot Matchups' (M.C. Analytics), com base própria do play-by-play da ESPN
         # (records/ops/pbp_cs/<data>.csv, um arquivo por data, gravado uma vez). Regras congeladas em ops/shadow_cs.json.
-        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
+        if: false   # arquivada (Eduardo 09/12)
         continue-on-error: true
         timeout-minutes: 8
         run: |
@@ -319,7 +332,7 @@ jobs:
       - name: Sombra M6 método de mercado (pré-registrada em 04/12; Under com EV ≥ +7% após queda de odd; não muda cartão, seleção nem motor)
         # Eduardo 04/12: guia de @nuncafoisorte_. Só lê a coleta de odds desta execução e as anteriores do dia (0 objetos a mais na SGO).
         # Regras congeladas em ops/shadow_mercado.json. A janela de 6 h faz o T-60 e o T-30 contarem; a coleta da manhã serve de "antes".
-        if: always() && (github.event.inputs.mode || 'PRELIMINAR') != 'T15'
+        if: false   # arquivada (Eduardo 09/12: 0 entradas)
         continue-on-error: true
         timeout-minutes: 3
         run: |
@@ -369,7 +382,7 @@ jobs:
       - name: Painel experimental de promovidos depois de cada faixa (só lê arquivos já gravados; nenhuma requisição)
         # Eduardo 06/12: o painel precisa existir antes dos jogos. Página separada (BDH_<d>_<MODO>_PAINELE1_*.html); não entra no
         # relatório, nas seleções nem na sombra. Sem as chances do modelo na linha (entram na atualização da manhã seguinte).
-        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30' || github.event.inputs.mode == 'T15')
+        if: false   # fora da operação (Eduardo 09/12; o experimento E1 + promovidos segue gravando até 31/12)
         continue-on-error: true
         timeout-minutes: 3
         run: |
@@ -384,10 +397,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
-          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
-          python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$PREV"
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind sombra); do
+            python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$d" || true
+          done
       - name: Arremessos da ESPN para as zonas (INTEL-1.2; manhã, incremental, append-only; falha não interrompe nada)
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
@@ -410,14 +425,17 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
-          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
           MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
           B="--players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet"
           if [ "$MODE" = "PRELIMINAR" ]; then
-            PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
-            python ops_src/ops/intel/run.py auditar $B --book-dir records/intel --day "$PREV" || true
+            for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind intel); do
+              python ops_src/ops/intel/run.py auditar $B --book-dir records/intel --day "$d" || true
+            done
           fi
+          [ -n "$D" ] || exit 0
           # respostas da IA (Claude ou ChatGPT) deixadas em records/intel/<d>/entrada/ e ainda não importadas
           python ops_src/ops/intel/run.py importar --book-dir records/intel --day-dir "records/reports/$TARGET" --day "$TARGET" || true
           DIST=""; [ -f v71_dist.csv ] && DIST="--dist v71_dist.csv"
@@ -445,7 +463,7 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
         run: |
-          F=$(find records/reports -newer daily.log -type f \( -name 'BDH_*_INTEL_*.html' -o -name 'BDH_*_INTEL_PACOTE_*.json' \))
+          F=$(find records/reports -newer daily.log -type f -name 'BDH_*_INTEL_PACOTE_*.json')   # a página INTEL vira parte do Motor BDH
           if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
           cd records
           for f in reports/*/BDH_*_INTEL_* intel/*/TESES_*.jsonl.gz intel/*/AUDITORIA_*.json intel/*/IA_*.json intel/auditoria_teses.csv; do if [ -f "$f" ]; then git add "$f"; fi; done

@@ -90,3 +90,27 @@ def test_inflight_dispatch_is_not_repeated_by_the_loop(tmp_path):
     assert modes(sc.plan(f, tmp_path, "2026-11-30", later, sc.inflight_from(str(p), later))[0]) == []
     much_later = now + pd.Timedelta(minutes=16)    # 15 min sem relatório publicado → tenta de novo
     assert "T30" in modes(sc.plan(f, tmp_path, "2026-11-30", much_later, sc.inflight_from(str(p), much_later))[0])
+
+
+def _sel(tmp_path, d):
+    p = tmp_path / "reports" / d; p.mkdir(parents=True, exist_ok=True); (p / f"BDH_{d}_T60_SELECOES_x.csv").write_text("a\n")
+
+
+def test_dia_sem_jogos_dispara_so_a_auditoria_pendente_uma_vez(tmp_path):
+    now = pd.Timestamp("2026-12-10T10:40:00Z")   # 07h40 em Brasília
+    _sel(tmp_path, "2026-12-08")
+    jobs, sla = sc.plan(fx([]), tmp_path, "2026-12-10", now)
+    assert jobs == [dict(mode="PRELIMINAR", window_min=0)] and sla[0]["game_id"] == "auditoria" and "2026-12-08" in sla[0]["matchup"]
+    # em andamento: não dispara de novo
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", now, frozenset({("auditoria", "PRELIMINAR")}))[0] == []
+    # já rodou hoje (marcador): não dispara
+    (tmp_path / "ops" / "2026-12-10").mkdir(parents=True); (tmp_path / "ops" / "2026-12-10" / "auditoria_manha.csv").write_text("x")
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == []
+
+
+def test_dia_sem_jogos_e_nada_pendente_nao_dispara(tmp_path):
+    now = pd.Timestamp("2026-12-10T10:40:00Z")
+    _sel(tmp_path, "2026-12-08")
+    a = tmp_path / "reports" / "2026-12-09"; a.mkdir(parents=True); (a / "BDH_2026-12-09_AUDITORIA_2026-12-08_x.html").write_text("x")
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == []
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", pd.Timestamp("2026-12-10T09:00:00Z"))[0] == []   # antes das 07h30

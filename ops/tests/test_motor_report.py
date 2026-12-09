@@ -69,3 +69,22 @@ def test_sem_analise_detalhada_marca_o_aviso():
     out = motor.build(_page(with_intel=False), analise_ok=False)
     assert "window.BDH_MOTOR_SEM_ANALISE = true" in out
     assert "BDH_MOTOR_SEM_ANALISE = true" not in motor.build(_page())
+
+
+def _intel_page(games):
+    b = base64.b64encode(gzip.compress(json.dumps({"games": games}).encode())).decode()
+    return f'<html><body><script type="text/plain" id="bdh-intel" data-enc="gzip-b64">{b}</script></body></html>'
+
+
+def test_jogo_iniciado_usa_a_ultima_analise_antes_do_inicio(tmp_path):
+    g = lambda st, n: {"an": "BOS", "hn": "ATL", "started": st, "players": [{"n": n, "e1": 1.0}]}
+    (tmp_path / "BDH_2026-12-08_T60_INTEL_20261208T222519Z.html").write_text(_intel_page([g(False, "antiga")]))
+    (tmp_path / "BDH_2026-12-08_T15_INTEL_20261208T234257Z.html").write_text(_intel_page([g(False, "ultima_pre")]))
+    (tmp_path / "BDH_2026-12-08_T30_INTEL_20261209T015227Z.html").write_text(_intel_page([g(True, "depois_do_inicio")]))
+    ex = motor.pre_tip_games(tmp_path, "2026-12-08", "20261209T021139Z", set())
+    assert len(ex) == 1 and ex[0]["players"][0]["n"] == "ultima_pre" and ex[0]["origem"]["edicao"] == "T15"
+    assert motor.pre_tip_games(tmp_path, "2026-12-08", "20261209T021139Z", {("BOS", "ATL")}) == []   # já coberto pela execução
+    out = motor.build(_page(), extra=ex)
+    blk = _data(out, r'id="bdh-intel-motor" data-enc="gzip-b64">([^<]+)<')
+    doc = json.loads(gzip.decompress(base64.b64decode(blk)))
+    assert doc["games"][0]["origem"]["stamp"] == "20261208T234257Z" and "e1" not in doc["games"][0]["players"][0]

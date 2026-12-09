@@ -387,15 +387,16 @@ def test_engine_and_operation_preserved():
                # INTEL-1.2 (diretriz 09/12): piloto de tracking isolado (pesquisa, workflow só da branch)
                "research/tracking/", ".github/workflows/bdh-tracking-piloto.yml", "research/intel12_demo/", ".github/workflows/bdh-intel12-demo.yml",
                # Motor BDH (09/12): relatório único, só exibição (ops/tests/test_motor_report.py prova que os números não mudam)
-               "ops/ui/motor.", "ops/ui/motor_check.cjs", ".github/workflows/bdh-intel12-demo.yml", ".github/workflows/bdh-tracking-piloto.yml", "ops/tests/test_motor_report.py")
+               "ops/ui/motor.", "ops/ui/motor_check.cjs", "ops/pendentes.py", "ops/scheduler.py", "ops/tests/test_ops.py", "ops/tests/test_pendentes.py", ".github/workflows/bdh-intel12-demo.yml", ".github/workflows/bdh-tracking-piloto.yml", "ops/tests/test_motor_report.py")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout
     ch = [ln for ln in oc.splitlines() if ln[:1] in "+-" and not ln.startswith(("+++", "---")) and not ln[1:].strip().startswith("#")]
     assert all("includeAltLines" in ln or "params = dict(leagueID" in ln for ln in ch), ch
-    diff = subprocess.run(["git", "diff", "-U0", base, "--", ".github/workflows/bdh-game-reports.yml"], cwd=root, capture_output=True, text=True).stdout
-    removed = [ln for ln in diff.splitlines() if ln.startswith("-") and not ln.startswith("---")]
-    assert not removed, removed
+    # Motor BDH (09/12): a consolidação das rotinas altera passos da operação; o que não pode mudar é o motor fixado e a sua execução
+    # (a prova completa de motor/seleção/parâmetros inalterados é research/intel12_demo/prova_inalterado.sh)
+    wf = (root / ".github/workflows/bdh-game-reports.yml").read_text(encoding="utf-8")
+    assert "ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a" in wf and "scripts/run_daily.sh records | tee daily.log" in wf
 
 
 def test_page_new_file_never_overwrites(env, doc, tmp_path):

@@ -26,14 +26,13 @@ function relabel(root){
 }
 
 // ------------------------------------------------------------------ dados da análise detalhada (mesmo bloco da aba)
-let I = null;
-try {
-  const src = $("bdh-intel");
-  if (src) {
-    const bin = Uint8Array.from(atob(src.textContent.trim()), c => c.charCodeAt(0));
-    I = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-  }
-} catch (e) { I = null; }
+const unz = async el => { const bin = Uint8Array.from(atob(el.textContent.trim()), c => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text()); };
+let I = null, IX = null;
+try { if ($("bdh-intel")) I = await unz($("bdh-intel")); } catch (e) { I = null; }
+try { if ($("bdh-intel-motor")) IX = await unz($("bdh-intel-motor")); } catch (e) { IX = null; }
+const SEM = !I;   // a execução atual não tem análise detalhada
+if (IX && IX.games && IX.games.length) I = {games: [...((I && I.games) || []), ...IX.games]};
 const D = window.BDH_D || null;
 const GD = {}; const ig = gid => { const d = GD[gid]; return I && d ? I.games.find(g => g.an === d.away && g.hn === d.home) : null; };
 
@@ -137,7 +136,10 @@ function restructure(pane, gd){
   const stake = iStake >= 0 ? [kids[iStake], kids[iStake+1]].filter(Boolean) : [];
   const sel = pick(".sel, p.none");
   const g = ig(gd.id);
-  const nav = `<nav class="mb-nav">${SECS.map((s,i)=>`<a href="#mb-${i+1}" data-mbj="${i+1}">${i+1}. ${E(s)}</a>`).join("")}</nav>`;
+  const brt = st => { const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(String(st)); if (!m) return "–";
+    return new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5])).toLocaleTimeString("pt-BR", {timeZone:"America/Sao_Paulo", hour:"2-digit", minute:"2-digit"}).replace(":", "h"); };
+  const orig = g && g.origem ? `<p class="mb-orig">Seções 2 a 5 e 9 com a análise detalhada da edição <b>${E(g.origem.edicao)}</b> das ${E(brt(g.origem.stamp))} (Brasília), a última gravada antes do início deste jogo.</p>` : "";
+  const nav = orig + `<nav class="mb-nav">${SECS.map((s,i)=>`<a href="#mb-${i+1}" data-mbj="${i+1}">${i+1}. ${E(s)}</a>`).join("")}</nav>`;
   const frag = document.createElement("div"); frag.className = "mb";
   frag.innerHTML = nav + sec(1, `<div class="mb-slot" data-slot="ctx"></div>${g&&g.cq&&g.cq.length?`<p><b>Contexto qualitativo:</b> ${g.cq.map(c=>E(c.txt||c.t||c)).join(" · ")}</p>`:""}`)
     + sec(2, identity(g)) + sec(3, interaction(g)) + sec(4, script(g)) + sec(5, minutes(g))
@@ -150,7 +152,7 @@ function restructure(pane, gd){
   frag.querySelector(".mb-nav").addEventListener("click", e => { const a = e.target.closest("[data-mbj]"); if (!a) return; e.preventDefault(); frag.querySelector("#mb-"+a.dataset.mbj).scrollIntoView({block:"start"}); });
 }
 
-if (window.BDH_MOTOR_SEM_ANALISE || !I) {
+if (window.BDH_MOTOR_SEM_ANALISE || SEM) {
   const w = document.createElement("div"); w.className = "mb-aviso";
   w.innerHTML = "<b>Análise detalhada indisponível nesta execução.</b> As seções de identidade, interação, roteiro, minutos e fundamentação ficam sem dados; projeções, seleções e mercado são os desta execução.";
   const t = $("title") || document.querySelector("h1"); if (t && t.parentNode) t.parentNode.insertBefore(w, t.nextSibling);
