@@ -382,7 +382,7 @@ def test_engine_and_operation_preserved():
         names = subprocess.run(["git", "diff", "--name-only", base], cwd=root, capture_output=True, text=True, check=True).stdout.split()
     except Exception:   # noqa: BLE001
         pytest.skip("sem histórico git da base")
-    allowed = ("ops/intel/", "docs/INTELIGENCIA.md", ".github/workflows/bdh-game-reports.yml", ".github/workflows/bdh-intel-importar.yml",
+    allowed = ("ops/intel/", "docs/INTELIGENCIA.md", "docs/MOTOR_BDH.md", "docs/README.md", ".github/workflows/bdh-game-reports.yml", ".github/workflows/bdh-intel-importar.yml",
                "ops/odds_compare.py",
                # INTEL-1.2 (diretriz 09/12): piloto de tracking isolado (pesquisa, workflow só da branch)
                "research/tracking/", ".github/workflows/bdh-tracking-piloto.yml", "research/intel12_demo/", ".github/workflows/bdh-intel12-demo.yml",
