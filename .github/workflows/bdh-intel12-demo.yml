@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-oiq0ow]
-    paths: ['ops/intel/**', '.github/workflows/bdh-intel12-demo.yml']
+    paths: ['ops/intel/**', 'research/intel12_demo/resumo.py', '.github/workflows/bdh-intel12-demo.yml']
 permissions:
   contents: write
 concurrency:

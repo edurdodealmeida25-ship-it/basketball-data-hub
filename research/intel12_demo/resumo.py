@@ -7,11 +7,13 @@ from pathlib import Path
 
 book, day, d, out = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4])
 out.mkdir(parents=True, exist_ok=True)
-pages = sorted(day.glob(f"BDH_{d}_T60_INTEL_*.html"))
+# só os arquivos DESTA reconstrução (a pasta copiada também tem as edições prospectivas do dia)
+stamp = json.loads(Path("/tmp/pre.json").read_text().strip().splitlines()[-1])["intel"].split("_INTEL_")[1].split(".")[0]
+pages = sorted(day.glob(f"BDH_{d}_T60_INTEL_{stamp}.html"))
 if pages:
     shutil.copy(pages[-1], out / ("DEMO_" + pages[-1].name))
-packs = sorted(day.glob(f"BDH_{d}_T60_INTEL_PACOTE_ESPORTE_*.json"))
-doc = json.load(gzip.open(sorted(day.glob(f"BDH_{d}_T60_INTEL_*.json.gz"))[-1], "rt"))
+packs = sorted(day.glob(f"BDH_{d}_T60_INTEL_PACOTE_ESPORTE_{stamp}.json"))
+doc = json.load(gzip.open(day / f"BDH_{d}_T60_INTEL_{stamp}.json.gz", "rt"))
 R = dict(kind=doc.get("kind"), protocol=doc["protocol"], zonas=doc["sources"].get("zonas"), jogos=len(doc["games"]))
 n = dict(jogadores=0, com_perfil_zonas=0, com_compat=0, metricas=0, com_agenda=0, mercado=0, exec=0, excluidas=0, retiradas=0)
 ex = []
