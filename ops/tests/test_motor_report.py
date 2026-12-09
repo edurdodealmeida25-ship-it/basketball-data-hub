@@ -40,10 +40,32 @@ def test_sem_enxuto_nem_analise_ainda_gera_pagina():
     assert "BDH:MOTOR inicio" in out and "<title>Motor BDH</title>" in out
 
 
-def test_source_page_prefere_intel_da_mesma_execucao(tmp_path):
-    for n in ["BDH_2026-12-10_T60_ENXUTO_20261210T220000Z.html", "BDH_2026-12-10_T60_INTEL_20261210T220000Z.html",
-              "BDH_2026-12-10_T60_INTEL_20261210T230000Z.html"]:
-        (tmp_path / n).write_text("x")
-    assert motor.source_page(tmp_path, "2026-12-10", "T60", "20261210T220000Z").endswith("INTEL_20261210T220000Z.html")
-    assert motor.source_page(tmp_path, "2026-12-10", "T60").endswith("INTEL_20261210T230000Z.html")
-    assert motor.source_page(tmp_path, "2026-12-10", "T30") is None
+def test_origem_amarrada_a_execucao(tmp_path):
+    import os, time
+    d = tmp_path
+    old = ["BDH_2026-12-10_T60_INTEL_20261210T210000Z.html", "BDH_2026-12-10_T60_ENXUTO_20261210T210000Z.html"]
+    for n in old:
+        (d / n).write_text("x")
+    past = time.time() - 600
+    for n in old:
+        os.utime(d / n, (past, past))
+    mark = d / "daily.log"; mark.write_text("x"); os.utime(mark, (past + 60, past + 60))
+    # nesta execução só saiu o ENXUTO: usa o ENXUTO atual e sinaliza a falta da análise; nunca a INTEL antiga
+    (d / "BDH_2026-12-10_T60_ENXUTO_20261210T220000Z.html").write_text("x")
+    f, ok = motor.source_page(d, "2026-12-10", "T60", since=mark)
+    assert f.endswith("ENXUTO_20261210T220000Z.html") and ok is False
+    (d / "BDH_2026-12-10_T60_INTEL_20261210T220000Z.html").write_text("x")
+    f, ok = motor.source_page(d, "2026-12-10", "T60", since=mark)
+    assert f.endswith("INTEL_20261210T220000Z.html") and ok is True
+    # stamp exato, sem cair para outro horário
+    assert motor.source_page(d, "2026-12-10", "T60", stamp="20261210T230000Z") == (None, False)
+    assert motor.source_page(d, "2026-12-10", "T60", stamp="20261210T210000Z")[0].endswith("INTEL_20261210T210000Z.html")
+    # sem stamp nem marcador: não escolhe nada
+    assert motor.source_page(d, "2026-12-10", "T60") == (None, False)
+    assert motor.source_page(d, "2026-12-10", "T30", since=mark) == (None, False)
+
+
+def test_sem_analise_detalhada_marca_o_aviso():
+    out = motor.build(_page(with_intel=False), analise_ok=False)
+    assert "window.BDH_MOTOR_SEM_ANALISE = true" in out
+    assert "BDH_MOTOR_SEM_ANALISE = true" not in motor.build(_page())

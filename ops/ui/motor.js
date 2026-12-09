@@ -58,9 +58,22 @@ function interaction(g){
   for (const [id, n, opp] of [[g.away, g.an, g.hn], [g.home, g.hn, g.an]]) {
     const L = g.dl[id] || {};
     const cells = Object.keys(MK).map(m => { const ly = (L[m]||[]).find(l => l.k === "relativa") || (L[m]||[])[0]; return ly ? `${E(MK[m])}: <b>${E(ly.rank)}</b> <small class="mu">${E(ly.val)}</small>` : null; }).filter(Boolean);
-    const zn = g.players.filter(p => p.tid == id && p.zn && p.zn.compat);
-    const fav = zn.filter(p => /favorável/i.test(p.zn.compat.marca||p.zn.compat.label||"")).length, con = zn.filter(p => /contrári|restring/i.test(p.zn.compat.marca||p.zn.compat.label||"")).length;
-    out.push(`<div class="mb-c"><h3>${E(n)} contra a defesa de ${E(opp)}</h3>${cells.length?`<ul>${cells.map(c=>`<li>${c}</li>`).join("")}</ul>`:none("sem amostra")}${zn.length?`<p class="note">Zonas de arremesso: ${fav} jogador(es) com defesa favorável, ${con} com defesa contrária (descritivo).</p>`:""}</div>`);
+    // zonas.compat: peso_cede / peso_restringe / peso_misto / peso_insuficiente = parcela do perfil do jogador em cada leitura da defesa.
+    // Cada jogador entra na categoria de maior peso; sem compatibilidade calculada = sem dado (nunca zero).
+    const Zc = {peso_cede:"defesa favorável", peso_restringe:"defesa contrária", peso_misto:"leitura mista", peso_insuficiente:"informação insuficiente"};
+    const pls = g.players.filter(p => p.tid == id && p.proj);
+    const cnt = {}; let semZ = 0;
+    for (const p of pls) {
+      const c = p.zn && p.zn.compat;
+      if (!c) { semZ++; continue; }
+      const ws = Object.keys(Zc).map(k => [k, c[k]]).filter(([,v]) => v != null && isFinite(v));
+      if (!ws.length) { semZ++; continue; }
+      const [k] = ws.sort((a,b) => b[1]-a[1])[0]; cnt[k] = (cnt[k]||0) + 1;
+    }
+    const zt = Object.keys(Zc).filter(k => cnt[k]).map(k => `${cnt[k]} com ${Zc[k]}`);
+    const zTxt = zt.length ? `Zonas de arremesso (categoria de maior peso no perfil de cada jogador): ${zt.join(", ")}${semZ?`; ${semZ} sem dado de zonas`:""} (descritivo).`
+      : pls.length ? "Zonas de arremesso: sem dado nesta edição." : "";
+    out.push(`<div class="mb-c"><h3>${E(n)} contra a defesa de ${E(opp)}</h3>${cells.length?`<ul>${cells.map(c=>`<li>${c}</li>`).join("")}</ul>`:none("sem amostra")}${zTxt?`<p class="note">${E(zTxt)}</p>`:""}</div>`);
   }
   return `<div class="mb-g">${out.join("")}</div><p class="note">Ranking da concessão do adversário ajustada aos ataques que ele enfrentou. Uma defesa permissiva não favorece automaticamente todos os jogadores: o detalhe por jogador está na análise detalhada.</p>`;
 }
@@ -77,8 +90,8 @@ function minutes(g){
   const parts = [];
   for (const [id, n] of [[g.away, g.an], [g.home, g.hn]]) {
     const t = g.teams[id] || {}, lu = t.lineup || {};
-    const red = (t.redistribution || []).map(r => `<li>Sem <b>${E(r.n)}</b> (${n1(r.mpg)} min/j, ${r.n_without} jogos sem ele): ${(r.rows||[]).filter(x=>Math.abs(x.d_mins||0)>=2||Math.abs(x.d_pts||0)>=2).slice(0,3).map(x=>`${E(x.n)} ${sg(x.d_mins)} min, ${sg(x.d_pts)} pts`).join("; ")||"sem mudança relevante nos companheiros"}</li>`).join("");
-    const reg = g.players.filter(p => p.tid == id && p.rv && p.rv.kind).slice(0,4).map(p => `<li><b>${E(p.n)}</b>: ${E(p.rv.kind)} (desde ${E(p.rv.start)}, ${p.rv.n_post} jogos)</li>`).join("");
+    const red = (t.redistribution || []).map(r => `<li>Sem <b>${E(r.n)}</b> (${n1(r.mpg)} min/j${r.n_without!=null?`, ${r.n_without} jogos sem ele`:""}): ${(r.rows||[]).filter(x=>Math.abs(x.d_mins||0)>=2||Math.abs(x.d_pts||0)>=2).slice(0,3).map(x=>`${E(x.n)} ${sg(x.d_mins)} min, ${sg(x.d_pts)} pts`).join("; ")||"sem mudança relevante nos companheiros"}</li>`).join("");
+    const reg = g.players.filter(p => p.tid == id && p.rv && p.rv.kind).slice(0,4).map(p => `<li><b>${E(p.n)}</b>: ${E(p.rv.kind)} (desde ${E(p.rv.start||"–")}${p.rv.n_post!=null?`, ${p.rv.n_post} jogos`:""})</li>`).join("");
     const top = g.players.filter(p => p.tid == id && p.proj && p.pm != null).sort((a,b)=>b.pm-a.pm).slice(0,8).map(p => `${E(p.n)} ${n1(p.pm)}${p.status&&p.status!=="available"?` <small class="mu">(${E(STL[p.status]||p.status)})</small>`:""}`).join(" · ");
     parts.push(`<div class="mb-c"><h3>${E(n)}</h3><p><b>Escalação:</b> ${lu.starters&&lu.starters.length?E(lu.starters.join(", "))+` <small class="mu">(${E(lu.status==="Confirmed"?"confirmada":"esperada")})</small>`:"ainda não divulgada"}</p>
       <p><b>Minutos projetados:</b> ${top||"–"}</p>${red?`<p><b>Redistribuição pelos desfalques:</b></p><ul>${red}</ul>`:""}${reg?`<p><b>Mudanças de regime:</b></p><ul>${reg}</ul>`:""}</div>`);
@@ -137,10 +150,14 @@ function restructure(pane, gd){
   frag.querySelector(".mb-nav").addEventListener("click", e => { const a = e.target.closest("[data-mbj]"); if (!a) return; e.preventDefault(); frag.querySelector("#mb-"+a.dataset.mbj).scrollIntoView({block:"start"}); });
 }
 
+if (window.BDH_MOTOR_SEM_ANALISE || !I) {
+  const w = document.createElement("div"); w.className = "mb-aviso";
+  w.innerHTML = "<b>Análise detalhada indisponível nesta execução.</b> As seções de identidade, interação, roteiro, minutos e fundamentação ficam sem dados; projeções, seleções e mercado são os desta execução.";
+  const t = $("title") || document.querySelector("h1"); if (t && t.parentNode) t.parentNode.insertBefore(w, t.nextSibling);
+}
 if (D) D.games.forEach(gd => GD[gd.id] = gd);
 if (D) D.games.forEach(gd => { const pane = $("p-"+gd.id); if (pane) restructure(pane, gd); });
 relabel(document.body);
-document.title = document.title.replace(/BDH Rodada Enxuta|BDH[^—]*/,"Motor BDH ");
 let busy = false;
 new MutationObserver(ms => { if (busy) return; busy = true; try { ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 ? relabel(n) : (n.nodeType === 3 && relabel(n.parentNode||document.body)))); } finally { busy = false; } })
   .observe(document.body, {childList:true, subtree:true});

@@ -9,7 +9,7 @@ Uma página por edição: BDH_<d>_<MODO>_MOTOR_<stamp>.html. Parte da página ma
   - rotula a chance como não validada.
 Não recalcula nada: seleções, projeções, chances, odds e stakes passam sem alteração (teste em ops/tests/test_motor_report.py).
 
-Uso: python ops_src/ops/ui/motor.py --day-dir records/reports/<d> --target <d> --mode T60 [--stamp <stamp>]
+Uso: python ops_src/ops/ui/motor.py --day-dir records/reports/<d> --target <d> --mode T60 --since daily.log
 """
 from __future__ import annotations
 
@@ -41,41 +41,61 @@ def _scrub_intel(html: str) -> str:
     return html[:m.start(2)] + data + html[m.end(2):]
 
 
-def build(html: str) -> str:
+def build(html: str, analise_ok: bool = True) -> str:
     if D_OLD in html:   # sem ENXUTO (T-15): só a análise detalhada, sem guias por jogo
         html = html.replace(D_OLD, D_NEW, 1)
     html = _scrub_intel(html)
     html = re.sub(r"<title>[^<]*</title>", "<title>Motor BDH</title>", html, count=1)
     css = (HERE / "motor.css").read_text(encoding="utf-8")
     js = (HERE / "motor.js").read_text(encoding="utf-8")
-    blk = f"<!-- BDH:MOTOR inicio -->\n<style>{css}</style>\n<script>{js}</script>\n<!-- BDH:MOTOR fim -->\n"
+    flag = "" if analise_ok else "<script>window.BDH_MOTOR_SEM_ANALISE = true;</script>\n"
+    blk = f"<!-- BDH:MOTOR inicio -->\n<style>{css}</style>\n{flag}<script>{js}</script>\n<!-- BDH:MOTOR fim -->\n"
     j = html.rfind("</body>")
     return html[:j] + blk + html[j:] if j >= 0 else html + blk
 
 
-def source_page(day_dir, target, mode, stamp=None):
-    """A página da edição: INTEL (mais completa) ou, na falta dela, o ENXUTO. Com stamp, a da mesma execução."""
-    for kind in ("INTEL", "ENXUTO"):
-        fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{target}_{mode}_{kind}_*.html")), key=lambda f: Path(f).stem.rsplit("_", 1)[-1])
+def _stamp(f):
+    return Path(f).stem.rsplit("_", 1)[-1]
+
+
+def source_page(day_dir, target, mode, stamp=None, since=None):
+    """Origem amarrada à execução: nunca uma página de outro horário.
+    - com stamp: só arquivos com exatamente esse stamp;
+    - com since (arquivo marcador do início da execução): só arquivos gravados depois dele;
+    - sem nenhum dos dois: None (não há como provar que a página é desta execução).
+    Prefere a INTEL (ENXUTO + análise detalhada); sem ela, o ENXUTO da mesma execução, com analise_ok=False.
+    Devolve (arquivo, analise_ok) ou (None, False)."""
+    if not stamp and since is None:
+        return None, False
+    t0 = Path(since).stat().st_mtime if since is not None else None
+    def cands(kind):
+        fs = glob.glob(str(Path(day_dir) / f"BDH_{target}_{mode}_{kind}_*.html"))
+        fs = [f for f in fs if re.fullmatch(r"\d{8}T\d{6}Z", _stamp(f))]
         if stamp:
-            fs = [f for f in fs if Path(f).stem.rsplit("_", 1)[-1] == stamp] or fs
-        if fs:
-            return fs[-1]
-    return None
+            fs = [f for f in fs if _stamp(f) == stamp]
+        if t0 is not None:
+            fs = [f for f in fs if Path(f).stat().st_mtime > t0]
+        return sorted(fs, key=_stamp)
+    intel, lean = cands("INTEL"), cands("ENXUTO")
+    if intel:
+        return intel[-1], True
+    if lean:
+        return lean[-1], False
+    return None, False
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--day-dir", required=True); ap.add_argument("--target", required=True); ap.add_argument("--mode", required=True)
-    ap.add_argument("--stamp"); ap.add_argument("--src", help="página de origem (padrão: INTEL ou ENXUTO mais recente da edição)")
+    ap.add_argument("--stamp", help="stamp exato da execução")
+    ap.add_argument("--since", help="arquivo marcador do início da execução (ex.: daily.log); só vale página gravada depois dele")
     z = ap.parse_args(argv)
-    src = z.src or source_page(z.day_dir, z.target, z.mode, z.stamp)
+    src, ok = source_page(z.day_dir, z.target, z.mode, z.stamp, z.since)
     if not src:
-        print(json.dumps(dict(motor=None, motivo="edição sem INTEL nem ENXUTO"))); return None
-    stamp = Path(src).stem.rsplit("_", 1)[-1]
-    out = Path(z.day_dir) / f"BDH_{z.target}_{z.mode}_MOTOR_{stamp}.html"
-    out.write_text(build(Path(src).read_text(encoding="utf-8")), encoding="utf-8")
-    print(json.dumps(dict(motor=str(out), origem=Path(src).name)))
+        print(json.dumps(dict(motor=None, motivo="nenhuma página INTEL ou ENXUTO desta execução; nada gerado"))); return None
+    out = Path(z.day_dir) / f"BDH_{z.target}_{z.mode}_MOTOR_{_stamp(src)}.html"
+    out.write_text(build(Path(src).read_text(encoding="utf-8"), analise_ok=ok), encoding="utf-8")
+    print(json.dumps(dict(motor=str(out), origem=Path(src).name, analise_detalhada=ok)))
     return out
 
 

@@ -434,7 +434,7 @@ jobs:
         run: |
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
-          python ops_src/ops/ui/motor.py --day-dir "records/reports/$TARGET" --target "$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          python ops_src/ops/ui/motor.py --day-dir "records/reports/$TARGET" --target "$TARGET" --mode "${{ github.event.inputs.mode || 'PRELIMINAR' }}" --since daily.log
           F=$(find records/reports -newer daily.log -type f -name 'BDH_*_MOTOR_*.html')
           if [ -n "$F" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; then python scripts/sync_drive.py --folder relatorios --run-id "$GITHUB_RUN_ID" $F || true; fi
       - name: Gravar registros da inteligência (commit próprio)

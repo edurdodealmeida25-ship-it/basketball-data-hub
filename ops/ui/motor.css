@@ -10,3 +10,4 @@
 .mb-f{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
 .mb-f div{display:flex;flex-direction:column}.mb-f b{font-size:20px}.mb-f span{font-size:12px;color:var(--mu)}
 .mu{color:var(--mu)}
+.mb-aviso{border:1px solid var(--warn,#c60);background:var(--mist,#fff7ed);border-radius:10px;padding:10px 14px;margin:12px 0}
