@@ -76,11 +76,22 @@ def _intel_page(games):
     return f'<html><body><script type="text/plain" id="bdh-intel" data-enc="gzip-b64">{b}</script></body></html>'
 
 
-def test_jogo_iniciado_usa_a_ultima_analise_antes_do_inicio(tmp_path):
-    g = lambda st, n: {"an": "BOS", "hn": "ATL", "started": st, "players": [{"n": n, "e1": 1.0}]}
-    (tmp_path / "BDH_2026-12-08_T60_INTEL_20261208T222519Z.html").write_text(_intel_page([g(False, "antiga")]))
-    (tmp_path / "BDH_2026-12-08_T15_INTEL_20261208T234257Z.html").write_text(_intel_page([g(False, "ultima_pre")]))
-    (tmp_path / "BDH_2026-12-08_T30_INTEL_20261209T015227Z.html").write_text(_intel_page([g(True, "depois_do_inicio")]))
+def _edicao(d, nome, gen, kind="prospectivo", started=False, n="x"):
+    g = {"id": "espn:1", "an": "BOS", "hn": "ATL", "started": started, "players": [{"n": n, "e1": 1.0}]}
+    (d / f"{nome}.html").write_text(_intel_page([g]))
+    (d / f"{nome}.json.gz").write_bytes(gzip.compress(json.dumps(
+        {"kind": kind, "generated_utc": gen, "games": [{"id": "espn:1", "start_utc": "2026-12-09T00:00:00+00:00"}]}).encode()))
+
+
+def test_jogo_iniciado_usa_a_ultima_analise_prospectiva_antes_do_inicio(tmp_path):
+    _edicao(tmp_path, "BDH_2026-12-08_T60_INTEL_20261208T222519Z", "2026-12-08T22:25:19+00:00", n="antiga")
+    _edicao(tmp_path, "BDH_2026-12-08_T15_INTEL_20261208T234257Z", "2026-12-08T23:42:57+00:00", n="ultima_pre")
+    # gravada depois do início, mesmo marcada como não iniciada: não vale
+    _edicao(tmp_path, "BDH_2026-12-08_T30_INTEL_20261209T001500Z", "2026-12-09T00:15:00+00:00", n="depois")
+    # reconstrução anterior ao início: não vale
+    _edicao(tmp_path, "BDH_2026-12-08_T60_INTEL_20261208T235500Z", "2026-12-08T23:55:00+00:00", kind="reconstruído", n="reconstr")
+    # página sem o registro completo: não vale
+    (tmp_path / "BDH_2026-12-08_T30_INTEL_20261208T235900Z.html").write_text(_intel_page([{"id": "espn:1", "an": "BOS", "hn": "ATL", "started": False, "players": []}]))
     ex = motor.pre_tip_games(tmp_path, "2026-12-08", "20261209T021139Z", set())
     assert len(ex) == 1 and ex[0]["players"][0]["n"] == "ultima_pre" and ex[0]["origem"]["edicao"] == "T15"
     assert motor.pre_tip_games(tmp_path, "2026-12-08", "20261209T021139Z", {("BOS", "ATL")}) == []   # já coberto pela execução

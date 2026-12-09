@@ -14,6 +14,7 @@ Uso: python ops_src/ops/ui/motor.py --day-dir records/reports/<d> --target <d> -
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import base64
 import glob
 import gzip
@@ -37,26 +38,41 @@ def _enc(doc) -> str:
     return base64.b64encode(gzip.compress(json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9)).decode("ascii")
 
 
+def _utc(x):
+    try:
+        return dt.datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except Exception:   # noqa: BLE001
+        return None
+
+
 def pre_tip_games(day_dir, target, before_stamp, have):
-    """Jogos que a análise desta execução não cobre (já iniciados): a última análise detalhada gravada ANTES do início de cada um,
-    procurada nas páginas INTEL anteriores do mesmo dia; vale a edição mais recente em que o jogo ainda não tinha começado.
-    Devolve [(jogo, origem)], com a edição de origem identificada."""
+    """Jogos que a análise desta execução não cobre (já iniciados): a última análise detalhada PROSPECTIVA gravada ANTES do início
+    de cada um. A prova não depende do campo "started" da página: exige o registro completo da mesma edição
+    (BDH_<d>_<MODO>_INTEL_<stamp>.json.gz) com kind "prospectivo", e o horário de geração (generated_utc) anterior ao início
+    do jogo (start_utc) gravado nesse registro. Devolve [(jogo, origem)], com a edição de origem identificada."""
     out, seen = [], set(have)
     fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{target}_*_INTEL_*.html")), key=_stamp, reverse=True)
     for f in fs:
         st = _stamp(f)
         if not re.fullmatch(r"\d{8}T\d{6}Z", st) or (before_stamp and st >= before_stamp):
             continue
+        full = Path(f).with_name(Path(f).stem + ".json.gz")
         try:
+            rec = json.loads(gzip.decompress(full.read_bytes()))
             doc = _read_intel(Path(f).read_text(encoding="utf-8"))
-        except Exception:   # noqa: BLE001
+        except Exception:   # noqa: BLE001  sem registro completo: não vale como origem
             continue
+        if str(rec.get("kind", "")).lower() != "prospectivo":
+            continue
+        gen = _utc(rec.get("generated_utc"))
+        starts = {g["id"]: _utc(g.get("start_utc")) for g in rec.get("games", [])}
         for g in (doc or {}).get("games", []):
             k = (g.get("an"), g.get("hn"))
-            if k in seen or g.get("started"):
+            t0 = starts.get(g.get("id"))
+            if k in seen or gen is None or t0 is None or not gen < t0:
                 continue
             mode = Path(f).stem.split("_")[2]
-            g["origem"] = dict(arquivo=Path(f).name, edicao=mode, stamp=st)
+            g["origem"] = dict(arquivo=Path(f).name, edicao=mode, stamp=st, gerado_utc=rec.get("generated_utc"), inicio_utc=g.get("start_utc") or str(t0))
             out.append(g); seen.add(k)
     return out
 

@@ -122,16 +122,17 @@ jobs:
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
           # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
           if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
           # todas as rodadas pendentes da janela (ex.: 08/12 depois de um dia sem jogos), uma vez cada (idempotente)
-          P=$(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind selecoes); echo "rodadas pendentes: ${P:-nenhuma}"
+          # marcador: 'iniciada' agora; 'concluida' ou 'incompleta' só no fim da manhã, conforme os artefatos de cada camada
+          python ops_src/ops/pendentes.py --records records --target "$TARGET" --marcar iniciada --run-id "$GITHUB_RUN_ID" || true
+          P=$(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind selecoes || true); echo "rodadas pendentes (seleções): ${P:-nenhuma}"
           for d in $P; do
             python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET" --day "$d" || echo "::warning::auditoria de $d falhou"
           done
-          mkdir -p "records/ops/$TARGET"; M="records/ops/$TARGET/auditoria_manha.csv"
-          [ -f "$M" ] || echo "run_id,checked_utc,rodadas" > "$M"; echo "$GITHUB_RUN_ID,$(date -u +%Y-%m-%dT%H:%M:%SZ),${P:-nenhuma}" >> "$M"
+
       - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
@@ -143,7 +144,7 @@ jobs:
         if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
         continue-on-error: true
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
           # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
           if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
           PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
@@ -397,10 +398,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
           # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
           if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
-          for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind sombra); do
+          for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind sombra || true); do
             python ops_src/ops/shadow_audit.py --records records --players data/processed/players_regular.parquet --day "$d" || true
           done
       - name: Arremessos da ESPN para as zonas (INTEL-1.2; manhã, incremental, append-only; falha não interrompe nada)
@@ -425,13 +426,13 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
           # sem jogos hoje não há registro prospectivo: a rodada vem do calendário (fx.json); a auditoria não depende de haver jogos
           if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
           MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
           B="--players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet"
           if [ "$MODE" = "PRELIMINAR" ]; then
-            for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind intel); do
+            for d in $(python ops_src/ops/pendentes.py --records records --target "$TARGET" --kind intel || true); do
               python ops_src/ops/intel/run.py auditar $B --book-dir records/intel --day "$d" || true
             done
           fi
@@ -484,3 +485,16 @@ jobs:
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
           echo "::warning::sombra não gravada (conflito persistente)"
+      - name: Fechar a auditoria da manhã (concluída ou incompleta, pelos artefatos de cada camada)
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          cd records
+          python ../ops_src/ops/pendentes.py --records . --target "$TARGET" --marcar fim --run-id "$GITHUB_RUN_ID"
+          git add "ops/$TARGET/auditoria_manha.csv"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Auditoria da manhã $TARGET run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase --autostash origin bdh/prospective-records || git rebase --abort; sleep 3; done
+          echo "::warning::marcador da auditoria não gravado"

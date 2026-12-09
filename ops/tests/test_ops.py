@@ -96,16 +96,49 @@ def _sel(tmp_path, d):
     p = tmp_path / "reports" / d; p.mkdir(parents=True, exist_ok=True); (p / f"BDH_{d}_T60_SELECOES_x.csv").write_text("a\n")
 
 
-def test_dia_sem_jogos_dispara_so_a_auditoria_pendente_uma_vez(tmp_path):
+def _marca(tmp_path, d, status, n=1):
+    import pendentes as PE
+    for i in range(n):
+        PE.mark(tmp_path, d, status, f"run{i}")
+
+
+def test_dia_sem_jogos_dispara_so_a_auditoria_pendente(tmp_path):
     now = pd.Timestamp("2026-12-10T10:40:00Z")   # 07h40 em Brasília
     _sel(tmp_path, "2026-12-08")
     jobs, sla = sc.plan(fx([]), tmp_path, "2026-12-10", now)
     assert jobs == [dict(mode="PRELIMINAR", window_min=0)] and sla[0]["game_id"] == "auditoria" and "2026-12-08" in sla[0]["matchup"]
     # em andamento: não dispara de novo
     assert sc.plan(fx([]), tmp_path, "2026-12-10", now, frozenset({("auditoria", "PRELIMINAR")}))[0] == []
-    # já rodou hoje (marcador): não dispara
-    (tmp_path / "ops" / "2026-12-10").mkdir(parents=True); (tmp_path / "ops" / "2026-12-10" / "auditoria_manha.csv").write_text("x")
+    # marcador existente NÃO significa concluída: uma tentativa incompleta ainda pendente dispara de novo
+    _marca(tmp_path, "2026-12-10", "iniciada"); _marca(tmp_path, "2026-12-10", "fim")
+    import pendentes as PE
+    m = pd.read_csv(PE.marker_path(tmp_path, "2026-12-10"))
+    assert list(m.status) == ["iniciada", "incompleta"]
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == [dict(mode="PRELIMINAR", window_min=0)]
+    # limite de tentativas por dia
+    _marca(tmp_path, "2026-12-10", "iniciada", n=2)
+    assert PE.attempts(tmp_path, "2026-12-10") == 3
     assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == []
+
+
+def test_selecoes_auditadas_mas_sombra_ou_teses_pendentes_ainda_dispara(tmp_path):
+    now = pd.Timestamp("2026-12-10T10:40:00Z")
+    d = "2026-12-08"
+    _sel(tmp_path, d)
+    a = tmp_path / "reports" / "2026-12-09"; a.mkdir(parents=True); (a / f"BDH_2026-12-09_AUDITORIA_{d}_x.html").write_text("x")
+    (tmp_path / "reports" / d / f"BDH_{d}_T60_SOMBRA_x.csv").write_text("a\n")
+    jobs, sla = sc.plan(fx([]), tmp_path, "2026-12-10", now)
+    assert jobs and "sombra" in sla[0]["matchup"] and "selecoes" not in sla[0]["matchup"]
+    # sombra conferida; só as teses pendentes → ainda dispara
+    (tmp_path / "ops").mkdir(exist_ok=True); (tmp_path / "ops" / "sombra_avaliacao.csv").write_text(f"target_date,x\n{d},1\n")
+    i = tmp_path / "intel" / d; i.mkdir(parents=True); (i / "TESES_T60_x.jsonl.gz").write_text("x")
+    jobs, sla = sc.plan(fx([]), tmp_path, "2026-12-10", now)
+    assert jobs and "intel" in sla[0]["matchup"]
+    # teses auditadas → nada pendente → não dispara; o fim da manhã grava "concluida"
+    (i / "AUDITORIA_x.json").write_text("{}")
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == []
+    import pendentes as PE
+    assert PE.mark(tmp_path, "2026-12-10", "fim", "r")[0] == "concluida"
 
 
 def test_dia_sem_jogos_e_nada_pendente_nao_dispara(tmp_path):
@@ -113,4 +146,5 @@ def test_dia_sem_jogos_e_nada_pendente_nao_dispara(tmp_path):
     _sel(tmp_path, "2026-12-08")
     a = tmp_path / "reports" / "2026-12-09"; a.mkdir(parents=True); (a / "BDH_2026-12-09_AUDITORIA_2026-12-08_x.html").write_text("x")
     assert sc.plan(fx([]), tmp_path, "2026-12-10", now)[0] == []
-    assert sc.plan(fx([]), tmp_path, "2026-12-10", pd.Timestamp("2026-12-10T09:00:00Z"))[0] == []   # antes das 07h30
+    _sel(tmp_path, "2026-12-07")   # pendente, mas antes das 07h30 não dispara
+    assert sc.plan(fx([]), tmp_path, "2026-12-10", pd.Timestamp("2026-12-10T09:00:00Z"))[0] == []
