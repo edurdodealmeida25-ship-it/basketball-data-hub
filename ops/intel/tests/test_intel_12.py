@@ -135,3 +135,16 @@ def test_reconstructed_ai_never_reaches_prospective_doc(doc):
     rec["kind"] = "prospectivo"
     PK.merge_ai(d, [rec])
     assert "ai_prev" in pl["metrics"][m]
+
+
+# ------------------------------------------------------------------ 4. CLV ligado ao evento da tese
+def test_clv_ignores_other_event_of_same_player(tmp_path):
+    _cap(tmp_path, "20261210T220000Z", dict(fanduel=_bk(14.5, "-110")), dict(fanduel=_bk(14.5, "-110")))
+    ev = dict(eventID="E9", status=dict(startsAt="2026-12-12T00:00:00Z"), players=dict(P1=dict(name="Jogador Teste")),
+              odds=json.loads((tmp_path / "BDH_2026-12-10_ODDS_RAW_20261210T220000Z.json").read_text())["data"][0]["odds"])
+    for o in ev["odds"].values():
+        o["bookOverUnder"] = "30.5"
+    (tmp_path / "BDH_2026-12-10_ODDS_RAW_20261210T230000Z.json").write_text(json.dumps(dict(fetched_at_utc="2026-12-10T23:00:00+00:00", data=[ev])))
+    A = pd.DataFrame([dict(player="Jogador Teste", metric="pts", side="Over", market_line=14.5, start_utc="2026-12-11T00:00:00+00:00")])
+    out = BK.clv(A, tmp_path)
+    assert out.close_line.iloc[0] == 14.5 and out.clv_line.iloc[0] == 0      # antes: 30.5 do jogo seguinte (CLV −16)

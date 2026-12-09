@@ -216,7 +216,7 @@ def audit(book_dir, day, players, teams, starters=None, market_results=True):
                 continue
             L = sd["level"]
             row = dict(thesis_id=r["thesis_id"], record_id=r["record_id"], kind=r["kind"], mode=r["mode"], date=day, game_id=r["game_id"], player_id=pid, player=r["player"],
-                       metric=m, side=s, level=L, sport_cls=sd["cls"], integrated=sd.get("integrated"), editions=v["n"],
+                       metric=m, side=s, level=L, start_utc=r.get("start_utc"), sport_cls=sd["cls"], integrated=sd.get("integrated"), editions=v["n"],
                        morning_cls=((v["first"].get("sides") or {}).get(s) or {}).get("cls"))
             if a is None or not np.isfinite(a.mins) or a.mins <= 0:
                 row.update(played=False, mechanism="inconclusivo (evidência insuficiente: não jogou)",
@@ -495,7 +495,9 @@ def clv(A, day_dir):
         if not getattr(r, "market_line", None) or pd.isna(r.market_line):
             rows.append((None, None))
             continue
-        x = C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
+        # INTEL-1.2: mesmo jogador, métrica E evento (início do jogo da tese, ±45 min), nunca outro jogo do mesmo nome
+        st = getattr(r, "start_utc", None)
+        x = MK.match(C, r.player, r.metric, st) if st else C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
         if x.empty:
             rows.append((None, None))
             continue
