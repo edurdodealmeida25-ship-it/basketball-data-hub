@@ -320,3 +320,7 @@ label.mb-sw2{display:block;font-size:14px;padding:8px 0}
 @media (max-width:720px){.mb-chips.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.mb-kpi b{font-size:16px}.mb-dtabs{top:53px}.mb-irow{grid-template-columns:70px 1fr 1fr}}
 .mb-cols+.mb-cols{margin-top:14px}
 .mb-chips.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.mb-chips.sm .mb-chip{flex-direction:row;justify-content:space-between;align-items:baseline;gap:6px;padding:5px 8px}
+/* gráfico histórico: barras e tracejado medidos na mesma caixa (sem preenchimento interno; rótulos ficam acima, fora da escala) */
+.mb-l10{padding-top:0!important;margin-top:26px!important;box-sizing:border-box}
+.mb-more2{margin:10px 0}.mb-more2 button{font:inherit;font-size:13px;background:var(--surf);color:var(--k);border:1px solid var(--ln);border-radius:6px;padding:5px 12px;cursor:pointer;margin-right:6px}
+.mb-aviso2{border:1px solid var(--ln);border-left:4px solid var(--k2);border-radius:8px;padding:8px 12px;font-size:14px;background:var(--surf);margin:8px 0 4px}

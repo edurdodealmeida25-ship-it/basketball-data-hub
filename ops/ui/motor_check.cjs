@@ -51,9 +51,23 @@ const SECS = ["Contexto esportivo","Identidade","Interação entre as equipes","
           const first = dp.querySelector('tbody tr td:nth-child(2)');
           out.push(!!(row && first && row.cells[1].textContent.replace(/\s+/g, ' ').includes(first.textContent.split(/\s{2,}|liga|real|calend/)[0].replace(/\s+/g, ' ').trim().slice(0, 18)))); }
         tr.click(); });
-      return { conferidas: out.length, ok: out.every(Boolean) }; });
+      return { conferidas: out.length, ok: out.length > 0 || !document.querySelector('.mb-view[data-view^="jogo-"] table.mb-sel tr.mb-x') ? out.every(Boolean) : false }; });
+    // regressão (ChatGPT 09/12): no gráfico histórico, barras e tracejado usam a mesma escala vertical
+    r.escala = await p.evaluate(() => {
+      const tr = document.querySelector('.mb-view[data-view="visao"] table.mb-sel tr.mb-x'); if (!tr) return { conferidas: 0, ok: true };
+      document.querySelector('.mb-view[data-view="visao"]').classList.add('on'); tr.click();
+      const res = [];
+      tr.nextElementSibling.querySelectorAll('.mb-l10').forEach(c => { const ln = c.querySelector('.mb-ln'); if (!ln) return;
+        const pw = c.closest('.mb-pw'); const was = pw && pw.classList.contains('on'); if (pw) pw.classList.add('on');
+        const box = c.getBoundingClientRect(), bw = parseFloat(getComputedStyle(c).borderBottomWidth) || 0, base = box.bottom - bw;
+        const ref = parseFloat(String(ln.title).replace(/.* /, '').replace(',', '.')), yl = base - ln.getBoundingClientRect().top;
+        c.querySelectorAll('.mb-col').forEach(col => { const v = parseFloat(String(col.title).split(' · ').pop().replace(',', '.')); const i = col.querySelector('i');
+          if (!(v > 0) || !(ref > 0)) return; const h = i.getBoundingClientRect().height; if (h <= 2.5) return;
+          res.push(Math.abs(h / v - yl / ref) * ref <= 1.5); });
+        if (pw && !was) pw.classList.remove('on'); });
+      tr.click(); return { conferidas: res.length, ok: res.length > 0 && res.every(Boolean) }; });
     r.arquivo = path.basename(f); r.erros = errs;
-    r.ok = r.titulo === 'Motor BDH' && r.visao_geral && r.fichas.ok && r.nomes_antigos === 0 && r.lixo_global === 0 && r.aviso_global && !errs.length &&
+    r.ok = r.titulo === 'Motor BDH' && r.visao_geral && r.fichas.ok && r.escala.ok && r.nomes_antigos === 0 && r.lixo_global === 0 && r.aviso_global && !errs.length &&
            r.guias.length > 0 && r.guias.every(g => g.secoes === 10 && g.ordem && g.picks && g.aviso && g.sem_lixo && g.defesa_ok);
     if (!r.ok) bad++; out.push(r); await p.close();
   }

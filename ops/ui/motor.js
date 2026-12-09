@@ -34,6 +34,7 @@ const c1 = ab => (TEAMS[ab]||[])[2] || "#555", c2 = ab => (TEAMS[ab]||[])[3] || 
 const tv = ab => `--tc:${c1(ab)};--tc2:${c2(ab)}`;
 // escudo oficial servido pelo CDN público da NBA no navegador de quem abre a página (nada é copiado nem guardado);
 // sem conexão, fica o monograma nas cores da franquia
+// escudos oficiais carregados do CDN da NBA no navegador (Eduardo 09/12 23:48Z); monograma nas cores só se o carregamento falhar. Nada é guardado.
 const logo = (ab, cls="") => `<span class="mb-logo ${cls}" style="${tv(ab)}" title="${E(tname(ab))}">${TEAMS[ab]?`<img alt="${E(ab)}" loading="lazy" src="https://cdn.nba.com/logos/nba/${TEAMS[ab][0]}/global/L/logo.svg" onerror="this.parentNode.classList.add('nol');this.remove()">`:""}<i>${E(ab)}</i></span>`;
 const FOTOS = false;  // fotos dos jogadores desligadas (Eduardo 09/12: só escudos; sem autorização expressa para as fotos). Iniciais nas cores da equipe.
 const ini = n => String(n||"").split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ]/.test(w)).map(w => w[0]).slice(0,2).join("").toUpperCase();
@@ -115,9 +116,10 @@ const tech = t => `<p class="mb-note mb-tech">${t}</p>`;
 const l3 = (title, body) => body ? `<details class="mb-l3"><summary>${title}</summary><div class="mb-l3b">${body}</div></details>` : "";
 const kpi = (lab, val, sub="") => `<div class="mb-kpi"><span>${lab}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
 const winLab = k => k === "temporada" ? "Temporada" : k;
-function dossier(gd, n, m){
+function dossier(gd, n, m, sd, ln){
   const g = ig(gd), pl = g && g.players.find(x => x.n === n), x = pl && pl.m && pl.m[m], s = SX.get(n), sm = s && s.m && s.m[m];
-  const pk = PICKS.find(p => p.gd === gd && p.n === n && p.m === m);
+  // seleção só quando jogador, jogo, mercado e, se informados, lado e linha coincidem exatamente
+  const pk = PICKS.find(p => p.gd === gd && p.n === n && p.m === m && (!sd || (side(p.side) === sd && Number(p.line) === Number(ln))));
   const opp = pl ? (String(pl.tid) === String(g.home) ? g.an : g.hn) : (s && s.o) || "";
   const tm = pl ? pl.team : (s && s.t) || "";
   const mk0 = x && x.mk;
@@ -127,7 +129,7 @@ function dossier(gd, n, m){
   const P = [], T3 = [];
   // ---- nível 1: linha esportiva, projeção e mercado
   const proj = sm ? sm.v3 : x && x.rf ? x.rf.v3 : null;
-  const th = x && x.th ? x.th[pk ? side(pk.side) : "Over"] : null, thU = x && x.th ? x.th.Under : null;
+  const th = x && x.th ? x.th[pk ? side(pk.side) : sd || "Over"] : null, thU = x && x.th ? x.th.Under : null;
   const strip = `<div class="mb-kpis">${[
     pk ? kpi("Seleção", `${sideTxt(pk.side)} ${n1(pk.line)}`, E(MK1[m]||m)) : kpi("Nível esportivo", th && thU ? `${n1(th.level)} / ${n1(thU.level)}` : "–", "mais de / menos de"),
     kpi("Projeção", n1(proj), sm ? `faixa ${n1(sm.p10)}–${n1(sm.p90)}` : ""),
@@ -210,7 +212,7 @@ function dossier(gd, n, m){
   if (x && x.td) F3.push(`<h4>Condições do jogo de hoje</h4>` + tbl(["Condição","Hoje"], Object.entries(x.td).map(([k,v]) => tr([E(k), E(v)]))));
   T3.push(F3.join(""));
   // ---- 7. evidências contrárias e riscos (do lado em leitura)
-  const sides = pk ? [side(pk.side)] : ["Over","Under"];
+  const sides = pk ? [side(pk.side)] : sd ? [sd] : ["Over","Under"];
   const RK = [];
   if (x && x.th) sides.forEach(sd => { const t = x.th[sd]; if (!t) return;
     RK.push(`<p><b>${sd === "Over" ? "Mais de" : "Menos de"} ${n1(t.level)}:</b> leitura ${E(String(t.integrated||"–").toLowerCase())}</p>${(t.flags||[]).length ? `<ul class="mb-risk">${t.flags.map(f => `<li>${E(f.t)}</li>`).join("")}</ul>` : ""}`); });
@@ -240,13 +242,13 @@ document.addEventListener("click", e => {
   const r = e.target.closest("tr[data-dx]"); if (!r || e.target.closest("a")) return;
   const nx = r.nextElementSibling;
   if (nx && nx.classList.contains("mb-dx")) { nx.remove(); r.classList.remove("open"); return; }
-  const [gid, n, m] = JSON.parse(r.dataset.dx), gd = D.games.find(g => g.id === gid);
+  const [gid, n, m, sd, ln] = JSON.parse(r.dataset.dx), gd = D.games.find(g => g.id === gid);
   const row = document.createElement("tr"); row.className = "mb-dx";
-  row.innerHTML = `<td colspan="${r.children.length}">${dossier(gd, n, m)}</td>`; r.after(row); r.classList.add("open"); relabel(row);
+  row.innerHTML = `<td colspan="${r.children.length}">${dossier(gd, n, m, sd, ln)}</td>`; r.after(row); r.classList.add("open"); relabel(row);
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-pw]"); if (!b) return; const p = b.closest(".mb-p");
   p.querySelectorAll("[data-pw]").forEach(x => x.classList.toggle("on", x === b)); p.querySelectorAll("[data-pwv]").forEach(x => x.classList.toggle("on", x.dataset.pwv === b.dataset.pw)); });
-const dx = (gd, n, m) => ` data-dx='${E(JSON.stringify([gd.id, n, m]))}'`;
+const dx = (gd, n, m, sd, ln) => ` data-dx='${E(JSON.stringify(sd ? [gd.id, n, m, side(sd), Number(ln)] : [gd.id, n, m]))}'`;
 
 const form = l5 => `<span class="mb-form">${String(l5||"").split("").map(c => `<i class="${c==="V"?"w":"l"}">${c}</i>`).join("")}</span>`;
 const gteam = gd => { const T = ((gd.head||{}).teams)||[]; return ab => T.find(x => x.ab === ab) || {}; };
@@ -266,7 +268,7 @@ function overview(){
   const fig = (v, l) => `<div class="mb-fig"><b>${v}</b><span>${l}</span></div>`;
   const rows = PICKS.map(p => tr([`<a class="mb-gl" href="#m-jogo-${E(p.gd.id)}" title="${E(p.gd.tip)}">${logo(p.gd.away,"xs")}${logo(p.gd.home,"xs")} ${E(gameKey(p.gd))}</a>`,
     `${fc(p.n, p.t)} <b>${E(p.n)}</b> ${tchip(p.t)}`, `${E(MK[p.m]||p.m)} · ${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), `${p.prob}%`,
-    oddReq(p.b), avail(p.b), `${situ(p.b)}${p.b && ok(p.b.u) ? ` <small>${stake(p.b)}</small>` : ""}`], "mb-x" + (p.gd.started ? " done" : ""), dx(p.gd, p.n, p.m)));
+    oddReq(p.b), avail(p.b), `${situ(p.b)}${p.b && ok(p.b.u) ? ` <small>${stake(p.b)}</small>` : ""}`], "mb-x" + (p.gd.started ? " done" : ""), dx(p.gd, p.n, p.m, p.side, p.line)));
   const ch = (D.changes||[]).length ? `<div class="mb-news"><b>Boletim desde a manhã</b>${D.changes.map(c => `<span>${E(c.n)} <small>${E(c.t)}</small> ${E(STL[c.de]||c.de)} → ${stx(c.para)}</span>`).join("")}</div>` : "";
   return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>${E(D.meta.date)} · Edição ${E(String(D.meta.kind||"").split(" · ")[0])}</h1>
     <p class="mb-sub">Atualizado às ${E(D.meta.gen)} (Brasília)</p></header>
@@ -282,7 +284,7 @@ function overview(){
 const AU = (I && I.audit) || null;
 const dBR = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||"")); return m ? `${m[3]}/${m[2]}` : E(d); };
 const bars = (L, mx, fmt=n0) => `<div class="mb-bars">${L.map(([lab, v, sub]) => `<div class="mb-br"><span>${E(lab)}</span><span class="mb-bt"><i style="width:${mx > 0 ? (100*v/mx).toFixed(1) : 0}%"></i></span><b>${fmt(v)}</b>${sub ? `<small>${sub}</small>` : ""}</div>`).join("")}</div>`;
-const RS = {q: "", r: ""};
+const RS = {q: "", r: "", lim: 150};
 function resultsView(){
   if (!AU || !AU.summary) return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>Resultados</h1></header>${empty("Sem resultados gravados nesta edição.")}`;
   const S = AU.summary, G = S.geral || {}, LC = S["linha real da casa (mesmo lado)"] || {}, EC = S.economico_executavel || {};
@@ -293,17 +295,19 @@ function resultsView(){
   const integ = Object.entries(S).filter(([k]) => k.startsWith("integrada: "));
   const last = new Map(); (AU.rows||[]).forEach(r => last.set(r.thesis_id, r));
   const R = [...last.values()].filter(r => r.played && (!RS.q || String(r.player).toLowerCase().includes(RS.q.toLowerCase())) && (!RS.r || (RS.r === "hit" ? r.hit : !r.hit)));
-  const rows = R.slice(0, 150).map(r => tr([`${face(r.player_id, r.player, "", "sm")} <b>${E(r.player)}</b>`, E(MK[r.metric]||r.metric), `${r.side === "Over" ? "Mais de" : "Menos de"} ${n1(r.level)}`, `<b>${n1(r.real)}</b>`, r.hit ? "bateu" : "não bateu", E(r.integrated||"–"), E(r.mechanism||"–")]));
+  const rows = R.slice(0, RS.lim).map(r => tr([`${face(r.player_id, r.player, "", "sm")} <b>${E(r.player)}</b>`, E(MK[r.metric]||r.metric), `${r.side === "Over" ? "Mais de" : "Menos de"} ${n1(r.level)}`, `<b>${n1(r.real)}</b>`, r.hit ? "bateu" : "não bateu", E(r.integrated||"–"), E(r.mechanism||"–")]));
   return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>Resultados da rodada de ${dBR(AU.day)}</h1>
     <p class="mb-sub">Todas as leituras do Motor BDH na rodada anterior, avaliadas depois dos jogos. Não são só as seleções oficiais.</p></header>
-    <div class="mb-figs">${fig(pc(G.rate), "acerto na linha esportiva", `${n0(G.hits)} de ${n0(G.n)} · IC90 ${pc((G.ic90||[])[0])}–${pc((G.ic90||[])[1])}`)}${fig(LC.n ? pc(LC.hits/LC.n) : "–", "na linha real da casa", `${n0(LC.hits)} de ${n0(LC.n)}`)}${fig(sg(EC.retorno_u,2) + " u", "resultado com preço executável", `${n0(EC.n)} linhas`)}${fig(n0((S.casos_independentes||{}).jogador_jogo), "jogadores-jogo independentes", `${n0((S.casos_independentes||{}).linhas)} linhas`)}</div>
+    <p class="mb-aviso2"><b>Seleções oficiais:</b> o resultado financeiro das seleções oficiais não está incorporado a esta edição. Ele está no relatório de auditoria da manhã. O retorno abaixo é uma simulação com todas as leituras que tinham preço executável.</p>
+    <div class="mb-figs">${fig(pc(G.rate), "acerto na linha esportiva", `${n0(G.hits)} de ${n0(G.n)} · IC90 ${pc((G.ic90||[])[0])}–${pc((G.ic90||[])[1])}`)}${fig(LC.n ? pc(LC.hits/LC.n) : "–", "na linha real da casa", `${n0(LC.hits)} de ${n0(LC.n)}`)}${fig(sg(EC.retorno_u,2) + " u", "simulação: retorno das leituras com preço executável", `${n0(EC.n)} linhas · não é o resultado das seleções oficiais`)}${fig(n0((S.casos_independentes||{}).jogador_jogo), "combinações distintas de jogador e jogo", `${n0((S.casos_independentes||{}).linhas)} linhas`)}</div>
     <div class="mb-cols"><div class="mb-card"><h3>Acerto por classe esportiva <small>com intervalo de 90%</small></h3>${cls.map(([k,r]) => ci("Classe " + k, r)).join("")}</div>
     <div class="mb-card"><h3>Acerto por leitura integrada</h3>${integ.map(([k,r]) => ci(k.replace("integrada: ",""), r)).join("")}</div></div>
     <p class="mb-cap">Acompanhamento: ${E((S.discriminacao_classes||{}).nota || "")}. Atenção: ${E((S.casos_independentes||{}).nota || "")}.</p>
     <h2 class="mb-h2">Leituras da rodada</h2>
     <div class="mb-bar"><div class="mb-filter"><input id="mb-rq" type="search" placeholder="Buscar jogador" value="${E(RS.q)}">${[["","Todas"],["hit","Bateu"],["miss","Não bateu"]].map(([v,l]) => `<button type="button" data-rsk="${v}" class="${RS.r === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
-    <p class="mb-sub">${R.length} leitura${R.length === 1 ? "" : "s"} de quem jogou${R.length > 150 ? " (mostrando 150)" : ""}</p>
-    ${tbl(["Jogador","Mercado","Nível esportivo","Real","Resultado","Leitura integrada","Mecanismo"], rows)}`;
+    <p class="mb-sub">${R.length} leitura${R.length === 1 ? "" : "s"} de quem jogou${R.length > RS.lim ? ` (mostrando ${RS.lim})` : ""}</p>
+    ${tbl(["Jogador","Mercado","Nível esportivo","Real","Resultado","Leitura integrada","Mecanismo"], rows)}
+    ${R.length > RS.lim ? `<p class="mb-more2"><button type="button" data-more="res">Mostrar mais ${Math.min(150, R.length - RS.lim)}</button> <button type="button" data-more="res-all">Mostrar todas (${R.length})</button></p>` : ""}`;
 }
 function auditView(){
   if (!AU || !AU.summary) return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>Auditoria</h1></header>${empty("Sem auditoria gravada nesta edição.")}`;
@@ -314,8 +318,8 @@ function auditView(){
     <div class="mb-cols"><div class="mb-card"><h3>Mecanismo do resultado</h3>${bars(me.map(([k,v]) => [k, v]), mx)}</div>
     <div class="mb-card"><h3>Onde estavam os erros</h3>${bars(er.map(([k,v]) => [k, v]), mx2)}</div></div>
     <div class="mb-cols"><div class="mb-card"><h3>Mercado</h3><div class="mb-fact"><span>CLV de linha (última captura antes do jogo)</span><b>${n0(cl.n)} linhas · média ${n1(cl.media,2)} · ${n0(cl.favoravel)} a favor, ${n0(cl.contra)} contra</b></div>
-      <div class="mb-fact"><span>Resultado com preço executável</span><b>${sg(EC.retorno_u,2)} u em ${n0(EC.n)} linhas</b></div></div>
-    <div class="mb-card"><h3>Amostra</h3><div class="mb-fact"><span>Não jogaram</span><b>${n0(S.nao_jogou)}</b></div><div class="mb-fact"><span>Casos independentes</span><b>${n0((S.casos_independentes||{}).jogador_jogo)} jogadores-jogo</b></div></div></div>
+      <div class="mb-fact"><span>Simulação: retorno das leituras com preço executável (não é o resultado das seleções oficiais)</span><b>${sg(EC.retorno_u,2)} u em ${n0(EC.n)} linhas</b></div></div>
+    <div class="mb-card"><h3>Amostra</h3><div class="mb-fact"><span>Não jogaram</span><b>${n0(S.nao_jogou)}</b></div><div class="mb-fact"><span>Combinações distintas de jogador e jogo</span><b>${n0((S.casos_independentes||{}).jogador_jogo)}</b></div></div></div>
     ${l3("Notas técnicas da auditoria", `<p class="mb-sm">${E(AU.note||"")}</p>${[["linha real da casa (mesmo lado)"],["economico_executavel"],["clv_linha"]].map(([k]) => S[k] && S[k].nota ? `<p class="mb-sm"><b>${E(k)}:</b> ${E(S[k].nota)}</p>` : "").join("")}<p class="mb-sm">Protocolo ${E(AU.protocol||"")} · gerado ${E(AU.generated_utc||"")}</p>`)}`;
 }
 // ------------------------------------------------------------------ arquivo técnico (nível 3)
@@ -332,7 +336,7 @@ function techView(){
 // ------------------------------------------------------------------ jogo: resumo (nível 1) + dez dimensões em abas (nível 2)
 function oppTable(ps, gd){
   return tbl(["Jogador","Seleção","Projeção","Chance (não validada)","Odd exigida pela banca","Odd na casa","Banca"],
-    ps.map(p => tr([`${fc(p.n, p.t)} <b>${E(p.n)}</b> ${tchip(p.t)}`, `${E(MK[p.m])} · ${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), `${p.prob}%`, oddReq(p.b), avail(p.b), `${situ(p.b)}${p.b && ok(p.b.u) ? ` <small>${stake(p.b)}</small>` : ""}`], "mb-x" + (gd.started ? " done" : ""), dx(gd, p.n, p.m))), "mb-sel");
+    ps.map(p => tr([`${fc(p.n, p.t)} <b>${E(p.n)}</b> ${tchip(p.t)}`, `${E(MK[p.m])} · ${sideTxt(p.side)} <b>${n1(p.line)}</b>`, n1(p.v3), `${p.prob}%`, oddReq(p.b), avail(p.b), `${situ(p.b)}${p.b && ok(p.b.u) ? ` <small>${stake(p.b)}</small>` : ""}`], "mb-x" + (gd.started ? " done" : ""), dx(gd, p.n, p.m, p.side, p.line))), "mb-sel");
 }
 function gameSummary(gd, g){
   const h = gd.head || {}, ps = PICKS.filter(p => p.gd === gd), C = [];
@@ -526,7 +530,7 @@ function explorer(){
 }
 
 // ------------------------------------------------------------------ radar de tendências: o universo inteiro, com as frequências já gravadas no nível esportivo
-const RX = {g: "", m: "", s: "", f: "0.7", casa: true};
+const RX = {g: "", m: "", s: "", f: "0.7", casa: true, lim: 200};
 function radarView(){
   const R = [];
   D.games.forEach(gd => { const g = ig(gd); if (!g) return;
@@ -535,18 +539,20 @@ function radarView(){
   const F = R.filter(r => (!RX.g || r.gd.id === RX.g) && (!RX.m || r.m === RX.m) && (!RX.s || r.sd === RX.s) && (!ok(+RX.f) || +RX.f === 0 || (ok(r.t.f10) && r.t.f10 >= +RX.f)) && (!RX.casa || r.hs.available))
     .sort((a,b) => (b.t.f10||0) - (a.t.f10||0) || (b.t.f||0) - (a.t.f||0));
   const fb = f => `<span class="mb-fb"><i style="width:${ok(f) ? (100*f).toFixed(0) : 0}%"></i></span> ${pc(f)}`;
-  const rows = F.slice(0, 200).map(r => { const pk = PICKS.find(q => q.gd === r.gd && q.n === r.p.n && q.m === r.m && side(q.side) === r.sd);
-    return tr([`${fc(r.p.n, r.p.team)} <b>${E(r.p.n)}</b> ${tchip(r.p.team)}${pk ? ` <span class="mb-dot">seleção</span>` : ""}`, `${logo(r.gd.away,"xs")}${logo(r.gd.home,"xs")} ${E(gameKey(r.gd))}`,
+  const rows = F.slice(0, RX.lim).map(r => { const pk = PICKS.find(q => q.gd === r.gd && q.n === r.p.n && q.m === r.m && side(q.side) === r.sd && Number(q.line) === Number(r.t.level));
+    const pk2 = pk ? null : PICKS.find(q => q.gd === r.gd && q.n === r.p.n && q.m === r.m && side(q.side) === r.sd);
+    return tr([`${fc(r.p.n, r.p.team)} <b>${E(r.p.n)}</b> ${tchip(r.p.team)}${pk ? ` <span class="mb-dot">seleção</span>` : pk2 ? ` <small>seleção em outra linha: ${sideTxt(pk2.side).toLowerCase()} ${n1(pk2.line)}</small>` : ""}`, `${logo(r.gd.away,"xs")}${logo(r.gd.home,"xs")} ${E(gameKey(r.gd))}`,
       E(MK[r.m]||r.m), `${r.sd === "Over" ? "Mais de" : "Menos de"} <b>${n1(r.t.level)}</b>`, fb(r.t.f), fb(r.t.f10), fb(r.t.f5),
-      r.hs.available ? `${n1(r.hs.line)} · ${od(r.hs.odd)}` : "<small>sem casa</small>", E(r.t.integrated || "–")], "mb-x", dx(r.gd, r.p.n, r.m)); });
+      r.hs.available ? `${n1(r.hs.line)} · ${od(r.hs.odd)}` : "<small>sem casa</small>", E(r.t.integrated || "–")], "mb-x", dx(r.gd, r.p.n, r.m, r.sd, r.t.level)); });
   const sel = (k, opts) => `<div class="mb-filter">${opts.map(([v,l]) => `<button type="button" data-rk="${k}" data-rv="${E(v)}" class="${RX[k] === v ? "on" : ""}">${l}</button>`).join("")}</div>`;
   return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>Radar de oportunidades</h1>
     <p class="mb-sub">Todos os jogadores e mercados com nível esportivo gravado, selecionados ou não. As frequências são as já gravadas pelo Motor BDH no nível esportivo. Frequência histórica não é probabilidade nem seleção.</p></header>
     <div class="mb-bar">${sel("g", [["","Todos os jogos"], ...D.games.map(gd => [gd.id, E(gameKey(gd))])])}${sel("m", [["","Todos os mercados"], ...Object.keys(MK).map(k => [k, E(MK[k])])])}
     ${sel("s", [["","Mais e menos"],["Over","Mais de"],["Under","Menos de"]])}${sel("f", [["0","L10: qualquer"],["0.6","L10 ≥ 60%"],["0.7","L10 ≥ 70%"],["0.8","L10 ≥ 80%"]])}
     <div class="mb-filter"><label><input type="checkbox" id="mb-rcasa"${RX.casa ? " checked" : ""}> só com linha da casa</label></div></div>
-    <p class="mb-sub">${F.length} leitura${F.length === 1 ? "" : "s"}${F.length > 200 ? " (mostrando as 200 primeiras)" : ""} · ordem: frequência no L10</p>
+    <p class="mb-sub">${F.length} leitura${F.length === 1 ? "" : "s"}${F.length > RX.lim ? ` (mostrando ${RX.lim})` : ""} · ordem: frequência no L10</p>
     ${tbl(["Jogador","Jogo","Mercado","Nível esportivo","Temporada","L10","L5","Linha da casa · odd","Leitura integrada"], rows, "mb-radar")}
+    ${F.length > RX.lim ? `<p class="mb-more2"><button type="button" data-more="radar">Mostrar mais ${Math.min(200, F.length - RX.lim)}</button> <button type="button" data-more="radar-all">Mostrar todas (${F.length})</button></p>` : ""}
     ${note("Temporada, L10 e L5 = parcela dos jogos acima (mais de) ou abaixo (menos de) do nível esportivo. A linha e a odd da casa podem ser diferentes do nível esportivo. Toque numa linha para abrir a ficha.")}`;
 }
 
@@ -576,7 +582,7 @@ function marketView(){
   const TM = new Map(); [I, IX].forEach(J => ((J && J.games) || []).forEach(g => (g.players||[]).forEach(p => TM.set(p.n, p.team))));
   const rows = B.filter(b => !b.multi).map(b => { const gd = gOf(b), tm = TM.get(b.n) || (SX.get(b.n) || {}).t || "";
     return tr([`${fc(b.n, tm)} <b>${E(b.n)}</b> ${tm ? tchip(tm) : ""}`, gd ? `${logo(gd.away,"xs")}${logo(gd.home,"xs")} ${E(gameKey(gd))}` : "–", E(MK[b.m]||b.m), `${sideTxt(b.s)} <b>${n1(b.l)}</b>`,
-      od(b.om), avail(b), stake(b), situ(b)], gd ? "mb-x" : "", gd ? dx(gd, b.n, b.m) : ""); });
+      od(b.om), avail(b), stake(b), situ(b)], gd ? "mb-x" : "", gd ? dx(gd, b.n, b.m, b.s, b.l) : ""); });
   return `<header class="mb-hero"><div class="mb-brand">Motor BDH</div><h1>Mercado</h1>
     <p class="mb-sub">Decisões da banca desta edição e leituras de mercado gravadas. Não mudam projeções nem seleções.</p></header>
     <h2 class="mb-h2">Banca</h2>${rows.length ? tbl(["Jogador","Jogo","Mercado","Linha","Odd exigida pela banca","Odd disponível na casa","Stake","Situação"], rows, "mb-sel") : empty("Sem decisões da banca nesta edição.")}
@@ -610,7 +616,7 @@ app.innerHTML = `<aside class="mb-side"><div class="mb-brandx"><b>Motor BDH</b><
   <div class="mb-col0"><header class="mb-tbar"><button type="button" class="mb-burger" aria-label="Menu">☰</button>${cal}
     <input type="search" id="mb-gq" placeholder="Buscar jogador" aria-label="Buscar jogador"></header>
   ${SEM ? `<div class="mb-aviso"><b>Análise detalhada indisponível nesta execução.</b> ${IX && IX.games && IX.games.length ? "Jogos já iniciados mostram a última análise gravada antes do início; nos demais, " : ""}identidade, interação, roteiro, minutos e fundamentação ficam sem dados; projeções, seleções e mercado são os desta execução.</div>` : ""}
-  <main id="mb-main"></main><footer class="mb-foot">Números do Motor BDH, sem alteração. Chance do Motor BDH não validada. Odd teórica do motor = equilíbrio do modelo (1 ÷ chance), não é cotação nem a odd exigida pela banca. Confronto direto, adversários semelhantes e histórico são contexto e não entram na projeção. Cores das equipes são identidade, não sinal. Escudos carregados do CDN da NBA no navegador; jogadores com as iniciais nas cores da equipe. Fonte: ${E(D.file||"")}.</footer></div>`;
+  <main id="mb-main"></main><footer class="mb-foot">Números do Motor BDH, sem alteração. Chance do Motor BDH não validada. Odd teórica do motor = equilíbrio do modelo (1 ÷ chance), não é cotação nem a odd exigida pela banca. Confronto direto, adversários semelhantes e histórico são contexto e não entram na projeção. Cores das equipes são identidade, não sinal. Escudos carregados do CDN da NBA no navegador (monograma nas cores se falhar); jogadores com iniciais nas cores da franquia. Fonte: ${E(D.file||"")}.</footer></div>`;
 // tema claro/escuro, guardado só neste navegador
 const setTheme = d => { document.body.classList.toggle("mb-dark", d); const t = $("mb-theme"); if (t) t.lastElementChild.textContent = d ? "Modo claro" : "Modo escuro"; try { localStorage.setItem("mb-theme", d ? "dark" : "light"); } catch (e) {} };
 let th0 = null; try { th0 = localStorage.getItem("mb-theme"); } catch (e) {}
@@ -655,12 +661,15 @@ main.addEventListener("click", e => {
   const f = e.target.closest(".mb-filter[data-ft] button");
   if (f) { const box = f.parentNode; box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === f));
     box.parentNode.querySelectorAll("table.mb-proj tbody tr, table.mb-out tbody tr").forEach(r => r.classList.toggle("mb-hide", !!f.dataset.t && !r.cells[0].textContent.includes(" " + f.dataset.t))); return; }
-  const rk = e.target.closest("[data-rk]"); if (rk) { RX[rk.dataset.rk] = rk.dataset.rv; views.radar.innerHTML = radarView(); relabel(views.radar); return; }
+  const rk = e.target.closest("[data-rk]"); if (rk) { RX[rk.dataset.rk] = rk.dataset.rv; RX.lim = 200; views.radar.innerHTML = radarView(); relabel(views.radar); return; }
   const dk = e.target.closest("[data-dk]"); if (dk) { DX.k = dk.dataset.dk; views.tecnico.innerHTML = techView(); relabel(views.tecnico); return; }
-  const rs = e.target.closest("[data-rsk]"); if (rs) { RS.r = rs.dataset.rsk; views.resultados.innerHTML = resultsView(); return; }
+  const mo = e.target.closest("[data-more]"); if (mo) { const k = mo.dataset.more;
+    if (k.startsWith("radar")) { RX.lim = k === "radar-all" ? 1e9 : RX.lim + 200; views.radar.innerHTML = radarView(); relabel(views.radar); }
+    else { RS.lim = k === "res-all" ? 1e9 : RS.lim + 150; views.resultados.innerHTML = resultsView(); } return; }
+  const rs = e.target.closest("[data-rsk]"); if (rs) { RS.r = rs.dataset.rsk; RS.lim = 150; views.resultados.innerHTML = resultsView(); return; }
   const j = e.target.closest(".mb-dtabs [data-mbj]"); if (j) { e.preventDefault(); openDim($(j.getAttribute("href").slice(1)), false); }
 });
-main.addEventListener("input", e => { if (e.target.id === "mb-rq") { RS.q = e.target.value; const pos = e.target.selectionStart; views.resultados.innerHTML = resultsView(); const q = $("mb-rq"); q.focus(); q.setSelectionRange(pos, pos); return; }
+main.addEventListener("input", e => { if (e.target.id === "mb-rq") { RS.q = e.target.value; RS.lim = 150; const pos = e.target.selectionStart; views.resultados.innerHTML = resultsView(); const q = $("mb-rq"); q.focus(); q.setSelectionRange(pos, pos); return; }
   if (e.target.id === "mb-q") { EX.q = e.target.value; const pos = e.target.selectionStart; views.explorar.innerHTML = explorer(); const q = $("mb-q"); q.focus(); q.setSelectionRange(pos, pos); } });
 main.addEventListener("change", e => { if (e.target.id === "mb-only") { EX.only = e.target.checked; views.explorar.innerHTML = explorer(); }
   if (e.target.id === "mb-techon") document.body.classList.toggle("mb-tech-on", e.target.checked);
