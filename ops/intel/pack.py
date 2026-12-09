@@ -687,6 +687,8 @@ def import_response(pack_path, resp_path, book_dir, now=None):
                                                                consenso_fonte_nao_e_preco=[F.get("odd_consenso_fonte_nao_e_preco_over", F.get("odd_consenso_over")),
                                                                                            F.get("odd_consenso_fonte_nao_e_preco_under", F.get("odd_consenso_under"))],
                                                                idade_cotacao_min=F.get("idade_cotacao_min", F.get("minutos_desde_captura"))))
+        if ctx["preco"]:
+            ctx["preco"].update(price_age_at_import(F, pack.get("generated_utc"), now))
         items.append(dict(it, record_id=br.get("record_id"), interpretation_id=f"{rsha}:{it['key']}", temporal=temporal, inicio_utc=p["inicio_utc"], jogador=p["jogador"], metrica=p["metrica"], **ctx))
     rec = dict(etapa=etapa, pack_id=pack["pack_id"], pack_sha256=pack.get("pack_sha256"), resposta_sha256=hashlib.sha256(raw.encode()).hexdigest()[:16],
                protocol=pack["protocol"], target_date=target, mode=mode, edition_stamp=stamp, kind=pack.get("kind"), sport_pack_id=pack.get("sport_pack_id"),
@@ -697,6 +699,21 @@ def import_response(pack_path, resp_path, book_dir, now=None):
                triagem=tri, cobertura=pack.get("cobertura"))
     fo.write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return fo, rec
+
+
+def price_age_at_import(F, pack_utc, now):
+    """INTEL-1.2: idade de CADA cotação (melhor atual da linha principal) no pacote e na importação. Cotação que passa do limite
+    entre a geração do pacote e a importação (ou de idade desconhecida) não é executável na importação: fica só como histórico."""
+    ln = F.get("linha_principal")
+    gap = (now - pd_ts(pack_utc)).total_seconds() / 60 if pack_utc else None
+    out = {}
+    for sd in ("over", "under"):
+        a = F.get(f"idade_melhor_atual_{sd}_{ln}_min")
+        ai = None if a is None or gap is None else round(a + gap)
+        out[f"idade_{sd}_no_pacote_min"], out[f"idade_{sd}_na_importacao_min"] = a, ai
+        out[f"executavel_{sd}_na_importacao"] = (None if F.get(f"melhor_atual_{sd}_{ln}") is None else
+                                                bool(ai is not None and 0 <= ai <= PAR["market"]["book_stale_minutes"]))
+    return out
 
 
 def pd_ts(s):

@@ -224,7 +224,7 @@ def test_dossier_attaches_zones_and_agenda(env, zenv):
     pl = next(q for q in gm["players"] if q.get("metrics"))
     assert pl["zonas"]["compat"] is not None
     ag = pl["metrics"]["pts"]["agenda"]
-    assert ag["temporada"]["adv_rel"] is not None and "Associação, não causa" in ag["txt"]
+    assert ag["temporada"]["adv_rel"] is not None and "não causa" in ag["txt"]
     it = PK.sport_item(gm, pl, "pts", pl["metrics"]["pts"], d["target_date"])
     assert it["zonas"]["compat"] and it["adversarios_anteriores"]["L5"]
     assert PK.sport_item(gm, pl, "reb", pl["metrics"]["reb"], d["target_date"])["zonas"] is None   # rebote não usa zonas de arremesso
@@ -238,3 +238,136 @@ def test_zones_link_with_name_registry_when_box_has_no_names(zenv):
     names = {int(i): f"Jogador {i}" for i in p.player_id.unique()}
     zn = ZZ.Zones(zenv["pbp"], p, "2026-12-10", "2026-27", names=names)
     assert zn.cover["jogadores_casados"] > 0.9 and zn.player(int(p.player_id.iloc[0]))["n"] > 0
+
+
+# ------------------------------------------------------------------ 6. auditoria do ChatGPT (09/12): regressões dos pontos confirmados
+def test_three_without_coordinates_is_unknown_not_above_the_break():
+    S = pd.DataFrame([dict(type="Jump Shot", text="misses 26-foot three point jumper", x=-214748340, y=-214748365, made=0),
+                      dict(type="Jump Shot", text="makes three point jumper", x=None, y=None, made=1),
+                      dict(type="Jump Shot", text="makes 25-foot three point jumper", x=25, y=26, made=1),
+                      dict(type="Jump Shot", text="misses jumper", x=None, y=None, made=0)])
+    z = ZZ.classify(S).zone.tolist()
+    assert z == ["desconhecida", "desconhecida", "ab3", "desconhecida"]
+    assert "aproxima" in ZZ.LBL["garrafao"]                                     # faixa radial, não o garrafão geométrico
+
+
+def _dz(freq, eff, n=200, n_fg=None):
+    return dict(z="aro", lbl="aro", n=n, n_ref=n, n_ref_fg=n if n_fg is None else n_fg, freq_rel=freq, eff_pp=eff)
+
+
+def test_compatibility_separates_volume_efficiency_mixed_and_insufficient():
+    M = ZZ._mark
+    assert M(_dz(1.2, 0.05)) == "cede volume e eficiência"
+    assert M(_dz(1.2, -0.05)).startswith("misto")                              # cede volume mas restringe a conversão ≠ favorável
+    assert M(_dz(0.8, 0.05)).startswith("misto")
+    assert M(_dz(1.2, None)) == "cede volume (eficiência sem referência)"       # eficiência ausente nunca vira zero
+    assert M(_dz(None, None)) == "informação insuficiente"
+    assert M(_dz(1.2, 0.05, n=10)) == "informação insuficiente"
+    prof = dict(zonas=[dict(z=k, lbl=k, share=s, share_l10=s, fg=0.5, fg_liga=0.5) for k, s in (("aro", 0.5), ("c3_a", 0.3), ("ab3", 0.2))])
+    dfn = dict(zonas=[dict(_dz(1.2, -0.05), z="aro"), dict(_dz(1.2, None), z="c3_a"), dict(_dz(0.8, -0.05), z="ab3")]
+               + [dict(_dz(None, None), z=k) for k in ZZ.ZONES if k not in ("aro", "c3_a", "ab3")])
+    c = ZZ.compat(prof, dfn)
+    assert c["peso_cede"] == 0 and c["peso_misto"] == pytest.approx(0.5) and c["peso_restringe"] == pytest.approx(0.2)
+    assert c["peso_insuficiente"] == pytest.approx(0.3)
+    assert ZZ.vulnerabilities(dfn, [], {}) == []                                # misto e sem referência não viram vulnerabilidade
+
+
+def _zobj(S):
+    z = ZZ.Zones.__new__(ZZ.Zones)
+    z.ok, z.S, z._def = True, S, {}
+    return z
+
+
+def test_defense_excludes_opponents_without_reference_from_denominators():
+    rows = []
+    # time 2: hábito longo contra outros times (50% aro), e 10 arremessos contra o time 1, todos no aro
+    for g in range(250):
+        rows.append(dict(game_id=f"h{g // 10}", team=2, opp=9, zone="aro" if g % 2 else "ab3", made=1, pts=2))
+    rows += [dict(game_id="d1", team=2, opp=1, zone="aro", made=1, pts=2) for _ in range(10)]
+    # time 3: sem hábito (só 5 arremessos fora do jogo contra o time 1) e 90 arremessos frontais contra o time 1
+    rows += [dict(game_id="h3", team=3, opp=9, zone="aro", made=0, pts=0) for _ in range(5)]
+    rows += [dict(game_id="d2", team=3, opp=1, zone="ab3", made=0, pts=0) for _ in range(90)]
+    d = _zobj(pd.DataFrame(rows)).defense(1)
+    z = {r["z"]: r for r in d["zonas"]}
+    assert d["arremessos"] == 100 and d["arremessos_com_referencia"] == 10
+    assert z["aro"]["freq_rel"] == pytest.approx(2.0)                          # 10 no aro / esperado 5: só o adversário com referência
+    assert z["ab3"]["n"] == 90 and z["ab3"]["n_ref"] == 0 and z["ab3"]["cobertura_ref"] == 0   # os 90 do time 3 não entram em nada
+    assert z["ab3"]["freq_rel"] == 0 and ZZ._mark(z["ab3"]) == "informação insuficiente"      # sem amostra com referência: não "restringe"
+
+
+def test_rank_ignores_zones_below_sample_limit():
+    z = _zobj(None)
+    z._def = {1: dict(zonas=[dict(z=k, n_ref=200, freq_rel=1.1) for k in ZZ.ZONES]),
+              2: dict(zonas=[dict(z=k, n_ref=5, freq_rel=3.0) for k in ZZ.ZONES])}
+    r, n = z.ranks([1, 2])
+    assert n == 2 and r[1]["aro"] == 1 and 2 not in r                         # 5 arremessos não lideram o ranking
+
+
+def test_agenda_requires_minimum_opponent_coverage():
+    import history as H
+    fr = pd.DataFrame(dict(pts=[20.0] * 20, mins=[30.0] * 20, oppr_pts=[1.0] * 15 + [None, None, 1.1, None, 1.1]))
+    ag = H.agenda(fr, "pts")
+    assert ag["cobertura_ok"] is False and "L5_var" not in ag and "insuficiente" in ag["txt"]
+    fr["oppr_pts"] = [1.0] * 15 + [1.1] * 5
+    fr.loc[15:, "pts"] = 24.0
+    ag = H.agenda(fr, "pts")
+    assert ag["cobertura_ok"] and ag["L5_por36_var"] is not None and ag["L5_min_var"] == 0
+    assert "não é efeito individual" in ag["txt"] and "Exposição: minutos" in ag["txt"]
+
+
+def test_alt_line_without_own_timestamp_has_unknown_age(tmp_path):
+    bk = _bk(14.5, "-110", [(12.5, "+150")])
+    for a in bk["altLines"]:
+        a.pop("lastUpdatedAt")
+    _cap(tmp_path, "20261210T225000Z", dict(fanduel=bk), dict(fanduel=_bk(14.5, "-110")))
+    MK, x, mk = _mk_read(tmp_path)
+    z = {r["L"]: r for r in mk["ladder"]}[12.5]
+    assert z["best_over"] is None and any("desconhecida" in e["motivo"] for e in z["excl_over"])   # não herda a hora da principal
+
+
+def test_future_timestamp_and_invalid_price_are_not_executable(tmp_path):
+    _cap(tmp_path, "20261210T225000Z", dict(fanduel=_bk(14.5, "+130", upd="2026-12-10T23:30:00Z"), draftkings=_bk(14.5, "+50")),
+         dict(fanduel=_bk(14.5, "-110"), draftkings=_bk(14.5, "-110")))
+    MK, x, mk = _mk_read(tmp_path)
+    z = {r["L"]: r for r in mk["ladder"]}[14.5]
+    assert z["best_over"] is None
+    assert any("futuro" in e["motivo"] for e in z["excl_over"])
+    fd = next(b for b in mk["books"] if b["book"] == "fanduel")
+    assert fd["nv_over"] is None                                               # sem margem só com os dois lados executáveis
+
+
+def test_under_only_market_is_read(tmp_path):
+    ev = dict(eventID="E1", status=dict(startsAt="2026-12-11T00:00:00Z"), players=dict(P1=dict(name="Jogador Teste")),
+              odds=dict(u1=dict(oddID="under1", betTypeID="ou", periodID="game", statID="points", sideID="under", statEntityID="P1",
+                                bookOverUnder="14.5", bookOdds="-110", byBookmaker=dict(fanduel=_bk(14.5, "-120")))))
+    (tmp_path / "BDH_2026-12-10_ODDS_RAW_20261210T225000Z.json").write_text(json.dumps(dict(fetched_at_utc="2026-12-10T22:50:00+00:00", data=[ev])))
+    MK, x, mk = _mk_read(tmp_path)
+    z = {r["L"]: r for r in mk["ladder"]}[14.5]
+    assert mk["available"] and z["best_under"] == pytest.approx(1.833, abs=0.01) and z["best_over"] is None
+
+
+def test_clv_uses_event_id_and_is_unavailable_when_ambiguous(tmp_path):
+    _cap(tmp_path, "20261210T220000Z", dict(fanduel=_bk(14.5, "-110")), dict(fanduel=_bk(14.5, "-110")))
+    raw = json.loads((tmp_path / "BDH_2026-12-10_ODDS_RAW_20261210T220000Z.json").read_text())
+    ev = copy.deepcopy(raw["data"][0])
+    ev["eventID"] = "E2"
+    for o in ev["odds"].values():
+        o["bookOverUnder"] = "16.5"
+    (tmp_path / "BDH_2026-12-10_ODDS_RAW_20261210T221000Z.json").write_text(json.dumps(dict(fetched_at_utc="2026-12-10T22:10:00+00:00", data=[ev])))
+    A = pd.DataFrame([dict(player="Jogador Teste", metric="pts", side="Over", market_line=14.5, start_utc="2026-12-11T00:00:00+00:00", market_event="E1"),
+                      dict(player="Jogador Teste", metric="pts", side="Over", market_line=14.5, start_utc="2026-12-11T00:00:00+00:00", market_event=None),
+                      dict(player="Jogador Teste", metric="pts", side="Over", market_line=14.5, start_utc=None, market_event=None)])
+    out = BK.clv(A, tmp_path)
+    assert out.close_line.iloc[0] == 14.5                                      # pelo eventID da oferta da tese
+    assert out.close_line.iloc[1:].isna().all()  # dois eventos no mesmo horário/nome: CLV indisponível
+
+
+def test_quote_age_rechecked_at_import():
+    F = {"linha_principal": 14.5, "melhor_atual_over_14.5": 1.91, "idade_melhor_atual_over_14.5_min": 20,
+         "melhor_atual_under_14.5": 1.91, "idade_melhor_atual_under_14.5_min": 5}
+    now = datetime(2026, 12, 10, 23, 15, tzinfo=timezone.utc)
+    r = PK.price_age_at_import(F, "2026-12-10T23:00:00+00:00", now)
+    assert r["idade_over_na_importacao_min"] == 35 and r["executavel_over_na_importacao"] is False   # válida no pacote, vencida na importação
+    assert r["executavel_under_na_importacao"] is True
+    F["idade_melhor_atual_under_14.5_min"] = None
+    assert PK.price_age_at_import(F, "2026-12-10T23:00:00+00:00", now)["executavel_under_na_importacao"] is False

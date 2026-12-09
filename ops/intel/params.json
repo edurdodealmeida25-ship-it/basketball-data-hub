@@ -140,6 +140,7 @@
   "min_shots_def": 60,
   "freq_rel": 0.08,
   "eff_pp": 0.03,
-  "min_player_shots": 40
+  "min_player_shots": 40,
+  "min_habit_shots": 200
  }
 }

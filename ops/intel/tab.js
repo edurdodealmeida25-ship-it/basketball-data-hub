@@ -271,8 +271,11 @@ function radarRows(){
       // zonas só nas métricas de arremesso; em 3PM só as zonas de 3 (nunca a compatibilidade do perfil inteiro)
       const Z3 = ["c3_a","c3_b","ab3"], zcAll = (p.zn||{}).compat;
       const zr = zcAll && ["pts","fg3m","pr","pa","pra"].includes(m) ? zcAll.zonas.filter(q => m!=="fg3m" || Z3.includes(q.z)) : null;
-      const zc = zr ? {peso_cede: zr.filter(q=>q.leitura.startsWith("cede")).reduce((a,q)=>a+(q.share_jogador||0),0),
-                       peso_restringe: zr.filter(q=>q.leitura.startsWith("restringe")||q.leitura.startsWith("limita")).reduce((a,q)=>a+(q.share_jogador||0),0)} : null;
+      // INTEL-1.2: favorável/contrário só pelas leituras inequívocas (misto e sem referência ficam fora)
+      const ZF = ["cede volume e eficiência","cede volume (eficiência habitual)","cede eficiência (volume habitual)"], ZR = ["restringe volume e eficiência","restringe volume","restringe eficiência"];
+      const zw = f => zr.filter(q=>f(q.leitura)).reduce((a,q)=>a+(q.share_jogador||0),0);
+      const zc = zr ? {peso_cede: zw(l=>ZF.includes(l)), peso_restringe: zw(l=>ZR.includes(l)), peso_misto: zw(l=>l.startsWith("misto")),
+                       peso_insuficiente: zw(l=>l.startsWith("informação")||l.includes("sem referência"))} : null;
       const contra = t.flags.filter(f=>"CD".includes(f.w)).length;
       out.push({g,p,m,x,s,t,L,house: !!mk.available, odd: sv.exec_odd ?? null, book: sv.exec_book, age: sv.exec_age_min, all, l10, l5, seq, h2h, h2hk, mL10, mT, dMin,
         proj: p.e1 ?? p.pm, st5: id.st5, regs, zc, contra, ag: x.ag, ia: iaSt(x), tri: ((p.tri||{})[m]||{}).d, rel: (x.op||{}).rel_v});
@@ -320,7 +323,7 @@ function radar(){
         <td>${r.h2h.length?`${r.h2hk}/${r.h2h.length}<br><span class="mu">${r.h2h.map(q=>n1(q.v,0)).join(" ")}</span>`:"–"}</td>
         <td>${n1(r.mL10,0)} / ${n1(r.mT,0)}${r.dMin!=null?` <span class="mu">(${r.dMin>0?"+":""}${Math.round(100*r.dMin)}%)</span>`:""}<br><span class="mu">proj. ${n1(r.proj,0)}</span></td>
         <td>${pc(r.st5)}</td>
-        <td>${r.rel!=null?`conc. ${pc(r.rel)}`:""}${r.zc?`<br><span class="mu">zonas: cede ${pc(r.zc.peso_cede)} · restringe ${pc(r.zc.peso_restringe)}</span>`:""}</td>
+        <td>${r.rel!=null?`conc. ${pc(r.rel)}`:""}${r.zc?`<br><span class="mu">zonas: cede ${pc(r.zc.peso_cede)} · restringe ${pc(r.zc.peso_restringe)} · misto ${pc(r.zc.peso_misto)} · sem ref. ${pc(r.zc.peso_insuficiente)}</span>`:""}</td>
         <td>${r.ag&&r.ag.L5_var!=null?`${r.ag.L5_var>0?"+":""}${Math.round(100*r.ag.L5_var)}% <span class="mu">(calend. ${r.ag.L5_cal>0?"+":""}${Math.round(100*r.ag.L5_cal)}%)</span>`:"–"}</td>
         <td>${r.regs.length?E(r.regs.map(c=>c.kind).join(", ")):"–"}</td><td>${r.contra||"–"}</td><td>${iab(r.x)}<br><span class="mu">${E(r.tri||"")}</span></td></tr>`).join("") + `</table>${z.length>300?`<p class="mu">Mostrando 300 de ${z.length}; refine os filtros.</p>`:""}`;
     $i("rl").querySelectorAll("[data-ri]").forEach(tr => tr.onclick = () => { const r = R[+tr.dataset.ri]; go({v:"ficha", g:r.g.id, p:r.p.pid, m:r.m, lv:r.L}); });
@@ -335,8 +338,8 @@ function zoneBlock(g, p, x){
     const pf = zn.perfil, c = zn.compat;
     const dz = (((g.teams||{})[String(p.tid===+g.home?g.away:g.home)]||{}).defesa_zonas||{}).perfil;
     const D = dz ? Object.fromEntries(dz.zonas.map(z=>[z.z,z])) : {};
-    h += `<div class="sec"><h3>Zonas de arremesso × defesa de hoje ${K.obs}</h3><p class="mu">Play-by-play da ESPN até a véspera (${pf.n} arremessos em ${pf.jogos} jogos). Defesa = arremessos dos adversários contra ela × hábito desses adversários contra os outros times. Descritivo: não é multiplicador.</p>
-      <div class="tw"><table><tr><th>Zona</th><th>Tent./jogo</th><th>% do perfil (L10)</th><th>FG% (liga)</th><th>Pts/arremesso</th><th>Defesa: freq. relativa</th><th>Defesa: FG − esperado</th><th>Amostra def.</th><th>Leitura</th></tr>${pf.zonas.map(z=>{const d=D[z.z]||{}; const cr=((c||{}).zonas||[]).find(q=>q.z===z.z); return `<tr${(z.share||0)>=0.1?' style="font-weight:600"':""}><td>${E(z.lbl)}</td><td>${n1(z.fga_j)}</td><td>${pc(z.share)} (${pc(z.share_l10)})</td><td>${pc(z.fg)} (${pc(z.fg_liga)})</td><td>${n1(z.pps,2)}</td><td>${pc(d.freq_rel)}</td><td>${d.eff_pp!=null?(d.eff_pp>0?"+":"")+n1(100*d.eff_pp)+" p.p.":"–"}</td><td>${d.n??"–"}</td><td>${E(cr?cr.leitura:"")}</td></tr>`;}).join("")}</table></div>
+    h += `<div class="sec"><h3>Zonas de arremesso × defesa de hoje ${K.obs}</h3><p class="mu">Play-by-play da ESPN até a véspera (${pf.n} arremessos em ${pf.jogos} jogos). Defesa = arremessos dos adversários contra ela × hábito desses adversários contra os outros times (só adversários com referência). Arremessos sem coordenada válida ficam em zona desconhecida (${pc((pf.cobertura||{}).zona_desconhecida)} da base). Descritivo: não é multiplicador.</p>
+      <div class="tw"><table><tr><th>Zona</th><th>Tent./jogo</th><th>% do perfil (L10)</th><th>FG% (liga)</th><th>Pts/arremesso</th><th>Defesa: freq. relativa</th><th>Defesa: FG − esperado</th><th>Amostra def.</th><th>Leitura</th></tr>${pf.zonas.map(z=>{const d=D[z.z]||{}; const cr=((c||{}).zonas||[]).find(q=>q.z===z.z); return `<tr${(z.share||0)>=0.1?' style="font-weight:600"':""}><td>${E(z.lbl)}</td><td>${n1(z.fga_j)}</td><td>${pc(z.share)} (${pc(z.share_l10)})</td><td>${pc(z.fg)} (${pc(z.fg_liga)})</td><td>${n1(z.pps,2)}</td><td>${pc(d.freq_rel)}</td><td>${d.eff_pp!=null?(d.eff_pp>0?"+":"")+n1(100*d.eff_pp)+" p.p.":"–"}</td><td>${d.n??"–"}${d.cobertura_ref!=null?` <span class="mu">(${pc(d.cobertura_ref)} c/ ref.)</span>`:""}</td><td>${E(cr?cr.leitura:"")}</td></tr>`;}).join("")}</table></div>
       ${c?`<p class="qa">${E(c.txt)}</p>`:""}<p class="mu">Rótulos da ESPN no perfil: ${Object.entries(pf.rotulos_espn||{}).map(([k,v])=>`${E(k)} ${pc(v)}`).join(" · ")}. ${E(pf.nota)}.</p></div>`;
   } else if (zn && zn.perfil && zn.perfil.txt) h += `<div class="sec"><h3>Zonas de arremesso</h3><p class="mu">${E(zn.perfil.txt)}</p></div>`;
   return h;

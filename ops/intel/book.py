@@ -88,7 +88,7 @@ def records(doc, stamp, kind, prev):
                                           if c["n"] >= 5 and any(v.get("f") is not None and (v["f"] < 0.5) for v in c["lv"].values())][:12],
                         today=x.get("today"), refs=dict({k: v for k, v in x["refs"].items() if k != "v71_p_at"}, e1_min=pl.get("e1_min")),
                         sides={s: _side_rec(x["thesis"][s], (mk.get("sides") or {}).get(s)) for s in ("Over", "Under")},
-                        market=None if not mk.get("available") else dict(capture_utc=mk.get("capture_utc"), capture_kind=mk.get("capture_kind"), file=mk.get("file"),
+                        market=None if not mk.get("available") else dict(event=mk.get("event"), capture_utc=mk.get("capture_utc"), capture_kind=mk.get("capture_kind"), file=mk.get("file"),
                                                                            line=mk.get("line"), cons_over=mk.get("cons_over"), cons_under=mk.get("cons_under"), nv_over=mk.get("nv_over"),
                                                                            books=[{k: b.get(k) for k in ("book", "line", "over", "under", "upd_over", "upd_under", "alt")}
                                                                                   for b in mk.get("books", [])],
@@ -242,6 +242,7 @@ def audit(book_dir, day, players, teams, starters=None, market_results=True):
             row.update(played=True, real=val, minutes=jf(a.mins, 1), proj_min=proj_min, hit=bool(hit), mechanism=mech, errors=errs,
                        components={k: dict(hab=v[0], real=v[1], st=v[2]) for k, v in comp.items()}, deviations=dev,
                        team_poss=jf(a.g_poss, 1), margin=jf(a.margin, 0),
+                       market_event=(r.get("market") or {}).get("event"),
                        market_offered=offered, market_line=ln, p_house=mk.get("p_house"), v71=mk.get("v71"), f_hist=sd.get("f"),
                        market_hit=(None if ln is None else (None if val == ln else bool(val > ln if s == "Over" else val < ln))),
                        exec_line=eln, exec_odd=eod, exec_book=mk.get("exec_book"), exec_age_min=mk.get("exec_age_min"), exec_hit=ex_hit,
@@ -495,9 +496,17 @@ def clv(A, day_dir):
         if not getattr(r, "market_line", None) or pd.isna(r.market_line):
             rows.append((None, None))
             continue
-        # INTEL-1.2: mesmo jogador, métrica E evento (início do jogo da tese, ±45 min), nunca outro jogo do mesmo nome
+        # INTEL-1.2: liga pelo eventID da oferta gravada na tese; sem ele, pelo início do jogo (±45 min). Se sobrar mais de um evento
+        # (registro antigo ambíguo), CLV fica indisponível: nunca outro jogo do mesmo nome.
+        ev = getattr(r, "market_event", None)
         st = getattr(r, "start_utc", None)
-        x = MK.match(C, r.player, r.metric, st) if st else C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
+        base = C[(C.metric == r.metric) & (C.key == MK.name_key(r.player))].sort_values("fetched")
+        if ev is not None and not (isinstance(ev, float) and pd.isna(ev)):
+            x = base[base.event == ev]
+        else:
+            x = MK.match(C, r.player, r.metric, st) if st else base
+            if x["event"].nunique() > 1:
+                x = x.iloc[0:0]
         if x.empty:
             rows.append((None, None))
             continue

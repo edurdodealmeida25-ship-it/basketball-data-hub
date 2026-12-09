@@ -122,6 +122,9 @@ def _relv(tab, date, team):
     return float(row[team] / row.median())
 
 
+AG_MIN_L5, AG_MIN_T = 4, 10
+
+
 def agenda(fr, m):
     """Adversários anteriores (diretriz 09/12 §4): quanto da mudança recente acompanha a dificuldade do calendário. Descritivo e sem
     vazamento (concessão de cada adversário até a véspera do jogo). Não separa causa: 'parte associada ao calendário' é uma conta
@@ -141,17 +144,27 @@ def agenda(fr, m):
                         adv_rel=jf(w._r.mean(), 3), adv_n=int(w._r.notna().sum()),
                         adv_fortes=int((w._r < 0.95).sum()), adv_permissivos=int((w._r > 1.05).sum()))
     T, L = out["temporada"], out["L5"]
+    # INTEL-1.2: cobertura mínima de adversários com concessão conhecida (L5 ≥ 4 de 5; temporada ≥ 10 e ≥ 60%)
+    cov_ok = L["adv_n"] >= AG_MIN_L5 and T["adv_n"] >= AG_MIN_T and T["adv_n"] >= 0.6 * T["n"]
+    out["cobertura_ok"] = bool(cov_ok)
+    if not cov_ok:
+        out["txt"] = (f"Cobertura insuficiente da concessão dos adversários anteriores (L5 {L['adv_n']}/{L['n']}, temporada {T['adv_n']}/{T['n']}): "
+                      "sem leitura de calendário.")
+        return out
     if not (T["media"] and T["media"] >= 1 and T["adv_rel"] and L["adv_rel"] and L["media"] is not None):   # média < 1: variação % sem sentido
-        out["txt"] = "Sem concessão dos adversários anteriores suficiente para contextualizar."
+        out["txt"] = "Média da temporada baixa demais para variação percentual: sem leitura de calendário."
         return out
     obs = L["media"] / T["media"] - 1
     cal = L["adv_rel"] / T["adv_rel"] - 1
     mn = (L["min"] / T["min"] - 1) if T["min"] else None
-    out["L5_var"], out["L5_cal"], out["L5_resto"], out["L5_min_var"] = jf(obs, 3), jf(cal, 3), jf(obs - cal, 3), jf(mn, 3)
+    p36 = (L["por36"] / T["por36"] - 1) if T["por36"] else None
+    out["L5_var"], out["L5_cal"], out["L5_resto"], out["L5_min_var"], out["L5_por36_var"] = jf(obs, 3), jf(cal, 3), jf(obs - cal, 3), jf(mn, 3), jf(p36, 3)
     lab = ("calendário mais fácil" if cal >= 0.05 else "calendário mais difícil" if cal <= -0.05 else "calendário parecido com o da temporada")
-    out["txt"] = (f"L5 {obs:+.0%} contra a temporada; os adversários do L5 cederam {L['adv_rel']:.0%} da mediana da liga (temporada {T['adv_rel']:.0%}): {lab}. "
-                  f"Referência proporcional: {cal:+.0%} acompanha o calendário, {obs - cal:+.0%} fica sem essa explicação"
-                  + (f"; minutos {mn:+.0%}" if mn is not None else "") + ". Associação, não causa.")
+    out["txt"] = (f"L5 {obs:+.0%} contra a temporada. Exposição: minutos {mn:+.0%}" if mn is not None else f"L5 {obs:+.0%} contra a temporada. Exposição: minutos —")
+    out["txt"] += ((f"; por 36 min {p36:+.0%}" if p36 is not None else "") +
+                   f". Calendário: os adversários do L5 cederam {L['adv_rel']:.0%} da mediana da liga (temporada {T['adv_rel']:.0%}), {lab}; "
+                   f"pela referência proporcional, {cal:+.0%} da variação acompanha o calendário e {obs - cal:+.0%} não é associado a ele "
+                   "(não é efeito individual). Associação descritiva, não causa.")
     return out
 
 

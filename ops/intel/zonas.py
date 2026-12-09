@@ -7,7 +7,7 @@ Fonte: play-by-play da ESPN (arremessos com coordenada; cesta em (25, 0), distâ
 de 0,6 pé no estudo de 02/12). Cache incremental em records/intel/pbp/<temporada>/ (ops/intel/pbp.py). Tudo até a VÉSPERA da data.
 
 Zonas (observado = coordenada/texto da fonte; nada de tracking):
-  aro (< 4 pés) · garrafão (4–14 pés, 2 pts) · média curta (14–18) · média longa (≥ 18, 2 pts) ·
+  aro (< 4 pés) · curta distância 4–14 pés (faixa RADIAL: aproxima o garrafão, não é o retângulo da pintura; chave 'garrafao') · média curta (14–18) · média longa (≥ 18, 2 pts) ·
   3 da zona morta lado A / lado B (|x − 25| ≥ 20; a fonte não diz se A é a esquerda de quem ataca) · 3 frontal (above the break).
 Rótulos ESPN da jogada (pull-up, step back, infiltração, corte, rebote-arremesso, ponte aérea) são o texto da fonte, não tracking:
 'Jump Shot' sem rótulo NÃO prova catch-and-shoot.
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 ZONES = ["aro", "garrafao", "media_curta", "media_longa", "c3_a", "c3_b", "ab3"]
-LBL = dict(aro="aro (< 4 pés)", garrafao="garrafão (4–14 pés)", media_curta="média curta (14–18 pés)", media_longa="média longa (≥ 18 pés)",
+LBL = dict(aro="aro (< 4 pés)", garrafao="curta distância, 4–14 pés (faixa radial, aproxima o garrafão)", media_curta="média curta (14–18 pés)", media_longa="média longa (≥ 18 pés)",
            c3_a="3 da zona morta, lado A", c3_b="3 da zona morta, lado B", ab3="3 frontal (above the break)")
 GROUP = dict(aro="interior", garrafao="interior", media_curta="média", media_longa="média", c3_a="3 da zona morta", c3_b="3 da zona morta", ab3="3 frontal")
 TAGS = {"pull-up": "Pullup", "step back": "Step Back", "infiltração": "Driving", "corte": "Cutting", "rebote-arremesso": "Tip|Putback",
@@ -68,13 +68,14 @@ def classify(S):
     txt = S.text.astype(str).str.extract(r"(\d+)-foot")[0].astype(float)
     S["dist"] = np.where(bad, txt, np.hypot(x - 25, y))
     corner = (~bad) & ((x - 25).abs() >= 20)
-    S["zone"] = np.select([S.three & corner & (x < 25), S.three & corner, S.three, S.dist < 4, S.dist < 14, S.dist < 18, S.dist >= 18],
-                          ["c3_a", "c3_b", "ab3", "aro", "garrafao", "media_curta", "media_longa"], None)
+    # 3 sem coordenada válida: zona desconhecida (nunca 'frontal' por exclusão); fica fora dos perfis e entra na cobertura
+    S["zone"] = np.select([S.three & bad, S.three & corner & (x < 25), S.three & corner, S.three, S.dist < 4, S.dist < 14, S.dist < 18, S.dist >= 18],
+                          ["desconhecida", "c3_a", "c3_b", "ab3", "aro", "garrafao", "media_curta", "media_longa"], "desconhecida")
     rim = S.type.astype(str).str.contains("Layup|Dunk|Tip|Putback|Alley", na=False)
-    S.loc[S.zone.isna() & ~S.three & rim, "zone"] = "aro"
+    S.loc[(S.zone == "desconhecida") & ~S.three & S.dist.isna() & rim, "zone"] = "aro"
     S["made"] = pd.to_numeric(S.made, errors="coerce").fillna(0).astype(int)
     S["pts"] = S.made * np.where(S.three, 3, 2)
-    return S[S.zone.notna()]
+    return S
 
 
 def load_cache(pbp_dir, season):
@@ -114,8 +115,11 @@ class Zones:
         S["opp"] = [e2n.get(aw[g] if str(t) == hm[g] else hm[g]) for g, t in zip(S.game_id, S.team_id.astype(str))]
         S = S.dropna(subset=["team", "opp", "date"])
         S["team"], S["opp"] = S.team.astype(int), S.opp.astype(int)
-        self.S, self.target = S, pd.Timestamp(target)
-        self.cover = dict(jogos=int(G.game_id.nunique()), ultima_data=str(G.date.max().date()) if len(G) else None, arremessos=int(len(S)))
+        self.target = pd.Timestamp(target)
+        self.cover = dict(jogos=int(G.game_id.nunique()), ultima_data=str(G.date.max().date()) if len(G) else None, arremessos=int(len(S)),
+                          zona_desconhecida=jf((S.zone == "desconhecida").mean()) if len(S) else None)
+        self.unk = S[S.zone == "desconhecida"]
+        self.S = S = S[S.zone != "desconhecida"].copy()   # fora de perfis, hábitos e denominadores; só na cobertura
         self._link(C["players"], p, G, names)
         self.lg = self._rates(S)
         self.ok = True
@@ -168,7 +172,9 @@ class Zones:
         z = [dict(z=k, lbl=LBL[k], fga_j=jf(r.fga[k] / len(gms), 2), share=jf(r.share[k]), share_l10=jf(r10.share[k]), fg=jf(r.fg[k]), fg_liga=jf(lg.fg[k]),
                   pps=jf(r.pps[k], 2), pts_j=jf(r.pts[k] / len(gms), 2), n=int(r.fga[k])) for k in ZONES]
         tags = {t: jf(x.type.astype(str).str.contains(pat, na=False).mean()) for t, pat in TAGS.items()}
+        nu = int((self.unk.athlete.astype(str).map(self.a2p) == pid).sum()) if len(self.unk) else 0
         return dict(n=int(len(x)), jogos=int(len(gms)), zonas=z, rotulos_espn=tags,
+                    cobertura=dict(zona_desconhecida=jf(nu / (nu + len(x))), base=self.cover.get("zona_desconhecida")),
                     nota="rótulos = texto da jogada na ESPN (não é tracking); 'Jump Shot' sem rótulo não prova catch-and-shoot")
 
     def defense(self, oid):
@@ -185,22 +191,32 @@ class Zones:
         rows, n_games = [], int(vs.game_id.nunique())
         hab = {}
         for tm in vs.team.unique():
-            hab[tm] = self._rates(S[(S.team == tm) & (S.opp != oid)])
-        exp_share, exp_fg = {k: [] for k in ZONES}, {k: [] for k in ZONES}
+            h = S[(S.team == tm) & (S.opp != oid)]
+            hab[tm] = self._rates(h) if len(h) >= P.get("min_habit_shots", 200) else None   # sem referência suficiente: fica fora
+        # INTEL-1.2: só entram no numerador e no denominador os jogos/arremessos COM referência do adversário (nada vira esperado zero)
+        acc = {k: dict(n=0, e_n=0.0, n_fg=0, m_fg=0, e_fgm=0.0) for k in ZONES}
+        tot_ref = 0
         for (gid, tm), x in vs.groupby(["game_id", "team"]):
             h = hab[tm]
+            if h is None:
+                continue
+            tot_ref += len(x)
             for k in ZONES:
-                exp_share[k].append(h.share[k] * len(x))
-                exp_fg[k].append(h.fg[k] * (x.zone == k).sum() if np.isfinite(h.fg[k]) else np.nan)
+                nk = int((x.zone == k).sum())
+                acc[k]["n"] += nk
+                acc[k]["e_n"] += float(h.share[k]) * len(x)
+                if np.isfinite(h.fg[k]) and nk:
+                    acc[k]["n_fg"] += nk
+                    acc[k]["m_fg"] += int(x[x.zone == k].made.sum())
+                    acc[k]["e_fgm"] += float(h.fg[k]) * nk
         r = self._rates(vs)
         for k in ZONES:
-            n = int(r.fga[k])
-            e_n = float(np.nansum(exp_share[k]))
-            e_fgm = float(np.nansum(exp_fg[k]))
-            rows.append(dict(z=k, lbl=LBL[k], n=n, fga_j=jf(n / n_games, 2), share=jf(r.share[k]), freq_rel=jf(n / e_n if e_n else None),
-                             fg=jf(r.fg[k]), fg_esperado=jf(e_fgm / n if n else None), eff_pp=jf((r.fgm[k] - e_fgm) / n if n else None),
-                             pps=jf(r.pps[k], 2)))
-        out = dict(jogos=n_games, arremessos=int(len(vs)), zonas=rows,
+            n, a = int(r.fga[k]), acc[k]
+            rows.append(dict(z=k, lbl=LBL[k], n=n, n_ref=a["n"], n_ref_fg=a["n_fg"], cobertura_ref=jf(a["n"] / n if n else None),
+                             fga_j=jf(n / n_games, 2), share=jf(r.share[k]), freq_rel=jf(a["n"] / a["e_n"] if a["e_n"] > 0 else None),
+                             fg=jf(r.fg[k]), fg_esperado=jf(a["e_fgm"] / a["n_fg"] if a["n_fg"] else None),
+                             eff_pp=jf((a["m_fg"] - a["e_fgm"]) / a["n_fg"] if a["n_fg"] else None), pps=jf(r.pps[k], 2)))
+        out = dict(jogos=n_games, arremessos=int(len(vs)), arremessos_com_referencia=int(tot_ref), zonas=rows,
                    nota="concessão relativa: frequência (quantas tentativas na zona contra o hábito dos adversários) e eficiência (FG% − FG% habitual "
                         "dos mesmos adversários na zona); descritivo")
         self._def[oid] = out
@@ -212,22 +228,32 @@ class Zones:
         D = {t: d for t, d in D.items() if d}
         out = {}
         for k in ZONES:
-            v = sorted(((t, next(z for z in d["zonas"] if z["z"] == k)["freq_rel"] or 0) for t, d in D.items()), key=lambda a: -a[1])
+            zz = {t: next(z for z in d["zonas"] if z["z"] == k) for t, d in D.items()}
+            v = sorted(((t, z["freq_rel"]) for t, z in zz.items() if z["freq_rel"] is not None and z["n_ref"] >= P["min_shots_def"]), key=lambda a: -a[1])
             for i, (t, _) in enumerate(v):
                 out.setdefault(t, {})[k] = i + 1
         return out, len(D)
 
 
+FAV = ("cede volume e eficiência", "cede volume (eficiência habitual)", "cede eficiência (volume habitual)")
+CONTRA = ("restringe volume e eficiência", "restringe volume", "restringe eficiência")
+
+
 def _mark(dz):
-    if dz["n"] < P["min_shots_def"] or dz["freq_rel"] is None:
-        return "amostra pequena"
-    f, e = dz["freq_rel"] - 1, dz["eff_pp"] or 0
+    """Leitura da zona. Favorável só sem sinal contrário; volume e eficiência em direções opostas = misto; sem referência = insuficiente."""
+    if dz.get("n_ref", dz["n"]) < P["min_shots_def"] or dz["freq_rel"] is None:
+        return "informação insuficiente"
+    f = dz["freq_rel"] - 1
+    if dz["eff_pp"] is None or dz.get("n_ref_fg", dz["n"]) < P["min_shots_def"]:   # eficiência ausente nunca vira zero
+        return "cede volume (eficiência sem referência)" if f >= P["freq_rel"] else (
+            "restringe volume (eficiência sem referência)" if f <= -P["freq_rel"] else "informação insuficiente")
+    e = dz["eff_pp"]
     if f >= P["freq_rel"] and e >= P["eff_pp"]:
         return "cede volume e eficiência"
     if f >= P["freq_rel"]:
-        return "cede volume (eficiência habitual ou menor)" if e > -P["eff_pp"] else "cede volume, mas contesta a conversão"
+        return "cede volume (eficiência habitual)" if e > -P["eff_pp"] else "misto: cede volume, mas restringe a conversão"
     if e >= P["eff_pp"]:
-        return "cede eficiência (volume habitual ou menor)" if f > -P["freq_rel"] else "limita o volume, mas cede conversão"
+        return "cede eficiência (volume habitual)" if f > -P["freq_rel"] else "misto: limita o volume, mas cede a conversão"
     if f <= -P["freq_rel"] and e <= -P["eff_pp"]:
         return "restringe volume e eficiência"
     if f <= -P["freq_rel"]:
@@ -248,22 +274,22 @@ def compat(prof, dfn, rank=None, n_teams=None):
             continue
         d = D[z["z"]]
         rows.append(dict(z=z["z"], lbl=z["lbl"], share_jogador=z["share"], share_l10=z["share_l10"], fg_jogador=z["fg"], fg_liga=z["fg_liga"],
-                         defesa_freq_rel=d["freq_rel"], defesa_eff_pp=d["eff_pp"], defesa_n=d["n"], leitura=_mark(d),
+                         defesa_freq_rel=d["freq_rel"], defesa_eff_pp=d["eff_pp"], defesa_n=d["n"], defesa_cobertura=d.get("cobertura_ref"), leitura=_mark(d),
                          rank=(rank or {}).get(z["z"]), n_times=n_teams))
     rows.sort(key=lambda r: -(r["share_jogador"] or 0))
-    fav = [r for r in rows if r["leitura"].startswith("cede")]
-    res = [r for r in rows if r["leitura"].startswith("restringe") or r["leitura"].startswith("limita")]
-    w_fav = sum(r["share_jogador"] for r in fav)
-    w_res = sum(r["share_jogador"] for r in res)
+    W = lambda f: jf(sum(r["share_jogador"] for r in rows if f(r["leitura"])))   # noqa: E731
+    w_fav, w_res = W(lambda l: l in FAV), W(lambda l: l in CONTRA)
+    w_mix, w_ins = W(lambda l: l.startswith("misto")), W(lambda l: l.startswith("informação") or "sem referência" in l)
     if not rows:
         txt = "Jogador sem zona com ≥ 10% dos arremessos na amostra."
     else:
         parts = [f"{r['lbl']} ({r['share_jogador'] * 100:.0f}% dos arremessos): defesa {r['leitura']}"
                  + (f" (freq. {r['defesa_freq_rel'] * 100:.0f}% do hábito dos adversários, FG {(r['defesa_eff_pp'] or 0) * 100:+.1f} p.p.)" if r["defesa_freq_rel"] else "")
                  for r in rows[:3]]
-        txt = "; ".join(parts) + (f". {w_fav * 100:.0f}% do perfil em zonas que esta defesa cede, {w_res * 100:.0f}% em zonas que ela restringe."
+        txt = "; ".join(parts) + (f". Perfil: {w_fav * 100:.0f}% em zonas favoráveis, {w_res * 100:.0f}% contrárias, {w_mix * 100:.0f}% mistas"
+                                  f" (volume e conversão em direções opostas), {w_ins * 100:.0f}% sem informação suficiente."
                                   " Descritivo: não é multiplicador nem probabilidade.")
-    return dict(zonas=rows, peso_cede=jf(w_fav), peso_restringe=jf(w_res), txt=txt)
+    return dict(zonas=rows, peso_cede=w_fav, peso_restringe=w_res, peso_misto=w_mix, peso_insuficiente=w_ins, txt=txt)
 
 
 def vulnerabilities(dfn, players, profiles, top=3):
@@ -273,7 +299,7 @@ def vulnerabilities(dfn, players, profiles, top=3):
     out = []
     for z in dfn["zonas"]:
         lab = _mark(z)
-        if not lab.startswith("cede"):
+        if lab not in FAV:
             continue
         cand = []
         for pid, nm in players:

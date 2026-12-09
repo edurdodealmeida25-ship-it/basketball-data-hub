@@ -53,13 +53,19 @@ def captures(day_dir, before=None):
                 continue
             seen.append((ft, ev.get("eventID")))   # o evento estava nesta captura (com ou sem a oferta de cada jogador)
             pl, O = ev.get("players") or {}, ev.get("odds") or {}
-            for o in O.values():
-                if (o.get("betTypeID") != "ou" or o.get("periodID") != "game" or o.get("statID") not in STAT
-                        or o.get("sideID") != "over" or o.get("statEntityID") not in pl):
+            overs = {(z.get("statID"), z.get("statEntityID"), z.get("periodID")) for z in O.values() if z.get("sideID") == "over" and z.get("betTypeID") == "ou"}
+            for o0 in O.values():
+                if (o0.get("betTypeID") != "ou" or o0.get("periodID") != "game" or o0.get("statID") not in STAT
+                        or o0.get("statEntityID") not in pl):
+                    continue
+                if o0.get("sideID") == "over":
+                    o, u = o0, O.get(o0.get("opposingOddID")) or {}
+                elif o0.get("sideID") == "under" and (o0.get("statID"), o0.get("statEntityID"), o0.get("periodID")) not in overs:
+                    o, u = {k: o0.get(k) for k in ("statID", "statEntityID", "bookOverUnder", "fairOverUnder", "openBookOverUnder")}, o0   # INTEL-1.2: mercado só de Under
+                else:
                     continue
                 p = pl[o["statEntityID"]]
                 nm = p.get("name") or f"{p.get('firstName', '')} {p.get('lastName', '')}".strip()
-                u = O.get(o.get("opposingOddID")) or {}
                 books = []
                 ub = u.get("byBookmaker") or {}
                 for bk in sorted(set(o.get("byBookmaker") or {}) | set(ub)):
@@ -97,6 +103,8 @@ def exec_reason(price, age, cap_stale, withdrawn, max_age):
         return "captura desatualizada"
     if age is None:
         return "idade desconhecida da cotação"
+    if age < -2:
+        return "horário da cotação no futuro (inválido)"
     if age > max_age:
         return f"cotação vencida ({age:.0f} min > {max_age} min)"
     return None
@@ -113,12 +121,18 @@ def _side_prices(b):
         ln = pd.to_numeric((z or {}).get("overUnder"), errors="coerce")
         if not np.isfinite(ln) or not (z or {}).get("available", True) or z.get("odds") is None:
             continue
+        try:
+            if abs(float(str(z.get("odds")).replace("+", ""))) < 100:   # odd americana inválida (|x| < 100)
+                continue
+        except (TypeError, ValueError):
+            continue
         od = american_to_decimal(z.get("odds"))
-        if od is None:
+        if od is None or od <= 1:
             continue
         key = float(ln)
         if key not in out or is_main:
-            out[key] = (od, z.get("lastUpdatedAt") or b.get("lastUpdatedAt"), is_main)
+            # INTEL-1.2: a alternativa usa só o próprio horário; sem ele, a idade é desconhecida (não herda o da linha principal)
+            out[key] = (od, z.get("lastUpdatedAt"), is_main)
     return out
 
 
@@ -173,13 +187,14 @@ def read(C, pl, m, x, start_utc, edition_utc, dist_p=None):
     withdrawn, cap_stale = state.startswith("retirada"), bool(age > T["stale_minutes"])
     books = []
     for b in last.books:
-        nv = no_vig(b.get("over"), b.get("under"))   # só com os dois lados válidos, mesma casa e mesma linha
         upd_age = _age(b.get("upd"), last.fetched)
         a_o, a_u = _age(b.get("upd_over"), edition_utc), _age(b.get("upd_under"), edition_utc)
         # INTEL-1.2: elegibilidade por casa × jogador × métrica × linha × LADO, pela idade da própria cotação na edição
         xo = exec_reason(b.get("over"), a_o, cap_stale, withdrawn, T["book_stale_minutes"])
         xu = exec_reason(b.get("under"), a_u, cap_stale, withdrawn, T["book_stale_minutes"])
-        books.append(dict(b, nv_over=jf(nv, 3), upd_age=jf(upd_age, 0), stale=bool(upd_age is not None and upd_age > T["book_stale_minutes"]),
+        # sem margem só com os DOIS lados executáveis agora (mesma casa e linha); com cotação vencida fica só como referência histórica
+        nv = no_vig(b.get("over"), b.get("under")) if (xo is None and xu is None) else None
+        books.append(dict(b, nv_over=jf(nv, 3), nv_hist=jf(no_vig(b.get("over"), b.get("under")), 3), upd_age=jf(upd_age, 0), stale=bool(upd_age is not None and upd_age > T["book_stale_minutes"]),
                           age_over=jf(a_o, 0), age_under=jf(a_u, 0), exec_over=xo is None, exec_under=xu is None, excl_over=xo, excl_under=xu))
     main = last.line
     # histórico do dia: TODAS as cotações de todas as capturas até agora (referência; pode ter sido retirada ou ter caído);
