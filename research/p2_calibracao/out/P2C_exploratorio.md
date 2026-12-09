@@ -1,5 +1,16 @@
 # P2-C convergência — EXPLORATÓRIO (não decide) 2026-12-03 a 2026-12-09
 
+## Integridade dos dados (cobertura e exclusões)
+- Universo M3 gravado: 1298 linhas; sem resultado (não jogou/sem box): 6.
+- Depois de ficar só com a última gravação anterior ao início (por evento, jogador, métrica e lado): 1292 (fora 0).
+- Devoluções (resultado igual à linha) excluídas: 0.
+- Classificações lidas: 1759; sem execução prospectiva correspondente (descartadas): 0; marcadas como reconstrução (descartadas): 0.
+- Unidas à classificação da mesma edição: 861 de 1292 (67%); sem classificação correspondente: 431 (jogadores fora da classificação do confronto; não podem ter convergência e ficam fora do universo).
+- Seleções oficiais na MESMA linha avaliada (evento, jogador, métrica, lado e linha): 4.
+- Linha da casa da manhã: 1072 linhas com resultado; devoluções excluídas: 0.
+- Classificações lidas: 2552; sem execução prospectiva correspondente (descartadas): 0; marcadas como reconstrução (descartadas): 0.
+- Linha da casa unida à classificação da manhã (mesmo evento): 605 de 1072.
+
 Universo das linhas do motor (faixa 0.55–0.67): 861 linhas, 5 rodadas, 18 jogos; com convergência 35.
 ## Primária
 Diferença estratificada (com − sem): -32.9 p.p.; IC90 por jogo -46.4 a -18.1; por rodada -47.9 a -22.1; por jogador -47.4 a -17.9.

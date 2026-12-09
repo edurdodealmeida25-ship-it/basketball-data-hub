@@ -49,3 +49,11 @@ A confirmação **não muda a regra automaticamente**. Ela autoriza apenas propo
 
 ## 7. Saída
 `research/p2_calibracao/out/P2C_prospectivo_ate_<d>.md` e o CSV do universo. A leitura entra na auditoria do Motor BDH em 20/12.
+
+## 8. Verificações de integridade (09/12, 21:29Z, antes da 1ª rodada prospectiva; hipóteses e réguas inalteradas)
+Pedidas por Eduardo após a auditoria do ChatGPT. São implementadas em `p2_convergencia.py` e impressas na seção "Integridade" de cada saída.
+- **Reconstruções:** uma classificação só entra se o seu `projection_run_id` corresponder ao `run_id` de um `manifest.json` em `records/prospective/<d>/`, com `mode` prospectivo e a mesma data. Reconstruções não gravam ali. Arquivos marcados "RECONSTRU" também saem. Em 03–08/12: 0 descartes.
+- **Correspondência:** a união usa data, evento (game_id), jogador, métrica e edição (mesmo `mode`). A classificação precisa ter sido gravada até 5 minutos depois do registro M3 da mesma execução e antes do início. O registro M3 vale na última gravação pré-jogo por evento, jogador, métrica e lado. Jogadores sem classificação do confronto (≈ 1/3 das linhas M3) ficam fora do universo, porque não podem ter convergência.
+- **Devoluções:** um resultado igual à linha é excluído e contado, no M3 e na linha da casa (Brier e retorno). Em 03–08/12: 0, porque todas as linhas terminam em ,5.
+- **Seleções:** são casadas por evento, jogador, métrica, lado e **linha**.
+- **Cobertura:** cada etapa da união imprime quantas linhas entram e quantas saem.

@@ -52,15 +52,65 @@ def features(x):
     return x
 
 
+INTEG = []   # contagens de integridade (cobertura e exclusões), impressas no relatório
+
+
+def prospective_runs(rec, days):
+    """Execuções prospectivas reais: pastas records/prospective/<d>/<stamp>/ com manifest. Reconstruções nunca gravam aqui."""
+    out = set()
+    for d in days:
+        for m in glob.glob(f"{rec}/prospective/{d}/*/manifest.json"):
+            j = json.loads(Path(m).read_text())
+            if str(j.get("mode", "")).startswith("prospective") and j.get("target_date") == d:
+                out.add((d, str(j.get("run_id"))))
+    return out
+
+
+def classes_prospective(rec, days, modes):
+    fs = [f for d in days for m in modes for f in glob.glob(f"{rec}/reports/{d}/BDH_{d}_{m}_CLASSES_*.csv")]
+    if not fs:
+        return pd.DataFrame()
+    C = pd.concat([pd.read_csv(f, dtype={"game_id": str, "target_date": str}).assign(_arq=Path(f).name) for f in fs], ignore_index=True)
+    runs = prospective_runs(rec, days)
+    ok = [(d, r) in runs for d, r in zip(C.target_date, C.projection_run_id.astype(str))]
+    rec_kw = C._arq.str.contains("RECONSTRU", case=False) | C.get("source", pd.Series("", index=C.index)).astype(str).str.contains("reconstru", case=False)
+    INTEG.append(f"Classificações lidas: {len(C)}; sem execução prospectiva correspondente (descartadas): {int((~pd.Series(ok)).sum())}; "
+                 f"marcadas como reconstrução (descartadas): {int(rec_kw.sum())}.")
+    C = C[pd.Series(ok, index=C.index) & ~rec_kw].copy()
+    C["_g"] = pd.to_datetime(C.generated_at_utc, utc=True, format="ISO8601")
+    C["_s"] = pd.to_datetime(C.start_utc, utc=True, format="ISO8601")
+    return C[C._g < C._s]
+
+
 def load(rec, days):
     M = pd.read_csv(f"{rec}/ops/sombra_m_avaliacao.csv", dtype={"game_id": str, "target_date": str})
-    U = M[(M.escopo == "universo_m3") & M.target_date.isin(days) & M.acerto_nossa_linha.notna()]
-    U = last_pre_tip(U, ["target_date", "player_id", "metric", "side"])
+    U0 = M[(M.escopo == "universo_m3") & M.target_date.isin(days)]
+    U = U0[U0.acerto_nossa_linha.notna() & U0.real.notna()]
+    INTEG.append(f"Universo M3 gravado: {len(U0)} linhas; sem resultado (não jogou/sem box): {len(U0) - len(U)}.")
+    n0 = len(U); U = last_pre_tip(U, ["target_date", "game_id", "player_id", "metric", "side"])
+    INTEG.append(f"Depois de ficar só com a última gravação anterior ao início (por evento, jogador, métrica e lado): {len(U)} (fora {n0 - len(U)}).")
+    push = U.real == U.line
+    INTEG.append(f"Devoluções (resultado igual à linha) excluídas: {int(push.sum())}.")
+    U = U[~push].copy()
     U["y"] = U.acerto_nossa_linha.astype(str).eq("True").astype(float)
-    C = load_classes(rec, days, ("T60", "T30"))
-    cols = ["target_date", "player_id", "metric", "klass", "direction", "si", "sa", "mod", "score"]
-    U = U.drop(columns=[c for c in ["klass"] if c in U.columns]).merge(C[cols], on=cols[:3], how="inner") if len(C) else U.iloc[0:0]
+    C = classes_prospective(rec, days, ("T60", "T30"))
+    cols = ["klass", "direction", "si", "sa", "mod", "score"]
+    if len(C):
+        # mesma rodada, evento, jogador, métrica e EDIÇÃO; classificação gravada até 5 min depois do registro M3 (mesma execução) e antes do início
+        U["_gm"] = pd.to_datetime(U.generated_at_utc, utc=True, format="ISO8601")
+        X = U.drop(columns=[c for c in cols if c in U.columns]).merge(
+            C[["target_date", "game_id", "player_id", "metric", "mode", "_g"] + cols], on=["target_date", "game_id", "player_id", "metric", "mode"], how="inner")
+        X = X[X._g <= X._gm + pd.Timedelta(minutes=5)].sort_values("_g").drop_duplicates(["target_date", "game_id", "player_id", "metric", "side"], keep="last")
+        INTEG.append(f"Unidas à classificação da mesma edição: {len(X)} de {len(U)} ({100*len(X)/max(len(U),1):.0f}%); sem classificação correspondente: {len(U)-len(X)} (jogadores fora da classificação do confronto; não podem ter convergência e ficam fora do universo).")
+        U = X
+    else:
+        U = U.iloc[0:0]
     U = features(U)
+    S0 = pd.read_csv(f"{rec}/ops/selecoes_resultado.csv", dtype={"target_date": str, "game_id": str})
+    S0 = S0[["target_date", "game_id", "player_id", "metric", "side", "line"]].drop_duplicates().assign(sel_linha=1)
+    U = U.merge(S0, on=["target_date", "game_id", "player_id", "metric", "side", "line"], how="left")
+    U["sel_linha"] = U.sel_linha.fillna(0)
+    INTEG.append(f"Seleções oficiais na MESMA linha avaliada (evento, jogador, métrica, lado e linha): {int(U.sel_linha.sum())}.")
     # universo da manhã na linha da casa (preço, linha) + classificação da manhã
     fs = [f for d in days for f in glob.glob(f"{rec}/reports/{d}/BDH_{d}_PRELIMINAR_MERCADO_MANHA_*.csv")]
     H = pd.concat([pd.read_csv(f, dtype={"game_id": str, "target_date": str}) for f in fs]).drop_duplicates(
@@ -73,18 +123,25 @@ def load(rec, days):
                    var_name="metric", value_name="real")
         R["metric"] = R.metric.str[5:]
         H = H.merge(R, on=["target_date", "game_id", "player_id", "metric"])
+        hp = H.real == H.line
+        INTEG.append(f"Linha da casa da manhã: {len(H)} linhas com resultado; devoluções excluídas: {int(hp.sum())}.")
+        H = H[~hp].copy()
         H["y"] = np.where(H.side == "Over", H.real > H.line, H.real < H.line).astype(float)
         io, iu = 1 / H.odd_over, 1 / H.odd_under
         H["ph"] = np.where(H.side == "Over", io, iu) / (io + iu)
         H["odd"] = np.where(H.side == "Over", H.odd_over, H.odd_under)
-        CP = load_classes(rec, days, ("PRELIMINAR",))
-        H = H.merge(CP[cols + ["v71_med"]], on=cols[:3], how="left") if len(CP) else H
+        CP = classes_prospective(rec, days, ("PRELIMINAR",))
+        if len(CP):
+            CP = CP.sort_values("_g").drop_duplicates(["target_date", "game_id", "player_id", "metric"], keep="last")
+            H = H.merge(CP[["target_date", "game_id", "player_id", "metric", "v71_med"] + cols], on=["target_date", "game_id", "player_id", "metric"], how="left")
+        nH = len(H)
         H = features(H.dropna(subset=["si", "sa"]))
+        INTEG.append(f"Linha da casa unida à classificação da manhã (mesmo evento): {len(H)} de {nH}.")
         H["dist"] = (H.line - H.v71_med) / np.maximum(H.v71_med, 3)
         H = H.dropna(subset=["dist", "ph", "chance"])
         S = pd.read_csv(f"{rec}/ops/selecoes_resultado.csv", dtype={"target_date": str})
-        S = S[["target_date", "player_id", "metric", "side"]].drop_duplicates().assign(sel=1)
-        H = H.merge(S, on=["target_date", "player_id", "metric", "side"], how="left")
+        S = S[["target_date", "player_id", "metric", "side", "line"]].drop_duplicates().assign(sel=1)
+        H = H.merge(S, on=["target_date", "player_id", "metric", "side", "line"], how="left")   # seleção na mesma linha da casa
         H["sel"] = H.sel.fillna(0)
         sm = M.dropna(subset=["season_mean"]).drop_duplicates(["target_date", "player_id", "metric"])[
             ["target_date", "player_id", "metric", "season_mean"]]
@@ -154,6 +211,7 @@ def main():
     o = [f"# P2-C convergência — {'EXPLORATÓRIO (não decide)' if z.exploratorio else 'PROSPECTIVO'} {lo} a {hi}", ""]
     if U.empty:
         o.append("Sem dados."); print("\n".join(o)); return
+    o += ["## Integridade dos dados (cobertura e exclusões)"] + [f"- {t}" for t in INTEG] + [""]
     U["_b"] = band(U.chance); U["cl_jogo"] = U.game_id; U["cl_rodada"] = U.target_date; U["cl_jog"] = U.player_id.astype(str)
     nr, nc = U.target_date.nunique(), int(U.conv.sum())
     o.append(f"Universo das linhas do motor (faixa {P['faixas_chance'][0]}–{P['faixas_chance'][-1]}): {len(U)} linhas, {nr} rodadas, "
