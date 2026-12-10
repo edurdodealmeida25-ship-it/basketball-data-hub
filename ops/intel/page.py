@@ -58,7 +58,8 @@ def compact_metric(x):
         lv=x["levels"], mx=[dict(t=r["title"], k=r["kind"], c=[[c["lab"], c["n"], c["band"], c["idx"], c["mean"]] for c in r["cells"]]) for r in x["matrix"]],
         ex=x["exceptions"], op=dict(sim=(x["opp"] or {}).get("similar"), h2h=(x["opp"] or {}).get("h2h")),
         re=x["reaction"], oo=x.get("opportunity"), rf={k: v for k, v in x["refs"].items() if k != "v71_p_at"}, th=x["thesis"], an=x["answers"],
-        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"), cb=bool(x.get("combo")), ag=x.get("agenda"))
+        mk=mk, ai=x.get("ai"), aip=x.get("ai_prev"), td=x.get("today"), cb=bool(x.get("combo")), ag=x.get("agenda"),
+        ca=(x.get("contexto_adv") or {}).get("txt"))
 
 
 def compact(doc, audit=None):

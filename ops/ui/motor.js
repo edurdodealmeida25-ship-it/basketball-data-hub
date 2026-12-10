@@ -205,7 +205,8 @@ function dossier(gd, n, m, sd, ln){
   // ---- 6. fundamentação esportiva
   const why = (pk && pk.why || []).map(w => ren(String(w).split(" — origem")[0]));
   P.push(["Fundamentação esportiva", (why.length ? `<ul class="mb-why">${why.map(w => `<li>${E(w)}</li>`).join("")}</ul>` : "")
-    + (x && x.cf && x.cf.length ? `<p><b>Presente hoje:</b> ${x.cf.map(c => E(ren(c))).join("; ")}.</p>` : "") || empty("Sem fundamentação detalhada nesta edição.")]);
+    + (x && x.cf && x.cf.length ? `<p><b>Presente hoje:</b> ${x.cf.map(c => E(ren(c))).join("; ")}.</p>` : "")
+    + (x && x.ca ? `<p><b>Forma recente × adversários enfrentados</b> <small>(em investigação)</small>: ${E(x.ca)}</p>` : "") || empty("Sem fundamentação detalhada nesta edição.")]);
   const F3 = [];
   if (x && x.an) F3.push(`<h4>Perguntas da análise</h4>${tbl(["Pergunta","Resposta"], Object.keys(x.an).sort((a,b) => a-b).map(k => tr([E(Q[k]||k), E(ren(x.an[k]))])), "mb-qa")}`);
   if (x && x.re && x.re.groups && x.re.groups.length) F3.push(`<h4>Por roteiro do jogo</h4>` + tbl(["Situação no fim","Jogos","Força da amostra","Minutos","Valor médio"], x.re.groups.map(r => tr([E(r.lab), n0(r.n), E(r.band), n1(r.mins), n1(r.v)]))));

@@ -131,6 +131,20 @@ def build(players, teams, rec_dir, day_dir, records, mode, now=None, dist=None, 
     except Exception as ex:   # noqa: BLE001
         print("::warning::zonas indisponíveis", repr(ex))
         ZN = None
+    # 10/12 (em investigação, pré-registro research/contexto_adversarios): forma recente × adversários enfrentados, concessão à POSIÇÃO
+    # até a véspera de cada jogo. Só texto na fundamentação; não entra na classe esportiva, seleções nem probabilidades.
+    ADV = None
+    try:
+        import adversarios as AD
+        qa = AD.player_games_pre(p, target)
+        season_ = str(g.season_label.iloc[-1]) if len(g) else None
+        pmap, _ = AD.positions_from_pbp(pbp_dir, p, target, [season_], names) if pbp_dir and season_ else (pd.Series(dtype=object), {})
+        qa["pos"] = qa.player_id.map(pmap)
+        ADV = dict(POS=AD.AsOf(qa, "pos", "posição"), ROLE=AD.AsOf(qa, "role_pre", "função"), pos=pmap,
+                   role=qa.sort_values("game_date").groupby("player_id").role_pre.last())
+    except Exception as ex:   # noqa: BLE001 — leitura descritiva; falha não interrompe nada
+        print("::warning::forma × adversários indisponível", repr(ex))
+    H.ADV = ADV
     lg = OPP.lg
     lgt = H.PT.league_team_table(g, target)
     games = []
@@ -374,6 +388,14 @@ def player_dossier(p, t, g, pid, tid, oid, target, pre_tabs, rest, starters, nam
                         similar=OPP.similar(pid, oid, m), h2h=OPP.h2h(fr, oid, m))
         x["reaction"] = H.reaction(fr, m)
         x["agenda"] = H.agenda(fr, m)   # INTEL-1.2: adversários anteriores (concessão até a véspera de cada jogo)
+        ADV = getattr(H, "ADV", None)
+        if ADV and m not in COMBOS:
+            try:
+                import adversarios as AD
+                x["contexto_adv"] = AD.reading(fr, m, ADV["pos"].get(pid), ADV["role"].get(pid), oid, target, ADV["POS"], ADV["ROLE"],
+                                               similar=x["opp"].get("similar"), abbr=ABBR)
+            except Exception as ex:   # noqa: BLE001
+                print("::warning::forma × adversários", pid, m, repr(ex))
         x["opportunity"] = opportunity(pot, tid, oid, m, fr)
         if v71:
             v71 = dict(mean=jf(v71["mean"], 2), median=jf(v71["median"], 2), p=v71["p"],

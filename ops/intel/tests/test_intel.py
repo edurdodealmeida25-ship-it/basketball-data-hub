@@ -387,7 +387,9 @@ def test_engine_and_operation_preserved():
                # INTEL-1.2 (diretriz 09/12): piloto de tracking isolado (pesquisa, workflow só da branch)
                "research/tracking/", ".github/workflows/bdh-tracking-piloto.yml", "research/intel12_demo/", ".github/workflows/bdh-intel12-demo.yml",
                # Motor BDH (09/12): relatório único, só exibição (ops/tests/test_motor_report.py prova que os números não mudam)
-               "ops/ui/motor.", "ops/ui/motor_check.cjs", "ops/pendentes.py", "ops/scheduler.py", "ops/tests/test_ops.py", "ops/tests/test_pendentes.py", ".github/workflows/bdh-intel12-demo.yml", ".github/workflows/bdh-tracking-piloto.yml", "ops/tests/test_motor_report.py")
+               "ops/ui/motor.", "ops/ui/motor_check.cjs", "ops/pendentes.py", "ops/scheduler.py", "ops/tests/test_ops.py", "ops/tests/test_pendentes.py", ".github/workflows/bdh-intel12-demo.yml", ".github/workflows/bdh-tracking-piloto.yml", "ops/tests/test_motor_report.py",
+               # 10/12: forma recente × adversários enfrentados (investigação pré-registrada, isolada; workflow só da branch)
+               "research/contexto_adversarios/", ".github/workflows/bdh-contexto-adversarios.yml")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout

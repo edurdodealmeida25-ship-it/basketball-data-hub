@@ -1,0 +1,60 @@
+name: BDH forma recente × adversários (avaliação pré-registrada, só leitura)
+# Pedido do Eduardo 10/12. Roda o research/contexto_adversarios/avaliar.py congelado. Só lê records e o código da P2; só grava o resultado nesta branch.
+on:
+  push:
+    branches: [claude/project-thread-g3j3nj]
+    paths: ['research/contexto_adversarios/RODAR']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-contexto-adversarios
+  cancel-in-progress: false
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: |
+            reports
+            ledger
+            ops
+            prospective
+            intel/pbp
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/p2-convergencia-1796848194
+          path: p2src
+          sparse-checkout: research/p2_calibracao
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-ph9tpd
+          path: pbpsrc
+          sparse-checkout: research/data/pbp
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pytest
+      - name: Testes (operação + inteligência + leitura nova)
+        run: python -m pytest ops/tests ops/intel/tests -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Cache de arremessos/elencos da ESPN (2025-26 da pesquisa; 2026-27 semente + incremental até 09/12)
+        run: |
+          mkdir -p /tmp/pbp/2025-26 /tmp/pbp/2026-27
+          for k in shots players games; do cp pbpsrc/research/data/pbp/2025-26_$k.csv.gz /tmp/pbp/2025-26/${k}_0.csv.gz; cp ops/intel/semente/2026-27_$k.csv.gz /tmp/pbp/2026-27/${k}_0semente.csv.gz; done
+          [ -d records/intel/pbp/2026-27 ] && cp records/intel/pbp/2026-27/*.csv.gz /tmp/pbp/2026-27/ || true
+          python ops/intel/pbp.py --cache /tmp/pbp --season 2026-27 --until 2026-12-09 --max-days 15 || echo "::warning::incremental do pbp incompleto"
+      - name: Avaliação retrospectiva/fora da amostra
+        run: |
+          python research/contexto_adversarios/avaliar.py --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet \
+            --pbp /tmp/pbp --records records --p2 p2src/research/p2_calibracao --out research/contexto_adversarios/out
+      - name: Gravar resultado na branch
+        if: always()
+        run: |
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/contexto_adversarios/out || true
+          git commit -m "Forma × adversários: resultado da avaliação pré-registrada ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}
