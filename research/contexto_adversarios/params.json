@@ -1,0 +1,17 @@
+{
+ "congelado_em": "2026-12-10",
+ "nota": "Parâmetros do pré-registro da forma recente × adversários enfrentados. Não mudar depois da primeira execução.",
+ "seed": 20261210,
+ "bootstrap": 2000,
+ "fim_dados": "2026-12-10",
+ "min_prior": 10,
+ "min_mpg": 15,
+ "min_base": {"pts": 5, "reb": 2, "ast": 1.5, "fg3m": 0.8},
+ "calibracao": {"temporada": "2025-26"},
+ "teste": {"temporada": "2026-27", "ate": "2026-12-09"},
+ "decisao_primaria": {"ganho_min": 0.005, "min_n": 3000},
+ "decisao_s1": {"dif_min": 0.15, "min_n": 150},
+ "decisao_s2": {"efeito_pp": 8, "min_n": 60},
+ "s2": {"de": "2026-12-03", "ate": "2026-12-09"},
+ "prospectivo": {"de": "2026-12-10", "ate": "2026-12-19", "leitura": "2026-12-20"}
+}
