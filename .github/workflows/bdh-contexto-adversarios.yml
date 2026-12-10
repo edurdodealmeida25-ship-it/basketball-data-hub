@@ -37,7 +37,7 @@ jobs:
           sparse-checkout: research/data/pbp
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
       - name: Testes (operação + inteligência + leitura nova)
         run: python -m pytest ops/tests ops/intel/tests -q
       - run: python scripts/normalize_cloud.py > /dev/null
