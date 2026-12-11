@@ -1,0 +1,92 @@
+{
+ "dia": "2026-12-10",
+ "paginas": {
+  "BDH_2026-12-10_POSESC_ENXUTO_20261210T232436Z.html": {
+   "titular_novo": 1,
+   "nova": 12,
+   "reforça": 4
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261210T234204Z.html": {
+   "titular_novo": 0,
+   "nova": 18,
+   "reforça": 6
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261210T235447Z.html": {
+   "titular_novo": 0,
+   "nova": 18,
+   "reforça": 6,
+   "saiu": 1
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T001241Z.html": {
+   "titular_novo": 0,
+   "reforça": 4,
+   "saiu": 1,
+   "nova": 12
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T002417Z.html": {
+   "titular_novo": 0,
+   "reforça": 4,
+   "saiu": 1,
+   "nova": 12
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T004325Z.html": {
+   "titular_novo": 0,
+   "reforça": 2,
+   "nova": 6
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T012410Z.html": {
+   "titular_novo": 1,
+   "reforça": 3,
+   "neutro": 2,
+   "nova": 3
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T014240Z.html": {
+   "titular_novo": 2,
+   "reforça": 3,
+   "neutro": 2,
+   "nova": 3
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T022458Z.html": {
+   "titular_novo": 2,
+   "nova": 9,
+   "reforça": 6,
+   "inverte": 1
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T024305Z.html": {
+   "titular_novo": 2,
+   "nova": 16,
+   "reforça": 7
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T025358Z.html": {
+   "titular_novo": 2,
+   "nova": 9,
+   "reforça": 7
+  },
+  "BDH_2026-12-10_POSESC_ENXUTO_20261211T031347Z.html": {
+   "titular_novo": 0
+  }
+ },
+ "por_efeito": {
+  "neutro": {
+   "n": 2,
+   "resolvidas": 2,
+   "acertos": 2
+  },
+  "reforça": {
+   "n": 73,
+   "resolvidas": 73,
+   "acertos": 46
+  },
+  "saiu": {
+   "n": 1,
+   "resolvidas": 1,
+   "acertos": 0
+  }
+ },
+ "erro_minutos": {
+  "antes": 3.75,
+  "depois": 4.48,
+  "n": 76
+ },
+ "aviso": "Uma rodada: descritivo, NÃO valida."
+}
