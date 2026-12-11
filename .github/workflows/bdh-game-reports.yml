@@ -233,6 +233,21 @@ jobs:
           R="records/reports/$TARGET"
           ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
           python ops_src/ops/mercado_agente.py pre --day-dir "$R" --mode "$MODE" ${ENX:+--page "$ENX"}
+      - name: Leitura esportiva por aposta (pedido 11/12, site FDH; redistribuição e combinadas só informam; não muda motor, chance oficial, seleção, banca nem múltipla)
+        # Acrescenta ao ENXUTO da edição (objeto D que o site FDH lê) o campo leitura de cada aposta, a redistribuição com titular fora,
+        # as combinadas do mesmo jogo pela frequência conjunta e até 3 candidatas por leitura por jogo. Registro pré-jogo: *_LEITURA_*.json.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          if [ -z "$ENX" ]; then echo "LEITURA: nenhum ENXUTO novo nesta execução ($MODE)"; exit 0; fi
+          python ops_src/ops/leitura.py --page "$ENX" --rec-dir "$D" --day-dir "$R" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --pbp-dir records/intel/pbp
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
