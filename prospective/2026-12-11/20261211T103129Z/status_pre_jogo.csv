@@ -1,0 +1,7 @@
+player_id,team_id,status,observed_at,source,matchup,player
+1642844,1610612759,questionable,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Harper, Dylan"
+202699,1610612759,out,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Harris, Tobias"
+1629640,1610612759,out,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Johnson, Keldon"
+1628436,1610612759,out,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Kornet, Luke"
+1643519,1610612759,out,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Quaintance, Jayden"
+1641705,1610612759,questionable,2026-12-11T10:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_05_30AM.pdf,SAS@BOS,"Wembanyama, Victor"
