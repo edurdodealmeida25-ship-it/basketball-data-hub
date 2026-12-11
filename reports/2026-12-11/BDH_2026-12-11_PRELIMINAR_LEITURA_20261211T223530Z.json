@@ -1,0 +1,95 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-11T22:35:55+00:00",
+ "pagina": "BDH_2026-12-11_PRELIMINAR_ENXUTO_20261211T223530Z.html",
+ "itens": [
+  {
+   "jogo": "sas-bos",
+   "sigla": "SAS@BOS",
+   "jogador": "Paul George",
+   "pid": 202331,
+   "time": "BOS",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 21.5,
+   "origem": "motor",
+   "chance": 67,
+   "odd": "1,50",
+   "forca": "forte",
+   "pontos": 6.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 13,2 pontos por jogo, contra 18,6 na temporada — origem: combinada (volume por minuto + eficiência); FGA 15,3 → 13,2, FTA 2,9 → 3,0, TS% 56% → 45%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,9 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra SAS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: SAS é o 4º que menos cede em pontos.",
+    "Projeção 17,5 com folga de 19% para a linha.",
+    "Contra defesas parecidas: 3 de 4 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "sas-bos",
+   "sigla": "SAS@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "time": "BOS",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 64,
+   "odd": "1,56",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Reserva com 18 min projetados; nas últimas 5 atuações faz 5,6 pontos por jogo, contra 7,6 na temporada, em 18 min (temporada 21) — origem: combinada (minutos + eficiência); minutos 21 → 18, FGA 6,2 → 5,8, FTA 0,2 → 0,0, TS% 60% → 48%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,9 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva: SAS é o 4º que menos cede em pontos.",
+    "Projeção 7,1 com folga de 16% para a linha.",
+    "Contra defesas parecidas: 4 de 5 na direção da aposta.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Contra SAS: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": null
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "sas-bos",
+   "pernas": [
+    {
+     "jogador": "Paul George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 21.5,
+     "chance": 0.67,
+     "origem": "motor",
+     "pid": 202331
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4288,
+   "chance_conjunta": 0.4594,
+   "n_juntos": 20
+  }
+ ]
+}
