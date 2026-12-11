@@ -1,0 +1,47 @@
+== 20261210T222600Z  rec=records/prospective/2026-12-10/20261210T222453Z
+LEITURA: 25 apostas ({'forte': 20, 'moderada': 4, 'fraca': 1}), 0 candidatas por leitura, 10 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261210T222600Z.json
+== 20261210T225549Z  rec=records/prospective/2026-12-10/20261210T225452Z
+LEITURA: 37 apostas ({'moderada': 16, 'forte': 20, 'fraca': 1}), 12 candidatas por leitura, 19 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261210T225549Z.json
+== 20261210T232617Z  rec=records/prospective/2026-12-10/20261210T232512Z
+LEITURA: 38 apostas ({'moderada': 16, 'forte': 21, 'fraca': 1}), 12 candidatas por leitura, 21 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261210T232617Z.json
+== 20261211T002638Z  rec=records/prospective/2026-12-10/20261211T002543Z
+LEITURA: 35 apostas ({'forte': 18, 'moderada': 16, 'fraca': 1}), 12 candidatas por leitura, 13 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261211T002638Z.json
+== 20261211T012537Z  rec=records/prospective/2026-12-10/20261211T012455Z
+LEITURA: 17 apostas ({'forte': 13, 'moderada': 4}), 3 candidatas por leitura, 7 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261211T012537Z.json
+== 20261211T015611Z  rec=records/prospective/2026-12-10/20261211T015514Z
+LEITURA: 26 apostas ({'forte': 13, 'moderada': 13}), 12 candidatas por leitura, 13 com redistribuição; registro BDH_2026-12-10_T60_LEITURA_20261211T015611Z.json
+{
+ "dia": "2026-12-10",
+ "apostas": 68,
+ "por_forca": {
+  "forte": {
+   "n": 24,
+   "resolvidas": 23,
+   "acertos": 15
+  },
+  "fraca": {
+   "n": 1,
+   "resolvidas": 1,
+   "acertos": 1
+  },
+  "moderada": {
+   "n": 43,
+   "resolvidas": 41,
+   "acertos": 25
+  }
+ },
+ "por_origem": {
+  "leitura": 38,
+  "motor": 30
+ },
+ "com_redistribuicao": 35,
+ "combinadas": {
+  "n": 162,
+  "brier_independente": 0.2432,
+  "brier_conjunta": 0.2477,
+  "acerto_real": 0.377,
+  "media_ind": 0.398,
+  "media_conj": 0.408
+ },
+ "aviso": "Uma rodada só: descritivo, NÃO valida nem refuta a leitura."
+}
