@@ -21,7 +21,8 @@ Também grava BDH_<d>_<MODO>_LEITURA_<carimbo>.json (registro pré-jogo, só acr
 Jogos já iniciados mantêm a leitura da última edição anterior ao início (nunca recalculada depois).
 
 Uso: python ops/leitura.py --page <ENXUTO.html> --rec-dir <registro> --day-dir records/reports/<d>
-                           --players <players.parquet> [--pbp-dir records/intel/pbp]
+                           --players <players.parquet> --teams <teams.parquet> [--pbp-dir records/intel/pbp]
+     python ops/leitura.py auditar --day-dir records/reports/<d> --day <d> --players ... --teams ... --ledger records/ops/leitura_auditoria.csv
 """
 from __future__ import annotations
 
@@ -527,7 +528,7 @@ def enrich(D, ctx, now=None, day_dir=None, target=None, page_name=""):
     search = D.get("search", [])
     lads = {(s["n"], m): v.get("lad") for s in search for m, v in (s.get("m") or {}).items()}
     prev = prev_leituras(day_dir, target, page_name) if day_dir and target else {}
-    reg = []
+    reg, combos_reg = [], []
     for g in D.get("games", []):
         if g.get("started"):
             pg = prev.get(g["id"])
@@ -571,9 +572,13 @@ def enrich(D, ctx, now=None, day_dir=None, target=None, page_name=""):
                 legs.append(dict(pid=ctx.pid(pk["n"], pk.get("t")), m=pk["m"], side=pk["side"], line=float(pk["line"]), chance=ch,
                                  jogador=pk["n"], mk=pk["m"], lado=pk["side"], linha=pk["line"], origem=pk.get("origem", "motor")))
         g["combinadas"] = combinadas(ctx, legs)
+        pids = {x["jogador"]: x["pid"] for x in legs}
+        combos_reg.extend(dict(jogo=g["id"], pernas=[dict(q, pid=pids.get(q["jogador"])) for q in c["pernas"]], chance_independente=c["chance_independente"],
+                               chance_conjunta=c["chance_conjunta"], n_juntos=c["n_juntos"]) for c in g["combinadas"])
         for pk in g["picks"]:
             le, rd = pk["leitura"], pk.get("redist") or {}
-            reg.append(dict(jogo=g["id"], sigla=f"{g['away']}@{g['home']}", jogador=pk["n"], time=pk.get("t"), mk=pk["m"], lado=pk["side"], linha=pk["line"],
+            reg.append(dict(jogo=g["id"], sigla=f"{g['away']}@{g['home']}", jogador=pk["n"], pid=ctx.pid(pk["n"], pk.get("t")), time=pk.get("t"),
+                            mk=pk["m"], lado=pk["side"], linha=pk["line"],
                             origem=pk.get("origem"), chance=pk.get("prob"), odd=pk.get("odd"), forca=le["forca"], pontos=le["pontos"], tese=le["tese"],
                             fatores=le["fatores"], contra=le["contra"], redist=rd or None))
     M = D.get("multi")
@@ -583,10 +588,101 @@ def enrich(D, ctx, now=None, day_dir=None, target=None, page_name=""):
     D.setdefault("meta", {})["leitura"] = dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"),
                                                nota="Leitura esportiva separada do valor; redistribuição e combinadas não mudam chance oficial, "
                                                     "seleção, banca nem múltipla. Zonas = proxy ESPN; sem tracking.")
+    D["_combos_reg"] = combos_reg
     return reg
 
 
+# ------------------------------------------------------------------ auditoria (condição do Eduardo no OK de 11/12)
+def _hit(v, side, line):
+    if v is None or v == line:
+        return None
+    return bool(v > line) if side == "Over" else bool(v < line)
+
+
+def auditar(day_dir, day, p, ledger):
+    """Confere a última leitura pré-jogo de cada aposta e combinada (registros *_LEITURA_*.json do dia) com o resultado real.
+    Separa o acerto por força da leitura (forte / moderada / fraca) e por origem, e as combinadas conjunta × independente (Brier).
+    Ledger por acréscimo, uma vez por rodada. Nada volta para o motor."""
+    fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{day}_*_LEITURA_*.json")), key=lambda f: re.search(r"(\d{8}T\d{6}Z)", f).group(1))
+    if not fs:
+        return None
+    items, combos = {}, {}
+    for f in fs:   # a última edição que trouxe o jogo é a última antes do início (jogos iniciados não entram no registro)
+        R = json.loads(Path(f).read_text(encoding="utf-8"))
+        for x in R.get("itens", []):
+            items[(x["jogo"], x["jogador"], x["mk"], x["lado"], x["linha"])] = x
+        jogos = {c["jogo"] for c in R.get("combinadas", [])}
+        for j in jogos:
+            combos[j] = [c for c in R["combinadas"] if c["jogo"] == j]
+    q = p[(p.game_date == pd.Timestamp(day)) & (p.mins > 0)]
+    real = {int(r.player_id): r for r in q.itertuples()}
+    val = lambda pid, m: None if pid is None or int(pid) not in real else float(sum(getattr(real[int(pid)], c) for c in COMP[m]))   # noqa: E731
+    rows = []
+    for x in items.values():
+        v = val(x.get("pid"), x["mk"])
+        rows.append(dict(target_date=day, tipo="aposta", jogo=x["jogo"], jogador=x["jogador"], mk=x["mk"], lado=x["lado"], linha=x["linha"],
+                         origem=x.get("origem"), forca=x["forca"], pontos=x["pontos"], chance=(x.get("chance") or 0) / 100 if x.get("chance") is not None else None,
+                         chance_indep=None, real=v, bateu=_hit(v, x["lado"], x["linha"])))
+    for j, L in combos.items():
+        for c in L:
+            hs = [_hit(val(g.get("pid"), g["mk"]), g["lado"], g["linha"]) for g in c["pernas"]]
+            y = None if None in hs else bool(all(hs))
+            rows.append(dict(target_date=day, tipo="combinada", jogo=j, jogador=" + ".join(g["jogador"] for g in c["pernas"]),
+                             mk=" + ".join(g["mk"] for g in c["pernas"]), lado=" + ".join(g["lado"] for g in c["pernas"]),
+                             linha=None, origem=" + ".join(str(g.get("origem")) for g in c["pernas"]), forca=None, pontos=None,
+                             chance=c["chance_conjunta"], chance_indep=c["chance_independente"], real=None, bateu=y))
+    A = pd.DataFrame(rows)
+    f = Path(ledger)
+    old = pd.read_csv(f) if f.exists() else pd.DataFrame()
+    if not (len(old) and day in set(old.target_date.astype(str))):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        A.to_csv(f, mode="a", header=not f.exists(), index=False)
+    return resumo(A)
+
+
+def resumo(A):
+    ap = A[(A.tipo == "aposta") & A.bateu.notna()]
+    cb = A[(A.tipo == "combinada") & A.bateu.notna()]
+    grp = lambda d, k: {str(a): dict(n=int(len(b)), acertos=int(b.bateu.astype(bool).sum()), taxa=round(float(b.bateu.astype(bool).mean()), 3))   # noqa: E731
+                        for a, b in d.groupby(k)}
+    y = cb.bateu.astype(float) if len(cb) else None
+    return dict(apostas_resolvidas=int(len(ap)), por_forca=grp(ap, "forca"), por_origem=grp(ap, "origem"),
+                combinadas=dict(n=int(len(cb)), acerto_real=round(float(y.mean()), 3) if len(cb) else None,
+                                media_conjunta=round(float(cb.chance.mean()), 3) if len(cb) else None,
+                                media_independente=round(float(cb.chance_indep.mean()), 3) if len(cb) else None,
+                                brier_conjunta=round(float(((cb.chance - y) ** 2).mean()), 4) if len(cb) else None,
+                                brier_independente=round(float(((cb.chance_indep - y) ** 2).mean()), 4) if len(cb) else None),
+                nota="Combinadas só em simulação. Poucas rodadas = descritivo; não valida nem refuta.")
+
+
+def main_auditar(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--day-dir", required=True)
+    ap.add_argument("--day", required=True)
+    ap.add_argument("--players", required=True)
+    ap.add_argument("--teams", required=True)
+    ap.add_argument("--ledger", required=True)
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    sys.path.insert(0, str(HERE))
+    import potential as PT
+    p, _ = PT.load(a.players, a.teams)
+    R = auditar(a.day_dir, a.day, p, a.ledger)
+    if R is None:
+        print(f"LEITURA (auditoria): sem registros de leitura em {a.day}")
+        return
+    L = pd.read_csv(a.ledger)
+    R["acumulado"] = resumo(L)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("LEITURA (auditoria):", json.dumps(R, ensure_ascii=False))
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "auditar":
+        return main_auditar(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--page", required=True)
     ap.add_argument("--rec-dir", required=True)
@@ -634,11 +730,12 @@ def main(argv=None):
         offers = offers.assign(key=offers.name.map(OC.name_key))
     ctx = Ctx(p, target, names=names, status=status, zones=zones, offers=offers, abbr=rg.ABBR)
     reg = enrich(D, ctx, now=now, day_dir=a.day_dir, target=target, page_name=page.name)
+    combos_reg = D.pop("_combos_reg", [])
     page.write_text(write_D(html, D), encoding="utf-8")
     st = re.search(r"(\d{8}T\d{6}Z)", page.name)
     mode = page.name.split(f"BDH_{target}_")[1].split("_")[0]
     out = Path(a.day_dir) / f"BDH_{target}_{mode}_LEITURA_{st.group(1) if st else now.strftime('%Y%m%dT%H%M%SZ')}.json"
-    out.write_text(json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), pagina=page.name, itens=reg),
+    out.write_text(json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), pagina=page.name, itens=reg, combinadas=combos_reg),
                               ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     from collections import Counter
     print(f"LEITURA: {len(reg)} apostas ({dict(Counter(x['forca'] for x in reg))}), "

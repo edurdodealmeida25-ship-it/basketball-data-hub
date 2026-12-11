@@ -157,3 +157,24 @@ def test_pagina_ida_e_volta():
 def test_parametros_congelados():
     c = json.loads((HERE.parent / "leitura.json").read_text(encoding="utf-8"))
     assert c["forca"]["forte"] > c["forca"]["moderada"] and c["redistribuicao"]["chance_corte"] == 0.55
+
+
+def test_auditoria_por_forca_e_combinadas(tmp_path):
+    day = "2026-11-20"   # dia dentro da base sintética
+    p = _base()
+    it = [dict(jogo="g1", jogador="Colega Dois", pid=MATE, mk="pts", lado="Over", linha=10.5, origem="motor", forca="forte", pontos=4.5, chance=60),
+          dict(jogo="g1", jogador="Reserva Tres", pid=BENCH, mk="pts", lado="Over", linha=30.5, origem="leitura", forca="moderada", pontos=2.0, chance=55)]
+    cb = [dict(jogo="g1", pernas=[dict(jogador="Colega Dois", pid=MATE, mk="pts", lado="Over", linha=10.5),
+                                  dict(jogador="Reserva Tres", pid=BENCH, mk="pts", lado="Over", linha=30.5)],
+               chance_independente=0.33, chance_conjunta=0.30, n_juntos=30)]
+    old = dict(itens=[dict(it[0], forca="fraca")], combinadas=[])
+    (tmp_path / f"BDH_{day}_T60_LEITURA_20261120T220000Z.json").write_text(json.dumps(old), encoding="utf-8")
+    (tmp_path / f"BDH_{day}_T30_LEITURA_20261120T230000Z.json").write_text(json.dumps(dict(itens=it, combinadas=cb)), encoding="utf-8")
+    led = tmp_path / "leitura_auditoria.csv"
+    R = LT.auditar(tmp_path, day, p, led)
+    assert R["por_forca"]["forte"] == dict(n=1, acertos=1, taxa=1.0)          # a última edição pré-jogo vale
+    assert R["por_forca"]["moderada"]["acertos"] == 0
+    assert R["combinadas"]["n"] == 1 and R["combinadas"]["brier_conjunta"] == round(0.30 ** 2, 4)
+    assert R["combinadas"]["brier_independente"] == round(0.33 ** 2, 4)
+    LT.auditar(tmp_path, day, p, led)                                          # idempotente
+    assert len(pd.read_csv(led)) == 3

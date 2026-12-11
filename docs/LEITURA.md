@@ -26,3 +26,8 @@ não tracking. Tipo de jogada (pick-and-roll, isolação etc.) por defesa não t
 
 **Site FDH:** o conversor `bdh_nba.py` (repositório do publicador) precisa repassar os campos novos; patch em
 `research/leitura_demo/fdh_bdh_nba_leitura.patch`. O site já lê `a.leitura`.
+
+**Auditoria (condição do OK de 11/12):** toda manhã, `python ops/leitura.py auditar` confere a última leitura pré-jogo da rodada anterior
+e grava `records/ops/leitura_auditoria.csv` (por acréscimo) e `records/ops/<d>/leitura_auditoria.json`: acerto por força
+(forte / moderada / fraca) e por origem (motor / leitura), e combinadas com Brier conjunta × independente. Combinadas seguem só em
+simulação até algumas semanas de auditoria.
