@@ -1,0 +1,48 @@
+name: BDH leitura esportiva demonstração (cópias, só leitura dos registros)
+# Pedido de 11/12 (site FDH): roda ops/leitura.py sobre as edições T-60 de uma rodada passada em CÓPIAS (/tmp/day).
+# Nunca grava em bdh/prospective-records; só o resultado volta para a branch que disparou (research/leitura_demo/out).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-qovobm]
+    paths: [research/leitura_demo/disparo.txt]
+permissions:
+  contents: write
+concurrency:
+  group: bdh-leitura-demo
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DAY: '2026-12-10'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: |
+            prospective/2026-12-10
+            reports/2026-12-10
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
+      - name: Testes (operação + inteligência)
+        run: python -m pytest ops/tests ops/intel/tests -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Cache de arremessos da ESPN até a véspera
+        run: |
+          Z=/tmp/pbp/2026-27; mkdir -p $Z
+          for k in shots players games; do cp ops/intel/semente/2026-27_$k.csv.gz $Z/${k}_0semente.csv.gz; done
+          python ops/intel/pbp.py --cache /tmp/pbp --season 2026-27 --until 2026-12-09 --max-days 10 || true
+      - name: Leitura nas edições T-60 (cópias)
+        run: bash research/leitura_demo/demo.sh | tee research/leitura_demo/out/LOG.txt
+      - name: Gravar resultado na branch
+        if: always()
+        run: |
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/leitura_demo/out
+          git commit -m "Leitura esportiva: demonstração com a rodada de $DAY ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}

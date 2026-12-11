@@ -1,0 +1,25 @@
+diff --git a/bdh_nba.py b/bdh_nba.py
+index 8fff880..4f0f0e5 100644
+--- a/bdh_nba.py
++++ b/bdh_nba.py
+@@ -56,7 +56,9 @@ def converter(html, slug):
+                  'por_que': p['why'], 'ranking': [{'item': r[0], 'valor': r[1]} for r in p['rank']],
+                  'similares': {'n': p['sim']['n'], 'media': p['sim']['mean'], 'acertos': p['sim']['hits'],
+                                'jogos': [{'data': r[0], 'adv': r[1], 'valor': r[2]} for r in p['sim']['rows']]} if p.get('sim') else None,
+-                 'escada': [{'linha': x[0], 'chance': x[1] / 100, 'odd': x[2], 'escolhida': bool(x[3])} for x in p['ln']]}
++                 'escada': [{'linha': x[0], 'chance': x[1] / 100, 'odd': x[2], 'escolhida': bool(x[3])} for x in p['ln']],
++                 # leitura esportiva do BDH (ops/leitura.py, 11/12): separada do valor; candidatas por leitura vêm com origem 'leitura'
++                 'leitura': p.get('leitura'), 'origem': p.get('origem', 'motor'), 'redistribuicao': p.get('redist')}
+             a.update(dec_de(p['n'], p['m'], lado, linha))
+             apostas.append(a)
+         sig = f"{g['away']}@{g['home']}"
+@@ -69,7 +71,8 @@ def converter(html, slug):
+                                  'ultimos5': t['last5'], 'sequencia': t['streak']} for t in g['head']['teams']],
+                       'h2h': g['head'].get('h2h', []), 'desfalques': g['head'].get('absences', {}), 'contexto': g['head'].get('ctx', []),
+                       'noticias': [f"{k}: {v}" for k, v in g['head'].get('absences', {}).items()],
+-                      'minutos': [], 'quase': quase, 'apostas': apostas})
++                      'minutos': [], 'quase': quase, 'apostas': apostas,
++                      'combinadas': g.get('combinadas', [])})   # pares do mesmo jogo com chance conjunta histórica (só simulação)
+     M = D.get('multi') or {}
+     leg = lambda l: {'jogo': l['game'], 'hora': l['tip'], 'jogador': l['player'], 'time': l['team'], 'mk': l['metric'],
+                      'mercado': MERC.get(l['metric'], l['metric']), 'lado': l['side'], 'linha': l['line'],

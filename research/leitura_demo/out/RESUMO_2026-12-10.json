@@ -1,0 +1,35 @@
+{
+ "dia": "2026-12-10",
+ "apostas": 68,
+ "por_forca": {
+  "forte": {
+   "n": 24,
+   "resolvidas": 23,
+   "acertos": 15
+  },
+  "fraca": {
+   "n": 1,
+   "resolvidas": 1,
+   "acertos": 1
+  },
+  "moderada": {
+   "n": 43,
+   "resolvidas": 41,
+   "acertos": 25
+  }
+ },
+ "por_origem": {
+  "leitura": 38,
+  "motor": 30
+ },
+ "com_redistribuicao": 35,
+ "combinadas": {
+  "n": 162,
+  "brier_independente": 0.2432,
+  "brier_conjunta": 0.2477,
+  "acerto_real": 0.377,
+  "media_ind": 0.398,
+  "media_conj": 0.408
+ },
+ "aviso": "Uma rodada só: descritivo, NÃO valida nem refuta a leitura."
+}

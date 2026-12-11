@@ -1,0 +1,27 @@
+{
+  "versao": "leitura-1 (2026-12-11)",
+  "nota": "Leitura esportiva por aposta, redistribuição com titular fora e ligação entre pernas do mesmo jogo (pedido do Eduardo de 11/12 para o site FDH). Limiares registrados antes da primeira rodada; não mudam com os mesmos dados. Nada aqui altera V3, V7.1, chances oficiais, seleções, stakes ou a múltipla oficial.",
+  "forca": {"forte": 4.0, "moderada": 2.0, "teto_com_alerta": "moderada"},
+  "pontos": {
+    "sustentacao": {"forte": 2.0, "moderada": 1.0, "fraca": 0.0},
+    "l10_bom": 7, "l10_ruim": 4,
+    "h2h_min_n": 2,
+    "defesa_top": 10,
+    "folga_boa": 0.10, "folga_curta": 0.03,
+    "similares_min_n": 4, "similares_bom": 0.70,
+    "zonas_peso": 0.5,
+    "zonas_min_peso": 0.40
+  },
+  "redistribuicao": {
+    "titular_min_mpg": 24,
+    "absent_min_mpg": 20,
+    "min_jogos_sem": 2,
+    "min_jogos_com": 5,
+    "encolhimento_k": 5,
+    "janela_recente": 10,
+    "chance_corte": 0.55
+  },
+  "roteiro": {"handicap_elastico": 9.5, "minutos_baixos": 24},
+  "ligacao": {"min_jogos_juntos": 8, "encolhimento_k": 20, "temporadas": 2},
+  "candidatas": {"max_por_jogo": 3, "folga_min": 0.08, "l10_min": 7, "forca_min": "moderada", "idade_max_min": 90}
+}

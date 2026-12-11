@@ -133,6 +133,18 @@ jobs:
             python ops_src/ops/routine.py como-foi --records records --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --target "$TARGET" --day "$d" || echo "::warning::auditoria de $d falhou"
           done
 
+      - name: Auditoria da leitura esportiva da rodada anterior (manhã; acerto por força da leitura e combinadas conjunta × independente)
+        # Condição do Eduardo no OK de 11/12: auditorias separam a força da leitura e as combinadas (só simulação). Ledger por acréscimo.
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          [ -d "records/reports/$PREV" ] || exit 0
+          python ops_src/ops/leitura.py auditar --day-dir "records/reports/$PREV" --day "$PREV" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --ledger records/ops/leitura_auditoria.csv --out "records/ops/$PREV/leitura_auditoria.json"
       - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
@@ -233,6 +245,21 @@ jobs:
           R="records/reports/$TARGET"
           ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
           python ops_src/ops/mercado_agente.py pre --day-dir "$R" --mode "$MODE" ${ENX:+--page "$ENX"}
+      - name: Leitura esportiva por aposta (pedido 11/12, site FDH; redistribuição e combinadas só informam; não muda motor, chance oficial, seleção, banca nem múltipla)
+        # Acrescenta ao ENXUTO da edição (objeto D que o site FDH lê) o campo leitura de cada aposta, a redistribuição com titular fora,
+        # as combinadas do mesmo jogo pela frequência conjunta e até 3 candidatas por leitura por jogo. Registro pré-jogo: *_LEITURA_*.json.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          if [ -z "$ENX" ]; then echo "LEITURA: nenhum ENXUTO novo nesta execução ($MODE)"; exit 0; fi
+          python ops_src/ops/leitura.py --page "$ENX" --rec-dir "$D" --day-dir "$R" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --pbp-dir records/intel/pbp
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |

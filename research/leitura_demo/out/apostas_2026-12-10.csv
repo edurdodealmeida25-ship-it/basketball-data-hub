@@ -1,0 +1,69 @@
+jogo,jogador,mk,lado,linha,origem,chance,odd,forca,pontos,redist,delta,chance_redist,real,bateu
+DET@PHI,VJ Edgecombe,reb,Under,6.5,motor,66,"1,52",forte,5.0,True,-0.46,0.711,3.0,True
+IND@WAS,Ivica Zubac,reb,Over,8.5,motor,62,"1,61",forte,5.5,True,1.07,0.721,13.0,True
+NYK@CHA,Karl-Anthony Towns,reb,Under,13.5,motor,62,"1,63",forte,4.0,True,-0.59,0.665,10.0,True
+NYK@CHA,Sion James,pts,Under,5.5,motor,60,"1,67",moderada,3.5,False,,,3.0,True
+CLE@MIA,Donovan Mitchell,pts,Over,23.5,motor,64,"1,57",forte,5.5,True,0.7,0.678,20.0,False
+NOP@BKN,Trey Murphy III,pts,Over,14.5,motor,63,"1,60",forte,4.5,False,,,22.0,True
+POR@DAL,Scoot Henderson,fg3m,Over,1.5,motor,57,"1,77",forte,4.0,True,0.26,0.641,1.0,False
+POR@DAL,Scoot Henderson,pts,Over,11.5,motor,66,"1,52",moderada,3.5,True,2.01,0.711,9.0,False
+POR@DAL,Daniel Gafford,reb,Over,5.5,motor,56,"1,79",fraca,1.5,False,,,9.0,True
+TOR@MIL,Jakob Poeltl,reb,Over,7.5,motor,56,"1,80",forte,4.5,False,,,9.0,True
+TOR@MIL,Immanuel Quickley,ast,Over,6.5,motor,63,"1,59",moderada,3.5,False,,,11.0,True
+TOR@MIL,Jakob Poeltl,pts,Over,9.5,motor,66,"1,51",forte,5.0,False,,,10.0,True
+TOR@MIL,Collin Murray-Boyles,reb,Over,3.5,motor,67,"1,50",forte,4.5,False,,,5.0,True
+OKC@PHX,Aday Mara,pts,Over,9.5,motor,64,"1,56",forte,5.0,False,,,10.0,True
+OKC@PHX,Devin Booker,fg3m,Over,1.5,motor,61,"1,64",forte,4.0,False,,,1.0,False
+OKC@PHX,Isaiah Hartenstein,reb,Over,9.5,motor,66,"1,51",forte,4.0,False,,,12.0,True
+OKC@PHX,Aday Mara,reb,Over,7.5,motor,58,"1,72",moderada,3.0,False,,,12.0,True
+OKC@PHX,Kenrich Williams,pts,Over,7.5,motor,62,"1,62",forte,4.5,False,,,8.0,True
+OKC@PHX,Alex Caruso,pts,Over,7.5,motor,62,"1,63",forte,4.0,False,,,5.0,False
+DEN@GSW,Draymond Green,pts,Over,3.5,motor,57,"1,75",forte,4.5,False,,,,
+MIN@SAC,Rudy Gobert,pts,Over,8.5,motor,62,"1,62",forte,4.5,True,1.29,0.702,11.0,True
+MIN@SAC,Precious Achiuwa,reb,Under,5.5,motor,62,"1,62",forte,4.5,True,-0.28,0.655,7.0,False
+MIN@SAC,Trey Lyles,pts,Over,6.5,motor,62,"1,62",forte,5.0,True,0.73,0.668,10.0,True
+UTA@LAL,Walker Kessler,pts,Under,14.5,motor,64,"1,57",forte,5.0,True,-0.47,0.664,12.0,True
+UTA@LAL,Jaxson Hayes,reb,Over,5.5,motor,65,"1,54",forte,4.0,True,0.65,0.728,2.0,False
+CHI@ORL,Norman Powell,ast,Over,1.5,leitura,70,"1,67",moderada,3.0,True,0.49,0.798,2.0,True
+CHI@ORL,Jalen Suggs,pts,Under,11.5,leitura,60,"1,87",moderada,3.0,False,,,3.0,True
+CHI@ORL,Goga Bitadze,ast,Under,1.5,leitura,69,"1,59",moderada,2.5,False,,,0.0,True
+DET@PHI,Duncan Robinson,reb,Under,2.5,leitura,72,"1,83",moderada,3.5,True,-0.13,0.738,2.0,True
+DET@PHI,Anfernee Simons,reb,Under,1.5,leitura,63,"1,80",moderada,3.5,True,-0.25,0.67,3.0,False
+DET@PHI,Tyrese Maxey,fg3m,Under,2.5,leitura,63,"1,56",moderada,3.0,True,-0.77,0.766,0.0,True
+IND@WAS,Aaron Nesmith,ast,Over,1.5,leitura,70,"1,62",moderada,3.0,True,0.43,0.786,4.0,True
+IND@WAS,Ivica Zubac,ast,Over,1.5,leitura,62,"1,70",moderada,3.0,True,0.51,0.745,1.0,False
+IND@WAS,Kelly Oubre Jr.,pts,Over,12.5,leitura,54,"2,00",moderada,3.0,True,1.16,0.616,14.0,True
+NYK@CHA,Mohamed Diawara,pts,Under,5.5,leitura,66,"2,00",moderada,3.5,True,-0.53,0.696,3.0,True
+NYK@CHA,Jalen Brunson,reb,Over,2.5,leitura,59,"1,67",moderada,3.0,True,0.23,0.634,1.0,False
+NYK@CHA,Coby White,reb,Under,3.5,leitura,65,"1,64",moderada,2.5,False,,,5.0,False
+CHI@ORL,Norman Powell,pts,Over,16.5,leitura,68,"2,00",moderada,3.0,True,1.04,0.68,14.0,False
+IND@WAS,Anthony Davis,reb,Over,9.5,motor,61,"1,64",forte,5.0,False,,,14.0,True
+NYK@CHA,Miles McBride,ast,Under,1.5,leitura,68,"1,61",moderada,2.5,True,0.11,0.645,0.0,True
+CLE@MIA,Giannis Antetokounmpo,ast,Under,5.5,motor,63,"1,58",moderada,3.5,False,,,7.0,False
+CLE@MIA,Bobby Portis Jr.,pts,Over,6.5,leitura,57,"1,85",moderada,2.5,False,,,10.0,True
+CLE@MIA,Bobby Portis Jr.,reb,Over,4.5,leitura,57,"1,70",moderada,2.5,False,,,5.0,True
+CLE@MIA,Andrew Wiggins,pts,Over,7.5,leitura,54,"1,80",moderada,2.5,False,,,12.0,True
+NOP@BKN,Keon Ellis,fg3m,Over,0.5,leitura,64,"1,50",moderada,3.0,True,0.07,0.64,0.0,False
+NOP@BKN,Derik Queen,pts,Over,8.5,leitura,66,"1,94",moderada,2.5,False,,,14.0,True
+NOP@BKN,Day'Ron Sharpe,reb,Under,9.5,leitura,74,"1,71",moderada,2.0,True,-0.1,0.74,13.0,False
+POR@DAL,Scoot Henderson,reb,Over,2.5,leitura,60,"1,61",moderada,3.0,True,0.43,0.681,3.0,True
+POR@DAL,Daniel Gafford,ast,Over,1.5,leitura,68,"1,67",moderada,2.0,False,,,1.0,False
+POR@DAL,Zaccharie Risacher,ast,Under,1.5,leitura,67,"1,42",moderada,2.0,False,,,1.0,True
+TOR@MIL,Scottie Barnes,pts,Over,27.5,motor,66,"1,53",forte,4.0,False,,,27.0,False
+TOR@MIL,Kyle Kuzma,ast,Under,2.5,leitura,64,"1,62",moderada,3.5,True,-0.22,0.679,2.0,True
+TOR@MIL,Scottie Barnes,reb,Under,7.5,leitura,67,"1,74",moderada,2.5,False,,,6.0,True
+TOR@MIL,Kel'el Ware,pts,Under,13.5,leitura,54,"1,93",moderada,2.5,True,0.93,0.481,9.0,True
+OKC@PHX,Khaman Maluach,reb,Under,7.5,leitura,66,"1,74",moderada,2.5,False,,,9.0,False
+OKC@PHX,Jared McCain,reb,Under,3.5,leitura,61,"1,67",moderada,2.5,False,,,1.0,True
+OKC@PHX,Alex Caruso,reb,Under,3.5,leitura,56,"2,05",moderada,2.5,False,,,4.0,False
+MIN@SAC,Jonathan Kuminga,pts,Over,13.5,motor,61,"1,64",forte,5.5,True,1.25,0.686,9.0,False
+MIN@SAC,Terrence Shannon Jr,pts,Over,12.5,motor,64,"1,58",forte,4.0,True,0.9,0.69,13.0,True
+DEN@GSW,Charles Bassey,pts,Over,8.5,leitura,65,"1,92",moderada,2.5,False,,,14.0,True
+DEN@GSW,De'Anthony Melton,ast,Over,2.5,leitura,69,"1,98",moderada,2.0,False,,,,
+DEN@GSW,Draymond Green,ast,Under,6.5,leitura,69,"1,74",moderada,2.0,False,,,,
+MIN@SAC,De'Andre Hunter,ast,Over,1.5,leitura,70,"1,64",moderada,3.0,True,0.13,0.727,1.0,False
+MIN@SAC,Ayo Dosunmu,reb,Under,4.5,leitura,64,"1,62",moderada,2.5,True,-0.17,0.662,5.0,False
+MIN@SAC,Domantas Sabonis,reb,Over,10.5,leitura,58,"1,83",moderada,2.0,True,-0.3,0.552,13.0,True
+UTA@LAL,Jake LaRavia,fg3m,Under,1.5,leitura,76,"1,44",moderada,3.5,True,-0.31,0.808,0.0,True
+UTA@LAL,Matisse Thybulle,ast,Under,1.5,leitura,75,"1,62",moderada,3.0,True,-0.3,0.795,3.0,False
+UTA@LAL,Austin Reaves,ast,Under,5.5,leitura,70,"2,06",moderada,3.0,True,-0.59,0.767,7.0,False
