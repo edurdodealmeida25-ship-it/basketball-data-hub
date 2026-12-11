@@ -197,7 +197,8 @@ def redistribuicao(ctx, pk, tid, pid, lad):
                projecao_original=v3, projecao_redistribuida=round(v3 + dmet, 1) if v3 is not None else None,
                minutos_original=mn, minutos_redistribuidos=round(mn + dm, 1) if mn is not None else None,
                chance_original=round(c0, 3), chance_redistribuida=round(c1, 3) if c1 is not None else None,
-               mudaria_selecao=muda, selecao_oficial="inalterada (motor congelado)")
+               mudaria_selecao=muda, selecao_oficial="inalterada (motor congelado)",
+               chance_metodo="escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)")
     sem = "; ".join(str(r["n_sem"]) + " jogos sem" for r in ok)
     txt = (f"Redistribuição com {', '.join(nomes)} fora: {sg(dm)} min e {sg(dfga)} arremessos por jogo para ele "
            f"({sem} na temporada, ajuste encolhido); projeção de {MLBL.get(m, m)} "
@@ -456,7 +457,8 @@ def candidatas(ctx, g, search, picks_keys, rt, now):
                 continue
             pk = dict(n=s["n"], t=s.get("t"), o=s.get("o"), side=side, line=float(Lc), m=m, v3=v3, mn=s.get("mn"), prob=round(100 * ch) if ch else None,
                       odd=f"{best.odd:.2f}".replace(".", ","), l10=[[v, a, bool(h)] for v, a, h in zip(vals[::-1], opp[::-1], hit[::-1])],
-                      h2h=[], chips=[], rank=[], sim=None, why=[])
+                      h2h=[], chips=[], rank=[], sim=None,
+                      why=[f"linha principal das casas {n1(Lc)} contra projeção {n1(v3)} do motor ({100 * folga:.0f}% de folga) e {sum(hit)} de 10 na direção."])
             oid = ctx.ab2id.get(s.get("o"))
             red = redistribuicao(ctx, pk, tid, pid, mv.get("lad")) if tid and pid else None
             le = leitura(ctx, pk, g, pid, tid, oid, red, rt)
@@ -466,7 +468,7 @@ def candidatas(ctx, g, search, picks_keys, rt, now):
             pk.update(leitura=le, origem="leitura", casa=str(best.book), coleta_utc=str(best.fetched),
                       txt=f"{'Mais' if side == 'Over' else 'Menos'} de {n1(Lc)} {MLBL.get(m, m)}",
                       chips=["Candidata por leitura esportiva (fora da seleção do motor)"],
-                      why=[f"Linha principal das casas {n1(Lc)} contra projeção {n1(v3)} do motor ({100 * folga:.0f}% de folga) e {sum(hit)} de 10 na direção."],
+                      why=[pk["why"][0][0].upper() + pk["why"][0][1:]],
                       odd_min=round(1 / ch, 2) if ch else None, ln=[], med=mv.get("med"))
             if red:
                 pk["redist"] = red
