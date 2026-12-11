@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-10",
+ "generated_at_utc": "2026-12-11T03:11:46.003251+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "628b81b9d32a0374633e85ea8faf9f00a02bfedc",
+ "projection_run_id": "20261211T031144Z_87d644c0",
+ "rec_dir": "records/prospective/2026-12-10/20261211T031044Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401937117",
+   "matchup": "HOU@LAC",
+   "start_utc": "2026-12-11T03:30:00+00:00",
+   "start_sp": "2026-12-11 00:30",
+   "t60_due_sp": "23:30",
+   "file": "BDH_2026-12-10_HOU-LAC_espn401937117_T15_20261211T031146Z.html",
+   "sha256": "04e4783ab10c282cc39471da6d1c41c75d2ac87b5a0151c70c35e0fc9a6edde2",
+   "players": 24,
+   "generated_at_utc": "2026-12-11T03:11:46.492466+00:00",
+   "minutes_before_tip": 18.2
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-10 22:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/48703673538"
+}
