@@ -50,3 +50,14 @@ def test_contadores_separados():
     assert (p["identificados"], p["confirmados"], p["jogaram"], p["ausentes"], p["erro_de_confirmacao"], p["com_mercado"], p["com_mercado_valido"]) == (4, 3, 2, 1, 1, 2, 1)
     assert c["rebaixados_no_t15"]["identificados"] == 1
     assert c["regua"]["promovidos_que_jogaram"] == 3 and c["regua"]["promovidos_com_linha_valida"] == 1 and c["regua"]["rodadas"] == 1
+
+
+def test_escalacao_coletada_depois_do_inicio_nao_entra():
+    row = lambda pid, t, arq: dict(game_id="espn:1", player_id=pid, horario="T15", coleta_escalacao_utc=T(t), escalacao_arquivo=arq)  # noqa: E731
+    Lr = pd.DataFrame([row(1, "2026-12-11T02:41", "a"), row(1, "2026-12-11T03:11", "b"),      # 2ª coleta 11 min depois do início
+                       row(2, "2026-12-11T03:00", "c"),                                        # no instante do início: fora
+                       dict(row(3, "2026-12-11T03:11", "b"), game_id="espn:2")])               # jogo sem horário conhecido: fica
+    out = L.drop_after_start(Lr, {"espn:1": T("2026-12-11T03:00")})
+    assert sorted(out.escalacao_arquivo) == ["a", "b"] and set(out.player_id) == {1, 3}
+    assert out.set_index("player_id").coletas_pos_inicio_descartadas.to_dict() == {1: 1, 3: 0}
+    assert L.drop_after_start(Lr.iloc[:0], {}).empty

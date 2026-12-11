@@ -178,6 +178,40 @@ def names_from_cache(C, box):
     return {int(k): v for k, v in J.groupby("player_id").name.agg(lambda x: x.value_counts().index[0]).items()}
 
 
+def game_starts(dd, records, rec_dir=None):
+    """game_id -> início do jogo (UTC), pelos registros da operação: sombra E1, projeções da execução e ledger."""
+    tgt, out = dd.name, {}
+    srcs = sorted(glob.glob(str(dd / f"BDH_{tgt}_*_SOMBRAE1_*.csv")))
+    srcs += [str(Path(rec_dir) / "shadow_projections.csv")] if rec_dir else []
+    srcs += [str(Path(records) / "ledger" / f"{tgt}.csv")]
+    for f in srcs:
+        if not Path(f).exists():
+            continue
+        try:
+            d = pd.read_csv(f, dtype={"game_id": str}, usecols=lambda c: c in ("game_id", "start_utc"))
+        except Exception:   # noqa: BLE001
+            continue
+        if "game_id" not in d or "start_utc" not in d:
+            continue
+        d["start_utc"] = pd.to_datetime(d.start_utc, utc=True, errors="coerce")
+        for g, t in d.dropna().groupby("game_id").start_utc.min().items():
+            out.setdefault(str(g), t)
+    return out
+
+
+def drop_after_start(Lr, starts):
+    """Descarta coletas de escalação feitas no início do jogo ou depois; a coluna nova conta quantas saíram por jogador e horário.
+    Jogo sem horário conhecido fica como estava (só o filtro game_status da fonte)."""
+    if Lr.empty:
+        return Lr
+    st = Lr.game_id.astype(str).map(starts)
+    pos = st.notna() & (pd.to_datetime(Lr.coleta_escalacao_utc, utc=True) >= pd.to_datetime(st, utc=True))
+    n = Lr[pos].groupby(["player_id", "horario"]).size().rename("coletas_pos_inicio_descartadas").reset_index()
+    out = Lr[~pos].merge(n, on=["player_id", "horario"], how="left")
+    out["coletas_pos_inicio_descartadas"] = out.coletas_pos_inicio_descartadas.fillna(0).astype(int)
+    return out
+
+
 def build_day(dd, records, box, dist=None, rec_dir=None):
     tgt = dd.name
     bf = dd / f"BDH_{tgt}_E1BASE.csv"
@@ -190,7 +224,10 @@ def build_day(dd, records, box, dist=None, rec_dir=None):
     Lr, names = lineup_rows(dd, B, rec)
     if Lr.empty:
         return None, None
-    # última coleta de cada horário por jogador (antes do início)
+    # última coleta de cada horário por jogador ANTES do início: o game_status da fonte pode atrasar, então vale o horário do jogo
+    Lr = drop_after_start(Lr, game_starts(dd, records, rec_dir))
+    if Lr.empty:
+        return None, None
     Lr = Lr.sort_values("coleta_escalacao_utc").groupby(["player_id", "horario"]).tail(1)
     Lr["st_rec_f"] = Lr.st_rec.fillna(Lr.st)
     Lr["grupo_identificado"] = [group(a, b) for a, b in zip(Lr.st, Lr.st_rec_f)]
@@ -475,6 +512,8 @@ def counts(Bk, Mk):
         c["mercados"] = dict(total=int(Mk.metric.notna().sum()), validos=int((Mk.temporal_valido == True).sum()),  # noqa: E712
                              invalidos_por_motivo=Mk[Mk.temporal_valido != True].motivo.value_counts().to_dict())  # noqa: E712
     if len(Bk) and "dif_recalculo_min" in Bk:
+        if "coletas_pos_inicio_descartadas" in Bk:
+            c["linhas_com_coleta_pos_inicio_descartada"] = int((Bk.coletas_pos_inicio_descartadas.fillna(0) > 0).sum())
         c["recalculo_x_sombra_max_dif_min"] = float(Bk.dif_recalculo_min.max()) if Bk.dif_recalculo_min.notna().any() else None
     return c
 
