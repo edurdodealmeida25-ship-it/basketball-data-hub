@@ -1,0 +1,12 @@
+{
+  "versao": "posesc-1 (2026-12-11)",
+  "nota": "Edição pós-escalação (pedido do Eduardo de 11/12 para o site FDH). Limiares registrados antes da primeira edição; não mudam com os mesmos dados. A edição recalcula minutos, projeções e chances dos jogos com escalação confirmada. Ela NÃO grava SELECOES, banca, stakes nem múltipla: a seleção oficial do dia continua a da última edição pré-escalação, e a pós-escalação tem registro e auditoria próprios.",
+  "relevante_min_mpg": 10,
+  "titular_novo": {"st_rec_max": 0.4, "min_jogos_titular": 2, "encolhimento_k": 3},
+  "rebaixado": {"st_rec_min": 0.6},
+  "mudanca_min": {"minutos": 1.0, "projecao_rel": 0.03},
+  "ganha_minutos_min": 3.0,
+  "efeito_pp": 0.02,
+  "regra": {"chance_min": 0.55, "odd_min_casa": 1.30, "exige_valor": true},
+  "novas": {"max_por_jogo": 3, "idade_max_min": 90}
+}

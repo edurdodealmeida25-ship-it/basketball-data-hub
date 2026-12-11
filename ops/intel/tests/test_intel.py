@@ -389,7 +389,9 @@ def test_engine_and_operation_preserved():
                # Motor BDH (09/12): relatório único, só exibição (ops/tests/test_motor_report.py prova que os números não mudam)
                "ops/ui/motor.", "ops/ui/motor_check.cjs", "ops/pendentes.py", "ops/scheduler.py", "ops/tests/test_ops.py", "ops/tests/test_pendentes.py", ".github/workflows/bdh-intel12-demo.yml", ".github/workflows/bdh-tracking-piloto.yml", "ops/tests/test_motor_report.py",
                # Leitura esportiva por aposta (11/12, site FDH): passo isolado sobre o ENXUTO; não toca motor nem seleção
-               "ops/leitura.", "ops/tests/test_leitura.py", "docs/LEITURA.md", "research/leitura_demo/", ".github/workflows/bdh-leitura-demo.yml")
+               "ops/leitura.", "ops/tests/test_leitura.py", "docs/LEITURA.md", "research/leitura_demo/", ".github/workflows/bdh-leitura-demo.yml",
+               # Edição pós-escalação (11/12, site FDH): página e registro próprios; não grava seleção, banca nem stakes
+               "ops/pos_escalacao.", "ops/tests/test_pos_escalacao.py", "docs/POS_ESCALACAO.md", "research/posesc_demo/", ".github/workflows/bdh-posesc-demo.yml")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout
