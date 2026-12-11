@@ -1,0 +1,40 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-10",
+ "generated_at_utc": "2026-12-11T00:10:40.223430+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "628b81b9d32a0374633e85ea8faf9f00a02bfedc",
+ "projection_run_id": "20261211T001039Z_7c849555",
+ "rec_dir": "records/prospective/2026-12-10/20261211T001000Z",
+ "games_in_calendar": 9,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401937110",
+   "matchup": "NOP@BKN",
+   "start_utc": "2026-12-11T00:30:00+00:00",
+   "start_sp": "2026-12-10 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-10_NOP-BKN_espn401937110_T15_20261211T001040Z.html",
+   "sha256": "625e23cbbc1d8c39a7cfa1b175f01ed9d4ac1d94c7aa1e0e1d9a4fc722b6ce84",
+   "players": 26,
+   "generated_at_utc": "2026-12-11T00:10:40.550814+00:00",
+   "minutes_before_tip": 19.3
+  },
+  {
+   "game_id": "espn:401937111",
+   "matchup": "CLE@MIA",
+   "start_utc": "2026-12-11T00:30:00+00:00",
+   "start_sp": "2026-12-10 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-10_CLE-MIA_espn401937111_T15_20261211T001040Z.html",
+   "sha256": "9304641f41bc462705db681ce482e7df12f3af637892c497516886cf4b1b0293",
+   "players": 23,
+   "generated_at_utc": "2026-12-11T00:10:40.839644+00:00",
+   "minutes_before_tip": 19.3
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-10 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/48678954811"
+}
