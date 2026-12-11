@@ -1,0 +1,28 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-12-11",
+ "generated_at_utc": "2026-12-11T20:21:48.560580+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "628b81b9d32a0374633e85ea8faf9f00a02bfedc",
+ "projection_run_id": "20261211T202147Z_12c1b602",
+ "rec_dir": "records/prospective/2026-12-11/20261211T202118Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401909456",
+   "matchup": "SAS@BOS",
+   "start_utc": "2026-12-12T01:00:00+00:00",
+   "start_sp": "2026-12-11 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-11_SAS-BOS_espn401909456_PRELIMINAR_20261211T202148Z.html",
+   "sha256": "4b8c884ce6d7f5efd97559e682e982419716b50da2f45e323d3531e53b1952bf",
+   "players": 25,
+   "generated_at_utc": "2026-12-11T20:21:48.785485+00:00",
+   "minutes_before_tip": 278.2
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-11 15:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/48867736340"
+}
