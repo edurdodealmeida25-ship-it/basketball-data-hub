@@ -1,31 +1,31 @@
 {
- "gerado_utc": "2026-12-10T11:15:38.458955+00:00",
- "rodadas_no_livro": 3,
+ "gerado_utc": "2026-12-11T11:15:20.668665+00:00",
+ "rodadas_no_livro": 4,
  "promovidos_no_t15": {
-  "identificados": 11,
-  "confirmados": 11,
-  "jogaram": 11,
+  "identificados": 18,
+  "confirmados": 18,
+  "jogaram": 18,
   "ausentes": 0,
   "erro_de_confirmacao": 0,
   "aguardando_resultado": 0,
-  "com_mercado": 11,
-  "com_mercado_valido": 10
+  "com_mercado": 18,
+  "com_mercado_valido": 15
  },
  "rebaixados_no_t15": {
-  "identificados": 14,
-  "confirmados": 14,
-  "jogaram": 11,
-  "ausentes": 3,
+  "identificados": 27,
+  "confirmados": 27,
+  "jogaram": 21,
+  "ausentes": 6,
   "erro_de_confirmacao": 0,
   "aguardando_resultado": 0,
-  "com_mercado": 9,
-  "com_mercado_valido": 8
+  "com_mercado": 17,
+  "com_mercado_valido": 12
  },
  "regua": {
-  "promovidos_identificados": 11,
-  "promovidos_que_jogaram": 11,
-  "promovidos_com_linha_valida": 10,
-  "rodadas": 3
+  "promovidos_identificados": 18,
+  "promovidos_que_jogaram": 18,
+  "promovidos_com_linha_valida": 15,
+  "rodadas": 4
  },
  "por_horario": {
   "PRELIMINAR": {
@@ -35,34 +35,34 @@
    "confirmados": 5
   },
   "T60": {
-   "promovido": 8,
-   "rebaixado": 20,
+   "promovido": 15,
+   "rebaixado": 37,
    "inativo": 2,
-   "confirmados": 13
+   "confirmados": 29
   },
   "T30": {
-   "promovido": 8,
-   "rebaixado": 12,
-   "inativo": 10,
-   "confirmados": 39
+   "promovido": 14,
+   "rebaixado": 25,
+   "inativo": 14,
+   "confirmados": 67
   },
   "T15": {
-   "promovido": 11,
-   "rebaixado": 14,
-   "inativo": 11,
-   "confirmados": 42
+   "promovido": 18,
+   "rebaixado": 27,
+   "inativo": 15,
+   "confirmados": 70
   }
  },
  "mercados": {
-  "total": 440,
-  "validos": 94,
+  "total": 672,
+  "validos": 172,
   "invalidos_por_motivo": {
-   "sem registro prévio da projeção": 214,
-   "coleta de odds de outra execução (projeções não correspondem)": 74,
-   "odd anterior à escalação ou às projeções": 50,
-   "sem mercado para o jogador": 43,
+   "sem registro prévio da projeção": 264,
+   "odd anterior à escalação ou às projeções": 152,
+   "coleta de odds de outra execução (projeções não correspondem)": 76,
+   "sem mercado para o jogador": 61,
    "escalação ainda não confirmada": 8
   }
  },
- "recalculo_x_sombra_max_dif_min": 4.8665082406529336e-05
+ "recalculo_x_sombra_max_dif_min": 8.236339121506582
 }
