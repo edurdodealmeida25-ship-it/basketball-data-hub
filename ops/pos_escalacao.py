@@ -250,6 +250,7 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
                 reg.append(dict(jogo=g["id"], sigla=f"{g['away']}@{g['home']}", jogador=pk["n"], pid=ctx.pid(pk["n"], pk.get("t")), mk=pk["m"],
                                 lado=pk["side"], linha=pk["line"], odd=pk.get("odd"), nova=bool(pk.get("nova_por_escalacao")), **me))
     D["meta"]["kind"] = f"Pós-escalação · {hhmm(now)}"
+    D["meta"]["gen"] = hhmm(now)
     D["meta"]["pos_escalacao"] = dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), escalacao=esc_name,
                                       nota="Projeções e chances recalculadas com a escalação confirmada. A seleção oficial, a banca, as stakes e a "
                                            "múltipla continuam as da última edição pré-escalação; esta edição tem registro e auditoria próprios.")
