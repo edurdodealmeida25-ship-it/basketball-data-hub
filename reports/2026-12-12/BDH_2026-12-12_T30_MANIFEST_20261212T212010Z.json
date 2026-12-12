@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-12T21:20:10.797355+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261212T212007Z_cd8efaf9",
+ "rec_dir": "records/prospective/2026-12-12/20261212T211849Z",
+ "games_in_calendar": 8,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910090",
+   "matchup": "MIL@MEM",
+   "start_utc": "2026-12-12T22:00:00+00:00",
+   "start_sp": "2026-12-12 19:00",
+   "t60_due_sp": "18:00",
+   "file": "BDH_2026-12-12_MIL-MEM_espn401910090_T30_20261212T212010Z.html",
+   "sha256": "cd6f4b17c4e7231f5c1e79f52079981cf438a81c6629cfdcd2030ca310db4d03",
+   "players": 27,
+   "generated_at_utc": "2026-12-12T21:20:11.323714+00:00",
+   "minutes_before_tip": 39.8
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 16:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49027398189"
+}
