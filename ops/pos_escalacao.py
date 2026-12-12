@@ -291,7 +291,7 @@ def novas(ctx, g, D, R, lads, now):
                 best = ob.sort_values("odd").iloc[-1]
                 if passa(c1, float(best.odd)) and not passa(c0, float(best.odd)):
                     out.append(dict(n=name, t=x.get("t"), o=x.get("o"), side=side, line=float(Lc), m=m, txt=f"{'Mais' if side == 'Over' else 'Menos'} de {LT.n1(Lc)} {LT.MLBL.get(m, m)}",
-                                    odd=f"{best.odd:.2f}".replace(".", ","), prob=round(100 * c1), v3=round(d, 1), med=None, mn=round(r["min_depois"], 1),
+                                    odd=f"{best.odd:.2f}".replace(".", ","), prob=round(100 * c1, 1), v3=round(d, 1), med=None, mn=round(r["min_depois"], 1),
                                     l10=[], h2h=[], why=[f"Escalação: {r['motivo']}. Projeção {LT.n1(a)} → {LT.n1(d)}; chance na linha {100 * c0:.0f}% → {100 * c1:.0f}%."],
                                     chips=["Nova por escalação"], rank=[], sim=None, ln=[], casa=str(best.book), origem="escalacao",
                                     nova_por_escalacao=True,
@@ -471,7 +471,13 @@ def main(argv=None):
     outp = Path(a.day_dir) / f"BDH_{target}_POSESC_ENXUTO_{st}.html"
     herdar(D2, a.day_dir, target, outp.name)
     D2["file"] = outp.name
-    outp.write_text(LT.write_D(Path(page).read_text(encoding="utf-8"), D2), encoding="utf-8")
+    html0 = Path(page).read_text(encoding="utf-8")
+    try:   # contrato do site (12/12): camada, odd_min da banca, origem_decisao, múltipla sem pernas cortadas, prob com uma casa
+        import site_contrato as SC
+        SC.normalizar(D2, SC.ler_banca(html0), outp.name)
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::pós-escalação: contrato do site", repr(ex))
+    outp.write_text(LT.write_D(html0, D2), encoding="utf-8")
     (Path(a.day_dir) / f"BDH_{target}_POSESC_REGISTRO_{st}.json").write_text(
         json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), base=Path(page).name, escalacao=Path(ef).name,
                         sombrae1=e1f and Path(e1f).name, itens=reg, jogadores=jog), ensure_ascii=False, indent=1, default=str), encoding="utf-8")

@@ -165,7 +165,11 @@ def exportar(day_dir, mode, now=None):
             for r in X[X.escopo == "multipla"].to_dict("records"):
                 a = _aposta(d, r, "multipla", mode, last, cs_last, r.get("book"), r.get("odd"))
                 a["multi_id"] = r.get("multi_id")
-                out.setdefault(a["id"], a)
+                a = out.setdefault(a["id"], a)
+                # a mesma perna pode estar na dupla e na tripla (12/12: Harden e Suggs); antes só a 1ª múltipla ficava com ela
+                ids = a.setdefault("multi_ids", [])
+                if r.get("multi_id") and r.get("multi_id") not in ids:
+                    ids.append(r.get("multi_id"))
     if sels:
         S = pd.read_csv(sels[-1], dtype={"game_id": str})
         for r in S.to_dict("records"):
@@ -178,8 +182,10 @@ def multiplas(apostas):
     """Dupla/tripla da manhã no formato do agente (pernas = ids das apostas)."""
     M = {}
     for a in apostas:
-        if a.get("origem") == "multipla" and a.get("multi_id"):
-            M.setdefault(a["multi_id"], []).append(a)
+        if a.get("origem") != "multipla":
+            continue
+        for mid in a.get("multi_ids") or ([a["multi_id"]] if a.get("multi_id") else []):
+            M.setdefault(mid, []).append(a)
     out = []
     for mid, ps in M.items():
         oc = 1.0
@@ -243,7 +249,7 @@ def _desc(a):
     tipo = str(a.get("mercado", "")).split(":", 1)[-1]
     ln = "" if a.get("linha") is None else f"{a['linha']:g}".replace(".", ",")
     return (f"<b>{e(a.get('jogador_bdh') or a.get('jogador'))}</b> <small>{lado} {e(ln)} {e(ROT.get(tipo, tipo))} · "
-            f"{e(a.get('jogo', ''))} {e(a.get('tip') or '')}{' · múltipla ' + e(a['multi_id']) if a.get('origem') == 'multipla' else ''}</small>")
+            f"{e(a.get('jogo', ''))} {e(a.get('tip') or '')}{' · múltipla ' + e(', '.join(a.get('multi_ids') or [a.get('multi_id') or ''])) if a.get('origem') == 'multipla' else ''}</small>")
 
 
 SELO = {"mercado concorda": "var(--over)", "mercado contra": "#b42318", "neutro": "var(--warn)", "sem leitura": "var(--mu)"}
@@ -263,7 +269,8 @@ def banca_dados(BN):
         out.append(dict(n=a.get("jogador_bdh") or a.get("jogador"), m=a.get("metric"), s=a.get("selecao"), l=a.get("linha"),
                         dec=x.get("decisao"), u=x.get("stake_u"), om=x.get("odd_entrada_min"), odd=a.get("odd"),
                         casa=BOOK.get(a.get("casa"), a.get("casa")), mot=x.get("motivo"), orig=a.get("origem"),
-                        g=a.get("jogo"), tip=a.get("tip"), multi=a.get("multi_id")))
+                        g=a.get("jogo"), tip=a.get("tip"), multi=a.get("multi_id"),
+                        multis=a.get("multi_ids") or ([a["multi_id"]] if a.get("multi_id") else [])))
     js = json.dumps(dict(apostas=out, stake_max=BC["STAKE_MAX_U"], kelly=BC["KELLY_FRACAO"], peso=BC["PESO_MODELO"],
                          valor_min=BC["VALOR_MIN"]), ensure_ascii=False).replace("</", "<\\/")
     return f"<script type='application/json' id='bdh-banca'>{js}</script>"

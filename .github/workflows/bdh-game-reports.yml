@@ -289,6 +289,19 @@ jobs:
           if [ -z "$ENX" ]; then echo "LEITURA: nenhum ENXUTO novo nesta execução ($MODE)"; exit 0; fi
           python ops_src/ops/leitura.py --page "$ENX" --rec-dir "$D" --day-dir "$R" --players data/processed/players_regular.parquet \
             --teams data/processed/teams_regular.parquet --pbp-dir records/intel/pbp
+      - name: Contrato da página com o site FDH (auditoria do site, 12/12; camada, odd mínima única, múltipla sem pernas cortadas, origem da decisão, chance com uma casa)
+        # Último passo sobre o ENXUTO: só nomeia e cruza o que já foi decidido (motor, banca, múltipla registrada); não muda nenhum número.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          R="records/reports/$TARGET"
+          ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
+          if [ -z "$ENX" ]; then echo "CONTRATO SITE: nenhum ENXUTO novo nesta execução ($MODE)"; exit 0; fi
+          python ops_src/ops/site_contrato.py --page "$ENX"
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |
