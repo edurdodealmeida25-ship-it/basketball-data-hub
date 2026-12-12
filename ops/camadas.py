@@ -127,7 +127,8 @@ def boletim(reports_dir, date, fx, now=None):
     for tid, t0 in tip.items():
         q = d[(d.team_id == tid) & (d.report_utc < t0)]
         hoje = q[q.gd == pd.Timestamp(date)]
-        if len(hoje):
+        hoje = hoje[hoje.report_utc == hoje.report_utc.max()] if len(hoje) else hoje
+        if len(hoje) and (hoje.player_id.notna() & (hoje.status != "NOT_YET_SUBMITTED")).any():   # só vale se o time já enviou
             cur = hoje[hoje.report_utc == hoje.report_utc.max()]
             origem = "boletim da data"
             com_data.append(tid)

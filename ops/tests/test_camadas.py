@@ -119,6 +119,7 @@ def test_boletim_da_data_e_desfalque_conhecido(tmp_path):
             ["2026-12-10 17:30", "", "12/10/2026", "07:00", "ATL@BOS", "BOS", B, "Um, Rival", OPP1, "exact", "Questionable", "Ankle", "", "u"],
             ["2026-12-10 17:30", "", "12/10/2026", "07:00", "ATL@BOS", "ATL", A, "Um, Estrela", STAR, "exact", "Out", "Rest", "", "u"],
             ["2026-12-10 18:30", "", "12/13/2026", "07:30", "ATL@BOS", "ATL", A, "Um, Estrela", STAR, "exact", "Probable", "Rest", "", "u"]]
+    rows.append(["2026-12-10 18:30", "", "12/13/2026", "07:30", "ATL@BOS", "BOS", B, None, None, "", "NOT_YET_SUBMITTED", "", "", "u"])
     pd.DataFrame(rows, columns=cols).to_csv(d / "injury_report_x.csv", index=False)
     fx = pd.DataFrame([dict(game_id="espn:9", home_team_id=B, away_team_id=A, start_utc="2026-12-14T00:30:00+00:00")])
     S, res = CM.boletim(d, DATE, fx, now=NOW)
@@ -126,6 +127,7 @@ def test_boletim_da_data_e_desfalque_conhecido(tmp_path):
     assert st[STAR] == ("probable", "boletim da data")                    # boletim da própria data vence o antigo
     assert st[OUTP] == ("out", "último boletim (desfalque conhecido)")    # sem boletim da data: só FORA conta
     assert OPP1 not in st                                                  # dúvida antiga não vira desfalque
+    # BOS aparece no boletim da data só como "não enviado": continua valendo o último boletim (Rival Fora fora)
     assert res["times_com_boletim_da_data"] == [A]
 
 
