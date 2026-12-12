@@ -32,6 +32,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,6 +48,11 @@ METRIC = {"player points": "pts", "player rebounds": "reb", "player assists": "a
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
 DAY_CAP = int(os.environ.get("ODDSBR_DAY_CAP", "600"))
 MONTH_CAP = int(os.environ.get("ODDSBR_MONTH_CAP", "40000"))   # plano: 50 mil; reserva de 10 mil para testes e imprevistos
+# Odd mínima ajustada pelo mercado (Eduardo 12/12, SÓ REGISTRO PARALELO; a seleção oficial segue com a odd mínima do motor).
+# chance ajustada = PESO × chance do motor + (1 − PESO) × chance do mercado; odd mínima ajustada = max(PISO, 1 ÷ chance ajustada).
+# Peso de partida 0,5; revisão só depois de ~2 semanas de auditoria (o peso que deixar o esperado mais perto do real).
+AJ_PESO = 0.5
+AJ_PISO = 1.30
 MATCH_MIN = 45                                                   # evento da casa até 45 min do horário do nosso jogo
 
 
@@ -162,7 +168,79 @@ def sgo_prices(out, prefix, stamp):
     return res
 
 
-def compare(sel, evs, snaps, fetched_at, sgo=None):
+def no_vig(o_side, o_over, o_under):
+    """(1 ÷ odd do lado) ÷ (1 ÷ odd do Over + 1 ÷ odd do Under)."""
+    try:
+        return (1 / float(o_side)) / (1 / float(o_over) + 1 / float(o_under))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def sgo_consensus(out, prefix, stamp):
+    """Consenso da SportsGameOdds (bookOverUnder/bookOdds) da mesma execução: {(jogador, métrica): (linha, odd over, odd under)}."""
+    from odds_compare import american_to_decimal
+    f = Path(out) / f"{prefix}_ODDS_RAW_{stamp}.json"
+    res = {}
+    if not f.exists():
+        return res
+    try:
+        body = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return res
+    stat = dict(points="pts", rebounds="reb", assists="ast", threePointersMade="fg3m")
+    for ev in body.get("data") or []:
+        odds = ev.get("odds") or {}
+        for pid, pl in (ev.get("players") or {}).items():
+            nm = pl.get("name") or f"{pl.get('firstName', '')} {pl.get('lastName', '')}"
+            for sid, m in stat.items():
+                ov, un = odds.get(f"{sid}-{pid}-game-ou-over") or {}, odds.get(f"{sid}-{pid}-game-ou-under") or {}
+                try:
+                    L = float(ov.get("bookOverUnder"))
+                    if float(un.get("bookOverUnder")) != L:
+                        continue
+                except (TypeError, ValueError):
+                    continue
+                oo, uu = american_to_decimal(ov.get("bookOdds")), american_to_decimal(un.get("bookOdds"))
+                if oo and uu:
+                    res[(name_key(nm), m)] = (L, oo, uu)
+    return res
+
+
+def market_chance(table, pk, metric, side, line, cons, eid=None):
+    """Chance do mercado no lado e na linha exata, nesta ordem (Eduardo 12/12), devolvendo (chance, método):
+      'betano'                       a Betano tem Over e Under nessa linha: sem margem pelos dois lados;
+      'sgo_consenso'                 consenso da SportsGameOdds na mesma linha, com os dois lados;
+      'betano_degrau_margem_principal' só Over, degrau da escada da Betano: (1 ÷ odd do degrau) ÷ (soma das probabilidades
+                                     implícitas da linha principal da Betano do mesmo jogador e mercado);
+      None                           sem chance do mercado (a chance ajustada fica vazia)."""
+    sd = side.lower()
+    books = [d for k, d in table.items() if k[1] == "betano" and k[2] == pk and k[3] == metric and (eid is None or k[0] == eid)]
+    for d in books:
+        o, u = d.get(("over", line)), d.get(("under", line))
+        if o and u:
+            return no_vig(o[0] if sd == "over" else u[0], o[0], u[0]), "betano"
+    c = cons.get((pk, metric))
+    if c and c[0] == line:
+        return no_vig(c[1] if sd == "over" else c[2], c[1], c[2]), "sgo_consenso"
+    if sd == "over":
+        for d in books:
+            deg = d.get(("over", line))
+            ml = main_line(d)
+            if deg and ml is not None and d.get(("over", ml)) and d.get(("under", ml)):
+                over_round = 1 / d[("over", ml)][0] + 1 / d[("under", ml)][0]
+                return min(0.99, (1 / deg[0]) / over_round), "betano_degrau_margem_principal"
+    return None, None
+
+
+def ajuste(chance_motor, chance_mkt):
+    """(chance ajustada, odd mínima ajustada) ou (None, None) sem chance do mercado."""
+    if chance_mkt is None or chance_motor is None or not np.isfinite(chance_motor):
+        return None, None
+    ch = AJ_PESO * float(chance_motor) + (1 - AJ_PESO) * float(chance_mkt)
+    return round(ch, 4), round(max(AJ_PISO, 1 / ch), 2)
+
+
+def compare(sel, evs, snaps, fetched_at, sgo=None, cons=None):
     """Uma linha por degrau das seleções (jogador, métrica, lado, linha): Betano na mesma linha e lado, bet365 só no Over e só
     no degrau exato, a melhor das duas decide (status vale/nao_vale); sem a linha nas duas = sem_linha. Pinnacle e SGO ao lado."""
     sgo = sgo or {}
@@ -202,6 +280,9 @@ def compare(sel, evs, snaps, fetched_at, sgo=None):
         base.update(betano_odd=o_bt[0] if o_bt else None, bet365_odd=o_b3[0] if o_b3 else None, betano_linha_principal=ml,
                     betano_ts=o_bt[2] if o_bt else None, bet365_ts=o_b3[2] if o_b3 else None,
                     pinnacle_linha_principal=pml, pinnacle_odd=po[0] if po else None, pinnacle_odd_sem_margem=po[1] if po else None)
+        cm, fonte = market_chance(table, pk, r.metric, side, L, cons or {}, eid)
+        ca, oa = ajuste(float(r.chance), cm)
+        base.update(chance_mercado=None if cm is None else round(cm, 4), fonte_chance_mercado=fonte, chance_ajustada=ca, odd_min_ajustada=oa)
         cands = [(o[0], bk) for o, bk in ((o_bt, "betano"), (o_b3, "bet365")) if o]
         if not cands:
             if not bt and not b3:
@@ -211,6 +292,7 @@ def compare(sel, evs, snaps, fetched_at, sgo=None):
                 rows.append(dict(base, status="sem_linha", nota=f"{why} (linha principal da Betano: {ml if ml is not None else '—'})"))
             continue
         odd, bk = max(cands)
+        base["passaria_ajustada"] = None if oa is None else bool(odd >= oa)
         rows.append(dict(base, status="vale" if odd >= omin else "nao_vale", casa=bk, odd_casa=odd,
                          edge_pct=round(100 * (odd * float(r.chance) - 1), 1), nota="mesma linha e mesmo lado"))
     return pd.DataFrame(rows)
@@ -350,7 +432,7 @@ def coletar(z):
             raw_path.write_bytes(gzip.compress(json.dumps(dict(source="odds-api.net /v1", fetched_at_utc=fetched_at, mode=z.mode, calls=calls,
                                                                note="preço pós-modelo; nunca usado pelo motor", events=evs, snapshots=snaps),
                                                           ensure_ascii=False).encode("utf-8"), 9))
-    cmp = compare(sel, evs, snaps, fetched_at, sgo_prices(out, prefix, stamp))
+    cmp = compare(sel, evs, snaps, fetched_at, sgo_prices(out, prefix, stamp), sgo_consensus(out, prefix, stamp))
     if not cmp.empty:
         cmp.insert(0, "record_type", "POST_MODEL_ODDS_BR")
         cmp.insert(1, "mode", z.mode)
@@ -421,6 +503,49 @@ def abertura(z):
     pd.DataFrame(rows).to_csv(f, mode="a", header=not f.exists(), index=False)
     print(json.dumps(dict(abertura=d1, eventos=len(evs), betano_mapeados=sum(bool(r["betano_mapeado"]) for r in rows),
                           amostra=probe and dict(evento=probe["event_id"], betano=probe["betano_props"], bet365=probe["bet365_props"])), ensure_ascii=False))
+
+
+# ------------------------------------------------------------------ campos para o site (item 6 do pedido de 12/12)
+def anotar(D, day_dir, target, mode, stamp):
+    """Acrescenta a cada aposta (seleção do motor ou candidata da leitura) dos jogos ainda não iniciados: chance_mercado,
+    chance_ajustada (em %, como `prob`), odd_min_ajustada (texto com vírgula, como `odd`) e passaria_ajustada. Usa a coleta
+    ODDSBR da mesma edição (mesmo carimbo; senão a última do modo). Só registro paralelo: `prob` e `odd` não mudam."""
+    day_dir = Path(day_dir)
+    f = day_dir / f"BDH_{target}_{mode}_ODDSBR_RAW_{stamp}.json.gz"
+    if not f.exists():
+        fs = sorted(day_dir.glob(f"BDH_{target}_{mode}_ODDSBR_RAW_*.json.gz"), key=lambda p: p.stem.split("_")[-1])
+        if not fs:
+            return 0
+        f = fs[-1]
+    raw = json.loads(gzip.decompress(f.read_bytes()))
+    st = f.name.split("_ODDSBR_RAW_")[1].split(".")[0]
+    table = price_table(raw.get("snapshots") or {})
+    cons = sgo_consensus(day_dir, f"BDH_{target}_{mode}", st)
+    n = 0
+    for g in D.get("games", []):
+        if g.get("started"):
+            continue
+        for pk in g.get("picks", []):
+            try:
+                L, ch = float(pk["line"]), float(pk.get("prob")) / 100
+            except (KeyError, TypeError, ValueError):
+                continue
+            key = name_key(pk.get("n", ""))
+            cm, fonte = market_chance(table, key, pk.get("m"), str(pk.get("side", "")), L, cons)
+            ca, oa = ajuste(ch, cm)
+            pk["chance_mercado"] = None if cm is None else round(100 * cm)
+            pk["chance_ajustada"] = None if ca is None else round(100 * ca)
+            pk["odd_min_ajustada"] = None if oa is None else f"{oa:.2f}".replace(".", ",")
+            sd = str(pk.get("side", "")).lower()
+            prices = [d.get((sd, L)) for k, d in table.items() if k[2] == key and k[3] == pk.get("m") and k[1] == "betano"]
+            prices += [d.get(("over", L)) for k, d in table.items() if sd == "over" and k[2] == key and k[3] == pk.get("m") and k[1] == "bet365"]
+            best = max((p[0] for p in prices if p), default=None)
+            pk["passaria_ajustada"] = None if (oa is None or best is None) else bool(best >= oa)
+            pk["fonte_chance_mercado"] = fonte
+            n += 1
+    D.setdefault("meta", {})["odd_ajustada"] = dict(peso_motor=AJ_PESO, piso=AJ_PISO, coleta=f.name,
+                                                    nota="Registro paralelo (Eduardo 12/12): a seleção oficial segue com a odd mínima do motor.")
+    return n
 
 
 def main(argv=None):

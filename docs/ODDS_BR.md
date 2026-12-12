@@ -27,3 +27,18 @@ Banca, stakes, múltipla e agente de mercado continuam com a SportsGameOdds (sem
 - `ops/oddsbr_usage.csv`: créditos (1 por requisição). Tetos: 600/dia, 40 mil/30 dias (plano Starter: 50 mil/mês).
 
 Segredo: `ODDS_API_NET_KEY` (cabeçalho `X-API-Key`). Nada daqui entra no motor.
+
+## Odd mínima ajustada pelo mercado (registro paralelo, 12/12)
+
+- Chance do mercado, nesta ordem (método gravado em `fonte_chance_mercado`):
+  1. `betano`: a Betano tem os dois lados na linha exata, (1 ÷ odd do lado) ÷ (1 ÷ odd do Over + 1 ÷ odd do Under);
+  2. `sgo_consenso`: consenso da SportsGameOdds na mesma linha, com os dois lados;
+  3. `betano_degrau_margem_principal` (só Over, degraus): (1 ÷ odd do degrau) ÷ (soma das probabilidades da linha principal da Betano
+     do mesmo jogador e mercado) — Eduardo 12/12; a auditoria separa este método para ver se a margem estimada distorce o resultado;
+  4. senão, vazia (a chance ajustada fica vazia).
+- Chance ajustada = 0,5 × chance do motor + 0,5 × chance do mercado (`AJ_PESO`). Odd mínima ajustada = 1 ÷ chance ajustada, com piso de 1,30 (`AJ_PISO`).
+- Registro em cada degrau do ODDSBR_COMPARA (`chance_mercado`, `chance_ajustada`, `odd_min_ajustada`, `passaria_ajustada`) e em
+  `ops/selecoes_preco_br.csv` (com `retorno_ajustada`). Na página (objeto D do ENXUTO), cada aposta ganha `chance_ajustada`
+  (em %, como `prob`) e `odd_min_ajustada` (texto, como `odd`). A seleção oficial NÃO muda.
+- A auditoria compara as três versões (Betano/bet365 com a odd do motor, SportsGameOdds, odd ajustada): acerto, esperado,
+  real − esperado e retorno. O peso só é revisto depois de ~2 semanas.

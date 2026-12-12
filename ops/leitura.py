@@ -733,6 +733,14 @@ def main(argv=None):
     ctx = Ctx(p, target, names=names, status=status, zones=zones, offers=offers, abbr=rg.ABBR)
     reg = enrich(D, ctx, now=now, day_dir=a.day_dir, target=target, page_name=page.name)
     combos_reg = D.pop("_combos_reg", [])
+    try:   # Eduardo 12/12: chance ajustada pelo mercado e odd mínima ajustada (registro paralelo; prob/odd oficiais não mudam)
+        import odds_br as OB
+        st0 = re.search(r"(\d{8}T\d{6}Z)", page.name)
+        md0 = page.name.split(f"BDH_{target}_")[1].split("_")[0]
+        if st0:
+            print(json.dumps(dict(odd_ajustada=OB.anotar(D, a.day_dir, target, md0, st0.group(1)))))
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::leitura: odd ajustada", repr(ex))
     page.write_text(write_D(html, D), encoding="utf-8")
     st = re.search(r"(\d{8}T\d{6}Z)", page.name)
     mode = page.name.split(f"BDH_{target}_")[1].split("_")[0]

@@ -151,3 +151,52 @@ def test_game_without_br_collection_falls_back_to_sgo(tmp_path):
     g["target_date"], g["real"], g["resultado"], g["klass"], g["mode"], g["generated_at_utc"] = "2026-12-12", 15.0, "bateu", "x", "T60", ""
     x = BA.annotate(g, out, market=pd.DataFrame(columns=["key", "metric", "line", "odd_over", "odd_under", "fetched", "start"]))
     assert x.fonte_preco.iloc[0] == "sgo_reserva" and x.status_preco.iloc[0] == "vale"
+
+
+# ------------------------------------------------------------------ odd mínima ajustada pelo mercado (registro paralelo, 12/12)
+def test_adjusted_min_odd_betano_no_vig_and_floor():
+    s = sel([(1, "Cam Spencer", "pts", "Under", 16.5, 1.85), (1, "Cam Spencer", "pts", "Over", 19.5, 2.5)])
+    c = OB.compare(s, EVS, snaps(), "2026-12-12T23:00:00+00:00")
+    u = c[c.side == "Under"].iloc[0]
+    pm = (1 / 1.82) / (1 / 1.88 + 1 / 1.82)
+    assert abs(u.chance_mercado - round(pm, 4)) < 1e-9 and u.fonte_chance_mercado == "betano"
+    assert abs(u.chance_ajustada - round(0.5 * 0.6 + 0.5 * pm, 4)) < 1e-9
+    assert u.odd_min_ajustada == round(1 / u.chance_ajustada, 2) and u.passaria_ajustada == bool(1.82 >= u.odd_min_ajustada)
+    o = c[c.side == "Over"].iloc[0]   # degrau da escada: margem da linha principal da Betano (16.5: 1,88 / 1,82)
+    assert o.fonte_chance_mercado == "betano_degrau_margem_principal"
+    assert abs(o.chance_mercado - round((1 / 2.72) / (1 / 1.88 + 1 / 1.82), 4)) < 1e-9
+    s2 = sel([(1, "Cam Spencer", "pts", "Under", 18.5, 1.3)])   # Under fora da linha principal: sem chance do mercado
+    assert pd.isna(OB.compare(s2, EVS, snaps(), "2026-12-12T23:00:00+00:00").chance_mercado.iloc[0])
+    assert OB.ajuste(0.95, 0.95) == (0.95, 1.30)   # piso
+
+
+def test_adjusted_falls_back_to_sgo_consensus():
+    cons = {(OB.name_key("Cam Spencer"), "pts"): (19.5, 2.6, 1.5)}
+    s = sel([(1, "Cam Spencer", "pts", "Over", 19.5, 2.5)])
+    c = OB.compare(s, EVS, snaps(), "2026-12-12T23:00:00+00:00", cons=cons)
+    assert c.fonte_chance_mercado.iloc[0] == "sgo_consenso" and abs(c.chance_mercado.iloc[0] - round((1 / 2.6) / (1 / 2.6 + 1 / 1.5), 4)) < 1e-9
+
+
+def test_anotar_page_fields(tmp_path):
+    out, raw = _run_dir(tmp_path)
+    (out / "BDH_2026-12-12_T60_ODDSBR_RAW_20261212T225000Z.json.gz").write_bytes(raw.read_bytes())
+    D = dict(games=[dict(started=False, picks=[dict(n="Cam Spencer", m="pts", side="Under", line=16.5, prob=60, odd="1,67")]),
+                    dict(started=True, picks=[dict(n="Cam Spencer", m="pts", side="Under", line=16.5, prob=60)])])
+    assert OB.anotar(D, out, "2026-12-12", "T60", "20261212T225000Z") == 1
+    p = D["games"][0]["picks"][0]
+    assert p["chance_ajustada"] == 55 and p["odd_min_ajustada"] == "1,80" and p["passaria_ajustada"] is True and p["prob"] == 60
+    assert "chance_ajustada" not in D["games"][1]["picks"][0]
+
+
+def test_audit_adjusted_version(tmp_path):
+    out, raw = _run_dir(tmp_path)
+    OB.main(["coletar", "--out", str(out), "--mode", "T60", "--ledger", str(tmp_path / "u.csv"), "--raw-json", str(raw)])
+    g = sel([(1, "Cam Spencer", "pts", "Under", 16.5, 1.80)])
+    g["target_date"], g["real"], g["resultado"], g["klass"], g["mode"], g["generated_at_utc"] = "2026-12-12", 15.0, "bateu", "x", "T60", ""
+    x = BA.annotate(g, out, market=pd.DataFrame(columns=["key", "metric", "line", "odd_over", "odd_under", "fetched", "start"]))
+    assert x.status_preco.iloc[0] == "nao_vale" and pd.notna(x.chance_ajustada.iloc[0])   # oficial: odd mínima do motor (1,85) > Betano 1,82
+    passa = str(x.passaria_ajustada.iloc[0]).lower() == "true"
+    assert (abs(x.retorno_ajustada.iloc[0] - 0.82) < 1e-9) if passa else np.isnan(x.retorno_ajustada.iloc[0])
+    assert BA.record_prices_br(tmp_path, "2026-12-12", x)
+    h = BA.br_block_html(x, pd.read_csv(tmp_path / "ops" / "selecoes_preco_br.csv"))
+    assert "odd mínima ajustada" in h and "Real − esperado" in h
