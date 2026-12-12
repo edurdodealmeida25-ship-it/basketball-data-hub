@@ -7,7 +7,7 @@ diz o que aquele dia pode mostrar com honestidade. A edição de hoje (manhã, p
 | Camada | Dia | Conteúdo | Odds |
 |---|---|---|---|
 | `radar` | D+2 | jogos, projeções de minutos e estatísticas (V3 e V7.1 congelados), desfalques conhecidos, candidatas pela leitura esportiva | nenhuma (nenhuma consulta) |
-| `previa` | D+1 | o mesmo, com o boletim da própria data quando já existe e a linha da casa onde já existir | no máximo 1 consulta por dia (SportsGameOdds, mesmo orçamento e reserva da manhã) |
+| `previa` | D+1 | o mesmo, com o boletim da própria data quando já existe e a linha da casa onde já existir | 07h30 sem consulta; 23h30 com a consulta única do dia (SportsGameOdds, mesmo orçamento e reserva) |
 | `decisao` | D0 | a edição de hoje | como hoje |
 
 ## Regras do radar e da prévia
@@ -45,9 +45,13 @@ diz o que aquele dia pode mostrar com honestidade. A edição de hoje (manhã, p
 
 ## Horário
 
-O passo roda no **fim** da execução da manhã (PRELIMINAR), depois da entrega da edição de hoje, para não atrasar o D0. Ele termina
-antes das 7h40 de Brasília, e o site importa às 7h50. Na demonstração de 12/12, o tempo do passo está em
-`research/camadas_demo/out/LOG.txt`.
+- **07h30 (manhã)**: radar D+2 e prévia D+1, sem consulta de linhas. O passo roda no **fim** da execução da manhã (PRELIMINAR), depois
+  da entrega da edição de hoje, para não atrasar o D0, e leva cerca de 1,5–2 min (demonstração de 12/12). Termina antes das 7h40; o
+  site importa às 7h50.
+- **23h30 (noite)**: segunda prévia D+1, com a consulta única de linhas do dia. Decisão do Eduardo de 12/12: na demonstração, às 22h08
+  só 4 dos 8 jogos do dia seguinte já tinham linhas de jogador, e às 7h30 do dia anterior a cobertura tende a ser menor. O agendador
+  (`scheduler.previa_job`) dispara o modo `PREVIA` entre 23h30 e 02h00 de Brasília, até 3 tentativas, se ainda não houver
+  PREVIA_ENXUTO de D+1 gerada desde as 23h00. O job `previa_noite` não roda o motor do dia. O site importa às 23h40.
 
 ## Auditoria (manhã seguinte ao D0)
 

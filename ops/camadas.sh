@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # BDH — radar D+2 e prévia D+1 do site FDH (pedido de 12/12), uma vez por dia na manhã. Ver ops/camadas.py e docs/CAMADAS.md.
-# Uso (na raiz do checkout do motor congelado, como o workflow): bash ops_src/ops/camadas.sh <records> <data D0> [pasta ops]
+# Uso (na raiz do checkout do motor congelado, como o workflow): bash ops_src/ops/camadas.sh <records> <data D0> [pasta ops] [manha|noite]
+#   manha (07h30): radar D+2 e prévia D+1 SEM consulta de linhas.  noite (23h30, decisão do Eduardo de 12/12): só a prévia D+1, com a
+#   consulta única de linhas do dia (o site importa às 23h40).
 # Motor usado como está: scripts/project_v7.py --date <data do jogo> e ops/v71_probs.py. Trabalho em pasta temporária;
 # nos registros só entram reports/<data do jogo>/BDH_<data>_{RADAR,PREVIA}_* e camadas/<data>/<stamp>_<camada>/ (só acréscimo).
 set -uo pipefail
-REC=${1:?records}; T0=${2:?data D0}; OPS=${3:-ops_src/ops}
+REC=${1:?records}; T0=${2:?data D0}; OPS=${3:-ops_src/ops}; MODO=${4:-manha}
+DIAS="2 1"; [ "$MODO" = noite ] && DIAS="1"
 P=data/processed/players_regular.parquet; T=data/processed/teams_regular.parquet
 PBP=""; [ -d "$REC/intel/pbp" ] && PBP="--pbp-dir $REC/intel/pbp"
-for k in 2 1; do
+for k in $DIAS; do
   X=$(python -c "import datetime as d;print(d.date.fromisoformat('$T0')+d.timedelta(days=$k))")
   CAM=$([ "$k" = 2 ] && echo radar || echo previa)
   W=$(mktemp -d); OUT="$REC/reports/$X"
@@ -27,7 +30,7 @@ for k in 2 1; do
   python "$OPS/v71_probs.py" --players "$P" --teams "$T" --rec-dir "$W/proj" --out "$W/dist.csv" > /dev/null \
     || echo "::warning::CAMADAS $CAM: distribuições do V7.1 indisponíveis (sem chance, sem candidatas)"
   RAW=""
-  if [ "$CAM" = previa ]; then
+  if [ "$CAM" = previa ] && [ "$MODO" = noite ]; then
     L=$(python "$OPS/camadas.py" linhas --date "$X" --fixtures "$W/fixtures.csv" --out-dir "$OUT" --ledger "$REC/ops/odds_usage.csv" | tee /dev/stderr | grep -oP '^LINHAS \K.*' || true)
     [ -n "$L" ] && RAW="--raw $L"
   fi

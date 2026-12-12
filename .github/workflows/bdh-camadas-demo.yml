@@ -43,10 +43,12 @@ jobs:
           mkdir -p /tmp/rec/ops research/camadas_demo/out; cp records/ops/odds_usage.csv /tmp/rec/ops/ || true
           # reexecução: reaproveita a consulta de linhas já feita na demonstração (no máximo 1 por dia; não gasta outra)
           for f in research/camadas_demo/out/BDH_*_PREVIA_LINHAS_*.json; do [ -f "$f" ] || continue; X=$(basename "$f" | cut -d_ -f2); mkdir -p /tmp/rec/reports/$X; cp "$f" /tmp/rec/reports/$X/; done
-          mkdir -p research/camadas_demo/out/v1; mv research/camadas_demo/out/BDH_*_ENXUTO_* research/camadas_demo/out/BDH_*_REGISTRO_* research/camadas_demo/out/v1/ 2>/dev/null || true
+          mkdir -p research/camadas_demo/out/v2; mv research/camadas_demo/out/BDH_*_ENXUTO_* research/camadas_demo/out/BDH_*_REGISTRO_* research/camadas_demo/out/v2/ 2>/dev/null || true
           T0=$(TZ=America/New_York date +%F)
           START=$(date +%s)
-          bash ops/camadas.sh /tmp/rec "$T0" ops 2>&1 | tee research/camadas_demo/out/LOG.txt
+          bash ops/camadas.sh /tmp/rec "$T0" ops manha 2>&1 | tee research/camadas_demo/out/LOG.txt
+          echo "== noite (prévia D+1 com a consulta do dia; reaproveita a coleta já feita)" | tee -a research/camadas_demo/out/LOG.txt
+          bash ops/camadas.sh /tmp/rec "$T0" ops noite 2>&1 | tee -a research/camadas_demo/out/LOG.txt
           echo "DURACAO_S $(( $(date +%s) - START ))" | tee -a research/camadas_demo/out/LOG.txt
           cp /tmp/rec/reports/*/BDH_*_RADAR_* /tmp/rec/reports/*/BDH_*_PREVIA_* research/camadas_demo/out/ 2>/dev/null || true
           cp -r /tmp/rec/camadas research/camadas_demo/out/registros 2>/dev/null || true

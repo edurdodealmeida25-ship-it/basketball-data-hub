@@ -158,3 +158,21 @@ def test_decisao_e_filtros_de_edicao(tmp_path):
     (tmp_path / f"BDH_{DATE}_RADAR_ENXUTO_20261211T103300Z.html").write_text(
         LN.render(dict(games=[dict(id="atl-bos", picks=[dict(leitura={})], started=False)], search=[], meta={})))
     assert LT.prev_leituras(tmp_path, DATE, f"BDH_{DATE}_T60_ENXUTO_20261213T230000Z.html") == {}
+
+
+def test_agendador_previa_da_noite(tmp_path):
+    import scheduler as SC
+    d1 = tmp_path / "reports" / "2026-12-13"
+    d1.mkdir(parents=True)
+    at = lambda s: pd.Timestamp(s)   # noqa: E731
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-12T22:00:00Z"))[0] is None          # 19h BRT: cedo
+    j, s = SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:31:00Z"))                     # 23h31 BRT
+    assert j == dict(mode="PREVIA", window_min=0) and s["game_id"] == "previa"
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:31:00Z"), frozenset({("previa", "PREVIA")}))[0] is None
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:31:00Z"), tentativas=3)[0] is None
+    (d1 / "BDH_2026-12-13_PREVIA_ENXUTO_20261212T103300Z.html").write_text("x")              # a da manhã não conta
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:40:00Z"))[0] is not None
+    (d1 / "BDH_2026-12-13_PREVIA_ENXUTO_20261213T023500Z.html").write_text("x")              # a da noite já saiu
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:40:00Z"))[0] is None
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T04:30:00Z"))[0] is None          # 01h30 BRT, já feita
+    assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T05:10:00Z"))[0] is None          # 02h10 BRT: fora da janela
