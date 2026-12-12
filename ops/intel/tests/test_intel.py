@@ -393,7 +393,9 @@ def test_engine_and_operation_preserved():
                # Edição pós-escalação (11/12, site FDH): página e registro próprios; não grava seleção, banca nem stakes
                "ops/pos_escalacao.", "ops/tests/test_pos_escalacao.py", "docs/POS_ESCALACAO.md", "research/posesc_demo/", ".github/workflows/bdh-posesc-demo.yml",
                # Camadas radar D+2 / prévia D+1 (12/12, site FDH): páginas e registro próprios; no ENXUTO de hoje só meta.camada = "decisao"
-               "ops/camadas.", "ops/tests/test_camadas.py", "docs/CAMADAS.md", "ops/ui/lean.py", "research/camadas_demo/", ".github/workflows/bdh-camadas-demo.yml")
+               "ops/camadas.", "ops/tests/test_camadas.py", "docs/CAMADAS.md", "ops/ui/lean.py", "research/camadas_demo/", ".github/workflows/bdh-camadas-demo.yml",
+               # Preço Betano/bet365 na A1 (decisão do Eduardo 12/12): coletor próprio pós-modelo + troca da fonte do status A1 na auditoria
+               "ops/odds_br.", "ops/tests/test_odds_br.py", "ops/book_audit.py", "ops/routine.py", "docs/ODDS_BR.md")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout
