@@ -20,7 +20,8 @@
    "chance_antes": 0.62,
    "chance_depois": 0.56,
    "minutos_delta": 2.2,
-   "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz; rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz",
+   "base": "Keldon Johnson: rotação por posição (0 jogos sem ele); Luke Kornet: rotação por posição (1 jogos sem ele)",
+   "referencia": "ajuste sobre a redistribuição proporcional que o motor já faz",
    "marca": "escalação confirmada",
    "nota": "Só auditoria: não muda a chance nem a seleção. Assistências reais (sem assistências potenciais)."
   },
@@ -38,7 +39,8 @@
    "chance_antes": 0.56,
    "chance_depois": 0.501,
    "minutos_delta": 1.9,
-   "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz; rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz",
+   "base": "Keldon Johnson: rotação por posição (0 jogos sem ele); Luke Kornet: rotação por posição (1 jogos sem ele)",
+   "referencia": "ajuste sobre a redistribuição proporcional que o motor já faz",
    "marca": "escalação confirmada",
    "nota": "Só auditoria: não muda a chance nem a seleção. Assistências reais (sem assistências potenciais)."
   }
@@ -276,7 +278,7 @@
       "ast": 2.2,
       "reb": 5.16
      },
-     "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz"
+     "base": "rotação por posição (0 jogos sem ele)"
     },
     {
      "saiu": "Luke Kornet",
@@ -294,7 +296,7 @@
       "ast": 1.125,
       "reb": 3.4125
      },
-     "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz"
+     "base": "rotação por posição (1 jogos sem ele)"
     }
    ],
    "soma_ajuste": {
