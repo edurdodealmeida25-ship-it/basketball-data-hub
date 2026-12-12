@@ -184,6 +184,7 @@ def test_anotar_page_fields(tmp_path):
                     dict(started=True, picks=[dict(n="Cam Spencer", m="pts", side="Under", line=16.5, prob=60)])])
     assert OB.anotar(D, out, "2026-12-12", "T60", "20261212T225000Z") == 1
     p = D["games"][0]["picks"][0]
+    assert p["casa"] == "Betano" and p["odd_casa"] == "1,82"
     assert p["chance_ajustada"] == 55 and p["odd_min_ajustada"] == "1,80" and p["passaria_ajustada"] is True and p["prob"] == 60
     assert "chance_ajustada" not in D["games"][1]["picks"][0]
 
