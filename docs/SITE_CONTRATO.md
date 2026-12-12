@@ -44,3 +44,25 @@ banca. Uma perna de múltipla marcada assim não derruba a múltipla, porque pas
 
 Perna de múltipla avaliada como aposta simples (caso Edey): segue a regra de qualquer aposta. Fica aprovada só se a odd da casa
 pagar a odd mínima da banca (`om`); sem preço, fica condicional; abaixo disso, é cortada. O agente já fazia assim, então nada mudou.
+
+## Onda 1 dos pontos NBA do site (Eduardo, 12/12 19:23Z) — `ops/site_campos.py`
+
+Só expõe no D o que a edição já coletou (escalações da NBA, boletim, coleta Betano/bet365, odds do jogo da SGO, base de times).
+Nada muda projeção, chance, seleção, banca, stakes ou múltipla. Jogo já iniciado fica com o retrato da edição anterior.
+
+| Ponto | Onde | Campo | O que é |
+|---|---|---|---|
+| NBA-13 | `meta` | `edicao` | `manha`, `t60`, `t30`, `t15`, `posesc`, `previa_d1`, `radar_d2` (nome estável; `kind` segue só para exibir) |
+| NBA-13 | `meta` | `experimental` | `true` na T-15 |
+| NBA-01 | aposta e jogador da busca | `disp` | `{status, boletim_et, inativo, titular_previsto, titular_confirmado, escalacao_status, escalacao_utc, restricao_min: null, chance_jogar: null, fonte_restricao: "indisponivel"}` |
+| NBA-01 | aposta | `revisao` | `{motivo, desde}` ou null. Regra congelada do agente de disponibilidade: jogador fora/provável desfalque/inativo/em dúvida; titular projetado (≥ 28 min) fora do quinteto; colega importante (≥ 24 min) fora/dúvida com mudança nova desde a manhã |
+| NBA-09 | aposta | `cobertura` | `ok`, `coleta_pendente`, `falha_fornecedor`, `nao_aberto`, `jogador_sem_linha`, `sem_correspondencia`, `suspenso`, `expirada` (cotação com mais de 90 min na coleta, o limite da INTEL) |
+| NBA-09 | aposta | `cobertura_casa`, `coleta_utc` | sempre "Betano/bet365" (a casa oficial desde 12/12) e o horário da coleta |
+| NBA-10 | aposta | `escada_casa` | `[{linha, over, casa_over, under, casa_under}]` (Betano com os dois lados; bet365 só Over) |
+| NBA-10 | aposta | `linha_principal` | linha principal da Betano (a que tem Over e Under) |
+| NBA-07 | `games[].head` | `roteiro` | `{spread, favorito, total, fonte_odds, coleta_odds, saldo100, lider_saldo, ritmo, ritmo_faixa80, risco_blowout, b2b, descanso_dias, descritivo: true}` |
+| NBA-07 | aposta | `depende_jogo_disputado` | `true` em Over de quem projeta ≥ 28 min com risco médio ou alto |
+
+`risco_blowout` (descritivo, não validado): alto com handicap ≥ 9,5 (o corte da leitura); médio com saldo por 100 posses ≥ 8
+(o corte do texto "risco de placar elástico") ou handicap ≥ 6,5; baixo quando há dado e nada disso; null sem dado.
+Na manhã a Betano não é consultada: `cobertura` sai `coleta_pendente`.
