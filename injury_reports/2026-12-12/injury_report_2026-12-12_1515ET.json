@@ -1,0 +1,27 @@
+{
+  "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_15PM.pdf",
+  "report_time_et": "2026-12-12 15:15",
+  "fetched_at_utc": "2026-12-12T20:22:05.284715+00:00",
+  "sha256": "26e360745062f6b8fe635b8fbbeec540a19afddbb8a2a46e954a75fa9f8a4283",
+  "bytes": 96524,
+  "rows": 91,
+  "by_status": {
+    "Out": 59,
+    "Questionable": 13,
+    "Available": 4,
+    "Probable": 1,
+    "Doubtful": 3,
+    "NOT_YET_SUBMITTED": 11
+  },
+  "teams": 27,
+  "games": 14,
+  "id_match": {
+    "exato": 75,
+    "nao_encontrado": 3,
+    "exato_ordem_invertida": 2,
+    "sem_jogador": 11
+  },
+  "reason_method": "posicao_na_pagina",
+  "name_registry_sha256": "656d716226ad3a9a466698298a2c8f44d762a09e0d7b8faf62af0109fd959502",
+  "lineups": "não coletadas: a base e esta rotina não têm fonte oficial de escalações validada"
+}
