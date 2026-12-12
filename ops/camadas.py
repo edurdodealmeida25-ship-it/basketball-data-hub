@@ -310,6 +310,14 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
         except Exception as ex:   # noqa: BLE001
             print("::warning::camadas: zonas indisponíveis", repr(ex))
     ctx = LT.Ctx(p, date, names=names, status=status, zones=zones, offers=offs, abbr=abbr)
+    # redistribuição por desfalque (ops/desfalque.py, SÓ AUDITORIA): na prévia, só quem está FORA no boletim da data ("desfalque confirmado").
+    # O motor já conhece esses desfalques (status_pre_jogo) → o ajuste é a diferença entre as divisões e soma zero no time.
+    conf = {}
+    if camada == "previa" and "origem" in S.columns:
+        for r in S[(S.status.astype(str).str.lower() == "out") & (S.origem == "boletim da data")].itertuples():
+            if pd.notna(r.player_id) and pd.notna(r.team_id):
+                conf.setdefault(int(r.team_id), {})[int(r.player_id)] = False
+    desf_reg = dict(escolhas=[], jogadores=[], times=[])
     season = ctx.cur
     tt = team_table(ctx.p)
     nm = lambda pid: names.get(pid, str(pid))   # noqa: E731
@@ -433,13 +441,23 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                 cands.append(pk)
         cands.sort(key=lambda x: (-x["leitura"]["pontos"], -(x.get("prob") or 0)))
         G["picks"] = cands[:C["max_por_jogo"]]
+        ab_conf = {t: conf[t] for t in (ctx.ab2id.get(A), ctx.ab2id.get(H)) if t in conf}
+        if ab_conf:
+            try:
+                import desfalque as DF
+                lads_ = {(x["n"], m): v.get("lad") for x in search if x["g"] == gname for m, v in (x.get("m") or {}).items()}
+                rg_ = DF.ajustar(dict(games=[G], search=search), ctx, {G["id"]: ab_conf}, lads_, "desfalque confirmado")
+                for k in desf_reg:
+                    desf_reg[k] += rg_[k]
+            except Exception as ex:   # noqa: BLE001
+                print("::warning::camadas: redistribuição por desfalque", repr(ex))
         for pk in G["picks"]:
             le = pk["leitura"]
             reg.append(dict(jogo=G["id"], sigla=f"{A}@{H}", inicio_utc=g.start_utc.isoformat(), jogador=pk["n"], pid=ctx.pid(pk["n"], pk["t"]),
                             time=pk["t"], adv=pk["o"], mk=pk["m"], lado=pk["side"], linha=pk["line"], linha_fonte=pk["linha_fonte"],
                             odd_casa=pk["odd_casa"], casa=pk["casa"], odd_motor=pk["odd_motor"], odd_min=pk["odd_min"], chance=pk["prob"],
                             v3=pk["v3"], med=pk["med"], minutos=pk["mn"], forca=le["forca"], pontos=le["pontos"], tese=le["tese"],
-                            fatores=le["fatores"], contra=le["contra"], redist=pk.get("redist")))
+                            fatores=le["fatores"], contra=le["contra"], redist=pk.get("redist"), ajuste_desfalque=pk.get("ajuste_desfalque")))
         games.append(G)
     st = stamp(now)
     page = f"BDH_{date}_{camada.upper()}_ENXUTO_{st}.html"
@@ -457,6 +475,11 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
     regf.write_text(json.dumps(dict(versao=CFG["versao"], camada=camada, data_jogo=date, gerada_utc=now.isoformat(timespec="seconds"), pagina=page,
                                     base_ate=D["meta"]["camadas"]["base_ate"], linhas=Path(raw).name if raw else None,
                                     jogos=len(games), desfalques=desf, itens=reg), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    if camada == "previa":
+        import desfalque as DF
+        (out_dir / f"BDH_{date}_PREVIA_DESFALQUE_{st}.json").write_text(json.dumps(dict(DF.meta(), camada="previa", data_jogo=date, pagina=page,
+                                                                                         gerada_utc=now.isoformat(timespec="seconds"), **desf_reg),
+                                                                                    ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     if records:
         R = Path(records) / "camadas" / date / f"{st}_{camada}"
         if not R.exists():
@@ -555,7 +578,7 @@ def auditar(records, day, p, ledger=None):
     if ledger:
         lf = Path(ledger)
         old = pd.read_csv(lf) if lf.exists() else pd.DataFrame()
-        if not (len(old) and day in set(old.target_date.astype(str))) and len(A):
+        if len(A) and A["real"].notna().any() and not (len(old) and "real" in old and old[old.target_date.astype(str) == day]["real"].notna().any()):   # só com resultados na base
             lf.parent.mkdir(parents=True, exist_ok=True)
             A.to_csv(lf, mode="a", header=not lf.exists(), index=False)
     return resumo(A)
@@ -598,17 +621,20 @@ def main(argv=None):
     a4.add_argument("--raw"); a4.add_argument("--pbp-dir")
     a5 = sub.add_parser("auditar"); a5.add_argument("--records", required=True); a5.add_argument("--day", required=True)
     a5.add_argument("--players", required=True); a5.add_argument("--teams", required=True); a5.add_argument("--ledger"); a5.add_argument("--out")
-    a6 = sub.add_parser("auditar-pendente", help="manhã: audita a rodada anterior (D0 = target − 1), uma vez")
+    a6 = sub.add_parser("auditar-pendente", help="manhã: audita as rodadas de D−3 a D−1 que já têm resultado na base, uma vez cada")
     a6.add_argument("--records", required=True); a6.add_argument("--target", required=True)
     a6.add_argument("--players", required=True); a6.add_argument("--teams", required=True)
     z = ap.parse_args(argv)
     if z.cmd == "auditar-pendente":
-        prev = str((pd.Timestamp(z.target) - pd.Timedelta(days=1)).date())
-        if not (Path(z.records) / "reports" / prev).is_dir():
-            print(f"CAMADAS (auditoria): sem pasta de {prev}")
-            return
-        return main(["auditar", "--records", z.records, "--day", prev, "--players", z.players, "--teams", z.teams,
-                     "--ledger", str(Path(z.records) / "ops" / "camadas_auditoria.csv"), "--out", str(Path(z.records) / "ops" / prev / "camadas_auditoria.json")])
+        # a base de resultados pode chegar um dia depois: tenta D−1, D−2 e D−3; o ledger só grava a rodada com resultados, uma vez
+        for k in (3, 2, 1):
+            prev = str((pd.Timestamp(z.target) - pd.Timedelta(days=k)).date())
+            if not (Path(z.records) / "reports" / prev).is_dir():
+                print(f"CAMADAS (auditoria): sem pasta de {prev}")
+                continue
+            main(["auditar", "--records", z.records, "--day", prev, "--players", z.players, "--teams", z.teams,
+                  "--ledger", str(Path(z.records) / "ops" / "camadas_auditoria.csv"), "--out", str(Path(z.records) / "ops" / prev / "camadas_auditoria.json")])
+        return
     if z.cmd == "calendario":
         now = datetime.now(timezone.utc)
         fx = calendario(z.date, now)
@@ -635,7 +661,11 @@ def main(argv=None):
         print(f"CAMADAS {z.camada}: {page.name} · {len(D['games'])} jogos · {len(cs)} candidatas {dict(Counter(pk['leitura']['forca'] for pk in cs))} · "
               f"{sum(1 for pk in cs if pk['odd_casa'])} com odd da casa · {len(D['desfalques'])} desfalques · registro {regf.name}")
     elif z.cmd == "auditar":
+        import leitura as LT
         import potential as PT
+        if LT.ja_auditada(z.ledger, z.day):
+            print(f"CAMADAS (auditoria): {z.day} já auditada")
+            return
         p, _ = PT.load(z.players, z.teams)
         R = auditar(z.records, z.day, p, z.ledger)
         if R is None:

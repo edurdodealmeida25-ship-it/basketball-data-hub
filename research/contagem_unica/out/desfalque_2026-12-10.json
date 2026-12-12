@@ -1,0 +1,38 @@
+{
+ "escolhas": 50,
+ "resolvidas": 49,
+ "acerto": 0.673,
+ "chance_sem": 0.643,
+ "chance_com": 0.672,
+ "brier_sem": 0.2269,
+ "brier_com": 0.229,
+ "erro_media_sem": 2.873,
+ "erro_media_com": 2.745,
+ "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo.",
+ "por_camada": {
+  "posesc": {
+   "escolhas": 50,
+   "resolvidas": 49,
+   "acerto": 0.673,
+   "chance_sem": 0.643,
+   "chance_com": 0.672,
+   "brier_sem": 0.2269,
+   "brier_com": 0.229,
+   "erro_media_sem": 2.873,
+   "erro_media_com": 2.745,
+   "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."
+  }
+ },
+ "acumulado": {
+  "escolhas": 50,
+  "resolvidas": 49,
+  "acerto": 0.673,
+  "chance_sem": 0.643,
+  "chance_com": 0.672,
+  "brier_sem": 0.2269,
+  "brier_com": 0.229,
+  "erro_media_sem": 2.873,
+  "erro_media_com": 2.745,
+  "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."
+ }
+}

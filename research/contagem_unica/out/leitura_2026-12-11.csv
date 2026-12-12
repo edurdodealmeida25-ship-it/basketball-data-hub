@@ -1,0 +1,6 @@
+day,jogador,mk,lado,linha,origem,forca,forca_unica,tirou_ponto,chance,chance_redist,bateu
+2026-12-11,Paul George,pts,Under,21.5,motor,forte,forte,False,0.67,,
+2026-12-11,Sam Hauser,pts,Under,8.5,motor,forte,forte,False,0.64,,
+2026-12-11,Payton Pritchard,reb,Under,3.5,leitura,moderada,moderada,False,0.67,,
+2026-12-11,Victor Wembanyama,ast,Under,3.5,leitura,moderada,moderada,False,0.62,,
+2026-12-11,De'Aaron Fox,fg3m,Under,1.5,leitura,moderada,moderada,False,0.69,,

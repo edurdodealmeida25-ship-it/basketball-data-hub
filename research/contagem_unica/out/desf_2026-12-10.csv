@@ -1,0 +1,51 @@
+target_date,tipo,camada,jogo,jogador,mk,lado,linha,saiu,media_antes,media_depois,chance_sem,chance_com,real,bateu
+2026-12-10,escolha,posesc,det-phi,VJ Edgecombe,reb,Under,6.5,"Dean Wade, Jaylen Brown",5.0,4.88,0.66,0.673,3.0,True
+2026-12-10,escolha,posesc,det-phi,Joel Embiid,ast,Over,4.5,"Dean Wade, Jaylen Brown",6.9,7.18,0.83,0.874,2.0,False
+2026-12-10,escolha,posesc,det-phi,Tyrese Maxey,fg3m,Under,2.5,"Dean Wade, Jaylen Brown",1.3,1.22,0.77,0.784,0.0,True
+2026-12-10,escolha,posesc,det-phi,LeBron James,pts,Over,17.5,"Dean Wade, Jaylen Brown",22.0,21.09,0.66,0.613,12.0,False
+2026-12-10,escolha,posesc,ind-was,Ivica Zubac,reb,Over,8.5,Quenton Jackson,10.0,9.45,0.62,0.561,13.0,True
+2026-12-10,escolha,posesc,ind-was,Andrew Nembhard,pts,Under,13.5,Quenton Jackson,10.4,9.52,0.67,0.722,4.0,True
+2026-12-10,escolha,posesc,ind-was,T.J. McConnell,reb,Under,2.5,Quenton Jackson,1.8,1.68,0.66,0.678,1.0,True
+2026-12-10,escolha,posesc,ind-was,Obi Toppin,ast,Under,1.5,Quenton Jackson,1.1,1.24,0.64,0.597,0.0,True
+2026-12-10,escolha,posesc,nyk-cha,Karl-Anthony Towns,reb,Under,13.5,OG Anunoby,12.0,11.81,0.62,0.635,10.0,True
+2026-12-10,escolha,posesc,nyk-cha,Josh Hart,ast,Over,4.5,OG Anunoby,6.0,6.29,0.72,0.766,5.0,True
+2026-12-10,escolha,posesc,nyk-cha,Landry Shamet,pts,Under,11.5,OG Anunoby,10.3,10.88,0.65,0.61,15.0,False
+2026-12-10,escolha,posesc,cle-mia,Donovan Mitchell,pts,Over,23.5,Meleek Thomas,26.0,25.6,0.64,0.624,20.0,False
+2026-12-10,escolha,posesc,cle-mia,James Harden,pts,Over,18.5,Meleek Thomas,21.7,20.56,0.66,0.598,20.0,True
+2026-12-10,escolha,posesc,cle-mia,Jaylon Tyson,reb,Under,3.5,Meleek Thomas,2.7,2.87,0.66,0.631,3.0,True
+2026-12-10,escolha,posesc,nop-bkn,Trey Murphy III,pts,Over,14.5,Karlo Matković,17.0,17.8,0.63,0.673,22.0,True
+2026-12-10,escolha,posesc,nop-bkn,Jalen Green,pts,Under,13.5,Karlo Matković,10.7,10.57,0.68,0.687,12.0,True
+2026-12-10,escolha,posesc,nop-bkn,Noah Clowney,reb,Under,4.5,"Nolan Traore, Chaney Johnson, Moritz Wagner",3.6,3.47,0.65,0.667,3.0,True
+2026-12-10,escolha,posesc,cle-mia,James Harden,ast,Under,6.5,Meleek Thomas,5.9,5.49,0.62,0.673,4.0,True
+2026-12-10,escolha,posesc,cle-mia,Donovan Mitchell,fg3m,Under,2.5,Meleek Thomas,2.1,2.04,0.6,0.612,2.0,True
+2026-12-10,escolha,posesc,nop-bkn,Noah Clowney,pts,Over,9.5,"Nolan Traore, Chaney Johnson, Moritz Wagner",11.3,12.55,0.63,0.715,9.0,False
+2026-12-10,escolha,posesc,nop-bkn,Noah Clowney,fg3m,Over,1.5,"Nolan Traore, Chaney Johnson, Moritz Wagner",2.0,2.15,0.63,0.676,2.0,True
+2026-12-10,escolha,posesc,por-dal,Scoot Henderson,fg3m,Over,1.5,"Jrue Holiday, Damian Lillard",2.0,2.17,0.57,0.617,1.0,False
+2026-12-10,escolha,posesc,por-dal,Scoot Henderson,pts,Over,11.5,"Jrue Holiday, Damian Lillard",14.0,16.05,0.66,0.711,9.0,False
+2026-12-10,escolha,posesc,por-dal,Scoot Henderson,reb,Over,2.5,"Jrue Holiday, Damian Lillard",3.4,3.62,0.68,0.722,3.0,True
+2026-12-10,escolha,posesc,tor-mil,Ousmane Dieng,ast,Over,3.5,Myles Turner,4.1,4.41,0.68,0.739,1.0,False
+2026-12-10,escolha,posesc,tor-mil,Ousmane Dieng,reb,Over,3.5,Myles Turner,3.9,4.65,0.61,0.745,1.0,False
+2026-12-10,escolha,posesc,por-dal,Robert Williams III,reb,Over,5.5,"Jrue Holiday, Damian Lillard",7.1,6.33,0.66,0.557,10.0,True
+2026-12-10,escolha,posesc,okc-phx,Aday Mara,pts,Over,9.5,"Josh Dix, Jaylin Williams",12.0,12.17,0.64,0.651,10.0,True
+2026-12-10,escolha,posesc,okc-phx,Isaiah Hartenstein,reb,Over,9.5,"Josh Dix, Jaylin Williams",11.0,10.9,0.66,0.651,12.0,True
+2026-12-10,escolha,posesc,okc-phx,Aday Mara,reb,Over,7.5,"Josh Dix, Jaylin Williams",8.0,8.07,0.58,0.588,12.0,True
+2026-12-10,escolha,posesc,okc-phx,Kenrich Williams,pts,Over,7.5,"Josh Dix, Jaylin Williams",9.0,9.11,0.62,0.627,8.0,True
+2026-12-10,escolha,posesc,okc-phx,Alex Caruso,pts,Over,7.5,"Josh Dix, Jaylin Williams",9.0,9.2,0.62,0.634,5.0,False
+2026-12-10,escolha,posesc,den-gsw,Jamal Murray,fg3m,Over,2.5,Spencer Jones,3.9,3.96,0.72,0.735,1.0,False
+2026-12-10,escolha,posesc,den-gsw,Christian Braun,reb,Under,4.5,Spencer Jones,3.9,3.82,0.63,0.642,4.0,True
+2026-12-10,escolha,posesc,min-sac,Jonathan Kuminga,pts,Over,13.5,"LaMelo Ball, Joan Beringer",15.0,13.37,0.61,0.513,9.0,False
+2026-12-10,escolha,posesc,min-sac,Rudy Gobert,pts,Over,8.5,"LaMelo Ball, Joan Beringer",10.0,13.36,0.62,0.736,11.0,True
+2026-12-10,escolha,posesc,min-sac,Terrence Shannon Jr,pts,Over,12.5,"LaMelo Ball, Joan Beringer",15.0,13.1,0.64,0.519,13.0,True
+2026-12-10,escolha,posesc,min-sac,Trey Lyles,pts,Over,6.5,"LaMelo Ball, Joan Beringer",8.0,7.59,0.62,0.589,10.0,True
+2026-12-10,escolha,posesc,min-sac,Bones Hyland,fg3m,Over,2.5,"LaMelo Ball, Joan Beringer",3.2,4.32,0.64,0.899,6.0,True
+2026-12-10,escolha,posesc,min-sac,Jaden McDaniels,pts,Under,17.5,"LaMelo Ball, Joan Beringer",15.9,13.35,0.64,0.766,7.0,True
+2026-12-10,escolha,posesc,min-sac,Precious Achiuwa,pts,Over,9.5,Zach LaVine,11.8,12.16,0.63,0.655,9.0,False
+2026-12-10,escolha,posesc,uta-lal,Jaxson Hayes,reb,Over,5.5,"Josh Green, Svi Mykhailiuk",7.0,7.23,0.65,0.678,2.0,False
+2026-12-10,escolha,posesc,uta-lal,Ace Bailey,fg3m,Over,1.5,"Josh Green, Svi Mykhailiuk",1.9,1.85,0.61,0.597,2.0,True
+2026-12-10,escolha,posesc,den-gsw,DeMar DeRozan,pts,Over,9.5,Spencer Jones,10.9,10.98,0.62,0.625,15.0,True
+2026-12-10,escolha,posesc,den-gsw,Draymond Green,pts,Over,3.5,De'Anthony Melton,4.0,3.66,0.57,0.54,,
+2026-12-10,escolha,posesc,den-gsw,Charles Bassey,reb,Under,6.5,De'Anthony Melton,5.0,4.46,0.66,0.728,9.0,False
+2026-12-10,escolha,posesc,den-gsw,Charles Bassey,pts,Under,8.5,De'Anthony Melton,7.1,6.58,0.57,0.605,14.0,False
+2026-12-10,escolha,posesc,min-sac,Bones Hyland,reb,Over,2.5,"LaMelo Ball, Joan Beringer",3.0,4.06,0.62,0.836,3.0,True
+2026-12-10,escolha,posesc,min-sac,Bones Hyland,pts,Over,15.5,"LaMelo Ball, Joan Beringer",15.9,20.93,0.57,0.863,21.0,True
+2026-12-10,escolha,posesc,min-sac,Domantas Sabonis,ast,Under,4.5,Zach LaVine,4.4,4.17,0.59,0.624,1.0,True
