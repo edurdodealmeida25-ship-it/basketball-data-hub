@@ -301,7 +301,7 @@ jobs:
           R="records/reports/$TARGET"
           ENX=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_${MODE}_ENXUTO_*.html" | sort | tail -1)
           if [ -z "$ENX" ]; then echo "CONTRATO SITE: nenhum ENXUTO novo nesta execução ($MODE)"; exit 0; fi
-          python ops_src/ops/site_contrato.py --page "$ENX" --day-dir "$R" --teams data/processed/teams_regular.parquet
+          python ops_src/ops/site_contrato.py --page "$ENX" --day-dir "$R" --teams data/processed/teams_regular.parquet --players data/processed/players_regular.parquet
       - name: Gravar registros e relatórios (só acrescenta arquivos)
         if: always()
         run: |

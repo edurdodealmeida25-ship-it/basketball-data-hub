@@ -66,3 +66,15 @@ Nada muda projeção, chance, seleção, banca, stakes ou múltipla. Jogo já in
 `risco_blowout` (descritivo, não validado): alto com handicap ≥ 9,5 (o corte da leitura); médio com saldo por 100 posses ≥ 8
 (o corte do texto "risco de placar elástico") ou handicap ≥ 6,5; baixo quando há dado e nada disso; null sem dado.
 Na manhã a Betano não é consultada: `cobertura` sai `coleta_pendente`.
+
+## Onda 2 (Eduardo, 12/12 19:32Z) — `ops/site_onda2.py`
+
+| Ponto | Onde | Campo | O que é |
+|---|---|---|---|
+| NBA-02 | jogador da busca | `mudanca` | `{de_edicao, de_min, para_min, mercados: {pts: {de, para}, ...}, motivo, detalhe}` quando os minutos ou alguma média mudaram desde a edição anterior do dia |
+| NBA-02 | aposta | `mudanca` | `{de_edicao, de_linha, para_linha, de_odd, para_odd, de_media, para_media, de_min, para_min, motivo, detalhe}` |
+| NBA-02 | — | `motivo` | `status`, `desfalque_companheiro`, `escalacao`, `mercado` (só linha/odd) ou `base`, por regra fixa nessa ordem. Substitui o motivo que o site deduzia |
+| NBA-05 | aposta | `fatores_mercado` | componentes com `{temporada, recente (últimos 5), projetado, tipo}`: pontos = `minutos, fga, fta, uso (proxy), ts`; rebotes = `minutos, reb36, oreb, dreb, parcela_time, oportunidades (proxy)`; assistências = `minutos, ast36, aproveitamento_colegas (proxy)`; 3PM = `minutos, fg3a, fg3a36, fg3_pct, defesa (rank, proxy)`; mais `n_jogos` e `projecao_mercado`. Sem tracking: nada de assistências potenciais |
+| NBA-11 | aposta | `correlacoes` | `[{com, tipo, conjunta, independente, lift, n}]`; tipos `mesmo_jogador`, `mesmo_desfalque`, `ast_pts_colega`, `reb_mesma_rotacao`, `frequencia_conjunta` (lift encolhido da leitura ≥ 10% longe de 1) |
+| NBA-11 | `multi.multis[]` | `correlacao`, `chance_ajustada_correlacao` | "nenhuma relevante" ou "pernas do mesmo jogo"; o ajuste fica null: **só marca, a chance da múltipla não muda até a P2 ser validada** |
+| NBA-04 | aposta | `alerta_retorno` | `[{quem, jogos_sem, jogos_com, faltou_ultimos, prod_sem, prod_com, metrica, experimental: true}]`: colega (≥ 20 min) que faltou em ≥ 2 dos últimos 5 jogos do time e não está fora agora, com produção do jogador ≥ 10% maior sem ele (≥ 3 jogos de cada lado). Só alerta |

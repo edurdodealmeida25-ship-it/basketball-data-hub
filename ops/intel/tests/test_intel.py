@@ -401,7 +401,9 @@ def test_engine_and_operation_preserved():
                # Uma linha por tese na banca (Eduardo 12/12 18:33Z)
                "agente_mercado_portatil/agente_mercado/banca.py",
                # Onda 1 do site (12/12 19:23Z): só expõe no D o que já foi coletado (disp, cobertura, escada da casa, roteiro)
-               "ops/site_campos.", "ops/tests/test_site_campos.py")
+               "ops/site_campos.", "ops/tests/test_site_campos.py",
+               # Ondas 2 e 3 do site (12/12 19:32Z): só descrevem; correlações só marcam; pós-jogo e promovidos com página/campos próprios
+               "ops/site_onda2.", "ops/tests/test_site_onda2.py", "ops/posjogo.", "ops/tests/test_posjogo.py")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout

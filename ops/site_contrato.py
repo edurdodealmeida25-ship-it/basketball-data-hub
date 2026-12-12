@@ -196,7 +196,7 @@ def write_D(html: str, D: dict) -> str:
     return html[:a] + json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + html[b:]
 
 
-def aplicar_pagina(path, day_dir=None, teams=None) -> dict:
+def aplicar_pagina(path, day_dir=None, teams=None, players=None) -> dict:
     p = Path(path)
     html = p.read_text(encoding="utf-8")
     D, _, _ = read_D(html)
@@ -204,7 +204,7 @@ def aplicar_pagina(path, day_dir=None, teams=None) -> dict:
     r = normalizar(D, banca, p.name)
     try:   # onda 1 do site (12/12): disp/revisao, cobertura, escada da casa, roteiro; só expõe o que já foi coletado
         import site_campos as SCP
-        r["onda1"] = SCP.aplicar(D, p.name, day_dir=day_dir, teams=teams)
+        r["onda1"] = SCP.aplicar(D, p.name, day_dir=day_dir, teams=teams, players=players)
     except Exception as ex:   # noqa: BLE001
         print("::warning::contrato do site: campos da onda 1", repr(ex))
     html = write_D(html, D)
@@ -219,9 +219,10 @@ def main(argv=None):
     ap.add_argument("--page", required=True, nargs="+")
     ap.add_argument("--day-dir", help="pasta do dia (escalação, disponibilidade e coleta da Betano/bet365 da edição)")
     ap.add_argument("--teams", help="base de times (parquet) para dias de descanso")
+    ap.add_argument("--players", help="base de jogadores (parquet): fatores por mercado e alerta de retorno")
     a = ap.parse_args(argv)
     for f in a.page:
-        r = aplicar_pagina(f, a.day_dir, a.teams)
+        r = aplicar_pagina(f, a.day_dir, a.teams, a.players)
         print("CONTRATO SITE:", Path(f).name, json.dumps(r, ensure_ascii=False))
         for x in r["avisos"]:
             print("::warning::contrato do site:", x)
