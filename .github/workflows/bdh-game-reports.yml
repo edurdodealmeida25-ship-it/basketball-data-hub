@@ -145,6 +145,18 @@ jobs:
           [ -d "records/reports/$PREV" ] || exit 0
           python ops_src/ops/leitura.py auditar --day-dir "records/reports/$PREV" --day "$PREV" --players data/processed/players_regular.parquet \
             --teams data/processed/teams_regular.parquet --ledger records/ops/leitura_auditoria.csv --out "records/ops/$PREV/leitura_auditoria.json"
+      - name: Auditoria da edição pós-escalação da rodada anterior (manhã; minutos normal × completo × sem E1; calibração das chances)
+        # Decisão do Eduardo de 12/12: pós-escalação só informação e auditoria (~2 semanas). Ledger por acréscimo.
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=1))")
+          [ -d "records/reports/$PREV" ] || exit 0
+          python ops_src/ops/pos_escalacao.py auditar --day-dir "records/reports/$PREV" --day "$PREV" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --ledger records/ops/posesc_auditoria.csv --out "records/ops/$PREV/posesc_auditoria.json"
       - name: Validação T-30 (mudanças no boletim desde a manhã + projeção ajustada aos desfalques)
         if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30')
         continue-on-error: true
@@ -392,6 +404,23 @@ jobs:
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/e1_sombra.py record --day-dir "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --records records \
             --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet --rec-dir "$D"
+      - name: Edição pós-escalação (pedido 11/12, site FDH; recalcula minutos/projeções/chances com a escalação confirmada; NÃO grava seleção, banca, stakes nem múltipla)
+        # Só gera se houver jogo por começar com escalação Confirmed. Página BDH_<d>_POSESC_ENXUTO_<stamp>.html + registro POSESC_REGISTRO; commit próprio imediato.
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30' || github.event.inputs.mode == 'T15')
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MOR=$(python -c "import sys;sys.path.insert(0,'ops_src/ops');import routine;m=routine.morning_rec('records','$TARGET','$D');print(m or '')" 2>/dev/null || true)
+          python ops_src/ops/pos_escalacao.py --day-dir "records/reports/$TARGET" --rec-dir "$D" --records records ${MOR:+--morning-rec "$MOR"} \
+            --players data/processed/players_regular.parquet --teams data/processed/teams_regular.parquet
+          cd records
+          for f in reports/*/BDH_*_POSESC_*; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Pós-escalação ${{ github.event.inputs.mode }} run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
+          echo "::warning::pós-escalação não gravada (conflito persistente)"
       - name: Odds no T-15 depois da escalação (experimental, só registro; cede o orçamento às rotinas; ninguém mais lê)
         # Eduardo 06/12: comparação temporalmente justa do E1 com a casa. Ordem: escalação -> projeções V7.1/E1 (passo acima) -> odds.
         # Arquivo BDH_<d>_T15_ODDSE1_*.json (não é ODDS_RAW): comparação com casas, CLV, sombras de mercado e múltipla não o enxergam.
