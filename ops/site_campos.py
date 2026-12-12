@@ -25,7 +25,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-EDICAO = {"PRELIMINAR": "manha", "T60": "t60", "T30": "t30", "T15": "t15", "POSESC": "posesc", "PREVIA": "previa_d1", "RADAR": "radar_d2"}
+EDICAO = {"PRELIMINAR": "manha", "T60": "t60", "T30": "t30", "T15": "t15", "POSESC": "posesc", "PREVIA": "previa_d1", "RADAR": "radar_d2",
+          "POSJOGO": "posjogo"}
 EXPERIMENTAL = {"t15"}
 DISP_CFG = json.loads((HERE / "disponibilidade.json").read_text(encoding="utf-8"))
 LEIT_CFG = json.loads((HERE / "leitura.json").read_text(encoding="utf-8"))
@@ -392,4 +393,10 @@ def aplicar(D, nome, day_dir=None, teams=None, players=None):
         out["onda2"] = O2.aplicar(D, nome, day_dir=day_dir, target=target, mode=mode, stamp=stamp, players=players, teams=teams)
     except Exception as ex:   # noqa: BLE001
         print("::warning::site_campos: onda 2", repr(ex))
+    if day_dir:
+        try:   # onda 3 / NBA-03 (Eduardo 12/12 19:32Z): promovidos a titular, sempre experimental, da sombra E1 da edição
+            import site_promovidos as SP
+            out["promovidos"] = SP.aplicar(D, day_dir, target, stamp, players=players)
+        except Exception as ex:   # noqa: BLE001
+            print("::warning::site_campos: promovidos", repr(ex))
     return out

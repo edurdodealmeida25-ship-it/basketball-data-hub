@@ -60,7 +60,7 @@ def hhmm(t):
 
 
 def latest(day_dir, pat, now):
-    fs = [f for f in glob.glob(str(Path(day_dir) / pat)) if _stamp(f) and _dt(_stamp(f)) <= now and not re.search(r"_(RADAR|PREVIA)_", f)]
+    fs = [f for f in glob.glob(str(Path(day_dir) / pat)) if _stamp(f) and _dt(_stamp(f)) <= now and not re.search(r"_(RADAR|PREVIA|POSJOGO)_", f)]
     return sorted(fs, key=_stamp)[-1] if fs else None
 
 
@@ -478,6 +478,11 @@ def main(argv=None):
     except Exception as ex:   # noqa: BLE001
         print("::warning::pós-escalação: contrato do site", repr(ex))
     outp.write_text(LT.write_D(html0, D2), encoding="utf-8")
+    try:   # campos do site (ondas 1–3, 12/12): disp, cobertura, roteiro, mudança e promovidos (a sombra E1 desta faixa já foi gravada)
+        import site_contrato as SC
+        SC.aplicar_pagina(outp, day_dir=a.day_dir, teams=a.teams, players=a.players)
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::pós-escalação: campos do site", repr(ex))
     (Path(a.day_dir) / f"BDH_{target}_POSESC_REGISTRO_{st}.json").write_text(
         json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), base=Path(page).name, escalacao=Path(ef).name,
                         sombrae1=e1f and Path(e1f).name, itens=reg, jogadores=jog), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
