@@ -1,7 +1,7 @@
-CAMADAS calendário: {"target_date": "2026-12-13", "games": 6, "generated_at_utc": "2026-12-12T01:14:20.300827+00:00", "first_tip_utc": "2026-12-13T20:00:00+00:00"}
+CAMADAS calendário: {"target_date": "2026-12-13", "games": 6, "generated_at_utc": "2026-12-12T01:37:56.457783+00:00", "first_tip_utc": "2026-12-13T20:00:00+00:00"}
 CAMADAS boletim: {"boletins": 1, "times_com_boletim_da_data": [], "linhas": 4, "por_status": {"out": 4}, "por_origem": {"último boletim (desfalque conhecido)": 4}, "date": "2026-12-13"}
 {
- "run_id": "20261212T011446Z_73b17214",
+ "run_id": "20261212T013856Z_71c70b51",
  "mode": "prospective_shadow_candidate",
  "spec_version": "V7.1-candidatas-2026-11-29",
  "target_date": "2026-12-13",
@@ -10,20 +10,34 @@ CAMADAS boletim: {"boletins": 1, "times_com_boletim_da_data": [], "linhas": 4, "
  "games_started_at_run": 0,
  "scenarios": 0
 }
-CAMADAS radar: BDH_2026-12-13_RADAR_ENXUTO_20261212T011457Z.html · 6 jogos · 18 candidatas {'moderada': 17, 'forte': 1} · 0 com odd da casa · 2 desfalques · registro BDH_2026-12-13_RADAR_REGISTRO_20261212T011457Z.json
-CAMADAS calendário: {"target_date": "2026-12-12", "games": 8, "generated_at_utc": "2026-12-12T01:15:00.204682+00:00", "first_tip_utc": "2026-12-12T22:00:00+00:00"}
-CAMADAS boletim: {"boletins": 1, "times_com_boletim_da_data": [1610612737, 1610612739, 1610612743, 1610612744, 1610612748, 1610612749, 1610612750, 1610612752, 1610612753, 1610612755, 1610612756, 1610612757, 1610612762, 1610612763, 1610612764, 1610612766], "linhas": 70, "por_status": {"out": 52, "questionable": 14, "available": 2, "doubtful": 2}, "por_origem": {"boletim da data": 70}, "date": "2026-12-12"}
+CAMADAS radar: BDH_2026-12-13_RADAR_ENXUTO_20261212T013922Z.html · 6 jogos · 18 candidatas {'moderada': 17, 'forte': 1} · 0 com odd da casa · 2 desfalques · registro BDH_2026-12-13_RADAR_REGISTRO_20261212T013922Z.json
+CAMADAS calendário: {"target_date": "2026-12-12", "games": 8, "generated_at_utc": "2026-12-12T01:39:27.261739+00:00", "first_tip_utc": "2026-12-12T22:00:00+00:00"}
+CAMADAS boletim: {"boletins": 1, "times_com_boletim_da_data": [1610612737, 1610612739, 1610612743, 1610612744, 1610612748, 1610612749, 1610612750, 1610612752, 1610612753, 1610612755, 1610612756, 1610612757, 1610612762, 1610612763, 1610612764, 1610612766], "linhas": 75, "por_status": {"out": 55, "questionable": 15, "doubtful": 3, "available": 2}, "por_origem": {"boletim da data": 75}, "date": "2026-12-12"}
 {
- "run_id": "20261212T011536Z_f9e3cd2c",
+ "run_id": "20261212T014047Z_ce1d3358",
  "mode": "prospective_shadow_candidate",
  "spec_version": "V7.1-candidatas-2026-11-29",
  "target_date": "2026-12-12",
  "history_max_date": "2026-12-10",
  "projections": 195,
  "games_started_at_run": 0,
- "scenarios": 10
+ "scenarios": 11
+}
+CAMADAS previa: BDH_2026-12-12_PREVIA_ENXUTO_20261212T014113Z.html · 8 jogos · 24 candidatas {'moderada': 23, 'forte': 1} · 0 com odd da casa · 37 desfalques · registro BDH_2026-12-12_PREVIA_REGISTRO_20261212T014113Z.json
+== noite (prévia D+1 com a consulta do dia; reaproveita a coleta já feita)
+CAMADAS calendário: {"target_date": "2026-12-12", "games": 8, "generated_at_utc": "2026-12-12T01:41:19.393382+00:00", "first_tip_utc": "2026-12-12T22:00:00+00:00"}
+CAMADAS boletim: {"boletins": 1, "times_com_boletim_da_data": [1610612737, 1610612739, 1610612743, 1610612744, 1610612748, 1610612749, 1610612750, 1610612752, 1610612753, 1610612755, 1610612756, 1610612757, 1610612762, 1610612763, 1610612764, 1610612766], "linhas": 75, "por_status": {"out": 55, "questionable": 15, "doubtful": 3, "available": 2}, "por_origem": {"boletim da data": 75}, "date": "2026-12-12"}
+{
+ "run_id": "20261212T014239Z_1b15fc57",
+ "mode": "prospective_shadow_candidate",
+ "spec_version": "V7.1-candidatas-2026-11-29",
+ "target_date": "2026-12-12",
+ "history_max_date": "2026-12-10",
+ "projections": 195,
+ "games_started_at_run": 0,
+ "scenarios": 11
 }
 CAMADAS linhas: consulta de hoje já feita · BDH_2026-12-12_PREVIA_LINHAS_20261212T010853Z.json
 LINHAS /tmp/rec/reports/2026-12-12/BDH_2026-12-12_PREVIA_LINHAS_20261212T010853Z.json
-CAMADAS previa: BDH_2026-12-12_PREVIA_ENXUTO_20261212T011548Z.html · 8 jogos · 24 candidatas {'moderada': 21, 'forte': 3} · 8 com odd da casa · 34 desfalques · registro BDH_2026-12-12_PREVIA_REGISTRO_20261212T011548Z.json
-DURACAO_S 91
+CAMADAS previa: BDH_2026-12-12_PREVIA_ENXUTO_20261212T014306Z.html · 8 jogos · 24 candidatas {'moderada': 21, 'forte': 3} · 8 com odd da casa · 37 desfalques · registro BDH_2026-12-12_PREVIA_REGISTRO_20261212T014306Z.json
+DURACAO_S 316
