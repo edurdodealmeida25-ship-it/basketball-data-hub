@@ -23,6 +23,9 @@ import json
 import math
 import re
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 VERSAO = "site-1 (2026-12-12)"
 CAMADA_MODO = {"PRELIMINAR": "previa", "T60": "decisao", "T30": "decisao", "T15": "decisao", "POSESC": "decisao",
@@ -79,6 +82,8 @@ def normalizar(D: dict, banca: dict | None, nome: str = "") -> dict:
     """Aplica os 5 itens ao D (e à banca, no lugar). Devolve um resumo com os avisos de coerência."""
     meta = D.setdefault("meta", {})
     meta["camada"] = camada_do_arquivo(nome or D.get("file", "")) or meta.get("camada") or "decisao"
+    import site_campos as SCP   # NBA-13 (12/12): nome estável da edição
+    SCP.edicao(D, modo_do_arquivo(nome or D.get("file", "")))
     if not meta.get("data_jogo"):
         dt = str(meta.get("date", "")).split("/")
         if len(dt) == 3:
@@ -122,10 +127,11 @@ def normalizar(D: dict, banca: dict | None, nome: str = "") -> dict:
     for g in D.get("games", []):
         for pk in g.get("picks", []):
             b = B.get(chave(pk.get("n"), pk.get("m"), pk.get("side"), pk.get("line")))
-            for f in ("origem_decisao", "dec_banca", "u_banca"):
-                pk.pop(f, None)
             if b is not None:
                 pk.update(origem_decisao=b["origem_decisao"], dec_banca=b.get("dec"), u_banca=b.get("u"))
+            else:
+                for f in ("origem_decisao", "dec_banca", "u_banca"):
+                    pk.pop(f, None)
     # ---- múltipla: só com pernas aprovadas ou condicionais na banca
     U = D.get("multi")
     if isinstance(U, dict):
@@ -190,12 +196,17 @@ def write_D(html: str, D: dict) -> str:
     return html[:a] + json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + html[b:]
 
 
-def aplicar_pagina(path) -> dict:
+def aplicar_pagina(path, day_dir=None, teams=None) -> dict:
     p = Path(path)
     html = p.read_text(encoding="utf-8")
     D, _, _ = read_D(html)
     banca = ler_banca(html)
     r = normalizar(D, banca, p.name)
+    try:   # onda 1 do site (12/12): disp/revisao, cobertura, escada da casa, roteiro; só expõe o que já foi coletado
+        import site_campos as SCP
+        r["onda1"] = SCP.aplicar(D, p.name, day_dir=day_dir, teams=teams)
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::contrato do site: campos da onda 1", repr(ex))
     html = write_D(html, D)
     if banca is not None:
         html = gravar_banca(html, banca)
@@ -206,9 +217,11 @@ def aplicar_pagina(path) -> dict:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--page", required=True, nargs="+")
+    ap.add_argument("--day-dir", help="pasta do dia (escalação, disponibilidade e coleta da Betano/bet365 da edição)")
+    ap.add_argument("--teams", help="base de times (parquet) para dias de descanso")
     a = ap.parse_args(argv)
     for f in a.page:
-        r = aplicar_pagina(f)
+        r = aplicar_pagina(f, a.day_dir, a.teams)
         print("CONTRATO SITE:", Path(f).name, json.dumps(r, ensure_ascii=False))
         for x in r["avisos"]:
             print("::warning::contrato do site:", x)
