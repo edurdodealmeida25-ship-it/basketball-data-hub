@@ -1,0 +1,40 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-12T22:55:49.831239+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261212T225547Z_c6024d5f",
+ "rec_dir": "records/prospective/2026-12-12/20261212T225445Z",
+ "games_in_calendar": 7,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910091",
+   "matchup": "CHA@WAS",
+   "start_utc": "2026-12-13T00:00:00+00:00",
+   "start_sp": "2026-12-12 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-12_CHA-WAS_espn401910091_T60_20261212T225549Z.html",
+   "sha256": "fa88c90d7fe2c6d24378f8ab889b038b4dff7fae790a345d71220b4d5e3f2b7e",
+   "players": 24,
+   "generated_at_utc": "2026-12-12T22:55:50.220611+00:00",
+   "minutes_before_tip": 64.2
+  },
+  {
+   "game_id": "espn:401910092",
+   "matchup": "ORL@PHI",
+   "start_utc": "2026-12-13T00:30:00+00:00",
+   "start_sp": "2026-12-12 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-12_ORL-PHI_espn401910092_T60_20261212T225549Z.html",
+   "sha256": "ffcd428b4bdfe33b5103e64ac6562793b95cfee5c6a626c77247f315f3746f30",
+   "players": 24,
+   "generated_at_utc": "2026-12-12T22:55:50.588404+00:00",
+   "minutes_before_tip": 94.2
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 17:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49036917990"
+}
