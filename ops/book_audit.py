@@ -33,7 +33,8 @@ BR_LEDGER = ("ops", "selecoes_preco_br.csv")
 BR_COLS = ["target_date", "fonte_preco", "game_id", "game", "tip", "start_utc", "player_id", "player", "team", "metric", "side", "line",
            "chance", "odd_min", "klass", "real", "resultado", "status_preco", "casa", "odd_casa", "betano_odd", "bet365_odd",
            "coleta_preco_utc", "status_preco_sgo", "casa_sgo", "linha_preco_sgo", "odd_casa_sgo", "linha_casa", "odd_over", "odd_under",
-           "retorno_casa", "retorno_sgo"]
+           "retorno_casa", "retorno_sgo", "chance_mercado", "fonte_chance_mercado", "chance_ajustada", "odd_min_ajustada", "passaria_ajustada",
+           "retorno_ajustada"]
 STAT = dict(points="pts", rebounds="reb", assists="ast", threePointersMade="fg3m")
 ML = dict(pts="pontos", reb="rebotes", ast="assistências", fg3m="cestas de 3")
 STATUS_ORDER = ["vale", "nao_vale", "outra_linha", "fora_da_faixa", "sem_mercado", "sem_jogador", "sem_coleta"]
@@ -231,13 +232,17 @@ def price_status_br(sel, day_dir):
             continue
         m, ft = hit
         if m is None:
-            rows.append(dict(status="sem_linha", casa=None, odd=np.nan, bt=np.nan, b3=np.nan, ft=ft))
+            rows.append(dict(status="sem_linha", casa=None, odd=np.nan, bt=np.nan, b3=np.nan, ft=ft, aj={}))
         else:
             rows.append(dict(status=m.status, casa=m.get("casa") if isinstance(m.get("casa"), str) else None,
                              odd=float(m.odd_casa) if pd.notna(m.get("odd_casa")) else np.nan,
                              bt=float(m.betano_odd) if pd.notna(m.get("betano_odd")) else np.nan,
-                             b3=float(m.bet365_odd) if pd.notna(m.get("bet365_odd")) else np.nan, ft=ft))
+                             b3=float(m.bet365_odd) if pd.notna(m.get("bet365_odd")) else np.nan, ft=ft,
+                             aj={k: m.get(k) for k in AJ_COLS if k in m.index and pd.notna(m.get(k))}))
     return rows
+
+
+AJ_COLS = ("chance_mercado", "fonte_chance_mercado", "chance_ajustada", "odd_min_ajustada", "passaria_ajustada")
 
 
 def apply_br(x, day_dir):
@@ -246,6 +251,8 @@ def apply_br(x, day_dir):
     for c in ("status_preco", "casa", "linha_preco", "odd_casa", "coleta_preco_utc"):
         x[c + "_sgo"] = x[c]
     x["fonte_preco"], x["betano_odd"], x["bet365_odd"] = "sgo_reserva", np.nan, np.nan
+    for c in AJ_COLS:
+        x[c] = pd.Series([None] * len(x), dtype=object)
     x["casa"] = x["casa"].astype(object)
     x["coleta_preco_utc"] = x["coleta_preco_utc"].astype(object)
     x["status_preco"] = x["status_preco"].astype(object)
@@ -254,6 +261,8 @@ def apply_br(x, day_dir):
             continue
         x.loc[i, ["fonte_preco", "status_preco", "casa", "coleta_preco_utc"]] = ["betano_bet365", b["status"], b["casa"], b["ft"]]
         x.loc[i, ["linha_preco", "odd_casa", "betano_odd", "bet365_odd"]] = [float(x.line.iloc[i]) if b["casa"] else np.nan, b["odd"], b["bt"], b["b3"]]
+        for k, v in b.get("aj", {}).items():
+            x.at[i, k] = v
     return x
 
 
@@ -276,6 +285,9 @@ def annotate(g, day_dir, market=None):
         lp2 = pd.to_numeric(x.linha_preco_sgo, errors="coerce")
         hit2 = np.where(x.side == "Over", x.real > lp2, x.real < lp2)
         x["retorno_sgo"] = np.where(ok2 & played, np.where(hit2, pd.to_numeric(x.odd_casa_sgo, errors="coerce") - 1, -1.0), np.nan)
+    if "passaria_ajustada" in x:   # odd mínima ajustada pelo mercado (registro paralelo, Eduardo 12/12): mesma odd e linha da Betano/bet365
+        ok3 = x.passaria_ajustada.map(lambda v: str(v).lower() == "true").astype(bool) & (x.fonte_preco == "betano_bet365")
+        x["retorno_ajustada"] = np.where(ok3 & played, np.where(hit_book, x.odd_casa - 1, -1.0), np.nan)
     x["regra"] = "A1" if str(g.target_date.iloc[0]) >= A1_START else "anterior_A1"
     return x
 
@@ -312,24 +324,32 @@ def record_prices_br(records, day, x):
 
 def br_block_html(x_round, hist):
     """Bloco da auditoria (Eduardo 12/12): regra Betano/bet365 × regra SportsGameOdds, na rodada e no acumulado desde BR_START."""
-    def stats(d, st, ret):
-        v = d[d[st] == "vale"]
-        r = pd.to_numeric(v[ret], errors="coerce").dropna()
+    def stats(d, st, ret, chance="chance"):
+        v = d[d[st] == "vale"] if st != "passaria_ajustada" else d[d[st].map(lambda q: str(q).lower() == "true") & (d.fonte_preco == "betano_bet365")]
+        r = pd.to_numeric(v[ret], errors="coerce").dropna() if ret in v else pd.Series(dtype=float)
         k = int((v.resultado == "bateu").sum())
         n = int(v.resultado.isin(["bateu", "não bateu"]).sum())
-        return (f"<td class='n'>{len(v)}</td><td class='n'>{k}/{n} ({pc(k / n if n else np.nan)})</td>"
-                f"<td class='n'>{sg(100 * r.mean()) + '%' if len(r) else '—'}</td><td class='n'>{int((v.side == 'Under').sum())}</td>")
+        esp = pd.to_numeric(v[v.resultado.isin(["bateu", "não bateu"])].get(chance, pd.Series(dtype=float)), errors="coerce").mean() if n else np.nan
+        dif = (k / n - esp) * 100 if n and np.isfinite(esp) else np.nan
+        return (f"<td class='n'>{len(v)}</td><td class='n'>{k}/{n} ({pc(k / n if n else np.nan)})</td><td class='n'>{pc(esp)}</td>"
+                f"<td class='n'>{sg(dif)} p.p.</td><td class='n'>{sg(100 * r.mean()) + '%' if len(r) else '—'}</td><td class='n'>{int((v.side == 'Under').sum())}</td>")
     H = ["<h2 id='casa-br'>Betano/bet365 × SportsGameOdds</h2>",
          f"<p class='mu'>Desde {pd.Timestamp(BR_START):%d/%m} a seleção oficial exige que a Betano ou a bet365 paguem a odd mínima na mesma linha e no mesmo lado "
          "(bet365 só no Over, degrau exato). A regra antiga, com a SportsGameOdds, segue calculada em paralelo para a comparação de ~2 semanas. "
-         "Retorno = 1 unidade na odd gravada de cada fonte. Jogo sem coleta da Betano/bet365 usa a SportsGameOdds como reserva.</p>"]
-    head = "<tr><th>Grupo</th><th>Regra</th><th class='n'>Seleções</th><th class='n'>Bateram</th><th class='n'>Retorno</th><th class='n'>Under</th></tr>"
+         "Retorno = 1 unidade na odd gravada de cada fonte. Jogo sem coleta da Betano/bet365 usa a SportsGameOdds como reserva. "
+         "Odd mínima ajustada (só registro, desde 12/12): chance = 0,5 × motor + 0,5 × mercado sem margem (Betano na linha exata, senão consenso "
+         "da SportsGameOdds), odd mínima = 1 ÷ chance com piso de 1,30; o esperado dessa linha usa a chance ajustada.</p>"]
+    head = ("<tr><th>Grupo</th><th>Regra</th><th class='n'>Seleções</th><th class='n'>Bateram</th><th class='n'>Esperado</th><th class='n'>Real − esperado</th>"
+            "<th class='n'>Retorno</th><th class='n'>Under</th></tr>")
     trs = []
     for lab, d in (("Rodada", x_round), ("Acumulado", hist)):
         if d is None or not len(d) or "status_preco_sgo" not in d:
             continue
         trs.append(f"<tr><td>{lab} ({len(d)} leituras)</td><td>Betano/bet365</td>{stats(d, 'status_preco', 'retorno_casa')}</tr>")
         trs.append(f"<tr><td></td><td>SportsGameOdds</td>{stats(d, 'status_preco_sgo', 'retorno_sgo')}</tr>")
+        if "passaria_ajustada" in d:
+            trs.append(f"<tr><td></td><td>Betano/bet365 com odd mínima ajustada (registro paralelo)</td>"
+                       f"{stats(d, 'passaria_ajustada', 'retorno_ajustada', 'chance_ajustada')}</tr>")
     if not trs:
         return ""
     H.append(f"<div class='tw'><table><thead>{head}</thead><tbody>{''.join(trs)}</tbody></table></div>")
