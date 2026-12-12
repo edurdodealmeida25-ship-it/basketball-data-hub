@@ -350,6 +350,9 @@ def br_block_html(x_round, hist):
         if "passaria_ajustada" in d:
             trs.append(f"<tr><td></td><td>Betano/bet365 com odd mínima ajustada (registro paralelo)</td>"
                        f"{stats(d, 'passaria_ajustada', 'retorno_ajustada', 'chance_ajustada')}</tr>")
+            for mt, dm in d.groupby(d.get("fonte_chance_mercado", pd.Series(index=d.index, dtype=object)).fillna("sem")):
+                if mt != "sem":   # Eduardo 12/12: separar o método da chance do mercado (margem estimada nos degraus)
+                    trs.append(f"<tr><td></td><td class='mu'>· ajustada, método {e(mt)}</td>{stats(dm, 'passaria_ajustada', 'retorno_ajustada', 'chance_ajustada')}</tr>")
     if not trs:
         return ""
     H.append(f"<div class='tw'><table><thead>{head}</thead><tbody>{''.join(trs)}</tbody></table></div>")

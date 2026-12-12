@@ -162,8 +162,11 @@ def test_adjusted_min_odd_betano_no_vig_and_floor():
     assert abs(u.chance_mercado - round(pm, 4)) < 1e-9 and u.fonte_chance_mercado == "betano"
     assert abs(u.chance_ajustada - round(0.5 * 0.6 + 0.5 * pm, 4)) < 1e-9
     assert u.odd_min_ajustada == round(1 / u.chance_ajustada, 2) and u.passaria_ajustada == bool(1.82 >= u.odd_min_ajustada)
-    o = c[c.side == "Over"].iloc[0]   # degrau da escada: sem os dois lados na Betano e sem consenso → sem chance do mercado
-    assert pd.isna(o.chance_mercado) and pd.isna(o.odd_min_ajustada)
+    o = c[c.side == "Over"].iloc[0]   # degrau da escada: margem da linha principal da Betano (16.5: 1,88 / 1,82)
+    assert o.fonte_chance_mercado == "betano_degrau_margem_principal"
+    assert abs(o.chance_mercado - round((1 / 2.72) / (1 / 1.88 + 1 / 1.82), 4)) < 1e-9
+    s2 = sel([(1, "Cam Spencer", "pts", "Under", 18.5, 1.3)])   # Under fora da linha principal: sem chance do mercado
+    assert pd.isna(OB.compare(s2, EVS, snaps(), "2026-12-12T23:00:00+00:00").chance_mercado.iloc[0])
     assert OB.ajuste(0.95, 0.95) == (0.95, 1.30)   # piso
 
 

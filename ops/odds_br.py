@@ -207,18 +207,28 @@ def sgo_consensus(out, prefix, stamp):
 
 
 def market_chance(table, pk, metric, side, line, cons, eid=None):
-    """Chance do mercado no lado e na linha exata: Betano sem margem quando ela tem os dois lados nessa linha; senão o consenso da
-    SportsGameOdds na mesma linha; senão None. Devolve (chance, fonte)."""
+    """Chance do mercado no lado e na linha exata, nesta ordem (Eduardo 12/12), devolvendo (chance, método):
+      'betano'                       a Betano tem Over e Under nessa linha: sem margem pelos dois lados;
+      'sgo_consenso'                 consenso da SportsGameOdds na mesma linha, com os dois lados;
+      'betano_degrau_margem_principal' só Over, degrau da escada da Betano: (1 ÷ odd do degrau) ÷ (soma das probabilidades
+                                     implícitas da linha principal da Betano do mesmo jogador e mercado);
+      None                           sem chance do mercado (a chance ajustada fica vazia)."""
     sd = side.lower()
-    for k, d in table.items():
-        if k[1] != "betano" or k[2] != pk or k[3] != metric or (eid is not None and k[0] != eid):
-            continue
+    books = [d for k, d in table.items() if k[1] == "betano" and k[2] == pk and k[3] == metric and (eid is None or k[0] == eid)]
+    for d in books:
         o, u = d.get(("over", line)), d.get(("under", line))
         if o and u:
             return no_vig(o[0] if sd == "over" else u[0], o[0], u[0]), "betano"
     c = cons.get((pk, metric))
     if c and c[0] == line:
         return no_vig(c[1] if sd == "over" else c[2], c[1], c[2]), "sgo_consenso"
+    if sd == "over":
+        for d in books:
+            deg = d.get(("over", line))
+            ml = main_line(d)
+            if deg and ml is not None and d.get(("over", ml)) and d.get(("under", ml)):
+                over_round = 1 / d[("over", ml)][0] + 1 / d[("under", ml)][0]
+                return min(0.99, (1 / deg[0]) / over_round), "betano_degrau_margem_principal"
     return None, None
 
 
