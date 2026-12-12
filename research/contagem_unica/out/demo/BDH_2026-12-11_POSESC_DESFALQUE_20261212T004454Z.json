@@ -1,0 +1,310 @@
+{
+ "versao": "desfalque-1.0 (12/12, só auditoria)",
+ "nota": "Redistribuição com soma fechada; só auditoria (~2 semanas, com × sem ajuste) antes de qualquer uso na seleção oficial ou na prévia. Assistências reais no lugar das potenciais.",
+ "camada": "posesc",
+ "data_jogo": "2026-12-11",
+ "pagina": "BDH_2026-12-11_POSESC_ENXUTO_20261212T004454Z.html",
+ "gerada_utc": "2026-12-12T00:44:54+00:00",
+ "escolhas": [
+  {
+   "jogo": "sas-bos",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "media_antes": 3.0,
+   "media_depois": 3.3,
+   "chance_antes": 0.62,
+   "chance_depois": 0.56,
+   "minutos_delta": 2.2,
+   "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz; rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz",
+   "marca": "escalação confirmada",
+   "nota": "Só auditoria: não muda a chance nem a seleção. Assistências reais (sem assistências potenciais)."
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 4.5,
+   "origem": "escalacao",
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "media_antes": 4.3,
+   "media_depois": 4.69,
+   "chance_antes": 0.56,
+   "chance_depois": 0.501,
+   "minutos_delta": 1.9,
+   "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz; rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz",
+   "marca": "escalação confirmada",
+   "nota": "Só auditoria: não muda a chance nem a seleção. Assistências reais (sem assistências potenciais)."
+  }
+ ],
+ "jogadores": [
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Carter Bryant",
+   "pid": 1642868,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 0.94,
+   "delta": {
+    "pts": 0.1,
+    "fg3m": 0.02,
+    "reb": 0.17,
+    "ast": 0.08
+   },
+   "delta_volume": {
+    "fg2a": 0.04,
+    "fg3a": 0.05,
+    "fta": 0.02,
+    "ast": 0.08,
+    "reb": 0.17
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "De'Aaron Fox",
+   "pid": 1628368,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": -4.84,
+   "delta": {
+    "pts": -1.46,
+    "fg3m": -0.04,
+    "reb": -0.8,
+    "ast": -0.7
+   },
+   "delta_volume": {
+    "fg2a": -0.84,
+    "fg3a": -0.16,
+    "fta": -0.58,
+    "ast": -0.7,
+    "reb": -0.8
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Devin Vassell",
+   "pid": 1630170,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 2.17,
+   "delta": {
+    "pts": 0.48,
+    "fg3m": 0.03,
+    "reb": 0.32,
+    "ast": 0.31
+   },
+   "delta_volume": {
+    "fg2a": 0.29,
+    "fg3a": 0.09,
+    "fta": 0.15,
+    "ast": 0.31,
+    "reb": 0.32
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Dylan Harper",
+   "pid": 1642844,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 2.11,
+   "delta": {
+    "pts": 0.98,
+    "fg3m": 0.02,
+    "reb": 0.41,
+    "ast": 0.43
+   },
+   "delta_volume": {
+    "fg2a": 0.65,
+    "fg3a": 0.06,
+    "fta": 0.23,
+    "ast": 0.43,
+    "reb": 0.41
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Harrison Barnes",
+   "pid": 203084,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 0.97,
+   "delta": {
+    "pts": 0.18,
+    "fg3m": 0.01,
+    "reb": 0.1,
+    "ast": 0.09
+   },
+   "delta_volume": {
+    "fg2a": 0.09,
+    "fg3a": 0.04,
+    "fta": 0.09,
+    "ast": 0.09,
+    "reb": 0.1
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Jordan McLaughlin",
+   "pid": 1629162,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 0.74,
+   "delta": {
+    "pts": 0.13,
+    "fg3m": 0.0,
+    "reb": 0.13,
+    "ast": 0.13
+   },
+   "delta_volume": {
+    "fg2a": 0.09,
+    "fg3a": 0.02,
+    "fta": 0.03,
+    "ast": 0.13,
+    "reb": 0.13
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Julian Champagnie",
+   "pid": 1630577,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 1.94,
+   "delta": {
+    "pts": 0.29,
+    "fg3m": 0.04,
+    "reb": 0.39,
+    "ast": 0.17
+   },
+   "delta_volume": {
+    "fg2a": 0.09,
+    "fg3a": 0.11,
+    "fta": 0.07,
+    "ast": 0.17,
+    "reb": 0.39
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Stephon Castle",
+   "pid": 1642264,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": -5.06,
+   "delta": {
+    "pts": -1.85,
+    "fg3m": -0.12,
+    "reb": -1.1,
+    "ast": -0.78
+   },
+   "delta_volume": {
+    "fg2a": -1.13,
+    "fg3a": -0.31,
+    "fta": -0.48,
+    "ast": -0.78,
+    "reb": -1.1
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Tarris Reed Jr.",
+   "pid": 1643542,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": -1.18,
+   "delta": {
+    "pts": -0.25,
+    "fg3m": -0.0,
+    "reb": -0.67,
+    "ast": -0.03
+   },
+   "delta_volume": {
+    "fg2a": -0.19,
+    "fg3a": -0.0,
+    "fta": -0.1,
+    "ast": -0.03,
+    "reb": -0.67
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "recebeu": "Victor Wembanyama",
+   "pid": 1641705,
+   "saiu": "Keldon Johnson, Luke Kornet",
+   "delta_min": 2.2,
+   "delta": {
+    "pts": 1.6,
+    "fg3m": 0.04,
+    "reb": 1.04,
+    "ast": 0.3
+   },
+   "delta_volume": {
+    "fg2a": 0.91,
+    "fg3a": 0.11,
+    "fta": 0.56,
+    "ast": 0.3,
+    "reb": 1.04
+   }
+  }
+ ],
+ "times": [
+  {
+   "jogo": "sas-bos",
+   "time": "SAS",
+   "ausentes": [
+    {
+     "saiu": "Keldon Johnson",
+     "pid": 1629640,
+     "jogos_sem": 0,
+     "peso_historico": 0.0,
+     "presenca_recente": 1.0,
+     "motor_ja_sabia": true,
+     "posicao": "F",
+     "livre": {
+      "min": 23.299733333333332,
+      "fg2a": 4.88,
+      "fg3a": 1.88,
+      "fta": 2.44,
+      "ast": 2.2,
+      "reb": 5.16
+     },
+     "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz"
+    },
+    {
+     "saiu": "Luke Kornet",
+     "pid": 1628436,
+     "jogos_sem": 1,
+     "peso_historico": 0.0,
+     "presenca_recente": 0.9,
+     "motor_ja_sabia": true,
+     "posicao": "F",
+     "livre": {
+      "min": 13.5475,
+      "fg2a": 2.325,
+      "fg3a": 0.0,
+      "fta": 1.0875,
+      "ast": 1.125,
+      "reb": 3.4125
+     },
+     "base": "rotação por posição (poucos jogos sem ele); ajuste = divisão nova − divisão proporcional que o motor já faz"
+    }
+   ],
+   "soma_ajuste": {
+    "min": 0.0,
+    "fg2a": 0.0,
+    "fg3a": 0.0,
+    "fta": -0.0,
+    "ast": 0.0,
+    "reb": 0.0
+   }
+  }
+ ]
+}
