@@ -76,7 +76,7 @@ def starter_minutes(p, S, target):
 
 
 # ------------------------------------------------------------------ recálculo de um jogador
-def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0):
+def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0, banco_e1=True):
     """x = entrada do search (n, t, mn, m{metric:{v3, lad}}). Devolve dict com minutos/projeções depois e o motivo, ou None."""
     C = CFG
     pid = ctx.pid(x["n"], x.get("t"))
@@ -99,7 +99,7 @@ def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0):
         motivo.append(f"titular hoje (titular em {100 * st_rec:.0f}% dos últimos jogos); "
                       + (f"média de {LT.n1(mh)} min nos {n} jogos como titular" if n >= C["titular_novo"]["min_jogos_titular"] and mh else "minutos do modelo do E1 (poucos jogos como titular)"))
         n_j = n
-    elif not tit and st_rec is not None and st_rec >= C["rebaixado"]["st_rec_min"]:
+    elif banco_e1 and not tit and st_rec is not None and st_rec >= C["rebaixado"]["st_rec_min"]:
         md = E.get("e1_min", mn)
         motivo.append(f"fora do quinteto hoje (titular em {100 * st_rec:.0f}% dos últimos jogos); minutos do modelo do E1")
     else:
@@ -193,7 +193,7 @@ def efeito_pick(pk, r, lad):
 def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
     """Aplica a escalação a D (cópia da última edição do dia). Devolve D novo e o registro."""
     D = copy.deepcopy(D)
-    reg = []
+    reg, jog = [], []
     lads = {(s["n"], m): v.get("lad") for s in D.get("search", []) for m, v in (s.get("m") or {}).items()}
     for g in D.get("games", []):
         if g.get("started"):
@@ -220,6 +220,12 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
             doubt0 = {pid: {"questionable": "questionável", "doubtful": "duvidoso"}[s] for pid, s in status0.items() if s in ("questionable", "doubtful")}
             for x in (s for s in D.get("search", []) if s.get("g") == gname and s.get("t") == ab):
                 r = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0)
+                rb = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0, banco_e1=False)   # variante auditada: banco mantém o V3
+                if r is not None:
+                    jog.append(dict(jogo=g["id"], jogador=x["n"], pid=r["pid"], time=ab, fora=r["fora"], min_antes=r["min_antes"],
+                                    min_completo=round(r["min_depois"], 2), min_sem_e1=round(rb["min_depois"], 2) if rb else None,
+                                    proj={m: dict(antes=a, completo=round(b, 2), sem_e1=round(rb["proj"][m][1], 2) if rb and m in rb["proj"] else None)
+                                          for m, (a, b) in r["proj"].items() if a is not None}))
                 if not mudou(r):
                     continue
                 R[x["n"]] = r
@@ -254,6 +260,7 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
     D["meta"]["pos_escalacao"] = dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), escalacao=esc_name,
                                       nota="Projeções e chances recalculadas com a escalação confirmada. A seleção oficial, a banca, as stakes e a "
                                            "múltipla continuam as da última edição pré-escalação; esta edição tem registro e auditoria próprios.")
+    D["_jogadores"] = jog
     return D, reg
 
 
@@ -315,7 +322,93 @@ def herdar(D, day_dir, target, cur_name):
             D["games"][i] = dict(prev[g["id"]], started=True, ed=prev[g["id"]].get("ed", ""))
 
 
+# ------------------------------------------------------------------ auditoria (decisão do Eduardo de 12/12: só informação e auditoria)
+def auditar(day_dir, day, p, ledger):
+    """Última edição pós-escalação antes do início de cada jogo × resultado real.
+    1) erro de minutos e de projeção: projeção normal × recálculo completo × recálculo sem a regra do E1 (banco mantém o V3);
+    2) calibração: acerto real das seleções novas e das reforçadas (e demais efeitos) contra a chance mostrada depois do recálculo."""
+    fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{day}_POSESC_REGISTRO_*.json")), key=_stamp)
+    if not fs:
+        return None
+    J, I = {}, {}
+    for f in fs:   # cada registro só traz jogos ainda por começar: o último que trouxe o jogo é o último pré-jogo
+        R = json.loads(Path(f).read_text(encoding="utf-8"))
+        for x in R.get("jogadores", []):
+            J[(x["jogo"], x["pid"])] = x
+        for x in R.get("itens", []):
+            I[(x["jogo"], x["jogador"], x["mk"], x["lado"], x["linha"])] = x
+    q = p[(p.game_date == pd.Timestamp(day))]
+    real = {int(r.player_id): r for r in q.itertuples()}
+    rows = []
+    for x in J.values():
+        r = real.get(int(x["pid"])) if x.get("pid") is not None else None
+        if r is None:
+            continue
+        rows.append(dict(target_date=day, tipo="minutos", jogo=x["jogo"], jogador=x["jogador"], mk="min", antes=x["min_antes"], completo=x["min_completo"],
+                         sem_e1=x["min_sem_e1"], real=float(r.mins or 0)))
+        for m, v in x["proj"].items():
+            rows.append(dict(target_date=day, tipo="projecao", jogo=x["jogo"], jogador=x["jogador"], mk=m, antes=v["antes"], completo=v["completo"],
+                             sem_e1=v["sem_e1"], real=float(sum(getattr(r, c) for c in LT.COMP[m]))))
+    for x in I.values():
+        r = real.get(int(x["pid"])) if x.get("pid") is not None else None
+        v = None if r is None or not r.mins else float(sum(getattr(r, c) for c in LT.COMP[x["mk"]]))
+        rows.append(dict(target_date=day, tipo="selecao", jogo=x["jogo"], jogador=x["jogador"], mk=x["mk"], lado=x["lado"], linha=x["linha"],
+                         grupo="nova" if x.get("nova") else x.get("efeito"), antes=x.get("chance_antes"), completo=x.get("chance_depois"), real=v,
+                         bateu=LT._hit(v, x["lado"], x["linha"])))
+    A = pd.DataFrame(rows)
+    f = Path(ledger)
+    old = pd.read_csv(f) if f.exists() else pd.DataFrame()
+    if len(A) and not (len(old) and day in set(old.target_date.astype(str))):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        A.to_csv(f, mode="a", header=not f.exists(), index=False)
+    return resumo(A)
+
+
+def resumo(A):
+    if A.empty:
+        return {}
+    mae = lambda d, c: round(float((d[c] - d.real).abs().mean()), 3) if d[c].notna().any() else None   # noqa: E731
+    bias = lambda d, c: round(float((d[c] - d.real).mean()), 3) if d[c].notna().any() else None   # noqa: E731
+    M = A[A.tipo == "minutos"]
+    out = dict(minutos=dict(n=int(len(M)), **{f"erro_{c}": mae(M, c) for c in ("antes", "completo", "sem_e1")},
+                            **{f"vies_{c}": bias(M, c) for c in ("antes", "completo", "sem_e1")}))
+    P = A[A.tipo == "projecao"]
+    out["projecao"] = {m: dict(n=int(len(d)), **{f"erro_{c}": mae(d, c) for c in ("antes", "completo", "sem_e1")}) for m, d in P.groupby("mk")}
+    S = A[(A.tipo == "selecao") & A.bateu.notna()] if "bateu" in A else A.iloc[0:0]
+    cal = {}
+    for k, d in S.groupby("grupo"):
+        y = d.bateu.astype(bool).astype(float)
+        cal[str(k)] = dict(n=int(len(d)), acertos=int(y.sum()), taxa=round(float(y.mean()), 3), chance_mostrada=round(float(d.completo.mean()), 3),
+                           chance_antes=round(float(d.antes.mean()), 3), brier_mostrada=round(float(((d.completo - y) ** 2).mean()), 4),
+                           brier_antes=round(float(((d.antes - y) ** 2).mean()), 4))
+    out["calibracao"] = cal
+    out["nota"] = "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo."
+    return out
+
+
+def main_auditar(argv):
+    ap = argparse.ArgumentParser()
+    for k in ("--day-dir", "--day", "--players", "--teams", "--ledger"):
+        ap.add_argument(k, required=True)
+    ap.add_argument("--out")
+    a = ap.parse_args(argv)
+    import potential as PT
+    p, _ = PT.load(a.players, a.teams)
+    R = auditar(a.day_dir, a.day, p, a.ledger)
+    if R is None:
+        print(f"PÓS-ESCALAÇÃO (auditoria): sem registros em {a.day}")
+        return
+    R["acumulado"] = resumo(pd.read_csv(a.ledger)) if Path(a.ledger).exists() else {}
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("PÓS-ESCALAÇÃO (auditoria):", json.dumps(R, ensure_ascii=False))
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "auditar":
+        return main_auditar(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--day-dir", required=True)
     ap.add_argument("--rec-dir", required=True)
@@ -373,6 +466,7 @@ def main(argv=None):
         print("::warning::pós-escalação: coletas", repr(ex))
     ctx = LT.Ctx(p, target, names=names, status=status, offers=offers, abbr=rg.ABBR)
     D2, reg = build(D, ctx, esc, Path(ef).name, _dt(_stamp(ef)), e1, sh, status0, now)
+    jog = D2.pop("_jogadores", [])
     st = now.strftime("%Y%m%dT%H%M%SZ")
     outp = Path(a.day_dir) / f"BDH_{target}_POSESC_ENXUTO_{st}.html"
     herdar(D2, a.day_dir, target, outp.name)
@@ -380,7 +474,7 @@ def main(argv=None):
     outp.write_text(LT.write_D(Path(page).read_text(encoding="utf-8"), D2), encoding="utf-8")
     (Path(a.day_dir) / f"BDH_{target}_POSESC_REGISTRO_{st}.json").write_text(
         json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), base=Path(page).name, escalacao=Path(ef).name,
-                        sombrae1=e1f and Path(e1f).name, itens=reg), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+                        sombrae1=e1f and Path(e1f).name, itens=reg, jogadores=jog), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     from collections import Counter
     print(f"PÓS-ESCALAÇÃO: {outp.name} · {len(pend)} jogos confirmados · efeitos {dict(Counter(x.get('efeito') for x in reg))} · "
           f"{sum(1 for x in reg if x['nova'])} novas")

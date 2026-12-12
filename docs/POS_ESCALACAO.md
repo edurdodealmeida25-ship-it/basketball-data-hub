@@ -15,3 +15,10 @@ casa (coleta ≤ 90 min), até 3 por jogo.
 
 **O que NÃO muda:** SELECOES, banca, stakes, múltipla, V3/V7.1. A seleção oficial do dia é a da última edição pré-escalação.
 Sem marcação individual (sem tracking): só defesa por posição e zonas da ESPN, que já estão na página.
+
+**Decisão do Eduardo (12/12): só informação e auditoria.** Seleção oficial, banca e stakes seguem a pré-escalação. Por ~2 semanas,
+duas versões são registradas em paralelo (`jogadores` no POSESC_REGISTRO): recálculo completo e sem a regra do E1 (titular habitual
+no banco mantém os minutos do V3). A página mostra a completa. Toda manhã, `python ops/pos_escalacao.py auditar` grava
+`records/ops/posesc_auditoria.csv` e `records/ops/<d>/posesc_auditoria.json`: erro e viés de minutos e de projeção (normal × completo
+× sem E1) e calibração das seleções por grupo (nova, reforça, enfraquece, saiu, inverte, neutro): acerto real × chance mostrada
+depois do recálculo, com Brier da chance mostrada e da anterior.

@@ -86,3 +86,25 @@ def test_duvida_que_joga_volta_ao_normal():
                     "esc.json", NOW, {}, {}, {STAR: "questionable"}, NOW)
     me = next(p for p in D["games"][0]["picks"] if p["n"] == "Estrela Um")["mudou_escalacao"]
     assert me["efeito"] == "neutro" and me["projecao_depois"] == me["projecao_antes"] and "projeção normal" in me["motivo"]
+
+
+def test_duas_versoes_e_auditoria(tmp_path):
+    import json
+    esc = {A: dict(status="Confirmed", titulares={STAR: "G", BENCH: "F"}, inativos=set(), nomes={}, ts=""),   # MATE (titular habitual) no banco
+           B: dict(status="Confirmed", titulares={OPP1: "F"}, inativos=set(), nomes={}, ts="")}
+    e1 = {MATE: dict(e1_min=20.0, st_rec=1.0, st=0.0)}
+    D, reg = PE.build(_D(), _ctx(), esc, "esc.json", NOW, e1, {}, {}, NOW)
+    jog = {x["jogador"]: x for x in D["_jogadores"]}
+    assert jog["Colega Dois"]["min_completo"] == 20.0 and jog["Colega Dois"]["min_sem_e1"] == 29.0   # variante: banco mantém o V3
+    day = "2026-11-20"
+    (tmp_path / f"BDH_{day}_POSESC_REGISTRO_20261120T230000Z.json").write_text(json.dumps(dict(
+        itens=[dict(r, pid=MATE) for r in reg] + [dict(jogo="espn:1", jogador="Reserva Tres", pid=BENCH, mk="pts", lado="Over", linha=4.5,
+                                                    nova=True, efeito="reforça", chance_antes=0.5, chance_depois=0.6)],
+        jogadores=D["_jogadores"])), encoding="utf-8")
+    led = tmp_path / "posesc.csv"
+    R = PE.auditar(tmp_path, day, _base(), led)
+    assert R["minutos"]["n"] >= 1 and R["minutos"]["erro_sem_e1"] < R["minutos"]["erro_completo"]   # MATE jogou 28 min
+    assert R["calibracao"]["nova"]["n"] == 1 and R["calibracao"]["nova"]["acertos"] == 1
+    assert {"brier_mostrada", "brier_antes", "chance_mostrada"} <= set(R["calibracao"]["nova"])
+    PE.auditar(tmp_path, day, _base(), led)
+    assert pd.read_csv(led).target_date.nunique() == 1
