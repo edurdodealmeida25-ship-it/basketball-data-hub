@@ -87,7 +87,16 @@ def test_redistribuicao_titular_fora():
     assert rd["chance_redistribuida"] > rd["chance_original"]
     assert pk["prob"] == 58                                  # chance oficial intacta
     assert any(w.startswith("Redistribuição") for w in pk["why"])
-    assert any("Redistribuição" in f for f in pk["leitura"]["fatores"])
+    # contagem única (12/12): o V7.1 já redistribui quem está fora no boletim → a redistribuição é só informação, sem ponto na força
+    assert LT.CFG["contagem_unica"] and not any("Redistribuição" in f for f in pk["leitura"]["fatores"])
+    assert rd["contagem"].startswith("única") and rd["mudaria_selecao"] is False
+    LT.CFG["contagem_unica"] = False
+    try:
+        D = _D([_pick()])
+        LT.enrich(D, _ctx(p, status={STAR: "out"}))
+        assert any("Redistribuição" in f for f in D["games"][0]["picks"][0]["leitura"]["fatores"])   # contagem dupla (anterior)
+    finally:
+        LT.CFG["contagem_unica"] = True
 
 
 def test_redistribuicao_sem_dupla_contagem():

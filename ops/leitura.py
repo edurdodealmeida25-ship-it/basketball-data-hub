@@ -198,7 +198,9 @@ def redistribuicao(ctx, pk, tid, pid, lad):
                projecao_original=v3, projecao_redistribuida=round(v3 + dmet, 1) if v3 is not None else None,
                minutos_original=mn, minutos_redistribuidos=round(mn + dm, 1) if mn is not None else None,
                chance_original=round(c0, 3), chance_redistribuida=round(c1, 3) if c1 is not None else None,
-               mudaria_selecao=muda, selecao_oficial="inalterada (motor congelado)",
+               mudaria_selecao=muda and not CFG.get("contagem_unica"), selecao_oficial="inalterada (motor congelado)",
+               contagem=("única: o motor já redistribui quem está fora no boletim; esta chance é só informação, não entra na força"
+                         if CFG.get("contagem_unica") else "dupla"),
                chance_metodo="escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)")
     sem = "; ".join(str(r["n_sem"]) + " jogos sem" for r in ok)
     txt = (f"Redistribuição com {', '.join(nomes)} fora: {sg(dm)} min e {sg(dfga)} arremessos por jogo para ele "

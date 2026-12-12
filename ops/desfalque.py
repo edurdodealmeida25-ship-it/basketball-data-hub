@@ -108,8 +108,7 @@ def team_plan(ctx, tid, absent, avail):
                 net[p][v] += d
         det.append(dict(saiu=ctx.names.get(aid, str(aid)), pid=int(aid), jogos_sem=n_sem, peso_historico=round(lam, 2), presenca_recente=round(pres, 2),
                         motor_ja_sabia=not novo, posicao=pos.get(aid), livre=dict(livre),
-                        base=(f"{n_sem} jogos sem ele" if lam > 0 else "rotação por posição (poucos jogos sem ele)")
-                             + ("" if novo else "; ajuste = divisão nova − divisão proporcional que o motor já faz")))
+                        base=f"{n_sem} jogos sem ele" if lam > 0 else f"rotação por posição ({n_sem} jogos sem ele)"))
     # fechamento: o que os companheiros ganham = o que os ausentes NOVOS deixam (os já conhecidos pelo motor somam zero).
     # Com o ausente fora, o time fica com os mesmos 240 minutos e os mesmos arremessos.
     alvo = {v: sum(x["livre"][v] for x in det if not x["motor_ja_sabia"]) for v in VOL}
@@ -157,7 +156,10 @@ def ajustar(D, ctx, games_abs, lads, marca):
                     reg["jogadores"].append(dict(jogo=g["id"], time=ab, recebeu=avail[pid]["n"], pid=int(pid), saiu=nomes,
                                                  delta_min=round(d["min"], 2), delta={k: round(v, 2) for k, v in md.items()},
                                                  delta_volume={v: round(d[v], 2) for v in VOL if v != "min"}))
-            base_txt = "; ".join(x["base"] for x in det)
+            base_txt = "; ".join((f"{x['saiu']}: " if len(det) > 1 else "") + x["base"] for x in det)
+            ref = ("ajuste sobre a redistribuição proporcional que o motor já faz" if all(x["motor_ja_sabia"] for x in det) else
+                   "ausência nova para o motor: redistribuição inteira" if not any(x["motor_ja_sabia"] for x in det) else
+                   "misto: ausências novas inteiras e conhecidas sobre a divisão do motor")
             for pk in g.get("picks", []):
                 if pk.get("t") != ab:
                     continue
@@ -173,7 +175,7 @@ def ajustar(D, ctx, games_abs, lads, marca):
                 pk["ajuste_desfalque"] = dict(saiu=nomes, media_antes=round(v0, 2) if v0 is not None else None,
                                               media_depois=round(v0 + dm, 2) if v0 is not None else None,
                                               chance_antes=round(c0, 3), chance_depois=round(c1, 3) if c1 is not None else None,
-                                              minutos_delta=round(net[pid]["min"], 1), base=base_txt, marca=marca,
+                                              minutos_delta=round(net[pid]["min"], 1), base=base_txt, referencia=ref, marca=marca,
                                               nota="Só auditoria: não muda a chance nem a seleção. Assistências reais (sem assistências potenciais).")
                 reg["escolhas"].append(dict(jogo=g["id"], jogador=pk["n"], pid=int(pid), mk=pk["m"], lado=pk["side"], linha=pk["line"],
                                             origem=pk.get("origem", "motor"), **pk["ajuste_desfalque"]))
