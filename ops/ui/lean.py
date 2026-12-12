@@ -141,7 +141,9 @@ def build_data(R: dict, ev: dict | None, source: str, changes: list | None = Non
                           head=g.get("head", {}), picks=picks))
     M = R.get("meta", {})
     return dict(games=games, search=R.get("search", []),
-                meta=dict(date=M.get("date_br", ""), gen=M.get("generated_time", ""), kind=M.get("kind", "")),
+                meta=dict(date=M.get("date_br", ""), gen=M.get("generated_time", ""), kind=M.get("kind", ""),
+                          # camadas do site (12/12): a edição de hoje é a decisão (D0); radar D+2 e prévia D+1 vêm de ops/camadas.py
+                          camada="decisao", data_jogo="-".join(reversed(M.get("date_br", "").split("/"))) if M.get("date_br") else ""),
                 file=source, changes=changes or [])
 
 

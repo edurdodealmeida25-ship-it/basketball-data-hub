@@ -60,7 +60,7 @@ def hhmm(t):
 
 
 def latest(day_dir, pat, now):
-    fs = [f for f in glob.glob(str(Path(day_dir) / pat)) if _stamp(f) and _dt(_stamp(f)) <= now]
+    fs = [f for f in glob.glob(str(Path(day_dir) / pat)) if _stamp(f) and _dt(_stamp(f)) <= now and not re.search(r"_(RADAR|PREVIA)_", f)]
     return sorted(fs, key=_stamp)[-1] if fs else None
 
 

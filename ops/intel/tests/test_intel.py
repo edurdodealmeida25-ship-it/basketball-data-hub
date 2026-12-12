@@ -391,7 +391,9 @@ def test_engine_and_operation_preserved():
                # Leitura esportiva por aposta (11/12, site FDH): passo isolado sobre o ENXUTO; não toca motor nem seleção
                "ops/leitura.", "ops/tests/test_leitura.py", "docs/LEITURA.md", "research/leitura_demo/", ".github/workflows/bdh-leitura-demo.yml",
                # Edição pós-escalação (11/12, site FDH): página e registro próprios; não grava seleção, banca nem stakes
-               "ops/pos_escalacao.", "ops/tests/test_pos_escalacao.py", "docs/POS_ESCALACAO.md", "research/posesc_demo/", ".github/workflows/bdh-posesc-demo.yml")
+               "ops/pos_escalacao.", "ops/tests/test_pos_escalacao.py", "docs/POS_ESCALACAO.md", "research/posesc_demo/", ".github/workflows/bdh-posesc-demo.yml",
+               # Camadas radar D+2 / prévia D+1 (12/12, site FDH): páginas e registro próprios; no ENXUTO de hoje só meta.camada = "decisao"
+               "ops/camadas.", "ops/tests/test_camadas.py", "docs/CAMADAS.md", "ops/ui/lean.py", "research/camadas_demo/", ".github/workflows/bdh-camadas-demo.yml")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout

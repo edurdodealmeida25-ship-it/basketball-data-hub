@@ -1,0 +1,17 @@
+{
+  "versao": "camadas-1 (2026-12-12)",
+  "nota": "Radar (D+2) e prévia (D+1) para o site FDH (pedido do Eduardo de 12/12). Limiares registrados antes da primeira edição; não mudam com os mesmos dados. Nada aqui altera V3, V7.1, chances oficiais, seleções, banca, stakes ou a múltipla oficial. Candidatas não são seleção oficial.",
+  "camadas": {"radar": 2, "previa": 1},
+  "linha_referencia": {
+    "definicao": "Sem linha da casa: linha .5 mais próxima da média entre a média da temporada e a das últimas 10 (proxy da linha principal das casas, que se ancoram no nível recente). Rótulo: linha de referência do motor.",
+    "min_jogos_temporada": 8
+  },
+  "candidatas": {"max_por_jogo": 3, "folga_min": 0.08, "l10_min": 7, "chance_min": 0.55, "forca_min": "moderada", "metricas": ["pts", "reb", "ast", "fg3m"]},
+  "defesa": {"rotulo": "Concessão coletiva do adversário (temporada)", "min_jogos": 8},
+  "desfalques": {
+    "mpg_min_mostrar": 10,
+    "regra": "Boletim oficial da própria data, quando já existe (último antes do início). Sem ele: jogadores FORA no último boletim publicado para o time ficam fora (desfalque conhecido); dúvidas antigas não contam."
+  },
+  "previa_odds": {"consultas_max_por_dia": 1, "reserva_mensal_objetos": 150, "idade_max_horas": 30},
+  "auditoria": {"folga_manteve": 0.0}
+}
