@@ -128,7 +128,8 @@ def _aposta(d, r, origem, mode, last, cs_last, casa=None, odd=None):
          "evento_id": (ev or {}).get("eventID"), "fonte": SG.NOME if ev else None, "inicio_utc": N.iso(start),
          "jogo": r["game"], "tip": r.get("tip"), "mercado": f"prop:{tipo}", "jogador": nm or r["player"], "jogador_bdh": r["player"],
          "player_id": int(r["player_id"]), "metric": r["metric"], "selecao": side, "linha": line,
-         "chance_modelo": round(float(r["chance"]), 4), "odd_min_bdh": float(r["odd_min"]) if r.get("odd_min") not in (None, "") else None}
+         "chance_modelo": round(float(r["chance"]), 4), "odd_min_bdh": float(r["odd_min"]) if r.get("odd_min") not in (None, "") else None,
+         "melhor": str(r.get("best", "")).strip().lower() == "true"}   # melhor linha do cartão no SELECOES (desempate da tese, 12/12)
     if odd is None and ev is not None:
         casa, odd = _preco(cs_last, ev["eventID"], a["jogador"], a["mercado"], side, line)
     gen = N.t(r.get("generated_at_utc")) or (last[0] if last else None)
@@ -270,7 +271,8 @@ def banca_dados(BN):
                         dec=x.get("decisao"), u=x.get("stake_u"), om=x.get("odd_entrada_min"), odd=a.get("odd"),
                         casa=BOOK.get(a.get("casa"), a.get("casa")), mot=x.get("motivo"), orig=a.get("origem"),
                         g=a.get("jogo"), tip=a.get("tip"), multi=a.get("multi_id"),
-                        multis=a.get("multi_ids") or ([a["multi_id"]] if a.get("multi_id") else [])))
+                        multis=a.get("multi_ids") or ([a["multi_id"]] if a.get("multi_id") else []),
+                        corr=x.get("motivo") == "exposição correlacionada", corr_com=x.get("correlacionada_com")))
     js = json.dumps(dict(apostas=out, stake_max=BC["STAKE_MAX_U"], kelly=BC["KELLY_FRACAO"], peso=BC["PESO_MODELO"],
                          valor_min=BC["VALOR_MIN"]), ensure_ascii=False).replace("</", "<\\/")
     return f"<script type='application/json' id='bdh-banca'>{js}</script>"

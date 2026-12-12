@@ -123,3 +123,37 @@ def test_perna_na_dupla_e_na_tripla_entra_nas_duas():
           dict(id="old", origem="multipla", multi_id="Q", odd=2.0)]   # registro antigo, sem multi_ids
     M = {m["id"]: m["pernas"] for m in MA.multiplas(ap)}
     assert M == {"D": ["h", "s"], "T": ["h", "s", "e"], "Q": ["old"]}
+
+
+def _it(chave, jogador, linha, odd=None, chance=0.66, melhor=False, origem="selecao", selo="neutro", cm=0.55):
+    a = dict(id=chave, jogo="NYK@MIA", mandante="MIA", visitante="NYK", inicio_utc="2026-12-13T03:30:00Z", jogador=jogador,
+             jogador_bdh=jogador, mercado="prop:pontos", selecao="under", linha=linha, chance_modelo=chance, odd=odd,
+             estimada=odd is None, melhor=melhor, origem=origem)
+    return dict(chave=chave, aposta=a, evento={"evento_id": "E"}, mercado_leitura={"chance_mercado": cm, "selo": selo})
+
+
+def test_uma_linha_por_tese_na_banca():
+    from agente_mercado import banca as B
+    C = dict(B.config(), BANCA_U=100.0)
+    L = {"itens": [_it("m155", "Davion Mitchell", 15.5), _it("m165", "Davion Mitchell", 16.5, melhor=True),
+                   _it("g85", "Rudy Gobert", 8.5, odd=1.95), _it("g95", "Rudy Gobert", 9.5, odd=2.1)]}
+    for it in L["itens"][2:]:
+        it["aposta"].update(jogador_bdh="Rudy Gobert", jogo="MIN@PHX")
+        it["evento"] = {"evento_id": "F"}
+    R = {x["chave"]: x for x in B.selecionar(L, [], C)["apostas"]}
+    assert R["m165"]["decisao"] == "condicional" and R["m165"]["stake_u"] == 0.5        # empate: fica a melhor linha do motor
+    assert (R["m155"]["decisao"], R["m155"]["motivo"], R["m155"]["stake_u"], R["m155"]["correlacionada_com"]) == \
+        ("cortada", "exposição correlacionada", None, "m165")
+    vivos = [k for k in ("g85", "g95") if R[k]["decisao"] == "aprovada"]
+    assert len(vivos) == 1 and R[{"g85": "g95", "g95": "g85"}[vivos[0]]]["motivo"] == "exposição correlacionada"
+    C2 = dict(C, UMA_LINHA_POR_TESE=False)
+    R2 = {x["chave"]: x for x in B.selecionar(L, [], C2)["apostas"]}
+    assert R2["m155"]["decisao"] == "condicional"
+
+
+def test_perna_correlacionada_nao_retira_multipla():
+    D, B = _caso()
+    B["apostas"][0].update(dec="cortada", mot="exposição correlacionada")
+    B["apostas"][1].update(dec="aprovada", mot=None)
+    SC.normalizar(D, B, "BDH_2026-12-12_T60_ENXUTO_x.html")
+    assert [m["id"] for m in D["multi"]["multis"]] == ["D", "X"]

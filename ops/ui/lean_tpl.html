@@ -241,8 +241,8 @@ const num = x => typeof x==="number" ? x : parseFloat(String(x).replace(",",".")
 const u = x => (x==null?"–":Number(x).toLocaleString("pt-BR",{maximumFractionDigits:2}))+" u";
 const MOT = {"limite do jogo":"vale, mas o limite do jogo já foi usado","limite do dia":"vale, mas o limite do dia já foi usado",
   "mercado contra":"o mercado está contra","sem valor nem pelo modelo":"a casa paga menos que o mínimo","sem valor contra a odd justa":"sem valor contra o mercado",
-  "stake abaixo do mínimo":"stake abaixo do mínimo","linha estimada sem preço":"sem preço da casa"};
-const MOTC = {"limite do jogo":"limite do jogo","limite do dia":"limite do dia","mercado contra":"mercado contra","sem valor nem pelo modelo":"casa paga abaixo","sem valor contra a odd justa":"sem valor","stake abaixo do mínimo":"stake mínima"};
+  "stake abaixo do mínimo":"stake abaixo do mínimo","linha estimada sem preço":"sem preço da casa","exposição correlacionada":"mesma tese de outra linha (exposição correlacionada, sem stake própria)"};
+const MOTC = {"limite do jogo":"limite do jogo","limite do dia":"limite do dia","mercado contra":"mercado contra","sem valor nem pelo modelo":"casa paga abaixo","sem valor contra a odd justa":"sem valor","stake abaixo do mínimo":"stake mínima","exposição correlacionada":"mesma tese"};
 const mot = m => MOT[m] || m || "";
 function stakeCell(b){
   if (!b) return `<span class="stk"></span>`;

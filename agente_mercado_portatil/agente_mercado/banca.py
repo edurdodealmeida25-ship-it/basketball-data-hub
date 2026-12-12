@@ -6,7 +6,10 @@ Decide quais apostas sugeridas valem dinheiro e quanto, a partir da leitura do m
   2. Corte: valor = odd × p − 1 < VALOR_MIN; modelo sem valor (chance do modelo × odd < 1); selo "mercado contra"; sem chance.
   3. Stake: Kelly fracionado (KELLY_FRACAO) sobre BANCA_U, teto STAKE_MAX_U, piso STAKE_MIN_U, degraus STAKE_PASSO. Confiança A/B/C.
   4. Linha estimada (sem odd da casa): "condicional", entra só se a casa pagar pelo menos odd_entrada_min, stake fixa.
-  5. Limites por jogo e por dia; escolha gulosa pelo valor esperado (stake × valor).
+  5. Uma linha por tese (UMA_LINHA_POR_TESE; BDH, Eduardo 12/12): mesmo jogo, jogador, mercado e lado em linhas diferentes é a
+     mesma tese. Só a melhor (aprovada antes de condicional, maior valor esperado, depois a melhor linha do motor) leva stake; as
+     outras ficam "cortada" com motivo "exposição correlacionada" e correlacionada_com = chave da principal.
+     Limites por jogo e por dia; escolha gulosa pelo valor esperado (stake × valor).
   6. Múltiplas: só com todas as pernas aprovadas e de JOGOS DIFERENTES (pernas do mesmo jogo são correlacionadas e o produto
      das chances engana); Kelly com KELLY_FRACAO_MULT e teto STAKE_MAX_MULT_U.
 Limiares em config/banca.json. São PROVISÓRIOS: ajustar só depois de ~1 semana de CLV medido.
@@ -20,7 +23,7 @@ VERSAO = "banca-portatil-0.1"
 PADRAO = {"BANCA_U": 100.0, "PESO_MODELO": 0.4, "MARGEM_PADRAO": 0.045, "VALOR_MIN": 0.02, "EXIGE_VALOR_MODELO": True,
           "CORTA_MERCADO_CONTRA": True, "KELLY_FRACAO": 0.25, "STAKE_MIN_U": 0.25, "STAKE_MAX_U": 2.0, "STAKE_PASSO": 0.25,
           "STAKE_CONDICIONAL_U": 0.5, "ACEITA_CONDICIONAL": True, "MAX_APOSTAS_JOGO": 2, "EXPO_JOGO_U": 3.0, "MAX_APOSTAS_DIA": 10,
-          "EXPO_DIA_U": 12.0, "MULTIPLAS": True, "KELLY_FRACAO_MULT": 0.1, "STAKE_MAX_MULT_U": 0.5, "CONF_A_U": 1.5, "CONF_B_U": 0.75}
+          "EXPO_DIA_U": 12.0, "UMA_LINHA_POR_TESE": True, "MULTIPLAS": True, "KELLY_FRACAO_MULT": 0.1, "STAKE_MAX_MULT_U": 0.5, "CONF_A_U": 1.5, "CONF_B_U": 0.75}
 
 
 def config(caminho=None):
@@ -87,7 +90,19 @@ def selecionar(leitura, multiplas=None, C=None):
         A.append({"chave": it["chave"], "jogo": _jogo(it), "aposta": it["aposta"], **avaliar_item(it, C)})
     por_jogo, dia_n, dia_u = {}, 0, 0.0
     cands = [x for x in A if x["decisao"] in ("aprovada", "condicional")]
-    cands.sort(key=lambda x: (x["decisao"] != "aprovada", -(x.get("ve_u") or 0)))
+    cands.sort(key=lambda x: (x["decisao"] != "aprovada", -(x.get("ve_u") or 0), not x["aposta"].get("melhor")))
+    if C.get("UMA_LINHA_POR_TESE"):
+        tese, resto = {}, []
+        for x in cands:
+            a = x["aposta"]
+            t = (x["jogo"], a.get("jogador_bdh") or a.get("jogador"), a.get("mercado"), a.get("selecao"))
+            if t in tese:
+                x.update({"decisao": "cortada", "motivo": "exposição correlacionada", "correlacionada_com": tese[t],
+                          "stake_u_antes_da_tese": x.get("stake_u"), "stake_u": None})
+                continue
+            tese[t] = x["chave"]
+            resto.append(x)
+        cands = resto
     for x in cands:
         j = por_jogo.setdefault(x["jogo"], [0, 0.0])
         st = x["stake_u"]
@@ -109,7 +124,9 @@ def selecionar(leitura, multiplas=None, C=None):
         for m in multiplas or []:
             pernas = [idx.get(str(p)) for p in m.get("pernas", [])]
             r = {"id": m.get("id"), "pernas": m.get("pernas"), "odd_combinada": m.get("odd_combinada")}
-            if not m.get("odd_combinada") or any(p is None or p["decisao"] != "aprovada" for p in pernas):
+            # perna "exposição correlacionada" passou na banca: só não leva stake simples porque outra linha da tese já leva
+            ok = lambda p: p is not None and (p["decisao"] == "aprovada" or (p.get("motivo") == "exposição correlacionada" and p.get("valor") is not None))   # noqa: E731
+            if not m.get("odd_combinada") or not all(ok(p) for p in pernas):
                 M.append({**r, "decisao": "cortada", "motivo": "perna não aprovada ou sem odd"})
                 continue
             if len({p["jogo"] for p in pernas}) < len(pernas):

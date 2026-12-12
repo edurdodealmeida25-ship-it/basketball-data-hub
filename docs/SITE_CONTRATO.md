@@ -33,3 +33,14 @@ Idempotente. Não muda o motor, a chance oficial, a seleção, as stakes da banc
   não é recalculada com menos pernas (isso criaria uma múltipla que a regra congelada de 03/12 não gerou).
 - Linha da banca aprovada ou condicional, de origem motor, sem aposta correspondente vira aviso em `meta.contrato_site.avisos`.
 - Correção junto: a mesma perna em duas múltiplas (dupla e tripla) entrava só na primeira na banca (`mercado_agente.multiplas`).
+
+## Uma linha por tese na banca (Eduardo, 12/12 18:33Z)
+
+Mesmo jogo, jogador, mercado e lado em linhas diferentes (ex.: Mitchell menos de 15,5 e de 16,5) é a mesma tese. Só a melhor linha
+leva stake: aprovada antes de condicional, depois o maior valor esperado e, no empate, a melhor linha do motor no SELECOES. As outras
+saem como `dec: "cortada"`, `mot: "exposição correlacionada"`, com `corr: true` e `corr_com` (chave da linha principal) no bloco da
+banca. Uma perna de múltipla marcada assim não derruba a múltipla, porque passou na banca. Chave `UMA_LINHA_POR_TESE` do agente
+(padrão ligado). Com a exposição liberada, outra aposta antes barrada por limite pode entrar (em 12/12: Sensabaugh mais de 1,5 bola de 3).
+
+Perna de múltipla avaliada como aposta simples (caso Edey): segue a regra de qualquer aposta. Fica aprovada só se a odd da casa
+pagar a odd mínima da banca (`om`); sem preço, fica condicional; abaixo disso, é cortada. O agente já fazia assim, então nada mudou.
