@@ -173,6 +173,7 @@ const D = __DATA__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1 = x => x==null?"–":Number(x).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+const pr = x => x==null?"–":Number(x).toLocaleString("pt-BR",{maximumFractionDigits:1});   // chance com uma casa (12/12)
 const odd = x => typeof x==="number"?x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):esc(x);
 const MK = {pts:"pontos",reb:"rebotes",ast:"assistências",fg3m:"cestas de 3"};
 const STL = {available:"Disponível",probable:"Provável",questionable:"Em dúvida",doubtful:"Improvável",out:"Fora"};
@@ -217,7 +218,7 @@ $("board").innerHTML = [...all].sort((a,b)=>(a.done-b.done)||(b.prob-a.prob)).ma
   const c = col(p), x = pos(p), a = Math.min(50,x), w = Math.abs(x-50), o = proj(p) >= p.line;
   return `<div class="brow${p.done?" done":""}" data-go="${p.gid}" role="link" tabindex="0"><div class="who">${esc(p.n)}${pill(p.n)} <small>${sideBR(p)} ${f1(p.line)} ${MK[p.m]||esc(p.m)} · ${esc(p.gn)} ${esc(p.tip)}</small></div>
   <div class="axis" title="projeção ${f1(proj(p))} × linha ${f1(p.line)}"><span class="mid"></span><span class="seg" style="left:${a}%;width:${w}%;background:${c};opacity:.35"></span><span class="dot" style="left:${x}%;background:${c}"></span><span class="v" style="${o?`left:calc(${x}% + 10px)`:`right:calc(${100-x}% + 10px)`}">${f1(proj(p))}</span></div>
-  <div class="pct">${p.prob}%</div></div>`;
+  <div class="pct">${pr(p.prob)}%</div></div>`;
 }).join("");
 $("board").addEventListener("click", e => { const r = e.target.closest("[data-go]"); if (r) location.hash = r.dataset.go; });
 $("board").addEventListener("keydown", e => { const r = e.target.closest("[data-go]"); if (r && e.key==="Enter") location.hash = r.dataset.go; });
@@ -289,8 +290,8 @@ function pickCard(p){
     <div class="pk-h"><b style="font-size:17px;font-family:'Space Grotesk',sans-serif">${esc(p.n)}${pill(p.n)}</b><span class="tag" style="background:${c}">${sideBR(p)} ${f1(p.line)}</span></div>
     ${L.pill}${chg(p.n)}<div class="mk">${MK[p.m]||esc(p.m)} · projeção <b>${f1(p.v3)}</b> (mediana ${f1(p.med)}) · ${f1(p.mn)} min</div>
     ${(()=>{const x=SX.get(p.n),a=adj(x,p.m),am=adj(x,"min");return a!=null&&Math.abs(a-p.v3)>=0.3?`<div class="aj">Ajustada aos desfalques: ${f1(a)} ${MK[p.m]||""} em ${f1(am)} min${x.a0?` (manhã: ${f1(x.a0[AI[p.m]])})`:""}</div>`:""})()}
-    <div class="bar" aria-label="chance ${p.prob}%"><i style="width:${p.prob}%;background:${c}"></i></div>
-    <div class="nums"><span>Chance <b>${p.prob}%</b></span><span>Vale a partir de <b>${odd(L.vp)}</b></span><span>${esc((p.chips||[])[0]||"")}</span></div>
+    <div class="bar" aria-label="chance ${pr(p.prob)}%"><i style="width:${p.prob}%;background:${c}"></i></div>
+    <div class="nums"><span>Chance <b>${pr(p.prob)}%</b></span><span>Vale a partir de <b>${odd(L.vp)}</b></span><span>${esc((p.chips||[])[0]||"")}</span></div>
     ${L.html}
     <div class="sub"><span>Últimos 10</span><em>bateu ${hits}/${p.l10.length} · tracejado = linha</em></div>${mini(p.l10, p.line, c)}
     <div class="sub"><span>H2H contra ${esc(p.o)}</span><em>${p.h2h.length?`bateu ${hh}/${p.h2h.length} · `:""}contexto, fora do modelo</em></div>${mini(p.h2h, p.line, c, "h2h")}
@@ -351,7 +352,7 @@ function showPl(name){
   const pk = all.filter(p=>p.n===name);
   $("pl").innerHTML = `<article class="card"><div class="gt"><span style="font:inherit;color:inherit">${esc(s.n)}${pill(s.n)}</span><span>${esc(s.t)} contra ${esc(s.o)} · ${esc(s.h)} · ${f1(s.mn)} min esperados${s.st?" · "+esc(s.st):""}</span></div>
   ${chg(s.n)}${adj(s,"min")!=null?`<div class="aj" style="margin-top:4px">Minutos ajustados aos desfalques: ${s.a0?f1(s.a0[0])+" → ":""}${f1(adj(s,"min"))}</div>`:""}
-  ${pk.length?`<div class="warn" style="color:var(--over)">Seleção: ${pk.map(p=>`${sideBR(p)} ${f1(p.line)} ${MK[p.m]} (${p.prob}%)`).join(" · ")} — <a href="#${pk[0].gid}">ver no jogo</a></div>`:""}
+  ${pk.length?`<div class="warn" style="color:var(--over)">Seleção: ${pk.map(p=>`${sideBR(p)} ${f1(p.line)} ${MK[p.m]} (${pr(p.prob)}%)`).join(" · ")} — <a href="#${pk[0].gid}">ver no jogo</a></div>`:""}
   ${["pts","reb","ast","fg3m"].filter(k=>s.m[k]).map(k=>{const m=s.m[k];return `<div class="pk"><div class="pk-h"><b>${MK[k]}</b><span class="mu" style="font-size:13px">projeção <b>${f1(m.v3)}</b>${adj(s,k)!=null&&Math.abs(adj(s,k)-m.v3)>=0.5?` <span style="color:var(--warn)">(aj. ${f1(adj(s,k))})</span>`:""} · mediana ${f1(m.med)} · faixa ${f1(m.p10)}–${f1(m.p90)}</span></div>
     <div class="lad">${(m.lad||[]).map(([l,pr])=>{const v=Math.round(pr*100);const c=v>=60?"var(--over)":v<=40?"var(--under)":"var(--ln)";const om=v>=50?`mais ≥ ${odd(1/pr)}`:`menos ≥ ${odd(1/(1-pr))}`;return `<span style="border-color:${c}">${f1(l)}: <b>${v}%</b> <small style="color:var(--mu)">${om}</small></span>`}).join("")}</div></div>`}).join("")}
   <p class="note" style="margin-top:8px">Linha: chance de passar. Verde ≥ 60% (mais de), azul ≤ 40% (menos de tem ≥ 60%). "≥ odd" = odd mínima do modelo para o lado favorito.</p></article>`;
@@ -367,14 +368,15 @@ if (D.multi) {
   const BK = {fanduel:"FanDuel",draftkings:"DraftKings",betmgm:"BetMGM",caesars:"Caesars",espnbet:"ESPN BET",bovada:"Bovada",unibet:"Unibet",pointsbet:"PointsBet",williamhill:"William Hill"};
   const bar = (lbl,v,c) => `<div><span>${lbl}</span><i style="width:${Math.max(2,Math.min(100,100*v))}%;background:${c}"></i><b>${pc(v)}</b></div>`;
   const card = m => `<div class="mcard"><div class="mhead"><span><b>${esc(m.nome)}</b> · ${esc(BK[m.book]||m.book)}</span><span>odd na casa <b>${odd(m.odd)}</b></span></div>
-    ${m.legs.map(l=>`<div class="mleg"><div><b>${esc(l.player)}</b> ${esc(l.team||"")} · ${isOver(l)?"Mais de":"Menos de"} ${f1(l.line)} ${MK[l.metric]||esc(l.metric)}<br><small>${esc(l.game||"")} ${esc(l.tip||"")} · BDH ${pc(l.chance)} × casa ${pc(l.prob_casa)} (${pp(l.vantagem_pp)})${l.avisos?` · <span style="color:var(--warn)">⚠ ${esc(l.avisos)}</span>`:""}</small></div><div style="text-align:right"><b>${odd(l.odd)}</b><br><small>mín. ${odd(l.odd_min)}</small></div></div>`).join("")}
+    ${m.legs.map(l=>`<div class="mleg"><div><b>${esc(l.player)}</b> ${esc(l.team||"")} · ${isOver(l)?"Mais de":"Menos de"} ${f1(l.line)} ${MK[l.metric]||esc(l.metric)}<br><small>${esc(l.game||"")} ${esc(l.tip||"")} · BDH ${pc(l.chance)} × casa ${pc(l.prob_casa)} (${pp(l.vantagem_pp)})${l.avisos?` · <span style="color:var(--warn)">⚠ ${esc(l.avisos)}</span>`:""}</small></div><div style="text-align:right"><b>${odd(l.odd)}</b><br><small>mín. ${odd(l.odd_min)}${l.odd_min_fonte==="banca"?" (banca)":""}${l.dec_banca?` · banca: ${esc(l.dec_banca)}`:""}<br>justa ${odd(l.odd_justa ?? l.odd_min)}</small></div></div>`).join("")}
     <div class="cmp">${bar("Chance pelo BDH",m.chance,"var(--over)")}${bar("Chance pela casa, sem margem",m.prob_casa,"var(--under)")}${bar("O que a odd paga (1 ÷ odd)",1/m.odd,"var(--mu)")}</div>
-    <p class="note" style="font-size:13px;color:var(--mu);margin:10px 0 0">Odd mínima pelo BDH <b>${odd(m.odd_min)}</b>: só faz sentido se a sua casa pagar isso ou mais. Margem da casa acumulada nas ${m.legs.length} pernas: <b>${pc(m.margem)}</b> (sem margem, a casa pagaria ${odd(m.odd_justa_casa)}). Retorno esperado se a casa estiver certa <b>${pc(m.ev_casa)}</b>; se o BDH estiver certo ${pc(m.ev_bdh)} <span style="color:var(--warn)">(vantagem do BDH não validada)</span>.</p></div>`;
-  const has = U.multis && U.multis.length;
-  $("multi").innerHTML = `<h1>${has?"Múltipla da manhã":"Sem múltipla hoje"}</h1>
+    <p class="note" style="font-size:13px;color:var(--mu);margin:10px 0 0">Odd justa pelo BDH (1 ÷ chance) <b>${odd(m.odd_justa ?? m.odd_min)}</b>. Margem da casa acumulada nas ${m.legs.length} pernas: <b>${pc(m.margem)}</b> (sem margem, a casa pagaria ${odd(m.odd_justa_casa)}). Retorno esperado se a casa estiver certa <b>${pc(m.ev_casa)}</b>; se o BDH estiver certo ${pc(m.ev_bdh)} <span style="color:var(--warn)">(vantagem do BDH não validada)</span>.</p></div>`;
+  const has = U.multis && U.multis.length, RT = U.multis_retiradas || [];
+  const ret = RT.map(m => `<div class="mcard" style="opacity:.65"><div class="mhead"><span><b>${esc(m.nome)}</b> · retirada</span><span>odd na casa ${odd(m.odd)}</span></div><p class="note" style="font-size:13px;margin:6px 0 0">${esc(m.motivo_status||"")}. Fica gravada para a auditoria, mas não vale como aposta.</p></div>`).join("");
+  $("multi").innerHTML = `<h1>${has?"Múltipla da manhã":RT.length?"Múltipla da manhã retirada":"Sem múltipla hoje"}</h1>
     <p class="lead">Registrada em ${esc(U.gerada)} (Brasília), antes do primeiro jogo · odds coletadas às ${esc(U.coleta||"–")} · props abertas em ${U.jogos_com_props} de ${U.jogos} jogos · ${U.candidatas} pernas candidatas</p>
     <div class="honest"><b>Só simulação. A vantagem do BDH sobre a casa não foi validada.</b> Na auditoria de 06/12 (pernas candidatas de 03 a 05/12), o BDH prometia 61%, a casa sem margem 52% e o acerto real foi 55%. Nas duplas possíveis, 37,5% pelo BDH, 27,2% pela casa e 28,3% real. As duas chances aparecem lado a lado; a do BDH ainda não demonstrou superar a da casa, e o retorno calculado com ela tende a sair inflado. A chance da múltipla é o produto das chances das pernas, e a margem da casa entra em cada perna. A múltipla fica gravada e é conferida na auditoria do dia seguinte.</div>
-    ${has ? U.multis.map(card).join("") : `<p class="none">Nenhuma casa tinha ao menos 2 pernas, em jogos diferentes, com preço real e vantagem sobre a casa.</p>`}
+    ${has ? U.multis.map(card).join("") : RT.length ? "" : `<p class="none">Nenhuma casa tinha ao menos 2 pernas, em jogos diferentes, com preço real e vantagem sobre a casa.</p>`}${ret}
     <p class="note" style="font-size:13px;color:var(--mu);margin-top:14px">Regra congelada (versão ${esc(U.versao)}): uma perna por jogo, todas na mesma casa; chance do V7.1 na linha da casa ≥ ${pc(U.regra.chance_min)}; odd ≥ ${odd(U.regra.odd_min_casa)}; odd da casa ≥ odd mínima do BDH; chance do BDH acima da chance da casa sem margem; jogador fora do boletim (provável entra com aviso). Pernas de jogos diferentes são tratadas como independentes (hipótese). As casas são as americanas da fonte; confira a odd na sua.</p>`;
 }
 // roteamento

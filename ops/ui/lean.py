@@ -15,6 +15,13 @@ import re
 from pathlib import Path
 
 TPL = Path(__file__).with_name("lean_tpl.html")
+_CAMADA = {"PRELIMINAR": "previa", "T60": "decisao", "T30": "decisao", "T15": "decisao", "POSESC": "decisao", "RADAR": "radar", "PREVIA": "previa"}
+
+
+def camada_do_arquivo(nome) -> str | None:
+    """Mesma regra de ops/site_contrato.py (CAMADA_MODO), pelo modo no nome do arquivo."""
+    m = re.search(r"BDH_\d{4}-\d{2}-\d{2}_([A-Z0-9]+)_", Path(str(nome)).name)
+    return _CAMADA.get(m.group(1)) if m else None
 _RX = re.compile(r'id="bdh-data" data-enc="gzip">([^<]+)<')
 
 
@@ -128,22 +135,26 @@ def build_data(R: dict, ev: dict | None, source: str, changes: list | None = Non
         picks = []
         for p in g.get("picks", []):
             e = idx.get((p.get("name"), p.get("metric")), {})
+            ln = lines.get((p.get("name"), p.get("metric"), str(p.get("side", "")).lower()), [])
+            # chance com uma casa decimal (pedido do site, 12/12): a do SELECOES na própria linha, a mesma da escada
+            prob = next((r[1] for r in ln if r[0] == p.get("line")), p.get("prob"))
             picks.append(dict(
                 n=p["name"], t=p.get("team"), o=p.get("opp"), side=p.get("side", ""), line=p.get("line"),
-                m=p.get("metric"), txt=p.get("line_txt"), odd=p.get("odd"), prob=p.get("prob"),
+                m=p.get("metric"), txt=p.get("line_txt"), odd=p.get("odd"), prob=prob,
                 v3=p.get("proj_v3"), med=p.get("v71_med_round"), mn=p.get("min_exp"),
                 l10=[[x.get("v"), x.get("o"), bool(x.get("hit"))] for x in p.get("l10", [])],
                 h2h=[[x.get("v"), x.get("o"), bool(x.get("hit"))] for x in p.get("h2h", [])],
                 why=(p.get("why") or [])[:3], chips=p.get("chips", []),
                 rank=e.get("rank", []), sim=e.get("sim"),
-                ln=lines.get((p.get("name"), p.get("metric"), str(p.get("side", "")).lower()), [])))
+                ln=ln))
         games.append(dict(id=g["id"], away=g["away"], home=g["home"], tip=g.get("tip", ""),
                           head=g.get("head", {}), picks=picks))
     M = R.get("meta", {})
     return dict(games=games, search=R.get("search", []),
                 meta=dict(date=M.get("date_br", ""), gen=M.get("generated_time", ""), kind=M.get("kind", ""),
-                          # camadas do site (12/12): a edição de hoje é a decisão (D0); radar D+2 e prévia D+1 vêm de ops/camadas.py
-                          camada="decisao", data_jogo="-".join(reversed(M.get("date_br", "").split("/"))) if M.get("date_br") else ""),
+                          # camadas do site (12/12): manhã (PRELIMINAR) = prévia; T-60/T-30/T-15 = decisão (D0); radar D+2 e
+                          # prévia D+1 vêm de ops/camadas.py. Regra única em ops/site_contrato.py
+                          camada=camada_do_arquivo(source) or "decisao", data_jogo="-".join(reversed(M.get("date_br", "").split("/"))) if M.get("date_br") else ""),
                 file=source, changes=changes or [])
 
 

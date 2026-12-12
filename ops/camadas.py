@@ -414,7 +414,7 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                 odd_motor = round(1 / ch, 2)
                 odd_min = float(np.ceil(100 / ch) / 100)
                 lin_txt = (f"linha principal das casas {n1(L)}" if fonte == "casa" else f"linha de referência do motor {n1(L)} (proxy da linha da casa)")
-                pk = dict(n=s["n"], t=s["t"], o=s["o"], side=side, line=L, m=m, v3=v3, med=mv.get("med"), mn=s.get("mn"), prob=round(100 * ch),
+                pk = dict(n=s["n"], t=s["t"], o=s["o"], side=side, line=L, m=m, v3=v3, med=mv.get("med"), mn=s.get("mn"), prob=round(100 * ch, 1),
                           l10=[[v, a_, bool(h_)] for v, a_, h_ in zip(vals[::-1], opp[::-1], hit[::-1])], h2h=h2h, rank=rank, sim=None, ln=[],
                           chips=[], why=[f"{lin_txt[0].upper() + lin_txt[1:]} contra projeção {n1(v3)} do motor ({100 * folga:.0f}% de folga) e {sum(hit)} de 10 na direção."])
                 red = LT.redistribuicao(ctx, pk, tid, pid, mv.get("lad")) if tid and pid else None
@@ -452,6 +452,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     import ui.lean as LN
+    import site_contrato as SC   # contrato do site (12/12): odd_justa, odd_min (= justa, sem banca), prob com uma casa
+    SC.normalizar(D, None, page)
     (out_dir / page).write_text(LN.render(D), encoding="utf-8")
     regf = out_dir / f"BDH_{date}_{camada.upper()}_REGISTRO_{st}.json"
     regf.write_text(json.dumps(dict(versao=CFG["versao"], camada=camada, data_jogo=date, gerada_utc=now.isoformat(timespec="seconds"), pagina=page,

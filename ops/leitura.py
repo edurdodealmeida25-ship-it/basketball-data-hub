@@ -456,7 +456,7 @@ def candidatas(ctx, g, search, picks_keys, rt, now):
                 continue
             if (s["n"], m, side.lower()) in picks_keys:
                 continue
-            pk = dict(n=s["n"], t=s.get("t"), o=s.get("o"), side=side, line=float(Lc), m=m, v3=v3, mn=s.get("mn"), prob=round(100 * ch) if ch else None,
+            pk = dict(n=s["n"], t=s.get("t"), o=s.get("o"), side=side, line=float(Lc), m=m, v3=v3, mn=s.get("mn"), prob=round(100 * ch, 1) if ch else None,
                       odd=f"{best.odd:.2f}".replace(".", ","), l10=[[v, a, bool(h)] for v, a, h in zip(vals[::-1], opp[::-1], hit[::-1])],
                       h2h=[], chips=[], rank=[], sim=None,
                       why=[f"linha principal das casas {n1(Lc)} contra projeção {n1(v3)} do motor ({100 * folga:.0f}% de folga) e {sum(hit)} de 10 na direção."])
