@@ -366,7 +366,7 @@ def aplicar_roteiro(D, rest):
     return dict(depende_jogo_disputado=n)
 
 
-def aplicar(D, nome, day_dir=None, teams=None):
+def aplicar(D, nome, day_dir=None, teams=None, players=None):
     import sys
     sys.path.insert(0, str(HERE))
     from ui.lean import tip_utc
@@ -387,4 +387,9 @@ def aplicar(D, nome, day_dir=None, teams=None):
     if day_dir:
         out["disp"] = aplicar_disp(D, day_dir, target, mode, stamp)
         out["cobertura"] = aplicar_cobertura(D, day_dir, target, mode, stamp, tip_utc)
+    try:   # onda 2 (Eduardo 12/12 19:32Z): mudanca, fatores_mercado, correlacoes, alerta_retorno
+        import site_onda2 as O2
+        out["onda2"] = O2.aplicar(D, nome, day_dir=day_dir, target=target, mode=mode, stamp=stamp, players=players, teams=teams)
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::site_campos: onda 2", repr(ex))
     return out
