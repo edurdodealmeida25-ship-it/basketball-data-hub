@@ -1,0 +1,4 @@
+game_id,matchup,mode,start_utc,due_utc,generated_utc,published_utc,file,delivered_utc,geracao,geracao_min_antes_prazo,publicacao,publicacao_min_antes_prazo,entrega,entrega_min_antes_prazo
+espn:401909456,SAS@BOS,T60,2026-12-12 01:00:00+00:00,2026-12-12 00:00:00+00:00,2026-12-11 23:23:03.368603+00:00,2026-12-11 23:24:00+00:00,BDH_2026-12-11_SAS-BOS_espn401909456_T60_20261211T232302Z.html,,no prazo,36.9,no prazo,36.0,sem registro,
+espn:401909456,SAS@BOS,T30,2026-12-12 01:00:00+00:00,2026-12-12 00:30:00+00:00,2026-12-12 00:17:16.954576+00:00,2026-12-12 00:17:54+00:00,BDH_2026-12-11_SAS-BOS_espn401909456_T30_20261212T001716Z.html,,no prazo,12.7,no prazo,12.1,sem registro,
+espn:401909456,SAS@BOS,T15,2026-12-12 01:00:00+00:00,2026-12-12 00:45:00+00:00,2026-12-12 00:42:53.850564+00:00,2026-12-12 00:42:56+00:00,BDH_2026-12-11_SAS-BOS_espn401909456_T15_20261212T004253Z.html,,no prazo,2.1,no prazo,2.1,sem registro,
