@@ -17,6 +17,15 @@ for DAY in 2026-12-10 2026-12-11; do
   done
   python ops/pos_escalacao.py auditar --day-dir $W --day $DAY --players $P --teams $T --ledger /tmp/posesc_$DAY.csv --out $OUT/posesc_$DAY.json | cut -c1-3000
   cp /tmp/posesc_$DAY.csv $OUT/ 2>/dev/null || true
+  # redistribuição nova (soma fechada), com × sem ajuste, nas mesmas edições refeitas
+  python ops/desfalque.py auditar --day-dir $W --day $DAY --players $P --teams $T --ledger /tmp/desf_$DAY.csv --out $OUT/desfalque_$DAY.json | cut -c1-2000
+  cp /tmp/desf_$DAY.csv $OUT/ 2>/dev/null || true
+  mkdir -p $OUT/demo; L=$(ls $W/BDH_${DAY}_POSESC_DESFALQUE_*.json 2>/dev/null | sort | tail -1); [ -n "$L" ] && cp "$L" $OUT/demo/
+  L=$(ls $W/BDH_${DAY}_POSESC_ENXUTO_*.html 2>/dev/null | sort | tail -1); [ -n "$L" ] && cp "$L" $OUT/demo/
+  python - "$P" "$DAY" <<'PY'
+import sys, pandas as pd
+p = pd.read_parquet(sys.argv[1]); print("BASE ultima data:", p.game_date.max(), "jogos do dia:", int((pd.to_datetime(p.game_date) == pd.Timestamp(sys.argv[2])).sum()))
+PY
   LD=records/reports/$DAY; ls $LD/BDH_${DAY}_*_LEITURA_*.json > /dev/null 2>&1 || LD=research/leitura_demo/out
   python research/contagem_unica/leitura_recount.py $LD $DAY $P $T $OUT/leitura_$DAY.csv
 done

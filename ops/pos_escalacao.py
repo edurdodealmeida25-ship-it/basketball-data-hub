@@ -198,6 +198,7 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
     D = copy.deepcopy(D)
     reg, jog = [], []
     lads = {(s["n"], m): v.get("lad") for s in D.get("search", []) for m, v in (s.get("m") or {}).items()}
+    games_abs = {}
     for g in D.get("games", []):
         if g.get("started"):
             continue   # jogo iniciado: mantém o retrato herdado (ver herdar)
@@ -213,6 +214,7 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
         gname = f"{g['away']} @ {g['home']}"
         R = {}
         no_motor = frozenset(pid for pid, s in ctx.status.items() if s == "out")
+        g_abs = games_abs.setdefault(g["id"], {})
         unica = bool(CFG.get("contagem_unica"))
         R_alt = {}
         for ab, tid in tids.items():
@@ -222,6 +224,7 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
                 if s == "out" and (tid, pid) in ctx.mpg.index:
                     out.setdefault(pid, "fora no boletim")
             out = {pid: why for pid, why in out.items() if (tid, pid) in ctx.mpg.index and ctx.mpg[(tid, pid)] >= CFG["relevante_min_mpg"]}
+            g_abs[tid] = {pid: pid not in no_motor for pid in out}   # redistribuição nova (só auditoria): novo = o motor não sabia
             blk["fora"] += [dict(jogador=ctx.names.get(pid, t["nomes"].get(pid, str(pid))), time=ab, motivo=why) for pid, why in out.items()]
             doubt0 = {pid: {"questionable": "questionável", "doubtful": "duvidoso"}[s] for pid, s in status0.items() if s in ("questionable", "doubtful")}
             for x in (s for s in D.get("search", []) if s.get("g") == gname and s.get("t") == ab):
@@ -280,6 +283,13 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
                 me = pk.get("mudou_escalacao", {})
                 reg.append(dict(jogo=g["id"], sigla=f"{g['away']}@{g['home']}", jogador=pk["n"], pid=ctx.pid(pk["n"], pk.get("t")), mk=pk["m"],
                                 lado=pk["side"], linha=pk["line"], odd=pk.get("odd"), nova=bool(pk.get("nova_por_escalacao")), **me))
+    # redistribuição por desfalque com soma fechada (ops/desfalque.py): SÓ AUDITORIA. Substitui (não soma) a redistribuição da edição:
+    # o ajuste é medido contra o motor e registrado em ajuste_desfalque; chance, seleção, banca e stakes não mudam.
+    try:
+        import desfalque as DF
+        D["_desfalque"] = DF.ajustar(D, ctx, {k: v for k, v in games_abs.items() if v}, lads, "escalação confirmada")
+    except Exception as ex:   # noqa: BLE001
+        print("::warning::pós-escalação: redistribuição por desfalque", repr(ex))
     D["meta"]["kind"] = f"Pós-escalação · {hhmm(now)}"
     D["meta"]["gen"] = hhmm(now)
     D["meta"]["pos_escalacao"] = dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), escalacao=esc_name,
@@ -500,6 +510,7 @@ def main(argv=None):
     ctx = LT.Ctx(p, target, names=names, status=status, offers=offers, abbr=rg.ABBR)
     D2, reg = build(D, ctx, esc, Path(ef).name, _dt(_stamp(ef)), e1, sh, status0, now)
     jog = D2.pop("_jogadores", [])
+    dreg = D2.pop("_desfalque", None)
     st = now.strftime("%Y%m%dT%H%M%SZ")
     outp = Path(a.day_dir) / f"BDH_{target}_POSESC_ENXUTO_{st}.html"
     herdar(D2, a.day_dir, target, outp.name)
@@ -508,6 +519,11 @@ def main(argv=None):
     (Path(a.day_dir) / f"BDH_{target}_POSESC_REGISTRO_{st}.json").write_text(
         json.dumps(dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), base=Path(page).name, escalacao=Path(ef).name,
                         sombrae1=e1f and Path(e1f).name, itens=reg, jogadores=jog), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    if dreg is not None:
+        import desfalque as DF
+        (Path(a.day_dir) / f"BDH_{target}_POSESC_DESFALQUE_{st}.json").write_text(
+            json.dumps(dict(DF.meta(), camada="posesc", data_jogo=target, pagina=outp.name, gerada_utc=now.isoformat(timespec="seconds"), **dreg),
+                       ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     from collections import Counter
     print(f"PÓS-ESCALAÇÃO: {outp.name} · {len(pend)} jogos confirmados · efeitos {dict(Counter(x.get('efeito') for x in reg))} · "
           f"{sum(1 for x in reg if x['nova'])} novas")

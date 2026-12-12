@@ -310,6 +310,14 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
         except Exception as ex:   # noqa: BLE001
             print("::warning::camadas: zonas indisponíveis", repr(ex))
     ctx = LT.Ctx(p, date, names=names, status=status, zones=zones, offers=offs, abbr=abbr)
+    # redistribuição por desfalque (ops/desfalque.py, SÓ AUDITORIA): na prévia, só quem está FORA no boletim da data ("desfalque confirmado").
+    # O motor já conhece esses desfalques (status_pre_jogo) → o ajuste é a diferença entre as divisões e soma zero no time.
+    conf = {}
+    if camada == "previa" and "origem" in S.columns:
+        for r in S[(S.status.astype(str).str.lower() == "out") & (S.origem == "boletim da data")].itertuples():
+            if pd.notna(r.player_id) and pd.notna(r.team_id):
+                conf.setdefault(int(r.team_id), {})[int(r.player_id)] = False
+    desf_reg = dict(escolhas=[], jogadores=[], times=[])
     season = ctx.cur
     tt = team_table(ctx.p)
     nm = lambda pid: names.get(pid, str(pid))   # noqa: E731
@@ -433,13 +441,23 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                 cands.append(pk)
         cands.sort(key=lambda x: (-x["leitura"]["pontos"], -(x.get("prob") or 0)))
         G["picks"] = cands[:C["max_por_jogo"]]
+        ab_conf = {t: conf[t] for t in (ctx.ab2id.get(A), ctx.ab2id.get(H)) if t in conf}
+        if ab_conf:
+            try:
+                import desfalque as DF
+                lads_ = {(x["n"], m): v.get("lad") for x in search if x["g"] == gname for m, v in (x.get("m") or {}).items()}
+                rg_ = DF.ajustar(dict(games=[G], search=search), ctx, {G["id"]: ab_conf}, lads_, "desfalque confirmado")
+                for k in desf_reg:
+                    desf_reg[k] += rg_[k]
+            except Exception as ex:   # noqa: BLE001
+                print("::warning::camadas: redistribuição por desfalque", repr(ex))
         for pk in G["picks"]:
             le = pk["leitura"]
             reg.append(dict(jogo=G["id"], sigla=f"{A}@{H}", inicio_utc=g.start_utc.isoformat(), jogador=pk["n"], pid=ctx.pid(pk["n"], pk["t"]),
                             time=pk["t"], adv=pk["o"], mk=pk["m"], lado=pk["side"], linha=pk["line"], linha_fonte=pk["linha_fonte"],
                             odd_casa=pk["odd_casa"], casa=pk["casa"], odd_motor=pk["odd_motor"], odd_min=pk["odd_min"], chance=pk["prob"],
                             v3=pk["v3"], med=pk["med"], minutos=pk["mn"], forca=le["forca"], pontos=le["pontos"], tese=le["tese"],
-                            fatores=le["fatores"], contra=le["contra"], redist=pk.get("redist")))
+                            fatores=le["fatores"], contra=le["contra"], redist=pk.get("redist"), ajuste_desfalque=pk.get("ajuste_desfalque")))
         games.append(G)
     st = stamp(now)
     page = f"BDH_{date}_{camada.upper()}_ENXUTO_{st}.html"
@@ -457,6 +475,11 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
     regf.write_text(json.dumps(dict(versao=CFG["versao"], camada=camada, data_jogo=date, gerada_utc=now.isoformat(timespec="seconds"), pagina=page,
                                     base_ate=D["meta"]["camadas"]["base_ate"], linhas=Path(raw).name if raw else None,
                                     jogos=len(games), desfalques=desf, itens=reg), ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    if camada == "previa":
+        import desfalque as DF
+        (out_dir / f"BDH_{date}_PREVIA_DESFALQUE_{st}.json").write_text(json.dumps(dict(DF.meta(), camada="previa", data_jogo=date, pagina=page,
+                                                                                         gerada_utc=now.isoformat(timespec="seconds"), **desf_reg),
+                                                                                    ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     if records:
         R = Path(records) / "camadas" / date / f"{st}_{camada}"
         if not R.exists():

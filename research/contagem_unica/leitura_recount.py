@@ -6,11 +6,16 @@ import pandas as pd
 sys.path.insert(0, "ops")
 import leitura as LT
 import potential as PT
+import report_game as rg
 
 day_dir, day, P, T, out = sys.argv[1:6]
 p, _ = PT.load(P, T)
+names, _ = rg.load_registry()
+ctx = LT.Ctx(p, day, names=names, abbr=rg.ABBR)
 items = {}
 for f in sorted(glob.glob(f"{day_dir}/BDH_{day}_*_LEITURA_*.json"), key=lambda x: re.search(r"(\d{8}T\d{6}Z)", x).group(1)):
+    if "MERCADO" in f or "POSESC" in f:
+        continue
     for x in json.loads(Path(f).read_text()).get("itens", []):
         items[(x["jogo"], x["jogador"], x["mk"], x["lado"], x["linha"])] = x
 q = p[(p.game_date == pd.Timestamp(day)) & (p.mins > 0)]
@@ -18,7 +23,7 @@ real = {int(r.player_id): r for r in q.itertuples()}
 F = LT.CFG["forca"]
 rows = []
 for x in items.values():
-    pid = x.get("pid")
+    pid = x.get("pid") or ctx.pid(x["jogador"], x.get("time"))
     v = None if pid is None or int(pid) not in real else float(sum(getattr(real[int(pid)], c) for c in LT.COMP[x["mk"]]))
     rd = x.get("redist") or {}
     pts_u = x["pontos"]
