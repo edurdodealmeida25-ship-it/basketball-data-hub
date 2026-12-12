@@ -105,18 +105,46 @@ def _fixture_ids():
 
 
 # ------------------------------------------------------------------ 2. boletim conhecido
-def boletim(reports_dir, date, fx, now=None):
+def gravados(records, date, dias=10):
+    """Status pré-jogo já gravados pela operação (prospective/<d>/<stamp>/status_pre_jogo.csv, d < date): a rodada só baixa o boletim
+    mais recente, então os times que não jogaram ontem só aparecem aqui (problema visto na prévia de 13/12)."""
+    rows = []
+    base = Path(records) / "prospective"
+    ds = sorted(p.name for p in base.glob("20*") if p.name < date)[-dias:] if base.exists() else []
+    for d in ds:
+        for f in sorted((base / d).glob("*/status_pre_jogo.csv")):
+            try:
+                q = pd.read_csv(f, dtype={"player_id": "Int64", "team_id": "Int64"})
+            except Exception:   # noqa: BLE001
+                continue
+            if q.empty:
+                continue
+            q["report_utc"] = pd.to_datetime(q.observed_at, utc=True, errors="coerce")
+            q["gd"] = pd.Timestamp(d)
+            rows.append(q)
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+
+
+def boletim(reports_dir, date, fx, now=None, records=None):
     """Status pré-jogo para uma data futura. Com boletim oficial da própria data: o último antes do início (todas as categorias).
-    Sem ele: FORA no último boletim publicado para o time (desfalque conhecido). Devolve (status_csv, resumo)."""
+    Sem ele: FORA no último boletim publicado para o time (desfalque conhecido), entre os baixados nesta execução e os status já
+    gravados nos registros. Devolve (status_csv, resumo)."""
     now = pd.Timestamp(now or datetime.now(timezone.utc))
     files = sorted(glob.glob(f"{reports_dir}/**/injury_report_*.csv", recursive=True))
     cols = ["player_id", "team_id", "status", "observed_at", "source", "matchup", "player", "origem", "jogo_boletim", "reason"]
-    if not files or fx.empty:
+    G = gravados(records, date) if records else pd.DataFrame()
+    if (not files and G.empty) or fx.empty:
         return pd.DataFrame(columns=cols), dict(boletins=len(files), times_com_boletim_da_data=[], linhas=0)
-    d = pd.concat([pd.read_csv(f, dtype={"player_id": "Int64", "team_id": "Int64"}) for f in files], ignore_index=True)
-    d["report_utc"] = pd.to_datetime(d.report_time_et).dt.tz_localize(ET).dt.tz_convert("UTC")
-    d = d[d.report_utc <= now]
-    d["gd"] = pd.to_datetime(d.game_date, format="%m/%d/%Y", errors="coerce")
+    parts = []
+    if files:
+        d = pd.concat([pd.read_csv(f, dtype={"player_id": "Int64", "team_id": "Int64"}) for f in files], ignore_index=True)
+        d["report_utc"] = pd.to_datetime(d.report_time_et).dt.tz_localize(ET).dt.tz_convert("UTC")
+        d["gd"] = pd.to_datetime(d.game_date, format="%m/%d/%Y", errors="coerce")
+        parts.append(d)
+    if not G.empty:
+        parts.append(G[[c for c in G.columns if c in ("player_id", "team_id", "status", "source", "matchup", "player", "report_utc", "gd", "reason")]])
+    d = pd.concat(parts, ignore_index=True)
+    d = d[d.report_utc.notna() & (d.report_utc <= now)]
     fx = fx.copy()
     fx["start_utc"] = pd.to_datetime(fx.start_utc, utc=True)
     tip = {}
@@ -146,7 +174,7 @@ def boletim(reports_dir, date, fx, now=None):
                             observed_at=r.report_utc.strftime("%Y-%m-%dT%H:%M:%S+00:00"), source=r.source, matchup=r.matchup, player=r.player,
                             origem=origem, jogo_boletim=r.gd.date().isoformat() if pd.notna(r.gd) else "", reason=getattr(r, "reason", None)))
     S = pd.DataFrame(out, columns=cols).drop_duplicates(["player_id", "team_id"])
-    return S, dict(boletins=len(files), times_com_boletim_da_data=sorted(com_data), linhas=int(len(S)),
+    return S, dict(boletins=len(files), status_gravados=int(len(G)), times_com_boletim_da_data=sorted(com_data), linhas=int(len(S)),
                    por_status=S.status.value_counts().to_dict(), por_origem=S.origem.value_counts().to_dict())
 
 
@@ -561,7 +589,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     a1 = sub.add_parser("calendario"); a1.add_argument("--date", required=True); a1.add_argument("--out", required=True); a1.add_argument("--meta")
     a2 = sub.add_parser("boletim"); a2.add_argument("--reports", required=True); a2.add_argument("--date", required=True)
-    a2.add_argument("--fixtures", required=True); a2.add_argument("--out", required=True)
+    a2.add_argument("--fixtures", required=True); a2.add_argument("--out", required=True); a2.add_argument("--records")
     a3 = sub.add_parser("linhas"); a3.add_argument("--date", required=True); a3.add_argument("--fixtures", required=True)
     a3.add_argument("--out-dir", required=True); a3.add_argument("--ledger", required=True); a3.add_argument("--raw-json")
     a4 = sub.add_parser("gerar"); a4.add_argument("--camada", choices=["radar", "previa"], required=True); a4.add_argument("--date", required=True)
@@ -591,7 +619,7 @@ def main(argv=None):
         print("CAMADAS calendário:", json.dumps(meta))
     elif z.cmd == "boletim":
         fx = pd.read_csv(z.fixtures, dtype={"game_id": str})
-        S, res = boletim(z.reports, z.date, fx)
+        S, res = boletim(z.reports, z.date, fx, records=z.records)
         S.to_csv(z.out, index=False)
         print("CAMADAS boletim:", json.dumps(dict(res, date=z.date), ensure_ascii=False, default=str))
     elif z.cmd == "linhas":
