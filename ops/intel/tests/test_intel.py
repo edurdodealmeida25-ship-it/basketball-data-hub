@@ -397,7 +397,9 @@ def test_engine_and_operation_preserved():
                # Preço Betano/bet365 na A1 (decisão do Eduardo 12/12): coletor próprio pós-modelo + troca da fonte do status A1 na auditoria
                "ops/odds_br.", "ops/tests/test_odds_br.py", "ops/book_audit.py", "ops/routine.py", "docs/ODDS_BR.md",
                # Contrato da página com o site FDH (auditoria do site, 12/12): só nomeia e cruza; + bug da perna em duas múltiplas na banca
-               "ops/site_contrato.", "ops/tests/test_site_contrato.py", "docs/SITE_CONTRATO.md", "ops/mercado_agente.py", "ops/ui/lean_tpl.html")
+               "ops/site_contrato.", "ops/tests/test_site_contrato.py", "docs/SITE_CONTRATO.md", "ops/mercado_agente.py", "ops/ui/lean_tpl.html",
+               # Uma linha por tese na banca (Eduardo 12/12 18:33Z)
+               "agente_mercado_portatil/agente_mercado/banca.py")
     assert names and all(n.startswith(allowed) for n in names), [n for n in names if not n.startswith(allowed)]
     # INTEL-1.1: na coleta, só o parâmetro includeAltLines (mesmo custo de objetos); nada mais muda em odds_compare
     oc = subprocess.run(["git", "diff", "-U0", base, "--", "ops/odds_compare.py"], cwd=root, capture_output=True, text=True).stdout

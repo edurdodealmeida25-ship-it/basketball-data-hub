@@ -144,7 +144,8 @@ def normalizar(D: dict, banca: dict | None, nome: str = "") -> dict:
                     leg["odd_min"], leg["odd_min_fonte"] = float(b["om"]), "banca"
                 else:
                     leg["odd_min"], leg["odd_min_fonte"] = leg["odd_justa"], "motor"
-                if banca is not None and leg["dec_banca"] not in VALE:
+                # perna "exposição correlacionada" (12/12) passou na banca: só não leva stake simples porque outra linha da tese leva
+                if banca is not None and leg["dec_banca"] not in VALE and leg["mot_banca"] != "exposição correlacionada":
                     cortes.append(f"{_txt(leg.get('player'), leg.get('metric'), leg.get('side'), leg.get('line'))} "
                                   f"({leg['dec_banca'] or 'sem decisão'}{' · ' + leg['mot_banca'] if leg['mot_banca'] else ''})")
             if banca is None:
