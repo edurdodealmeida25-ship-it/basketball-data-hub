@@ -211,7 +211,7 @@ def auditar(regs, p, day, ledger=None):
     if ledger and len(A):
         f = Path(ledger)
         old = pd.read_csv(f) if f.exists() else pd.DataFrame()
-        if not (len(old) and day in set(old.target_date.astype(str))):
+        if A["real"].notna().any() and not (len(old) and "real" in old and old[old.target_date.astype(str) == day]["real"].notna().any()):   # só com resultados na base
             f.parent.mkdir(parents=True, exist_ok=True)
             A.to_csv(f, mode="a", header=not f.exists(), index=False)
     return resumo(A)
@@ -251,6 +251,10 @@ def main(argv=None):
     a.add_argument("--ledger"); a.add_argument("--out")
     z = ap.parse_args(argv)
     import potential as PT
+    import leitura as LT
+    if LT.ja_auditada(z.ledger, z.day):
+        print(f"DESFALQUE (auditoria): {z.day} já auditada")
+        return None
     regs = registros(z.day_dir, z.day)
     if not regs:
         print(f"DESFALQUE (auditoria): sem registros de {z.day}")

@@ -394,7 +394,7 @@ def auditar(day_dir, day, p, ledger):
     A = pd.DataFrame(rows)
     f = Path(ledger)
     old = pd.read_csv(f) if f.exists() else pd.DataFrame()
-    if len(A) and not (len(old) and day in set(old.target_date.astype(str))):
+    if len(A) and A["real"].notna().any() and not (len(old) and "real" in old and old[old.target_date.astype(str) == day]["real"].notna().any()):   # só com resultados na base; sem eles, tenta na manhã seguinte
         f.parent.mkdir(parents=True, exist_ok=True)
         A.to_csv(f, mode="a", header=not f.exists(), index=False)
     return resumo(A)
@@ -403,8 +403,8 @@ def auditar(day_dir, day, p, ledger):
 def resumo(A):
     if A.empty:
         return {}
-    mae = lambda d, c: round(float((d[c] - d.real).abs().mean()), 3) if d[c].notna().any() else None   # noqa: E731
-    bias = lambda d, c: round(float((d[c] - d.real).mean()), 3) if d[c].notna().any() else None   # noqa: E731
+    mae = lambda d, c: round(float((d[c] - d.real).abs().mean()), 3) if c in d and d[c].notna().any() else None   # noqa: E731
+    bias = lambda d, c: round(float((d[c] - d.real).mean()), 3) if c in d and d[c].notna().any() else None   # noqa: E731
     M = A[A.tipo == "minutos"]
     out = dict(minutos=dict(n=int(len(M)), **{f"erro_{c}": mae(M, c) for c in ("antes", "completo", "sem_e1")},
                             **{f"vies_{c}": bias(M, c) for c in ("antes", "completo", "sem_e1")}))
@@ -436,6 +436,9 @@ def main_auditar(argv):
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     import potential as PT
+    if LT.ja_auditada(a.ledger, a.day):
+        print(f"PÓS-ESCALAÇÃO (auditoria): {a.day} já auditada")
+        return None
     p, _ = PT.load(a.players, a.teams)
     R = auditar(a.day_dir, a.day, p, a.ledger)
     if R is None:

@@ -26,6 +26,6 @@ for DAY in 2026-12-10 2026-12-11; do
 import sys, pandas as pd
 p = pd.read_parquet(sys.argv[1]); print("BASE ultima data:", p.game_date.max(), "jogos do dia:", int((pd.to_datetime(p.game_date) == pd.Timestamp(sys.argv[2])).sum()))
 PY
-  LD=records/reports/$DAY; ls $LD/BDH_${DAY}_*_LEITURA_*.json > /dev/null 2>&1 || LD=research/leitura_demo/out
+  LD=records/reports/$DAY; ls $LD/BDH_${DAY}_*_LEITURA_*.json 2>/dev/null | grep -qv MERCADO_LEITURA || LD=research/leitura_demo/out
   python research/contagem_unica/leitura_recount.py $LD $DAY $P $T $OUT/leitura_$DAY.csv
 done

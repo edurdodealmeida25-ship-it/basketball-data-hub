@@ -606,6 +606,7 @@ def auditar(day_dir, day, p, ledger):
     Separa o acerto por força da leitura (forte / moderada / fraca) e por origem, e as combinadas conjunta × independente (Brier).
     Ledger por acréscimo, uma vez por rodada. Nada volta para o motor."""
     fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{day}_*_LEITURA_*.json")), key=lambda f: re.search(r"(\d{8}T\d{6}Z)", f).group(1))
+    fs = [f for f in fs if "_MERCADO_LEITURA_" not in Path(f).name]   # *_MERCADO_LEITURA_* é do agente de mercado (outro formato)
     if not fs:
         return None
     items, combos = {}, {}
@@ -636,7 +637,8 @@ def auditar(day_dir, day, p, ledger):
     A = pd.DataFrame(rows)
     f = Path(ledger)
     old = pd.read_csv(f) if f.exists() else pd.DataFrame()
-    if not (len(old) and day in set(old.target_date.astype(str))):
+    # grava uma vez por rodada, e só com resultados na base (a base pode chegar um dia depois; sem resultado, tenta na manhã seguinte)
+    if len(A) and A["real"].notna().any() and not (len(old) and "real" in old and old[old.target_date.astype(str) == day]["real"].notna().any()):
         f.parent.mkdir(parents=True, exist_ok=True)
         A.to_csv(f, mode="a", header=not f.exists(), index=False)
     return resumo(A)
@@ -657,6 +659,15 @@ def resumo(A):
                 nota="Combinadas só em simulação. Poucas rodadas = descritivo; não valida nem refuta.")
 
 
+def ja_auditada(ledger, day):
+    """Rodada já gravada no ledger COM resultados (a base pode chegar um dia depois; sem resultado, a manhã seguinte tenta de novo)."""
+    f = Path(ledger) if ledger else None
+    if not f or not f.exists():
+        return False
+    L = pd.read_csv(f)
+    return bool(len(L) and "real" in L and L[L.target_date.astype(str) == day]["real"].notna().any())
+
+
 def main_auditar(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--day-dir", required=True)
@@ -668,10 +679,16 @@ def main_auditar(argv):
     a = ap.parse_args(argv)
     sys.path.insert(0, str(HERE))
     import potential as PT
+    if ja_auditada(a.ledger, a.day):
+        print(f"LEITURA (auditoria): {a.day} já auditada")
+        return
     p, _ = PT.load(a.players, a.teams)
     R = auditar(a.day_dir, a.day, p, a.ledger)
     if R is None:
         print(f"LEITURA (auditoria): sem registros de leitura em {a.day}")
+        return
+    if not Path(a.ledger).exists():
+        print(f"LEITURA (auditoria): {a.day} ainda sem resultados na base")
         return
     L = pd.read_csv(a.ledger)
     R["acumulado"] = resumo(L)

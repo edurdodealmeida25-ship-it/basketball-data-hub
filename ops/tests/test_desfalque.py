@@ -77,3 +77,31 @@ def test_auditoria_com_sem():
     day = str(pd.Timestamp(p.game_date.max()).date())
     R = DF.auditar([reg], p, day)
     assert R["escolhas"] >= 1 and R["chance_com"] >= R["chance_sem"]
+
+
+def test_ledger_so_grava_com_resultado(tmp_path):
+    """A base de resultados pode chegar um dia depois: sem resultado não grava e a manhã seguinte tenta de novo (vale para todas as auditorias)."""
+    import pandas as pd
+    import leitura as LT
+    p = _base(n=41)
+    ctx = _ctx(p)
+    D = _D()
+    reg = DF.ajustar(D, ctx, {"espn:1": {A: {STAR: True}}}, _lads(D), "desfalque confirmado")
+    led = tmp_path / "led.csv"
+    dia = str(pd.Timestamp(p.game_date.max()).date())
+    DF.auditar([reg], p[p.game_date < p.game_date.max()], dia, led)   # base ainda sem a rodada
+    assert not led.exists() and not LT.ja_auditada(led, dia)
+    DF.auditar([reg], p, dia, led)
+    assert led.exists() and LT.ja_auditada(led, dia)
+    n = len(pd.read_csv(led))
+    DF.auditar([reg], p, dia, led)
+    assert len(pd.read_csv(led)) == n                                  # uma vez por rodada
+
+
+def test_leitura_ignora_registro_do_agente_de_mercado(tmp_path):
+    import json
+    import leitura as LT
+    p = _base(n=41)
+    dia = str(p.game_date.max().date())
+    (tmp_path / f"BDH_{dia}_T60_MERCADO_LEITURA_20261211T000000Z.json").write_text(json.dumps({"itens": [{"outro": 1}]}))
+    assert LT.auditar(str(tmp_path), dia, p, tmp_path / "l.csv") is None

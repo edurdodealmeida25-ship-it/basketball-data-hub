@@ -578,7 +578,7 @@ def auditar(records, day, p, ledger=None):
     if ledger:
         lf = Path(ledger)
         old = pd.read_csv(lf) if lf.exists() else pd.DataFrame()
-        if not (len(old) and day in set(old.target_date.astype(str))) and len(A):
+        if len(A) and A["real"].notna().any() and not (len(old) and "real" in old and old[old.target_date.astype(str) == day]["real"].notna().any()):   # só com resultados na base
             lf.parent.mkdir(parents=True, exist_ok=True)
             A.to_csv(lf, mode="a", header=not lf.exists(), index=False)
     return resumo(A)
@@ -621,17 +621,20 @@ def main(argv=None):
     a4.add_argument("--raw"); a4.add_argument("--pbp-dir")
     a5 = sub.add_parser("auditar"); a5.add_argument("--records", required=True); a5.add_argument("--day", required=True)
     a5.add_argument("--players", required=True); a5.add_argument("--teams", required=True); a5.add_argument("--ledger"); a5.add_argument("--out")
-    a6 = sub.add_parser("auditar-pendente", help="manhã: audita a rodada anterior (D0 = target − 1), uma vez")
+    a6 = sub.add_parser("auditar-pendente", help="manhã: audita as rodadas de D−3 a D−1 que já têm resultado na base, uma vez cada")
     a6.add_argument("--records", required=True); a6.add_argument("--target", required=True)
     a6.add_argument("--players", required=True); a6.add_argument("--teams", required=True)
     z = ap.parse_args(argv)
     if z.cmd == "auditar-pendente":
-        prev = str((pd.Timestamp(z.target) - pd.Timedelta(days=1)).date())
-        if not (Path(z.records) / "reports" / prev).is_dir():
-            print(f"CAMADAS (auditoria): sem pasta de {prev}")
-            return
-        return main(["auditar", "--records", z.records, "--day", prev, "--players", z.players, "--teams", z.teams,
-                     "--ledger", str(Path(z.records) / "ops" / "camadas_auditoria.csv"), "--out", str(Path(z.records) / "ops" / prev / "camadas_auditoria.json")])
+        # a base de resultados pode chegar um dia depois: tenta D−1, D−2 e D−3; o ledger só grava a rodada com resultados, uma vez
+        for k in (3, 2, 1):
+            prev = str((pd.Timestamp(z.target) - pd.Timedelta(days=k)).date())
+            if not (Path(z.records) / "reports" / prev).is_dir():
+                print(f"CAMADAS (auditoria): sem pasta de {prev}")
+                continue
+            main(["auditar", "--records", z.records, "--day", prev, "--players", z.players, "--teams", z.teams,
+                  "--ledger", str(Path(z.records) / "ops" / "camadas_auditoria.csv"), "--out", str(Path(z.records) / "ops" / prev / "camadas_auditoria.json")])
+        return
     if z.cmd == "calendario":
         now = datetime.now(timezone.utc)
         fx = calendario(z.date, now)
@@ -658,7 +661,11 @@ def main(argv=None):
         print(f"CAMADAS {z.camada}: {page.name} · {len(D['games'])} jogos · {len(cs)} candidatas {dict(Counter(pk['leitura']['forca'] for pk in cs))} · "
               f"{sum(1 for pk in cs if pk['odd_casa'])} com odd da casa · {len(D['desfalques'])} desfalques · registro {regf.name}")
     elif z.cmd == "auditar":
+        import leitura as LT
         import potential as PT
+        if LT.ja_auditada(z.ledger, z.day):
+            print(f"CAMADAS (auditoria): {z.day} já auditada")
+            return
         p, _ = PT.load(z.players, z.teams)
         R = auditar(z.records, z.day, p, z.ledger)
         if R is None:
