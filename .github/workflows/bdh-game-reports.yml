@@ -554,3 +554,30 @@ jobs:
           git commit -q -m "Auditoria da manhã $TARGET run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase --autostash origin bdh/prospective-records || git rebase --abort; sleep 3; done
           echo "::warning::marcador da auditoria não gravado"
+      - name: Camadas do site — radar D+2 e prévia D+1 (pedido 12/12; sem seleção oficial, banca, stakes nem múltipla; motor congelado usado como está)
+        # Uma vez por dia na manhã, no FIM da execução, depois da entrega da edição de hoje (não atrasa o D0 nem o relatório do Motor; termina antes das 7h40; o site importa às 7h50). Páginas BDH_<data do jogo>_{RADAR,PREVIA}_ENXUTO_<stamp>.html na pasta
+        # da data do jogo + registro *_REGISTRO_*.json + projeções em camadas/<data>/. Prévia: no máximo 1 consulta de linhas por dia (orçamento SGO).
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          bash ops_src/ops/camadas.sh records "$TARGET" ops_src/ops
+          python ops_src/ops/camadas.py auditar-pendente --records records --target "$TARGET" --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet || true
+          cd records
+          for f in reports/*/BDH_*_RADAR_* reports/*/BDH_*_PREVIA_* camadas ops/odds_usage.csv ops/camadas_auditoria.csv ops/*/camadas_auditoria.json; do [ -e "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Camadas radar/prévia run $GITHUB_RUN_ID"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:bdh/prospective-records && exit 0
+            if ! git pull -q --rebase origin bdh/prospective-records; then   # conflito só em CSV de registro: união das linhas
+              for c in $(git diff --name-only --diff-filter=U); do { git show ":2:$c"; git show ":3:$c"; } 2>/dev/null | awk '!seen[$0]++' > "$c.u" && mv "$c.u" "$c"; git add "$c"; done
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
+            sleep 3
+          done
+          echo "::warning::camadas não gravadas (conflito persistente)"

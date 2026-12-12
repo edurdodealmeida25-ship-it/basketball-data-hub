@@ -6,7 +6,7 @@
     "definicao": "Sem linha da casa: linha .5 mais próxima da média entre a média da temporada e a das últimas 10 (proxy da linha principal das casas, que se ancoram no nível recente). Rótulo: linha de referência do motor.",
     "min_jogos_temporada": 8
   },
-  "candidatas": {"max_por_jogo": 3, "folga_min": 0.08, "l10_min": 7, "chance_min": 0.55, "forca_min": "moderada", "metricas": ["pts", "reb", "ast", "fg3m"]},
+  "candidatas": {"max_por_jogo": 3, "folga_min": 0.08, "l10_min": 7, "chance_min": 0.55, "odd_motor_min": 1.30, "forca_min": "moderada", "metricas": ["pts", "reb", "ast", "fg3m"]},
   "defesa": {"rotulo": "Concessão coletiva do adversário (temporada)", "min_jogos": 8},
   "desfalques": {
     "mpg_min_mostrar": 10,

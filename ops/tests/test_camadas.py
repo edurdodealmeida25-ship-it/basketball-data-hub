@@ -64,9 +64,9 @@ def _raw(tmp):
     ev = dict(eventID="e1", status=dict(startsAt="2026-12-14T00:30:00Z"), teams=dict(home=dict(names=dict(short="BOS")), away=dict(names=dict(short="ATL"))),
               players={"P1": dict(name="Estrela Um")},
               odds={"o1": dict(betTypeID="ou", periodID="game", statID="points", sideID="over", statEntityID="P1", opposingOddID="u1",
-                               bookOverUnder="24.5", bookOdds=am(1.80), byBookmaker=dict(fanduel=dict(overUnder="24.5", odds=am(1.83)), draftkings=dict(overUnder="24.5", odds=am(1.80)))),
+                               bookOverUnder="25.5", bookOdds=am(1.80), byBookmaker=dict(fanduel=dict(overUnder="25.5", odds=am(1.83)), draftkings=dict(overUnder="25.5", odds=am(1.80)))),
                     "u1": dict(betTypeID="ou", periodID="game", statID="points", sideID="under", statEntityID="P1", opposingOddID="o1",
-                               bookOverUnder="24.5", bookOdds=am(1.95), byBookmaker=dict(fanduel=dict(overUnder="24.5", odds=am(1.95)), draftkings=dict(overUnder="24.5", odds=am(1.98)))),
+                               bookOverUnder="25.5", bookOdds=am(1.95), byBookmaker=dict(fanduel=dict(overUnder="25.5", odds=am(1.95)), draftkings=dict(overUnder="25.5", odds=am(1.98)))),
                     "points-home-game-sp-home": dict(bookSpread="-6.5")})
     f = tmp / "raw.json"
     f.write_text(json.dumps(dict(fetched_at_utc="2026-12-12T10:33:00+00:00", data=[ev])))
@@ -106,7 +106,7 @@ def test_previa_com_linha_da_casa(tmp_path):
                              now=NOW, names=NAMES, p=_base())
     assert page.name.startswith(f"BDH_{DATE}_PREVIA_ENXUTO_")
     pk = next(pk for g in D["games"] for pk in g["picks"] if pk["n"] == "Estrela Um" and pk["m"] == "pts")
-    assert pk["origem"] == "previa" and pk["linha_fonte"] == "casa" and pk["line"] == 24.5
+    assert pk["origem"] == "previa" and pk["linha_fonte"] == "casa" and pk["line"] == 25.5
     assert pk["odd_casa"] == 1.83 and pk["casa"] == "fanduel"
     assert "Handicap" in D["games"][0]["head"]["godds"]
 

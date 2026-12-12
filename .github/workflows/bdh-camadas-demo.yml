@@ -41,6 +41,9 @@ jobs:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: |
           mkdir -p /tmp/rec/ops research/camadas_demo/out; cp records/ops/odds_usage.csv /tmp/rec/ops/ || true
+          # reexecução: reaproveita a consulta de linhas já feita na demonstração (no máximo 1 por dia; não gasta outra)
+          for f in research/camadas_demo/out/BDH_*_PREVIA_LINHAS_*.json; do [ -f "$f" ] || continue; X=$(basename "$f" | cut -d_ -f2); mkdir -p /tmp/rec/reports/$X; cp "$f" /tmp/rec/reports/$X/; done
+          mkdir -p research/camadas_demo/out/v1; mv research/camadas_demo/out/BDH_*_ENXUTO_* research/camadas_demo/out/BDH_*_REGISTRO_* research/camadas_demo/out/v1/ 2>/dev/null || true
           T0=$(TZ=America/New_York date +%F)
           START=$(date +%s)
           bash ops/camadas.sh /tmp/rec "$T0" ops 2>&1 | tee research/camadas_demo/out/LOG.txt

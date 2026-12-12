@@ -367,7 +367,7 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                     continue
                 po = LT.interp_over(mv.get("lad"), L)
                 ch = None if po is None else (po if side == "Over" else 1 - po)
-                if not ch or ch < C["chance_min"]:
+                if not ch or ch < C["chance_min"] or 1 / ch < C["odd_motor_min"]:   # odd ≥ 1,30 como a regra A1 (corta linhas que a casa não oferece, ex.: Under 0,5 de quem não arremessa)
                     continue
                 if fonte == "casa":
                     ob = o[(o.line == L) & (o.side == side)]
@@ -569,7 +569,17 @@ def main(argv=None):
     a4.add_argument("--raw"); a4.add_argument("--pbp-dir")
     a5 = sub.add_parser("auditar"); a5.add_argument("--records", required=True); a5.add_argument("--day", required=True)
     a5.add_argument("--players", required=True); a5.add_argument("--teams", required=True); a5.add_argument("--ledger"); a5.add_argument("--out")
+    a6 = sub.add_parser("auditar-pendente", help="manhã: audita a rodada anterior (D0 = target − 1), uma vez")
+    a6.add_argument("--records", required=True); a6.add_argument("--target", required=True)
+    a6.add_argument("--players", required=True); a6.add_argument("--teams", required=True)
     z = ap.parse_args(argv)
+    if z.cmd == "auditar-pendente":
+        prev = str((pd.Timestamp(z.target) - pd.Timedelta(days=1)).date())
+        if not (Path(z.records) / "reports" / prev).is_dir():
+            print(f"CAMADAS (auditoria): sem pasta de {prev}")
+            return
+        return main(["auditar", "--records", z.records, "--day", prev, "--players", z.players, "--teams", z.teams,
+                     "--ledger", str(Path(z.records) / "ops" / "camadas_auditoria.csv"), "--out", str(Path(z.records) / "ops" / prev / "camadas_auditoria.json")])
     if z.cmd == "calendario":
         now = datetime.now(timezone.utc)
         fx = calendario(z.date, now)
