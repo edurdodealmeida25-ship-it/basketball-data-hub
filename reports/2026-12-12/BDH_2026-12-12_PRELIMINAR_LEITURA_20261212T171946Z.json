@@ -1,0 +1,720 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-12T17:20:50+00:00",
+ "pagina": "BDH_2026-12-12_PRELIMINAR_ENXUTO_20261212T171946Z.html",
+ "itens": [
+  {
+   "jogo": "mil-mem",
+   "sigla": "MIL@MEM",
+   "jogador": "Cam Spencer",
+   "pid": 1642285,
+   "time": "MEM",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "origem": "motor",
+   "chance": 63,
+   "odd": "1,58",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 15,2 pontos por jogo, contra 12,8 na temporada, em 30 min (temporada 25) — origem: combinada (minutos + volume por minuto); minutos 25 → 30, FGA 8,5 → 12,4, FTA 2,1 → 3,2, TS% 68% → 55%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,8 posses).",
+    "Com Ty Jerome, Cameron Boozer fora, o volume dele muda (+1,2 arremessos, +3,9 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: MIL é o 1º que mais cede em pontos.",
+    "Projeção 14,2 com folga de 14% para a linha.",
+    "Redistribuição: +1,4 pontos com Ty Jerome, Cameron Boozer fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Ty Jerome",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 8.15,
+       "fga": 2.17,
+       "fg3a": -0.16,
+       "fta": 0.55,
+       "m": 2.62
+      },
+      "ajustado": {
+       "mins": 3.56,
+       "fga": 0.95,
+       "fg3a": -0.07,
+       "fta": 0.24,
+       "m": 1.14
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Cameron Boozer",
+      "jogos_sem": 9,
+      "jogos_com": 16,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.67,
+       "fga": 4.22,
+       "fg3a": 1.2,
+       "fta": 1.61,
+       "m": 4.42
+      },
+      "ajustado": {
+       "mins": 0.36,
+       "fga": 0.27,
+       "fg3a": 0.08,
+       "fta": 0.1,
+       "m": 0.28
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.9,
+    "delta_fga": 1.2,
+    "delta_metrica": 1.42,
+    "projecao_original": 14.2,
+    "projecao_redistribuida": 15.6,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 33.9,
+    "chance_original": 0.63,
+    "chance_redistribuida": 0.707,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Ty Jerome, Cameron Boozer fora: +3,9 min e +1,2 arremessos por jogo para ele (6 jogos sem; 9 jogos sem na temporada, ajuste encolhido); projeção de pontos 14,2 → 15,6 (+1,4); chance na linha 63% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cha-was",
+   "sigla": "CHA@WAS",
+   "jogador": "Alex Sarr",
+   "pid": 1642259,
+   "time": "WAS",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "motor",
+   "chance": 65,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 6.0,
+   "tese": [
+    "Rotação principal com 25 min projetados; nas últimas 5 atuações faz 5,0 rebotes por jogo, contra 6,2 na temporada — origem: volume; rebotes por 36 min 8,5 → 7,1, % dos rebotes do time 14% → 12%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (93,7 posses)."
+   ],
+   "fatores": [
+    "Sustentação forte na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra CHA: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: CHA é o 2º que menos cede em rebotes.",
+    "Projeção 5,8 com folga de 11% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "cha-was",
+   "sigla": "CHA@WAS",
+   "jogador": "Moussa Diabaté",
+   "pid": 1631217,
+   "time": "CHA",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 63,
+   "odd": "1,59",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 13,0 pontos por jogo, contra 10,5 na temporada, em 33 min (temporada 31) — origem: combinada (minutos + volume por minuto + eficiência); minutos 31 → 33, FGA 6,3 → 6,8, FTA 3,0 → 4,6, TS% 69% → 74%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (93,7 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra WAS: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: WAS é o 8º que mais cede em pontos.",
+    "Projeção 11,2 com folga de 32% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "orl-phi",
+   "sigla": "ORL@PHI",
+   "jogador": "Joel Embiid",
+   "pid": 203954,
+   "time": "PHI",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 3.5,
+   "origem": "motor",
+   "chance": 65,
+   "odd": "1,55",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 31 min projetados; nas últimas 5 atuações faz 6,4 assistências por jogo, contra 4,5 na temporada — origem: volume; assistências por 36 min 5,1 → 7,3, FG% dos companheiros 48% → 48%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (94,2 posses).",
+    "Com Jaylen Brown, Dean Wade fora, o volume dele muda (−0,7 arremessos, +0,7 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Projeção 4,7 com folga de 34% para a linha.",
+    "Redistribuição: +1,3 assistências com Jaylen Brown, Dean Wade fora."
+   ],
+   "contra": [
+    "Contra ORL: bateu em só 1 de 3 confrontos recentes.",
+    "Concessão relativa: ORL é o 9º que menos cede em assistências.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaylen Brown",
+      "jogos_sem": 7,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.19,
+       "fga": -1.87,
+       "fg3a": -0.7,
+       "fta": 0.9,
+       "m": 3.39
+      },
+      "ajustado": {
+       "mins": 0.28,
+       "fga": -0.44,
+       "fg3a": -0.16,
+       "fta": 0.21,
+       "m": 0.79
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Dean Wade",
+      "jogos_sem": 8,
+      "jogos_com": 10,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.76,
+       "fga": -0.9,
+       "fg3a": 0.23,
+       "fta": 1.05,
+       "m": 2.25
+      },
+      "ajustado": {
+       "mins": 0.43,
+       "fga": -0.22,
+       "fg3a": 0.06,
+       "fta": 0.26,
+       "m": 0.55
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.7,
+    "delta_fga": -0.7,
+    "delta_metrica": 1.34,
+    "projecao_original": 4.7,
+    "projecao_redistribuida": 6.0,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.7,
+    "chance_original": 0.65,
+    "chance_redistribuida": 0.848,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Jaylen Brown, Dean Wade fora: +0,7 min e −0,7 arremessos por jogo para ele (7 jogos sem; 8 jogos sem na temporada, ajuste encolhido); projeção de assistências 4,7 → 6,0 (+1,3); chance na linha 65% → 85%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "orl-phi",
+   "sigla": "ORL@PHI",
+   "jogador": "Jalen Suggs",
+   "pid": 1630591,
+   "time": "ORL",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 4.5,
+   "origem": "motor",
+   "chance": 55,
+   "odd": "1,81",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 6,0 rebotes por jogo, contra 5,3 na temporada — origem: volume; rebotes por 36 min 6,8 → 8,2, % dos rebotes do time 12% → 12%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (94,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra PHI: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: PHI é o 5º que mais cede em rebotes.",
+    "Projeção 5,4 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Paolo Banchero",
+      "jogos_sem": 12,
+      "jogos_com": 2,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Paolo Banchero fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Davion Mitchell",
+   "pid": 1630558,
+   "time": "MIA",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 16.5,
+   "origem": "motor",
+   "chance": 66,
+   "odd": "1,53",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 12,8 pontos por jogo, contra 16,0 na temporada — origem: volume; FGA 11,6 → 9,6, FTA 2,9 → 2,0, TS% 62% → 61%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra NYK: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: NYK é o 8º que menos cede em pontos.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Pelle Larsson (28 min/j)."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "min-phx",
+   "sigla": "MIN@PHX",
+   "jogador": "Rudy Gobert",
+   "pid": 203497,
+   "time": "MIN",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 66,
+   "odd": "1,53",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 31 min projetados; nas últimas 5 atuações faz 12,2 pontos por jogo, contra 8,7 na temporada — origem: volume; FGA 6,2 → 8,6, FTA 5,2 → 6,8, TS% 51% → 53%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (98,3 posses).",
+    "Com Anthony Edwards, LaMelo Ball fora, o volume dele muda (+0,8 arremessos, +0,6 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra PHX: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: PHX é o 9º que mais cede em pontos.",
+    "Redistribuição: +1,1 pontos com Anthony Edwards, LaMelo Ball fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 19,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "LaMelo Ball",
+      "jogos_sem": 5,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.24,
+       "fga": 3.04,
+       "fg3a": 0.03,
+       "fta": 2.02,
+       "m": 4.53
+      },
+      "ajustado": {
+       "mins": 0.56,
+       "fga": 0.76,
+       "fg3a": 0.01,
+       "fta": 0.51,
+       "m": 1.13
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.5
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.6,
+    "delta_fga": 0.8,
+    "delta_metrica": 1.13,
+    "projecao_original": 9.3,
+    "projecao_redistribuida": 10.4,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.6,
+    "chance_original": 0.66,
+    "chance_redistribuida": 0.727,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, LaMelo Ball fora: +0,6 min e +0,8 arremessos por jogo para ele (5 jogos sem na temporada, ajuste encolhido); projeção de pontos 9,3 → 10,4 (+1,1); chance na linha 66% → 73%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Jamal Murray",
+   "pid": 1627750,
+   "time": "DEN",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 62,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 36 min projetados; nas últimas 5 atuações faz 4,2 assistências por jogo, contra 5,3 na temporada — origem: volume; assistências por 36 min 5,3 → 4,4, FG% dos companheiros 48% → 47%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra UTA: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: UTA é o 4º que menos cede em assistências."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 11.5,
+   "origem": "motor",
+   "chance": 65,
+   "odd": "1,55",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 14,8 pontos por jogo, contra 11,4 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, FGA 9,3 → 12,6, FTA 1,0 → 0,8, TS% 59% → 57%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 7º que mais cede em pontos.",
+    "Projeção 12,7 com folga de 10% para a linha.",
+    "Contra defesas parecidas: 6 de 7 na direção da aposta."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jusuf Nurkić (20 min/j), Svi Mykhailiuk (20 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 65,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 2,8 cestas de 3 por jogo, contra 2,0 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, 3PA 4,8 → 7,2, 3PA por minuto 0,237 → 0,246, 3P% 41% → 39%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 5º que mais cede em bolas de 3.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Contra defesas parecidas: 3 de 4 na direção da aposta."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jusuf Nurkić (20 min/j), Svi Mykhailiuk (20 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "motor",
+   "chance": 60,
+   "odd": "1,67",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 1,8 cestas de 3 por jogo, contra 3,1 na temporada — origem: combinada (volume por minuto + eficiência); 3PA 9,4 → 7,2, 3PA por minuto 0,298 → 0,230, 3P% 33% → 25%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: POR é o 5º que menos cede em bolas de 3.",
+    "Projeção 2,9 com folga de 17% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.64,
+       "fga": -1.11,
+       "fg3a": -2.36,
+       "fta": -0.21,
+       "m": -1.13
+      },
+      "ajustado": {
+       "mins": -0.04,
+       "fga": -0.07,
+       "fg3a": -0.15,
+       "fta": -0.01,
+       "m": -0.07
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Luguentz Dort",
+      "jogos_sem": 1,
+      "jogos_com": 22,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.0,
+    "delta_fga": -0.1,
+    "delta_metrica": -0.07,
+    "projecao_original": 2.9,
+    "projecao_redistribuida": 2.8,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.0,
+    "chance_original": 0.6,
+    "chance_redistribuida": 0.612,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Luguentz Dort fora: −0,0 min e −0,1 arremessos por jogo para ele (9 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,9 → 2,8 (−0,1); chance na linha 60% → 61%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "cha-was",
+   "pernas": [
+    {
+     "jogador": "Alex Sarr",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1642259
+    },
+    {
+     "jogador": "Moussa Diabaté",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.63,
+     "origem": "motor",
+     "pid": 1631217
+    }
+   ],
+   "chance_independente": 0.4095,
+   "chance_conjunta": 0.4095,
+   "n_juntos": 6
+  },
+  {
+   "jogo": "orl-phi",
+   "pernas": [
+    {
+     "jogador": "Joel Embiid",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 203954
+    },
+    {
+     "jogador": "Jalen Suggs",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.55,
+     "origem": "motor",
+     "pid": 1630591
+    }
+   ],
+   "chance_independente": 0.3575,
+   "chance_conjunta": 0.3575,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.4225,
+   "chance_conjunta": 0.5749,
+   "n_juntos": 100
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.62,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.403,
+   "chance_conjunta": 0.403,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.62,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.403,
+   "chance_conjunta": 0.403,
+   "n_juntos": 5
+  }
+ ]
+}
