@@ -1,0 +1,874 @@
+{
+ "versao": "posesc-1 (2026-12-11)",
+ "gerada_utc": "2026-12-12T00:42:58+00:00",
+ "base": "BDH_2026-12-11_POSESC_ENXUTO_20261212T001810Z.html",
+ "escalacao": "BDH_2026-12-11_T15_ESCALACAO_20261212T004254Z.json",
+ "sombrae1": "BDH_2026-12-11_T15_SOMBRAE1_20261212T004257Z.csv",
+ "itens": [
+  {
+   "jogo": "sas-bos",
+   "sigla": "SAS@BOS",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,61",
+   "nova": false,
+   "minutos_antes": 34.0,
+   "minutos_depois": 34.0,
+   "projecao_antes": 3.0,
+   "projecao_depois": 3.0,
+   "chance_antes": 0.62,
+   "chance_depois": 0.62,
+   "odd_min_nova": 1.61,
+   "efeito": "saiu",
+   "motivo": "estava questionável no boletim e está na escalação: projeção normal. Com a escalação a chance fica 62%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": null
+  },
+  {
+   "jogo": "sas-bos",
+   "sigla": "SAS@BOS",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "odd": "1,85",
+   "nova": true,
+   "minutos_antes": 29.0,
+   "minutos_depois": 25.5,
+   "projecao_antes": 2.7,
+   "projecao_depois": 2.4,
+   "chance_antes": 0.58,
+   "chance_depois": 0.646,
+   "odd_min_nova": 1.55,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 60% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  },
+  {
+   "jogo": "sas-bos",
+   "sigla": "SAS@BOS",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 4.5,
+   "odd": "1,98",
+   "nova": true,
+   "minutos_antes": 29.0,
+   "minutos_depois": 25.5,
+   "projecao_antes": 4.9,
+   "projecao_depois": 4.3,
+   "chance_antes": 0.56,
+   "chance_depois": 0.644,
+   "odd_min_nova": 1.55,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 60% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  }
+ ],
+ "jogadores": [
+  {
+   "jogo": "sas-bos",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 17.0,
+   "min_sem_e1": 17.0,
+   "proj": {
+    "pts": {
+     "antes": 4.0,
+     "completo": 4.0,
+     "sem_e1": 4.0
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "De'Aaron Fox",
+   "pid": 1628368,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 31.0,
+   "min_sem_e1": 31.0,
+   "proj": {
+    "pts": {
+     "antes": 12.5,
+     "completo": 12.5,
+     "sem_e1": 12.5
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 4.1,
+     "sem_e1": 4.1
+    },
+    "ast": {
+     "antes": 5.8,
+     "completo": 5.8,
+     "sem_e1": 5.8
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 32.0,
+   "min_sem_e1": 32.0,
+   "proj": {
+    "pts": {
+     "antes": 12.2,
+     "completo": 12.2,
+     "sem_e1": 12.2
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 3.6,
+     "sem_e1": 3.6
+    },
+    "ast": {
+     "antes": 3.3,
+     "completo": 3.3,
+     "sem_e1": 3.3
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Dylan Harper",
+   "pid": 1642844,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 26.0,
+   "min_completo": 26.0,
+   "min_sem_e1": 26.0,
+   "proj": {
+    "pts": {
+     "antes": 19.2,
+     "completo": 19.2,
+     "sem_e1": 19.2
+    },
+    "reb": {
+     "antes": 4.6,
+     "completo": 4.6,
+     "sem_e1": 4.6
+    },
+    "ast": {
+     "antes": 4.0,
+     "completo": 4.0,
+     "sem_e1": 4.0
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Harrison Barnes",
+   "pid": 203084,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 12.0,
+   "min_sem_e1": 12.0,
+   "proj": {
+    "pts": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "reb": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Jordan McLaughlin",
+   "pid": 1629162,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 11.0,
+   "min_sem_e1": 11.0,
+   "proj": {
+    "pts": {
+     "antes": 3.2,
+     "completo": 3.2,
+     "sem_e1": 3.2
+    },
+    "reb": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 25.53,
+   "min_sem_e1": 29.0,
+   "proj": {
+    "pts": {
+     "antes": 10.8,
+     "completo": 9.51,
+     "sem_e1": 10.8
+    },
+    "reb": {
+     "antes": 4.9,
+     "completo": 4.31,
+     "sem_e1": 4.9
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.58,
+     "sem_e1": 1.8
+    },
+    "fg3m": {
+     "antes": 2.7,
+     "completo": 2.38,
+     "sem_e1": 2.7
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Keldon Johnson",
+   "pid": 1629640,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 21.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Luke Kornet",
+   "pid": 1628436,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 15.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 4.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.0,
+   "min_sem_e1": 33.0,
+   "proj": {
+    "pts": {
+     "antes": 18.7,
+     "completo": 18.7,
+     "sem_e1": 18.7
+    },
+    "reb": {
+     "antes": 5.7,
+     "completo": 5.7,
+     "sem_e1": 5.7
+    },
+    "ast": {
+     "antes": 6.8,
+     "completo": 6.8,
+     "sem_e1": 6.8
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Tarris Reed Jr.",
+   "pid": 1643542,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 3.5,
+     "sem_e1": 3.5
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 33.2,
+     "completo": 33.2,
+     "sem_e1": 33.2
+    },
+    "reb": {
+     "antes": 12.3,
+     "completo": 12.3,
+     "sem_e1": 12.3
+    },
+    "ast": {
+     "antes": 3.0,
+     "completo": 3.0,
+     "sem_e1": 3.0
+    },
+    "fg3m": {
+     "antes": 2.4,
+     "completo": 2.4,
+     "sem_e1": 2.4
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Baylor Scheierman",
+   "pid": 1631248,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 18.0,
+   "min_sem_e1": 18.0,
+   "proj": {
+    "pts": {
+     "antes": 5.9,
+     "completo": 5.9,
+     "sem_e1": 5.9
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 3.6,
+     "sem_e1": 3.6
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Chris Cenac Jr.",
+   "pid": 1643416,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 2.3,
+     "completo": 2.3,
+     "sem_e1": 2.3
+    },
+    "reb": {
+     "antes": 2.8,
+     "completo": 2.8,
+     "sem_e1": 2.8
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Derrick White",
+   "pid": 1628401,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 31.0,
+   "min_sem_e1": 31.0,
+   "proj": {
+    "pts": {
+     "antes": 13.1,
+     "completo": 13.1,
+     "sem_e1": 13.1
+    },
+    "reb": {
+     "antes": 3.2,
+     "completo": 3.2,
+     "sem_e1": 3.2
+    },
+    "ast": {
+     "antes": 5.0,
+     "completo": 5.0,
+     "sem_e1": 5.0
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Hugo González",
+   "pid": 1642864,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 14.0,
+   "min_sem_e1": 14.0,
+   "proj": {
+    "pts": {
+     "antes": 4.3,
+     "completo": 4.3,
+     "sem_e1": 4.3
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Jayson Tatum",
+   "pid": 1628369,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 36.0,
+   "min_completo": 36.0,
+   "min_sem_e1": 36.0,
+   "proj": {
+    "pts": {
+     "antes": 26.1,
+     "completo": 26.1,
+     "sem_e1": 26.1
+    },
+    "reb": {
+     "antes": 7.6,
+     "completo": 7.6,
+     "sem_e1": 7.6
+    },
+    "ast": {
+     "antes": 6.4,
+     "completo": 6.4,
+     "sem_e1": 6.4
+    },
+    "fg3m": {
+     "antes": 3.0,
+     "completo": 3.0,
+     "sem_e1": 3.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Jordan Walsh",
+   "pid": 1641775,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 14.0,
+   "min_sem_e1": 14.0,
+   "proj": {
+    "pts": {
+     "antes": 5.5,
+     "completo": 5.5,
+     "sem_e1": 5.5
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Luka Garza",
+   "pid": 1630568,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 10.0,
+   "min_completo": 10.0,
+   "min_sem_e1": 10.0,
+   "proj": {
+    "pts": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "reb": {
+     "antes": 2.2,
+     "completo": 2.2,
+     "sem_e1": 2.2
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Mitchell Robinson",
+   "pid": 1629011,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 19.0,
+   "min_sem_e1": 19.0,
+   "proj": {
+    "pts": {
+     "antes": 4.8,
+     "completo": 4.8,
+     "sem_e1": 4.8
+    },
+    "reb": {
+     "antes": 6.4,
+     "completo": 6.4,
+     "sem_e1": 6.4
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Neemias Queta",
+   "pid": 1629674,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 24.0,
+   "min_completo": 24.0,
+   "min_sem_e1": 24.0,
+   "proj": {
+    "pts": {
+     "antes": 10.9,
+     "completo": 10.9,
+     "sem_e1": 10.9
+    },
+    "reb": {
+     "antes": 7.5,
+     "completo": 7.5,
+     "sem_e1": 7.5
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Paul George",
+   "pid": 202331,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 32.0,
+   "min_sem_e1": 32.0,
+   "proj": {
+    "pts": {
+     "antes": 17.5,
+     "completo": 17.5,
+     "sem_e1": 17.5
+    },
+    "reb": {
+     "antes": 5.2,
+     "completo": 5.2,
+     "sem_e1": 5.2
+    },
+    "ast": {
+     "antes": 3.8,
+     "completo": 3.8,
+     "sem_e1": 3.8
+    },
+    "fg3m": {
+     "antes": 2.7,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.0,
+   "min_sem_e1": 30.0,
+   "proj": {
+    "pts": {
+     "antes": 14.2,
+     "completo": 14.2,
+     "sem_e1": 14.2
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    },
+    "ast": {
+     "antes": 4.4,
+     "completo": 4.4,
+     "sem_e1": 4.4
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.3,
+     "sem_e1": 2.3
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Ron Harper Jr.",
+   "pid": 1631199,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 7.0,
+   "min_completo": 7.0,
+   "min_sem_e1": 7.0,
+   "proj": {
+    "pts": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "reb": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.4,
+     "sem_e1": 0.4
+    }
+   }
+  },
+  {
+   "jogo": "sas-bos",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 18.0,
+   "min_sem_e1": 18.0,
+   "proj": {
+    "pts": {
+     "antes": 7.1,
+     "completo": 7.1,
+     "sem_e1": 7.1
+    },
+    "reb": {
+     "antes": 2.8,
+     "completo": 2.8,
+     "sem_e1": 2.8
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "fg3m": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    }
+   }
+  }
+ ]
+}
