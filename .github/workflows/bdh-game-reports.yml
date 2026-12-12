@@ -424,6 +424,21 @@ jobs:
           python ops_src/ops/e1_sombra.py cache --records records --target "$TARGET" || true
           python ops_src/ops/e1_sombra.py base --rec-dir "$D" --players data/processed/players_regular.parquet \
             --teams data/processed/teams_regular.parquet --out "records/reports/$TARGET"
+      - name: Edição pós-jogo para o site (NBA-12, Eduardo 12/12; só auditoria; previsto × realizado e origem do erro por regra fixa)
+        # BDH_<d>_POSJOGO_ENXUTO_<stamp>.html na pasta da rodada, meta.edicao "posjogo" (nunca é a decisão do dia). Depois da cache de
+        # titulares do E1 (origem "funcao"). A base das 07h30 pode ir só até D−2: tenta D−1..D−3, uma vez por rodada. Ledger por acréscimo.
+        if: always() && (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1 || true)
+          if [ -n "$D" ]; then TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])"); else TARGET=$(python -c "import json;print(json.load(open('fx.json'))['target_date'])"); fi
+          for k in 3 2 1; do
+            PREV=$(python -c "import datetime as d;print(d.date.fromisoformat('$TARGET')-d.timedelta(days=$k))")
+            [ -d "records/reports/$PREV" ] || continue
+            python ops_src/ops/posjogo.py --day-dir "records/reports/$PREV" --day "$PREV" --records records --players data/processed/players_regular.parquet \
+              --teams data/processed/teams_regular.parquet --ledger records/ops/posjogo_auditoria.csv || echo "::warning::pós-jogo de $PREV falhou"
+          done
       - name: Sombra E1 — minutos pela escalação confirmada (T-30 e T-15; registro pré-jogo; não muda cartão, seleção nem motor)
         # Modelo congelado em ops/e1_sombra.json (research/e1). Lê a escalação gravada nesta execução pelo agente de disponibilidade.
         if: always() && (github.event.inputs.mode == 'T30' || github.event.inputs.mode == 'T15')
@@ -578,6 +593,7 @@ jobs:
         run: |
           cd records
           for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json reports/*/BDH_*_PAINELE1_*.html ops/odds_usage.csv reports/*/BDH_*_T15_ODDSBR_* ops/oddsbr_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_POSJOGO_ENXUTO_*.html ops/posjogo_auditoria.csv; do if [ -f "$f" ]; then git add "$f"; fi; done   # edição pós-jogo do site (NBA-12)
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done

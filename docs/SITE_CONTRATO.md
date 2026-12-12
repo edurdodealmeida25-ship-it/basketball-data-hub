@@ -78,3 +78,39 @@ Na manhã a Betano não é consultada: `cobertura` sai `coleta_pendente`.
 | NBA-11 | aposta | `correlacoes` | `[{com, tipo, conjunta, independente, lift, n}]`; tipos `mesmo_jogador`, `mesmo_desfalque`, `ast_pts_colega`, `reb_mesma_rotacao`, `frequencia_conjunta` (lift encolhido da leitura ≥ 10% longe de 1) |
 | NBA-11 | `multi.multis[]` | `correlacao`, `chance_ajustada_correlacao` | "nenhuma relevante" ou "pernas do mesmo jogo"; o ajuste fica null: **só marca, a chance da múltipla não muda até a P2 ser validada** |
 | NBA-04 | aposta | `alerta_retorno` | `[{quem, jogos_sem, jogos_com, faltou_ultimos, prod_sem, prod_com, metrica, experimental: true}]`: colega (≥ 20 min) que faltou em ≥ 2 dos últimos 5 jogos do time e não está fora agora, com produção do jogador ≥ 10% maior sem ele (≥ 3 jogos de cada lado). Só alerta |
+
+## Onda 3 (Eduardo, 12/12 19:32Z) — `ops/posjogo.py` e `ops/site_promovidos.py`
+
+**NBA-12 Edição pós-jogo.** Página própria `reports/<d>/BDH_<d>_POSJOGO_ENXUTO_<stamp>.html`, gerada na manhã seguinte (tenta D−1..D−3,
+porque a base das 07h30 pode ir só até D−2; uma vez por rodada). É a cópia da última página de decisão da rodada (manhã/T-60/T-30; a
+pós-escalação é só informação) com `meta.edicao: "posjogo"` e `meta.camada: "auditoria"`, para nunca ser lida como a decisão do dia.
+Nenhuma rotina do BDH a usa como edição anterior ou base (leitura, pós-escalação, INTEL, onda 2 a ignoram).
+
+| Onde | Campo | O que é |
+|---|---|---|
+| `meta` | `edicao`, `camada`, `kind` | `"posjogo"`, `"auditoria"`, "Pós-jogo · auditoria" |
+| `meta` | `posjogo` | `{versao, gerada_utc, base (página de origem), resultados {ganhou, perdeu, devolvida, anulada}, origens {...}, regra, nota}` |
+| `games[]` | `placar` | `{away, home, margem}` ou null |
+| aposta | `posjogo.previsto` | `{min, fga, pts, reb, ast, fg3m}`: minutos e projeções V3 da página; `fga` = FGA por minuto na temporada × min (derivado) |
+| aposta | `posjogo.realizado` | `{min, fga, fta, fg3a, pts, reb, ast, fg3m, pf, titular}` ou null se não jogou; `titular` null sem a cache ESPN do E1 |
+| aposta | `posjogo.valor`, `resultado` | valor da métrica; `ganhou`, `perdeu`, `devolvida` ou `anulada` (não jogou) |
+| aposta | `posjogo.origem_erro`, `detalhe` | só quando perdeu; regra fixa abaixo. Null nos demais |
+
+`origem_erro`, nesta ordem, contando só o que pesou contra o lado da aposta: `lesao` (saiu cedo: < 50% dos minutos, sem 5 faltas e
+sem placar elástico) → `faltas` (≥ 5 e menos minutos) → `blowout` (margem ≥ 20 e menos minutos) → erro de minutos ≥ max(4, 15%):
+`funcao` se o quinteto foi outro, `desfalque_inesperado` se um colega de ≥ 20 min previstos e não marcado fora/dúvida não jogou,
+senão `minutos` → `funcao` (quinteto diferente sem erro grande) → `volume` (por minuto, ≥ 10%: pts FGA+0,44·FTA, 3PM 3PA, reb/ast a
+própria taxa) → `eficiencia` (≥ 10%: TS% em pts, 3P% em 3PM) → `variacao_natural`. Limiares do audit_deep (TOL 10%, margem 20,
+5 faltas), fixos. Ledger por acréscimo `records/ops/posjogo_auditoria.csv`.
+
+**NBA-03 Promovidos a titular** (sempre `experimental: true`). Em cada jogo não iniciado, `promovidos` lido da sombra E1 gravada na
+edição (`BDH_<d>_<MODO>_SOMBRAE1_<stamp>.csv`): titular hoje e titular em até 40% dos jogos recentes (o corte da pós-escalação).
+`null` = ainda sem sombra (manhã, T-60, 1ª T-30: a sombra é gravada depois da página, então chega na pós-escalação e nas faixas
+seguintes); `[]` = sombra sem promovidos.
+
+| Onde | Campo | O que é |
+|---|---|---|
+| `games[]` | `promovidos[]` | `{jogador, player_id, time, experimental: true, escalacao_status, titular_recente (%), min_reserva, min_titular, jogos_titular, min_v3, min_e1, projecao {pts, reb, ast, fg3m} (V7.1 oficial), projecao_e1 {…} (sombra), volume {fga, ast, reb: {reserva, titular}}}` |
+| `meta` | `promovidos` | `{experimental: true, sombra, corte_titular_recente, nota}` |
+
+A pós-escalação passa a receber os campos das ondas 1–3 (antes só tinha o contrato da página).

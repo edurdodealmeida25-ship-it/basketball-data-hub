@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 VERSAO = "site-1 (2026-12-12)"
 CAMADA_MODO = {"PRELIMINAR": "previa", "T60": "decisao", "T30": "decisao", "T15": "decisao", "POSESC": "decisao",
-               "RADAR": "radar", "PREVIA": "previa"}
+               "RADAR": "radar", "PREVIA": "previa", "POSJOGO": "auditoria"}
 VALE = ("aprovada", "condicional")
 MK = {"pts": "pontos", "reb": "rebotes", "ast": "assistências", "fg3m": "cestas de 3"}
 _RX_BANCA = re.compile(r"(<script type='application/json' id='bdh-banca'>)(.*?)(</script>)", re.S)
