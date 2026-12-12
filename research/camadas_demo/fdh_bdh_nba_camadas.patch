@@ -1,0 +1,73 @@
+--- a/bdh_nba.py	2026-12-11 23:53:17.196993575 +0000
++++ b/bdh_nba.py	2026-12-12 01:13:03.158716730 +0000
+@@ -34,6 +34,7 @@
+                 return {'decisao': b['dec'], 'unidades': b['u'], 'motivo': b['mot'] or ''}
+         return {'decisao': '', 'unidades': None, 'motivo': ''}
+     d, m, y = D['meta']['date'].split('/')
++    camada = D['meta'].get('camada', 'decisao')   # BDH 12/12: radar (D+2), previa (D+1), decisao (D0)
+     jogos = []
+     for g in D['games']:
+         T = {t['venue']: t for t in g['head']['teams']}
+@@ -47,8 +48,11 @@
+             hits = [bool(x[2]) for x in p['l10']]
+             folga = None if not linha else ((v3 - linha) / linha if lado == 'Over' else (linha - v3) / linha)
+             a = {'jogador': p['n'], 'time': p['t'], 'adv': p['o'], 'pos': '', 'mk': p['m'], 'mercado': MERC.get(p['m'], p['m']),
+-                 'lado': lado, 'linha': linha, 'texto': p['txt'], 'odd': num(p['odd']), 'casa': '', 'chance': chance,
+-                 'odd_min': round(1 / chance, 2) if chance else None,
++                 'lado': lado, 'linha': linha, 'texto': p['txt'], 'casa': p.get('casa') or '', 'chance': chance,
++                 # radar/prévia: odd = odd da casa (null sem linha); odd_motor e odd_min vêm da linha de referência do motor
++                 'odd': num(p['odd']) if camada == 'decisao' else p.get('odd_casa'),
++                 'odd_motor': p.get('odd_motor'), 'linha_fonte': p.get('linha_fonte', 'casa'), 'camada': camada,
++                 'odd_min': p['odd_min'] if p.get('odd_min') else (round(1 / chance, 2) if chance else None),
+                  'destaque': 'Destaque principal' in p['chips'], 'etiquetas': p['chips'],
+                  'media': v3, 'mediana': p['med'], 'projecao': v3, 'folga': folga, 'minutos': p['mn'],
+                  'serie': serie, 'serie_adv': [x[1] for x in p['l10']], 'serie_ok': hits,
+@@ -79,6 +83,8 @@
+                      'casa': CASAS.get(l['book'], l['book']), 'odd': l['odd'], 'chance': l['chance'], 'odd_min': l['odd_min'],
+                      'prob_casa': l['prob_casa'], 'vantagem_pp': l['vantagem_pp'], 'ev': l['ev'], 'media': l.get('v71_mean')}
+     out = {'formato': 'fdh-nba/1', 'esporte': 'nba', 'data': f'{y}-{m}-{d}',
++           'camada': camada, 'data_jogo': D['meta'].get('data_jogo', f'{y}-{m}-{d}'),
++           'desfalques_conhecidos': D.get('desfalques', []),
+            'titulo': f"🏀 NBA · Motor BDH · {D['meta']['date'][:5]}",
+            'atualizado': f"edição {D['meta']['kind']} · gerada às {D['meta']['gen']} · horários de Brasília",
+            'origem': {'projeto': 'BDH (Basketball Data Hub)', 'artefato': slug, 'arquivo': D.get('file', ''), 'edicao': D['meta']['kind']},
+@@ -104,6 +110,8 @@
+                           'status': s.get('s', ''), 'mercados': {k: {'media': v['v3'], 'mediana': v['med'], 'p10': v['p10'], 'p90': v['p90'],
+                                                              'escada': [{'linha': a, 'chance': b} for a, b in v['lad']]} for k, v in s['m'].items()}}
+                          for s in D.get('search', [])]}
++    if camada != 'decisao':
++        out['aviso'] = D['meta'].get('aviso') or 'Não é seleção oficial.'
+     validate_nba(out)
+     return out
+ 
+@@ -115,15 +123,18 @@
+         return r.read()
+ 
+ 
+-def buscar(saida):
+-    hoje = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat()
++def buscar(saida, dias=0):
++    """dias=0: edição de decisão de hoje (ignora RADAR e PREVIA da mesma pasta); dias=1: prévia de amanhã; dias=2: radar."""
++    hoje = ((dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date() + dt.timedelta(days=dias)).isoformat()
+     try:
+         itens = json.loads(_get(f'https://api.github.com/repos/{REPO}/contents/reports/{hoje}?ref={REF}'))
+     except urllib.error.HTTPError as e:
+         if e.code == 404: print('Sem edições do BDH hoje (' + hoje + ').'); return None
+         raise
+     pat = re.compile(r'BDH_' + hoje + r'_([A-Z0-9]+)_ENXUTO_(\d{8}T\d{6})Z\.html')
+-    cand = sorted((m.group(2), it['name']) for it in itens if (m := pat.fullmatch(it['name'])))
++    quer = {0: None, 1: 'PREVIA', 2: 'RADAR'}[dias]
++    cand = sorted((m.group(2), it['name']) for it in itens if (m := pat.fullmatch(it['name']))
++                  and (m.group(1) == quer if quer else m.group(1) not in ('RADAR', 'PREVIA')))
+     if not cand: print('Sem página ENXUTO hoje (' + hoje + ').'); return None
+     nome = cand[-1][1]
+     caminho = f'reports/{hoje}/{nome}'
+@@ -139,7 +150,7 @@
+ 
+ if __name__ == '__main__':
+     a = sys.argv[1:]
+-    if a and a[0] == 'buscar': buscar(a[1])
++    if a and a[0] == 'buscar': buscar(a[1], int(a[2]) if len(a) > 2 else 0)
+     elif a and a[0] == 'converter':
+         out = converter(open(a[1], encoding='utf-8').read(), a[3])
+         open(a[2], 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
