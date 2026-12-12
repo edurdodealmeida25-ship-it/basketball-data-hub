@@ -178,3 +178,23 @@ def test_agendador_previa_da_noite(tmp_path):
     assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T02:40:00Z"))[0] is None
     assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T04:30:00Z"))[0] is None          # 01h30 BRT, já feita
     assert SC.previa_job(tmp_path, "2026-12-12", at("2026-12-13T05:10:00Z"))[0] is None          # 02h10 BRT: fora da janela
+
+
+def test_boletim_usa_status_ja_gravados(tmp_path):
+    """Time que não jogou ontem: o boletim baixado não o traz; vale o status gravado na rodada anterior (prévia de 13/12)."""
+    d = tmp_path / "inj"
+    d.mkdir()
+    cols = ["report_time_et", "fetched_at_utc", "game_date", "game_time_et", "matchup", "team", "team_id", "player", "player_id", "id_match", "status", "reason", "reason_method", "source"]
+    pd.DataFrame([["2026-12-12 17:30", "", "12/12/2026", "07:00", "X@Y", "ATL", A, "Um, Estrela", STAR, "exact", "Available", "", "", "u"],
+                  ["2026-12-12 17:30", "", "12/13/2026", "07:30", "ATL@BOS", "BOS", B, None, None, "", "NOT_YET_SUBMITTED", "", "", "u"]],
+                 columns=cols).to_csv(d / "injury_report_x.csv", index=False)
+    g = tmp_path / "rec" / "prospective" / "2026-12-11" / "20261212T001644Z"
+    g.mkdir(parents=True)
+    pd.DataFrame([dict(player_id=OUTP, team_id=B, status="out", observed_at="2026-12-12T00:30:00+00:00", source="u", matchup="BOS@Z", player="Fora, Rival"),
+                  dict(player_id=OPP1, team_id=B, status="questionable", observed_at="2026-12-12T00:30:00+00:00", source="u", matchup="BOS@Z", player="Um, Rival")]
+                 ).to_csv(g / "status_pre_jogo.csv", index=False)
+    fx = pd.DataFrame([dict(game_id="espn:9", home_team_id=B, away_team_id=A, start_utc="2026-12-14T00:30:00+00:00")])
+    S, res = CM.boletim(d, DATE, fx, now=datetime(2026, 12, 12, 23, 0, tzinfo=timezone.utc), records=tmp_path / "rec")
+    st = {int(r.player_id): (r.status, r.origem) for r in S.itertuples()}
+    assert st == {OUTP: ("out", "último boletim (desfalque conhecido)")}
+    assert res["status_gravados"] == 2

@@ -19,7 +19,7 @@ for k in $DIAS; do
   fi
   G=$(python -c "import json;print(json.load(open('$W/fx.json'))['games'])")
   if [ "$G" -eq 0 ]; then echo "CAMADAS $CAM: sem jogos em $X"; continue; fi
-  python "$OPS/camadas.py" boletim --reports data/injury_reports --date "$X" --fixtures "$W/fixtures.csv" --out "$W/status_pre_jogo.csv" \
+  python "$OPS/camadas.py" boletim --reports data/injury_reports --date "$X" --fixtures "$W/fixtures.csv" --out "$W/status_pre_jogo.csv" --records "$REC" \
     || echo "::warning::CAMADAS $CAM: boletim indisponível; projeções sem desfalques conhecidos"
   ST=""; [ -s "$W/status_pre_jogo.csv" ] && ST="--status $W/status_pre_jogo.csv"
   if ! python scripts/project_v7.py --players "$P" --teams "$T" --fixtures "$W/fixtures.csv" --date "$X" $ST --out "$W/proj" 2> "$W/proj.err"; then
