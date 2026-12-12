@@ -1,1 +1,69 @@
-
+day,jogador,mk,lado,linha,origem,forca,forca_unica,tirou_ponto,chance,chance_redist,bateu
+2026-12-10,VJ Edgecombe,reb,Under,6.5,motor,forte,forte,True,0.66,0.711,True
+2026-12-10,Ivica Zubac,reb,Over,8.5,motor,forte,forte,True,0.62,0.721,True
+2026-12-10,Karl-Anthony Towns,reb,Under,13.5,motor,forte,forte,False,0.62,0.665,True
+2026-12-10,Sion James,pts,Under,5.5,motor,moderada,moderada,False,0.6,,True
+2026-12-10,Donovan Mitchell,pts,Over,23.5,motor,forte,forte,False,0.64,0.678,False
+2026-12-10,Trey Murphy III,pts,Over,14.5,motor,forte,forte,False,0.63,,True
+2026-12-10,Scoot Henderson,fg3m,Over,1.5,motor,forte,moderada,True,0.57,0.641,False
+2026-12-10,Scoot Henderson,pts,Over,11.5,motor,moderada,moderada,True,0.66,0.711,False
+2026-12-10,Daniel Gafford,reb,Over,5.5,motor,fraca,fraca,False,0.56,,True
+2026-12-10,Jakob Poeltl,reb,Over,7.5,motor,forte,forte,False,0.56,,True
+2026-12-10,Immanuel Quickley,ast,Over,6.5,motor,moderada,moderada,False,0.63,,True
+2026-12-10,Jakob Poeltl,pts,Over,9.5,motor,forte,forte,False,0.66,,True
+2026-12-10,Collin Murray-Boyles,reb,Over,3.5,motor,forte,forte,False,0.67,,True
+2026-12-10,Aday Mara,pts,Over,9.5,motor,forte,forte,False,0.64,,True
+2026-12-10,Devin Booker,fg3m,Over,1.5,motor,forte,forte,False,0.61,,False
+2026-12-10,Isaiah Hartenstein,reb,Over,9.5,motor,forte,forte,False,0.66,,True
+2026-12-10,Aday Mara,reb,Over,7.5,motor,moderada,moderada,False,0.58,,True
+2026-12-10,Kenrich Williams,pts,Over,7.5,motor,forte,forte,False,0.62,,True
+2026-12-10,Alex Caruso,pts,Over,7.5,motor,forte,forte,False,0.62,,False
+2026-12-10,Draymond Green,pts,Over,3.5,motor,forte,forte,False,0.57,,
+2026-12-10,Rudy Gobert,pts,Over,8.5,motor,forte,moderada,True,0.62,0.702,True
+2026-12-10,Precious Achiuwa,reb,Under,5.5,motor,forte,moderada,True,0.62,0.655,False
+2026-12-10,Trey Lyles,pts,Over,6.5,motor,forte,forte,True,0.62,0.668,True
+2026-12-10,Walker Kessler,pts,Under,14.5,motor,forte,forte,False,0.64,0.664,True
+2026-12-10,Jaxson Hayes,reb,Over,5.5,motor,forte,moderada,True,0.65,0.728,False
+2026-12-10,Norman Powell,ast,Over,1.5,leitura,moderada,moderada,True,0.7,0.798,True
+2026-12-10,Jalen Suggs,pts,Under,11.5,leitura,moderada,moderada,False,0.6,,True
+2026-12-10,Goga Bitadze,ast,Under,1.5,leitura,moderada,moderada,False,0.69,,True
+2026-12-10,Duncan Robinson,reb,Under,2.5,leitura,moderada,moderada,True,0.72,0.738,True
+2026-12-10,Anfernee Simons,reb,Under,1.5,leitura,moderada,moderada,True,0.63,0.67,False
+2026-12-10,Tyrese Maxey,fg3m,Under,2.5,leitura,moderada,moderada,True,0.63,0.766,True
+2026-12-10,Aaron Nesmith,ast,Over,1.5,leitura,moderada,moderada,True,0.7,0.786,True
+2026-12-10,Ivica Zubac,ast,Over,1.5,leitura,moderada,moderada,True,0.62,0.745,False
+2026-12-10,Kelly Oubre Jr.,pts,Over,12.5,leitura,moderada,moderada,True,0.54,0.616,True
+2026-12-10,Mohamed Diawara,pts,Under,5.5,leitura,moderada,moderada,True,0.66,0.696,True
+2026-12-10,Jalen Brunson,reb,Over,2.5,leitura,moderada,moderada,True,0.59,0.634,False
+2026-12-10,Coby White,reb,Under,3.5,leitura,moderada,moderada,False,0.65,,False
+2026-12-10,Norman Powell,pts,Over,16.5,leitura,moderada,moderada,True,0.68,0.68,False
+2026-12-10,Anthony Davis,reb,Over,9.5,motor,forte,forte,False,0.61,,True
+2026-12-10,Miles McBride,ast,Under,1.5,leitura,moderada,moderada,False,0.68,0.645,True
+2026-12-10,Giannis Antetokounmpo,ast,Under,5.5,motor,moderada,moderada,False,0.63,,False
+2026-12-10,Bobby Portis Jr.,pts,Over,6.5,leitura,moderada,moderada,False,0.57,,True
+2026-12-10,Bobby Portis Jr.,reb,Over,4.5,leitura,moderada,moderada,False,0.57,,True
+2026-12-10,Andrew Wiggins,pts,Over,7.5,leitura,moderada,moderada,False,0.54,,True
+2026-12-10,Keon Ellis,fg3m,Over,0.5,leitura,moderada,moderada,True,0.64,0.64,False
+2026-12-10,Derik Queen,pts,Over,8.5,leitura,moderada,moderada,False,0.66,,True
+2026-12-10,Day'Ron Sharpe,reb,Under,9.5,leitura,moderada,moderada,False,0.74,0.74,False
+2026-12-10,Scoot Henderson,reb,Over,2.5,leitura,moderada,moderada,True,0.6,0.681,True
+2026-12-10,Daniel Gafford,ast,Over,1.5,leitura,moderada,moderada,False,0.68,,False
+2026-12-10,Zaccharie Risacher,ast,Under,1.5,leitura,moderada,moderada,False,0.67,,True
+2026-12-10,Scottie Barnes,pts,Over,27.5,motor,forte,forte,False,0.66,,False
+2026-12-10,Kyle Kuzma,ast,Under,2.5,leitura,moderada,moderada,True,0.64,0.679,True
+2026-12-10,Scottie Barnes,reb,Under,7.5,leitura,moderada,moderada,False,0.67,,True
+2026-12-10,Kel'el Ware,pts,Under,13.5,leitura,moderada,moderada,False,0.54,0.481,True
+2026-12-10,Khaman Maluach,reb,Under,7.5,leitura,moderada,moderada,False,0.66,,False
+2026-12-10,Jared McCain,reb,Under,3.5,leitura,moderada,moderada,False,0.61,,True
+2026-12-10,Alex Caruso,reb,Under,3.5,leitura,moderada,moderada,False,0.56,,False
+2026-12-10,Jonathan Kuminga,pts,Over,13.5,motor,forte,forte,True,0.61,0.686,False
+2026-12-10,Terrence Shannon Jr,pts,Over,12.5,motor,forte,moderada,True,0.64,0.69,True
+2026-12-10,Charles Bassey,pts,Over,8.5,leitura,moderada,moderada,False,0.65,,True
+2026-12-10,De'Anthony Melton,ast,Over,2.5,leitura,moderada,moderada,False,0.69,,
+2026-12-10,Draymond Green,ast,Under,6.5,leitura,moderada,moderada,False,0.69,,
+2026-12-10,De'Andre Hunter,ast,Over,1.5,leitura,moderada,moderada,True,0.7,0.727,False
+2026-12-10,Ayo Dosunmu,reb,Under,4.5,leitura,moderada,moderada,False,0.64,0.662,False
+2026-12-10,Domantas Sabonis,reb,Over,10.5,leitura,moderada,moderada,False,0.58,0.552,True
+2026-12-10,Jake LaRavia,fg3m,Under,1.5,leitura,moderada,moderada,True,0.76,0.808,True
+2026-12-10,Matisse Thybulle,ast,Under,1.5,leitura,moderada,moderada,True,0.75,0.795,False
+2026-12-10,Austin Reaves,ast,Under,5.5,leitura,moderada,moderada,True,0.7,0.767,False

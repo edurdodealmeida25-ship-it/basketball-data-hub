@@ -1,53 +1,8 @@
 PÓS-ESCALAÇÃO (auditoria): {"minutos": {"n": 246, "erro_antes": 3.993, "erro_completo": 4.193, "erro_sem_e1": 4.138, "vies_antes": 0.835, "vies_completo": 1.033, "vies_sem_e1": 1.287}, "projecao": {"ast": {"n": 246, "erro_antes": 1.361, "erro_completo": 1.398, "erro_sem_e1": 1.406}, "fg3m": {"n": 246, "erro_antes": 0.891, "erro_completo": 0.917, "erro_sem_e1": 0.919}, "pts": {"n": 246, "erro_antes": 4.376, "erro_completo": 4.407, "erro_sem_e1": 4.406}, "reb": {"n": 246, "erro_antes": 1.801, "erro_completo": 1.842, "erro_sem_e1": 1.835}}, "calibracao": {"neutro": {"n": 2, "acertos": 2, "taxa": 1.0, "chance_mostrada": 0.643, "chance_antes": 0.64, "brier_mostrada": 0.1275, "brier_antes": 0.13}, "nova": {"n": 55, "acertos": 35, "taxa": 0.636, "chance_mostrada": 0.648, "chance_antes": 0.526, "brier_mostrada": 0.2318, "brier_antes": 0.2352}, "reforça": {"n": 18, "acertos": 11, "taxa": 0.611, "chance_mostrada": 0.685, "chance_antes": 0.624, "brier_mostrada": 0.2535, "brier_antes": 0.2383}, "saiu": {"n": 1, "acertos": 0, "taxa": 0.0, "chance_mostrada": 0.63, "chance_antes": 0.63, "brier_mostrada": 0.3969, "brier_antes": 0.3969}}, "contagem": {"n": 76, "acerto": 0.632, "chance_unica": 0.588, "chance_dupla": 0.656, "brier_unica": 0.241, "brier_dupla": 0.2363}, "nota": "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo.", "acumulado": {"minutos": {"n": 246, "erro_antes": 3.993, "erro_completo": 4.193, "erro_sem_e1": 4.138, "vies_antes": 0.835, "vies_completo": 1.033, "vies_sem_e1": 1.287}, "projecao": {"ast": {"n": 246, "erro_antes": 1.361, "erro_completo": 1.398, "erro_sem_e1": 1.406}, "fg3m": {"n": 246, "erro_antes": 0.891, "erro_completo": 0.917, "erro_sem_e1": 0.919}, "pts": {"n": 246, "erro_antes": 4.376, "erro_completo": 4.407, "erro_sem_e1": 4.406}, "reb": {"n": 246, "erro_antes": 1.801, "erro_completo": 1.842, "erro_sem_e1": 1.835}}, "calibracao": {"neutro": {"n": 2, "acertos": 2, "taxa": 1.0, "chance_mostrada": 0.643, "chance_antes": 0.64, "brier_mostrada": 0.1275, "brier_antes": 0.13}, "nova": {"n": 55, "acertos": 35, "taxa": 0.636, "chance_mostrada": 0.648, "chance_antes": 0.526, "brier_mostrada": 0.2318, "brier_antes": 0.2352}, "reforça": {"n": 18, "acertos": 11, "taxa": 0.611, "chance_mostrada": 0.685, "chance_antes": 0.624, "brier_mostrada": 0.2535, "brier_antes": 0.2383}, "saiu": {"n": 1, "acertos": 0, "taxa": 0.0, "chance_mostrada": 0.63, "chance_antes": 0.63, "brier_mostrada": 0.3969, "brier_antes": 0.3969}}, "contagem": {"n": 76, "acerto": 0.632, "chance_unica": 0.588, "chance_dupla": 0.656, "brier_unica": 0.241, "brier_dupla": 0.2363}, "nota": "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo."}}
 DESFALQUE (auditoria): {"escolhas": 50, "resolvidas": 49, "acerto": 0.673, "chance_sem": 0.643, "chance_com": 0.672, "brier_sem": 0.2269, "brier_com": 0.229, "erro_media_sem": 2.873, "erro_media_com": 2.745, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo.", "por_camada": {"posesc": {"escolhas": 50, "resolvidas": 49, "acerto": 0.673, "chance_sem": 0.643, "chance_com": 0.672, "brier_sem": 0.2269, "brier_com": 0.229, "erro_media_sem": 2.873, "erro_media_com": 2.745, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."}}, "acumulado": {"escolhas": 50, "resolvidas": 49, "acerto": 0.673, "chance_sem": 0.643, "chance_com": 0.672, "brier_sem": 0.2269, "brier_com": 0.229, "erro_media_sem": 2.873, "erro_media_com": 2.745, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."}}
 BASE ultima data: 2026-12-10 00:00:00 jogos do dia: 286
-Traceback (most recent call last):
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/research/contagem_unica/leitura_recount.py", line 42, in <module>
-    r = A[A.bateu.notna()]
-          ^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/generic.py", line 6321, in __getattr__
-    return object.__getattribute__(self, name)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'DataFrame' object has no attribute 'bateu'
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
-    return self._engine.get_loc(casted_key)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
-  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
-  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
-  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
-KeyError: 'sem_e1'
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 538, in <module>
-    main()
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 454, in main
-    return main_auditar(argv[1:])
-           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 440, in main_auditar
-    R = auditar(a.day_dir, a.day, p, a.ledger)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 400, in auditar
-    return resumo(A)
-           ^^^^^^^^^
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 409, in resumo
-    out = dict(minutos=dict(n=int(len(M)), **{f"erro_{c}": mae(M, c) for c in ("antes", "completo", "sem_e1")},
-                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 409, in <dictcomp>
-    out = dict(minutos=dict(n=int(len(M)), **{f"erro_{c}": mae(M, c) for c in ("antes", "completo", "sem_e1")},
-                                                           ^^^^^^^^^
-  File "/home/runner/work/basketball-data-hub/basketball-data-hub/ops/pos_escalacao.py", line 406, in <lambda>
-    mae = lambda d, c: round(float((d[c] - d.real).abs().mean()), 3) if d[c].notna().any() else None   # noqa: E731
-                                                                        ~^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 4113, in __getitem__
-    indexer = self.columns.get_loc(key)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
-    raise KeyError(key) from err
-KeyError: 'sem_e1'
-DESFALQUE (auditoria): {"escolhas": 2, "resolvidas": 0, "acerto": null, "chance_sem": null, "chance_com": null, "brier_sem": null, "brier_com": null, "erro_media_sem": null, "erro_media_com": null, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo.", "por_camada": {"posesc": {"escolhas": 2, "resolvidas": 0, "acerto": null, "chance_sem": null, "chance_com": null, "brier_sem": null, "brier_com": null, "erro_media_sem": null, "erro_media_com": null, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."}}, "acumulado": {"escolhas": 2, "resolvidas": 0, "acerto": null, "chance_sem": null, "chance_com": null, "brier_sem": null, "brier_com": null, "erro_media_sem": null, "erro_media_com": null, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo."}}
+LEITURA_RESUMO {"day": "2026-12-10", "apostas": 65, "com_ponto_redistribuicao": 27, "por_forca": {"forte": {"n": 23, "acertos": 15}, "fraca": {"n": 1, "acertos": 1}, "moderada": {"n": 41, "acertos": 25}}, "por_forca_unica": {"forte": {"n": 18, "acertos": 13}, "fraca": {"n": 1, "acertos": 1}, "moderada": {"n": 46, "acertos": 27}}, "chance_redistribuida": {"n": 35, "acerto": 0.543, "chance_motor": 0.646, "chance_redistribuida": 0.692, "brier_motor": 0.2675, "brier_redistribuida": 0.2796}}
+PÓS-ESCALAÇÃO (auditoria): {"minutos": {"n": 0, "erro_antes": null, "erro_completo": null, "erro_sem_e1": null, "vies_antes": null, "vies_completo": null, "vies_sem_e1": null}, "projecao": {}, "calibracao": {}, "nota": "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo.", "acumulado": {}}
+DESFALQUE (auditoria): {"escolhas": 2, "resolvidas": 0, "acerto": null, "chance_sem": null, "chance_com": null, "brier_sem": null, "brier_com": null, "erro_media_sem": null, "erro_media_com": null, "nota": "Só auditoria (Eduardo 12/12): ~2 semanas antes de qualquer uso na seleção ou na prévia. Poucas rodadas = descritivo.", "por_camada": {}}
 BASE ultima data: 2026-12-10 00:00:00 jogos do dia: 0
 LEITURA_RESUMO {"day": "2026-12-11", "apostas": 0, "com_ponto_redistribuicao": 0, "por_forca": {}, "por_forca_unica": {}, "chance_redistribuida": {"n": 0, "acerto": null, "chance_motor": null, "chance_redistribuida": null, "brier_motor": null, "brier_redistribuida": null}}
