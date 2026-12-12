@@ -507,7 +507,8 @@ def abertura(z):
 
 # ------------------------------------------------------------------ campos para o site (item 6 do pedido de 12/12)
 def anotar(D, day_dir, target, mode, stamp):
-    """Acrescenta a cada aposta (seleção do motor ou candidata da leitura) dos jogos ainda não iniciados: chance_mercado,
+    """Acrescenta a cada aposta (seleção do motor ou candidata da leitura) dos jogos ainda não iniciados: casa e odd_casa
+    (Betano/bet365 na linha exata e no lado, a que pagar mais; vazio se nenhuma oferece), chance_mercado,
     chance_ajustada (em %, como `prob`), odd_min_ajustada (texto com vírgula, como `odd`) e passaria_ajustada. Usa a coleta
     ODDSBR da mesma edição (mesmo carimbo; senão a última do modo). Só registro paralelo: `prob` e `odd` não mudam."""
     day_dir = Path(day_dir)
@@ -537,9 +538,12 @@ def anotar(D, day_dir, target, mode, stamp):
             pk["chance_ajustada"] = None if ca is None else round(100 * ca)
             pk["odd_min_ajustada"] = None if oa is None else f"{oa:.2f}".replace(".", ",")
             sd = str(pk.get("side", "")).lower()
-            prices = [d.get((sd, L)) for k, d in table.items() if k[2] == key and k[3] == pk.get("m") and k[1] == "betano"]
-            prices += [d.get(("over", L)) for k, d in table.items() if sd == "over" and k[2] == key and k[3] == pk.get("m") and k[1] == "bet365"]
-            best = max((p[0] for p in prices if p), default=None)
+            cand = [(d.get((sd, L))[0], k[1]) for k, d in table.items() if k[2] == key and k[3] == pk.get("m") and k[1] == "betano" and d.get((sd, L))]
+            cand += [(d.get(("over", L))[0], k[1]) for k, d in table.items()
+                     if sd == "over" and k[2] == key and k[3] == pk.get("m") and k[1] == "bet365" and d.get(("over", L))]
+            best, bk = max(cand) if cand else (None, None)
+            pk["casa"] = LABEL.get(bk) if bk else None              # Betano ou bet365 (a que paga mais na linha exata e no lado)
+            pk["odd_casa"] = None if best is None else f"{best:.2f}".replace(".", ",")
             pk["passaria_ajustada"] = None if (oa is None or best is None) else bool(best >= oa)
             pk["fonte_chance_mercado"] = fonte
             n += 1
