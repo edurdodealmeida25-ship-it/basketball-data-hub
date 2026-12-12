@@ -1,0 +1,31 @@
+target_date,jogo,jogador,mk,lado,linha,odd,dec_banca,min_prev,min_real,valor,resultado,origem_erro,detalhe
+2026-12-10,det-phi,VJ Edgecombe,reb,Under,6.5,"1,52",,34.0,29.7,3.0,ganhou,,
+2026-12-10,ind-was,Anthony Davis,reb,Over,9.5,"1,64",,37.0,33.2,14.0,ganhou,,
+2026-12-10,ind-was,Ivica Zubac,reb,Over,8.5,"1,61",,26.0,32.2,13.0,ganhou,,
+2026-12-10,nyk-cha,Karl-Anthony Towns,reb,Under,13.5,"1,63",,33.0,37.6,10.0,ganhou,,
+2026-12-10,nyk-cha,Sion James,pts,Under,5.5,"1,67",,21.0,14.8,3.0,ganhou,,
+2026-12-10,cle-mia,Donovan Mitchell,pts,Over,23.5,"1,57",,35.0,29.0,20.0,perdeu,blowout,placar elástico (margem 50); 29.0 min de 35.0 previstos
+2026-12-10,cle-mia,Giannis Antetokounmpo,ast,Under,5.5,"1,58",,33.0,27.4,7.0,perdeu,volume,volume por minuto +64% contra a temporada
+2026-12-10,nop-bkn,Trey Murphy III,pts,Over,14.5,"1,60",,33.0,33.9,22.0,ganhou,,
+2026-12-10,por-dal,Scoot Henderson,fg3m,Over,1.5,"1,77",,30.0,21.1,1.0,perdeu,blowout,placar elástico (margem 34); 21.1 min de 30.0 previstos
+2026-12-10,por-dal,Scoot Henderson,pts,Over,11.5,"1,52",,30.0,21.1,9.0,perdeu,blowout,placar elástico (margem 34); 21.1 min de 30.0 previstos
+2026-12-10,por-dal,Daniel Gafford,reb,Over,5.5,"1,79",,26.0,31.2,9.0,ganhou,,
+2026-12-10,tor-mil,Jakob Poeltl,reb,Over,7.5,"1,80",,30.0,22.7,9.0,ganhou,,
+2026-12-10,tor-mil,Scottie Barnes,pts,Over,27.5,"1,53",,37.0,37.8,27.0,perdeu,eficiencia,aproveitamento -13% contra a temporada
+2026-12-10,tor-mil,Immanuel Quickley,ast,Over,6.5,"1,59",,33.0,34.8,11.0,ganhou,,
+2026-12-10,tor-mil,Jakob Poeltl,pts,Over,9.5,"1,51",,30.0,22.7,10.0,ganhou,,
+2026-12-10,tor-mil,Collin Murray-Boyles,reb,Over,3.5,"1,50",,23.0,25.1,5.0,ganhou,,
+2026-12-10,okc-phx,Aday Mara,pts,Over,9.5,"1,56",,25.0,24.5,10.0,ganhou,,
+2026-12-10,okc-phx,Devin Booker,fg3m,Over,1.5,"1,64",,36.0,39.0,1.0,perdeu,volume,volume por minuto -41% contra a temporada
+2026-12-10,okc-phx,Isaiah Hartenstein,reb,Over,9.5,"1,51",,29.0,29.0,12.0,ganhou,,
+2026-12-10,okc-phx,Aday Mara,reb,Over,7.5,"1,72",,25.0,24.5,12.0,ganhou,,
+2026-12-10,okc-phx,Kenrich Williams,pts,Over,7.5,"1,62",,24.0,24.3,8.0,ganhou,,
+2026-12-10,okc-phx,Alex Caruso,pts,Over,7.5,"1,63",,25.0,28.1,5.0,perdeu,volume,volume por minuto -34% contra a temporada
+2026-12-10,den-gsw,Draymond Green,pts,Over,3.5,"1,75",,25.0,,,anulada,,
+2026-12-10,min-sac,Jonathan Kuminga,pts,Over,13.5,"1,64",,34.0,28.4,9.0,perdeu,minutos,28.4 min de 34.0 previstos
+2026-12-10,min-sac,Rudy Gobert,pts,Over,8.5,"1,62",,30.0,36.0,11.0,ganhou,,
+2026-12-10,min-sac,Terrence Shannon Jr,pts,Over,12.5,"1,58",,29.0,24.2,13.0,ganhou,,
+2026-12-10,min-sac,Precious Achiuwa,reb,Under,5.5,"1,62",,21.0,20.4,7.0,perdeu,volume,volume por minuto +46% contra a temporada
+2026-12-10,min-sac,Trey Lyles,pts,Over,6.5,"1,62",,24.0,23.3,10.0,ganhou,,
+2026-12-10,uta-lal,Walker Kessler,pts,Under,14.5,"1,57",,33.0,34.9,12.0,ganhou,,
+2026-12-10,uta-lal,Jaxson Hayes,reb,Over,5.5,"1,54",,24.0,26.0,2.0,perdeu,volume,volume por minuto -73% contra a temporada
