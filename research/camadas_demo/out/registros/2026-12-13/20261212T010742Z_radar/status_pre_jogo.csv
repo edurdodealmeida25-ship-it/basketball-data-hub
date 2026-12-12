@@ -1,0 +1,5 @@
+player_id,team_id,status,observed_at,source,matchup,player,origem,jogo_boletim,reason
+202699,1610612759,out,2026-12-12T01:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00PM.pdf,SAS@BOS,"Harris, Tobias",último boletim (desfalque conhecido),2026-12-11,Injury/Illness - Left Calf Strain
+1629640,1610612759,out,2026-12-12T01:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00PM.pdf,SAS@BOS,"Johnson, Keldon",último boletim (desfalque conhecido),2026-12-11,Injury/Illness - Right Hamstring Strain
+1628436,1610612759,out,2026-12-12T01:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00PM.pdf,SAS@BOS,"Kornet, Luke",último boletim (desfalque conhecido),2026-12-11,Personal Reasons
+1643519,1610612759,out,2026-12-12T01:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-11_08_00PM.pdf,SAS@BOS,"Quaintance, Jayden",último boletim (desfalque conhecido),2026-12-11,Injury/Illness - Right Knee Surgery

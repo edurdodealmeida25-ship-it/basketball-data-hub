@@ -124,7 +124,8 @@ def inject(html, doc, audit=None, open_tab=False):
 def find_page(day_dir, target, mode, now=None):
     pats = [f"BDH_{target}_{mode}_ENXUTO_*.html"] + ([f"BDH_{target}_*_ENXUTO_*.html"] if mode == "T15" else [])
     for pat in pats:
-        fs = sorted(glob.glob(str(Path(day_dir) / pat)), key=lambda f: Path(f).stem.rsplit("_", 1)[-1])
+        fs = sorted((f for f in glob.glob(str(Path(day_dir) / pat)) if "_RADAR_" not in f and "_PREVIA_" not in f),
+                    key=lambda f: Path(f).stem.rsplit("_", 1)[-1])   # radar/prévia (ops/camadas.py) não são edição de decisão
         if now is not None:
             fs = [f for f in fs if Path(f).stem.rsplit("_", 1)[-1] <= now.strftime("%Y%m%dT%H%M%SZ")]
         if fs:

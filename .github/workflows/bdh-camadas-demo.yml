@@ -1,0 +1,62 @@
+name: BDH camadas radar/prévia demonstração (cópias, só leitura dos registros)
+# Pedido de 12/12 (site FDH): roda ops/camadas.sh com as rodadas reais de amanhã (prévia D+1, 1 consulta de linhas) e depois de amanhã
+# (radar D+2, sem odds) em CÓPIAS (/tmp/rec). Nunca grava em bdh/prospective-records; o resultado volta para a branch (research/camadas_demo/out).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/radar-previa-1797036888]
+    paths: [research/camadas_demo/disparo.txt]
+permissions:
+  contents: write
+concurrency:
+  group: bdh-camadas-demo
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: |
+            ops/odds_usage.csv
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
+      - name: Testes (operação + inteligência)
+        run: python -m pytest ops/tests ops/intel/tests -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Boletim oficial (mesmo coletor da operação)
+        run: python scripts/collect_injury_report.py --out data/injury_reports > injury.log 2>&1 || echo "::warning::boletim falhou"
+      - name: Cache de arremessos da ESPN até a véspera (zonas, proxy)
+        run: |
+          Z=/tmp/rec/intel/pbp/2026-27; mkdir -p $Z
+          for k in shots players games; do cp ops/intel/semente/2026-27_$k.csv.gz $Z/${k}_0semente.csv.gz; done
+          python ops/intel/pbp.py --cache /tmp/rec/intel/pbp --season 2026-27 --until "$(date -u -d '-1 day' +%F)" --max-days 10 || true
+      - name: Radar D+2 e prévia D+1 (cópias)
+        env:
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+        run: |
+          mkdir -p /tmp/rec/ops research/camadas_demo/out; cp records/ops/odds_usage.csv /tmp/rec/ops/ || true
+          # reexecução: reaproveita a consulta de linhas já feita na demonstração (no máximo 1 por dia; não gasta outra)
+          for f in research/camadas_demo/out/BDH_*_PREVIA_LINHAS_*.json; do [ -f "$f" ] || continue; X=$(basename "$f" | cut -d_ -f2); mkdir -p /tmp/rec/reports/$X; cp "$f" /tmp/rec/reports/$X/; done
+          mkdir -p research/camadas_demo/out/v2; mv research/camadas_demo/out/BDH_*_ENXUTO_* research/camadas_demo/out/BDH_*_REGISTRO_* research/camadas_demo/out/v2/ 2>/dev/null || true
+          T0=$(TZ=America/New_York date +%F)
+          START=$(date +%s)
+          bash ops/camadas.sh /tmp/rec "$T0" ops manha 2>&1 | tee research/camadas_demo/out/LOG.txt
+          echo "== noite (prévia D+1 com a consulta do dia; reaproveita a coleta já feita)" | tee -a research/camadas_demo/out/LOG.txt
+          bash ops/camadas.sh /tmp/rec "$T0" ops noite 2>&1 | tee -a research/camadas_demo/out/LOG.txt
+          echo "DURACAO_S $(( $(date +%s) - START ))" | tee -a research/camadas_demo/out/LOG.txt
+          cp /tmp/rec/reports/*/BDH_*_RADAR_* /tmp/rec/reports/*/BDH_*_PREVIA_* research/camadas_demo/out/ 2>/dev/null || true
+          cp -r /tmp/rec/camadas research/camadas_demo/out/registros 2>/dev/null || true
+          tail -3 /tmp/rec/ops/odds_usage.csv > research/camadas_demo/out/odds_usage_demo.csv || true
+      - name: Gravar resultado na branch
+        if: always()
+        run: |
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/camadas_demo/out
+          git commit -m "Camadas: demonstração radar D+2 e prévia D+1 ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}

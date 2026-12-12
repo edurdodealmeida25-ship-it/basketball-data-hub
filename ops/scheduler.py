@@ -93,6 +93,28 @@ def plan(fx, records, date, now, inflight=frozenset()):
     return jobs, sla
 
 
+PREVIA_SP = (23, 30)   # prévia D+1 da noite (Eduardo, 12/12): 23h30 de Brasília, com a consulta única de linhas do dia
+PREVIA_ATE_SP = (2, 0)  # tolerância até 02h00 (a rodada de Nova York ainda é a mesma)
+PREVIA_TENTATIVAS = 3
+
+
+def previa_job(records, date, now, inflight=frozenset(), tentativas=0):
+    """Dispara a prévia D+1 da noite uma vez: entre 23h30 e 02h00 de Brasília, se ainda não há PREVIA_ENXUTO de D+1 gerada desde as 23h00."""
+    sp = now.tz_convert(SP)
+    hm = (sp.hour, sp.minute)
+    if not (hm >= PREVIA_SP or hm < PREVIA_ATE_SP):
+        return None, None
+    if ("previa", "PREVIA") in inflight or tentativas >= PREVIA_TENTATIVAS:
+        return None, None
+    base = (sp - pd.Timedelta(days=1)) if hm < PREVIA_ATE_SP else sp
+    cut = base.replace(hour=23, minute=0, second=0, microsecond=0).tz_convert("UTC").strftime("%Y%m%dT%H%M%SZ")
+    d1 = str((pd.Timestamp(date) + pd.Timedelta(days=1)).date())
+    feitas = [f for f in glob.glob(f"{records}/reports/{d1}/BDH_{d1}_PREVIA_ENXUTO_*.html") if f.rsplit("_", 1)[-1][:16] >= cut]
+    if feitas:
+        return None, None
+    return dict(mode="PREVIA", window_min=0), dict(game_id="previa", matchup=f"prévia {d1}", mode="PREVIA", due_utc=now.isoformat(), status="DISPATCHED")
+
+
 INFLIGHT_MIN = 15   # uma geração leva ~3–5 min; dentro deste prazo o mesmo jogo/modo não é disparado de novo
 
 
@@ -124,6 +146,14 @@ def main():
         fx["matchup"] = fx.game_id
     path = f"{z.records}/ops/{day}/sla_scheduler.csv"
     jobs, sla = plan(fx, z.records, str(day), now, inflight_from(path, now))
+    tent = 0
+    if os.path.exists(path):
+        old = pd.read_csv(path)
+        tent = int(((old.game_id == "previa") & (old["mode"] == "PREVIA")).sum())
+    pj, ps = previa_job(z.records, str(day), now, inflight_from(path, now), tent)
+    if pj:
+        jobs.append(pj)
+        sla.append(ps)
     json.dump(jobs, open(z.jobs_out, "w"))
     os.makedirs(f"{z.records}/ops/{day}", exist_ok=True)
     if os.path.exists(path):   # MISSED registrado uma única vez por jogo/modo

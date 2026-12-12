@@ -1,0 +1,660 @@
+{
+ "versao": "camadas-1 (2026-12-12)",
+ "camada": "radar",
+ "data_jogo": "2026-12-13",
+ "gerada_utc": "2026-12-12T01:07:42+00:00",
+ "pagina": "BDH_2026-12-13_RADAR_ENXUTO_20261212T010742Z.html",
+ "base_ate": "2026-12-10",
+ "linhas": null,
+ "jogos": 6,
+ "desfalques": [
+  {
+   "jogo": "LAC @ SAS",
+   "jogador": "Keldon Johnson",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 23.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-12T01:00:00+00:00",
+   "jogo_do_boletim": "2026-12-11",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "LAC @ SAS",
+   "jogador": "Luke Kornet",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 15.1,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-12T01:00:00+00:00",
+   "jogo_do_boletim": "2026-12-11",
+   "motivo": "Personal Reasons"
+  }
+ ],
+ "itens": [
+  {
+   "jogo": "bos-bkn",
+   "sigla": "BOS@BKN",
+   "inicio_utc": "2026-12-13T20:00:00+00:00",
+   "jogador": "Josh Minott",
+   "pid": 1631169,
+   "time": "BKN",
+   "adv": "BOS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.36,
+   "odd_min": 1.37,
+   "chance": 74,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 4.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 4 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra BOS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): BOS é o 7º que menos cede em assistências.",
+    "Projeção 0,3 com folga de 40% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "bos-bkn",
+   "sigla": "BOS@BKN",
+   "inicio_utc": "2026-12-13T20:00:00+00:00",
+   "jogador": "Day'Ron Sharpe",
+   "pid": 1630549,
+   "time": "BKN",
+   "adv": "BOS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.36,
+   "odd_min": 1.37,
+   "chance": 74,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 28.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 28 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra BOS: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,3 com folga de 40% para a linha.",
+    "Zonas (proxy ESPN): 67% dos arremessos dele em zonas onde BOS restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "bos-bkn",
+   "sigla": "BOS@BKN",
+   "inicio_utc": "2026-12-13T20:00:00+00:00",
+   "jogador": "Luka Garza",
+   "pid": 1630568,
+   "time": "BOS",
+   "adv": "BKN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.51,
+   "odd_min": 1.52,
+   "chance": 66,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 10.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 10 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): BKN é o 4º que menos cede em rebotes.",
+    "Projeção 2,2 com folga de 12% para a linha."
+   ],
+   "contra": [
+    "Contra BKN: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "tor-okc",
+   "sigla": "TOR@OKC",
+   "inicio_utc": "2026-12-13T20:30:00+00:00",
+   "jogador": "Isaiah Hartenstein",
+   "pid": 1628392,
+   "time": "OKC",
+   "adv": "TOR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.13,
+   "odd_min": 1.13,
+   "chance": 89,
+   "v3": 0.0,
+   "med": 0.0,
+   "minutos": 29.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,0 do motor (100% de folga) e 10 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Contra TOR: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): TOR é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,0 com folga de 100% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 51% dos arremessos dele em zonas onde TOR cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "tor-okc",
+   "sigla": "TOR@OKC",
+   "inicio_utc": "2026-12-13T20:30:00+00:00",
+   "jogador": "Jared McCain",
+   "pid": 1642272,
+   "time": "OKC",
+   "adv": "TOR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.79,
+   "odd_min": 1.79,
+   "chance": 56,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 31.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 31 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra TOR: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): TOR é o 6º que menos cede em bolas de 3.",
+    "Projeção 2,2 com folga de 12% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 49% dos arremessos dele em zonas onde TOR cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "tor-okc",
+   "sigla": "TOR@OKC",
+   "inicio_utc": "2026-12-13T20:30:00+00:00",
+   "jogador": "Aday Mara",
+   "pid": 1643530,
+   "time": "OKC",
+   "adv": "TOR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.08,
+   "odd_min": 1.09,
+   "chance": 92,
+   "v3": 0.1,
+   "med": 0.0,
+   "minutos": 25.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,1 do motor (80% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): TOR é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,1 com folga de 80% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 67% dos arremessos dele em zonas onde TOR cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "inicio_utc": "2026-12-13T22:00:00+00:00",
+   "jogador": "Ivica Zubac",
+   "pid": 1627826,
+   "time": "IND",
+   "adv": "DET",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.06,
+   "odd_min": 1.07,
+   "chance": 94,
+   "v3": 0.0,
+   "med": 0.0,
+   "minutos": 27.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 27 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,0 do motor (100% de folga) e 10 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Contra DET: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): DET é o 1º que menos cede em bolas de 3.",
+    "Projeção 0,0 com folga de 100% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "inicio_utc": "2026-12-13T22:00:00+00:00",
+   "jogador": "T.J. McConnell",
+   "pid": 204456,
+   "time": "IND",
+   "adv": "DET",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.22,
+   "odd_min": 1.22,
+   "chance": 82,
+   "v3": 0.1,
+   "med": 0.0,
+   "minutos": 16.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 16 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,1 do motor (80% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra DET: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): DET é o 1º que menos cede em bolas de 3.",
+    "Projeção 0,1 com folga de 80% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 75% dos arremessos dele em zonas onde DET cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "inicio_utc": "2026-12-13T22:00:00+00:00",
+   "jogador": "Obi Toppin",
+   "pid": 1630167,
+   "time": "IND",
+   "adv": "DET",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.65,
+   "odd_min": 1.66,
+   "chance": 60,
+   "v3": 1.3,
+   "med": 1.0,
+   "minutos": 20.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 20 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,3 do motor (13% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra DET: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): DET é o 3º que menos cede em assistências.",
+    "Projeção 1,3 com folga de 13% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "hou-chi",
+   "sigla": "HOU@CHI",
+   "inicio_utc": "2026-12-13T23:00:00+00:00",
+   "jogador": "Nic Claxton",
+   "pid": 1629651,
+   "time": "CHI",
+   "adv": "HOU",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.06,
+   "odd_min": 1.07,
+   "chance": 94,
+   "v3": 0.0,
+   "med": 0.0,
+   "minutos": 20.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 20 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,0 do motor (100% de folga) e 10 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Contra HOU: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): HOU é o 4º que menos cede em bolas de 3.",
+    "Projeção 0,0 com folga de 100% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "hou-chi",
+   "sigla": "HOU@CHI",
+   "inicio_utc": "2026-12-13T23:00:00+00:00",
+   "jogador": "Patrick Williams",
+   "pid": 1630172,
+   "time": "CHI",
+   "adv": "HOU",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.35,
+   "odd_min": 1.35,
+   "chance": 74,
+   "v3": 1.1,
+   "med": 1.0,
+   "minutos": 18.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 18 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,1 do motor (27% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra HOU: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): HOU é o 4º que menos cede em bolas de 3.",
+    "Projeção 1,1 com folga de 27% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "hou-chi",
+   "sigla": "HOU@CHI",
+   "inicio_utc": "2026-12-13T23:00:00+00:00",
+   "jogador": "Buddy Hield",
+   "pid": 1627741,
+   "time": "CHI",
+   "adv": "HOU",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.59,
+   "odd_min": 1.6,
+   "chance": 63,
+   "v3": 2.0,
+   "med": 2.0,
+   "minutos": 23.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 23 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,0 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra HOU: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): HOU é o 8º que menos cede em assistências.",
+    "Projeção 2,0 com folga de 20% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lac-sas",
+   "sigla": "LAC@SAS",
+   "inicio_utc": "2026-12-14T00:00:00+00:00",
+   "jogador": "Isaiah Jackson",
+   "pid": 1630543,
+   "time": "LAC",
+   "adv": "SAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.2,
+   "odd_min": 1.21,
+   "chance": 83,
+   "v3": 0.1,
+   "med": 0.0,
+   "minutos": 15.0,
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Reserva com 15 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,1 do motor (80% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra SAS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): SAS é o 10º que menos cede em bolas de 3.",
+    "Projeção 0,1 com folga de 80% para a linha.",
+    "Zonas (proxy ESPN): 88% dos arremessos dele em zonas onde SAS restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lac-sas",
+   "sigla": "LAC@SAS",
+   "inicio_utc": "2026-12-14T00:00:00+00:00",
+   "jogador": "Derrick Jones Jr.",
+   "pid": 1627884,
+   "time": "LAC",
+   "adv": "SAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.48,
+   "odd_min": 1.49,
+   "chance": 68,
+   "v3": 1.3,
+   "med": 1.0,
+   "minutos": 28.0,
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Rotação principal com 28 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,3 do motor (13% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra SAS: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): SAS é o 10º que menos cede em bolas de 3.",
+    "Projeção 1,3 com folga de 13% para a linha.",
+    "Zonas (proxy ESPN): 82% dos arremessos dele em zonas onde SAS restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lac-sas",
+   "sigla": "LAC@SAS",
+   "inicio_utc": "2026-12-14T00:00:00+00:00",
+   "jogador": "Baba Miller",
+   "pid": 1642394,
+   "time": "LAC",
+   "adv": "SAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.29,
+   "odd_min": 1.29,
+   "chance": 78,
+   "v3": 0.2,
+   "med": 0.0,
+   "minutos": 10.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 10 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,2 do motor (60% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): SAS é o 10º que menos cede em bolas de 3.",
+    "Projeção 0,2 com folga de 60% para a linha.",
+    "Zonas (proxy ESPN): 95% dos arremessos dele em zonas onde SAS restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "inicio_utc": "2026-12-14T02:00:00+00:00",
+   "jogador": "Precious Achiuwa",
+   "pid": 1630173,
+   "time": "SAC",
+   "adv": "NOP",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.33,
+   "odd_min": 1.34,
+   "chance": 75,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra NOP: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,3 com folga de 40% para a linha.",
+    "Zonas (proxy ESPN): 54% dos arremessos dele em zonas onde NOP restringe."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): NOP é o 9º que mais cede em bolas de 3."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "inicio_utc": "2026-12-14T02:00:00+00:00",
+   "jogador": "Yves Missi",
+   "pid": 1642274,
+   "time": "NOP",
+   "adv": "SAC",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.06,
+   "odd_min": 1.07,
+   "chance": 94,
+   "v3": 0.0,
+   "med": 0.0,
+   "minutos": 20.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 20 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,0 do motor (100% de folga) e 10 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Contra SAC: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,0 com folga de 100% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "inicio_utc": "2026-12-14T02:00:00+00:00",
+   "jogador": "Dylan Cardwell",
+   "pid": 1642928,
+   "time": "SAC",
+   "adv": "NOP",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.08,
+   "odd_min": 1.08,
+   "chance": 93,
+   "v3": 0.0,
+   "med": 0.0,
+   "minutos": 12.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 12 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,0 do motor (100% de folga) e 10 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Contra NOP: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,0 com folga de 100% para a linha."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): NOP é o 9º que mais cede em bolas de 3."
+   ],
+   "redist": null
+  }
+ ]
+}

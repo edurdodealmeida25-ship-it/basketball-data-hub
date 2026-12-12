@@ -509,6 +509,8 @@ def prev_leituras(day_dir, target, cur_name):
     st = re.search(r"(\d{8}T\d{6}Z)", cur_name)
     keep = {}
     for f in sorted(glob.glob(str(Path(day_dir) / f"BDH_{target}_*_ENXUTO_*.html")), key=lambda x: re.search(r"(\d{8}T\d{6}Z)", x).group(1)):
+        if re.search(r"_(RADAR|PREVIA)_ENXUTO_", f):   # radar D+2 e prévia D+1 (ops/camadas.py) não são edição de decisão
+            continue
         s = re.search(r"(\d{8}T\d{6}Z)", f).group(1)
         if st and s >= st.group(1):
             continue
