@@ -99,6 +99,22 @@ jobs:
           D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1)
           TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
           python ops_src/ops/odds_compare.py --out "records/reports/$TARGET" --mode "${{ github.event.inputs.mode }}" --ledger records/ops/odds_usage.csv --newer daily.log
+      - name: Preço na Betano/bet365 (odds-api.net; decisão do Eduardo 12/12) — pós-modelo, regra A1 com linha exata, nada volta para o motor
+        # Depois da SportsGameOdds de propósito: lê o ODDS_COMPARA do mesmo carimbo para gravar os dois preços lado a lado.
+        # 1 consulta de eventos + 1 por jogo (1 crédito cada; teto em records/ops/oddsbr_usage.csv). Também registra a abertura das linhas de D+1.
+        if: always() && (github.event.inputs.mode == 'T60' || github.event.inputs.mode == 'T30' || (github.event.inputs.mode || 'PRELIMINAR') == 'PRELIMINAR')
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          MODE="${{ github.event.inputs.mode || 'PRELIMINAR' }}"
+          if [ "$MODE" != "PRELIMINAR" ]; then
+            python ops_src/ops/odds_br.py coletar --out "records/reports/$TARGET" --mode "$MODE" --ledger records/ops/oddsbr_usage.csv --newer daily.log || true
+          fi
+          python ops_src/ops/odds_br.py abertura --records records --target "$TARGET" --ledger records/ops/oddsbr_usage.csv || true
       - name: Múltipla da manhã e coleta de odds cedo (07h30; pós-modelo, registrada antes do jogo; nada volta para o motor)
         # Eduardo 03/12: múltipla cedo, só pernas com preço real e vantagem sobre a casa (A1/A2), uma por jogo, mesma casa.
         # Regra congelada em ops/multipla.json. No máximo 2 coletas por dia, com reserva mensal para o T-60/T-30.
@@ -437,6 +453,17 @@ jobs:
           # só o registro de projeções criado NESTA execução (depois do início dela); sem ele, não coleta
           SF=$(find "$R" -maxdepth 1 -newer daily.log -name "BDH_${TARGET}_T15_SOMBRAE1_*.csv" | sort | tail -1)
           python ops_src/ops/odds_t15.py --day-dir "$R" --ledger records/ops/odds_usage.csv --rec-dir "$D" ${SF:+--sombra-file "$SF"}
+      - name: Preço na Betano/bet365 depois da escalação (T-15; decisão do Eduardo 12/12, item 6) — só registro e auditoria
+        # A seleção oficial segue a pré-escalação (T-60/T-30); esta coleta mede quanto a linha se mexeu depois das escalações.
+        if: always() && github.event.inputs.mode == 'T15'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
+        run: |
+          D=$(grep -oP '^REGISTRO \K.*' daily.log | tail -1); [ -n "$D" ] || exit 0
+          TARGET=$(python -c "import json;print(json.load(open('$D/manifest.json'))['target_date'])")
+          python ops_src/ops/odds_br.py coletar --out "records/reports/$TARGET" --mode T15 --ledger records/ops/oddsbr_usage.csv || true
       - name: Painel experimental de promovidos depois de cada faixa (só lê arquivos já gravados; nenhuma requisição)
         # Eduardo 06/12: o painel precisa existir antes dos jogos. Página separada (BDH_<d>_<MODO>_PAINELE1_*.html); não entra no
         # relatório, nas seleções nem na sombra. Sem as chances do modelo na linha (entram na atualização da manhã seguinte).
@@ -537,7 +564,7 @@ jobs:
         continue-on-error: true
         run: |
           cd records
-          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json reports/*/BDH_*_PAINELE1_*.html ops/odds_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in reports/*/BDH_*_SOMBRA_*.csv reports/*/BDH_*_CASA_SEM_PROJECAO_*.csv ops/sombra_avaliacao.csv ops/sombra_resumo.csv ops/sombra_m_avaliacao.csv ops/sombra_cs_avaliacao.csv reports/*/BDH_*_SOMBRACS_*.csv ops/pbp_cs/*.csv ops/sombra_mercado_avaliacao.csv reports/*/BDH_*_SOMBRAMERCADO_*.csv reports/*/BDH_*_SOMBRAE1_*.csv reports/*/BDH_*_E1BASE.csv ops/e1_tit/*.csv ops/e1_sombra_avaliacao.csv reports/*/BDH_*_ODDSE1_*.json reports/*/BDH_*_PAINELE1_*.html ops/odds_usage.csv reports/*/BDH_*_T15_ODDSBR_* ops/oddsbr_usage.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "sombra: nada a registrar"; exit 0; fi
           git commit -q -m "Sombra A–D e M ${{ github.event.inputs.mode || 'PRELIMINAR' }} run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && exit 0; git pull -q --rebase -X theirs origin bdh/prospective-records || git rebase --abort; sleep 3; done
@@ -607,15 +634,17 @@ jobs:
       - name: Prévia D+1 com a consulta única de linhas do dia (motor congelado usado como está)
         env:
           SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+          ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
         run: |
           test "$(git rev-parse HEAD)" = "$ENGINE_SHA"
           python scripts/normalize_cloud.py > /dev/null
           python scripts/collect_injury_report.py --out data/injury_reports > injury.log 2>&1 || echo "::warning::coleta do boletim falhou"
           T0=$(TZ=America/New_York date +%F)
           bash ops_src/ops/camadas.sh records "$T0" ops_src/ops noite
+          python ops_src/ops/odds_br.py abertura --records records --target "$T0" --ledger records/ops/oddsbr_usage.csv || true   # Eduardo 12/12: hora em que as linhas de D+1 abrem na Betano
           cd records
           git config user.name "bdh-actions"; git config user.email "actions@users.noreply.github.com"
-          for f in reports/*/BDH_*_PREVIA_* camadas ops/odds_usage.csv; do [ -e "$f" ] && git add "$f"; done
+          for f in reports/*/BDH_*_PREVIA_* camadas ops/odds_usage.csv ops/oddsbr_usage.csv ops/oddsbr_abertura.csv; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "::warning::prévia da noite sem arquivos novos"; exit 0; fi
           git commit -q -m "Prévia D+1 da noite run $GITHUB_RUN_ID"
           for i in 1 2 3 4; do

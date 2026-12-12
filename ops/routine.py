@@ -259,6 +259,7 @@ def cmd_como_foi(z):
                 BA.backfill_prices(z.records, ledger, skip={day})
                 if price_ok:
                     BA.record_prices(z.records, day, x_all)
+                    BA.record_prices_br(z.records, day, x_all)
             except Exception as ex:   # noqa: BLE001
                 print(f"::warning::registro de preços falhou ({ex!r})")
         g = g_off
@@ -300,6 +301,14 @@ def book_blocks(z, day, x_all, act, page):
         if getattr(z, "no_ledger", False) and x_all is not None and len(x_all):
             hist = pd.concat([hist[hist.target_date.astype(str) != day] if len(hist) else hist, x_all.reindex(columns=BA.PRICE_COLS)], ignore_index=True)
         page = _insert(page, BA.block_html(x_all, hist, day), "top")
+        try:   # Eduardo 12/12: regra Betano/bet365 × SportsGameOdds lado a lado
+            bf = rec.joinpath(*BA.BR_LEDGER)
+            bh = pd.read_csv(bf, dtype={"game_id": str}) if bf.exists() else pd.DataFrame()
+            if getattr(z, "no_ledger", False) and x_all is not None and "status_preco_sgo" in x_all:
+                bh = pd.concat([bh[bh.target_date.astype(str) != day] if len(bh) else bh, x_all.reindex(columns=BA.BR_COLS)], ignore_index=True)
+            page = _insert(page, BA.br_block_html(x_all, bh), "top")
+        except Exception as ex:   # noqa: BLE001
+            print(f"::warning::bloco Betano/bet365 falhou ({ex!r})")
     except Exception as ex:   # noqa: BLE001
         import traceback
         traceback.print_exc()
