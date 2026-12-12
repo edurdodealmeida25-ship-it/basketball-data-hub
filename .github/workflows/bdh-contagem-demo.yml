@@ -1,0 +1,43 @@
+name: BDH contagem única do desfalque (medição em cópias, só leitura dos registros)
+# Eduardo 12/12: medir nas rodadas gravadas quanto a chance média e o acerto esperado mudam se o desfalque for contado uma vez só.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/desfalque-*']
+    paths: [research/contagem_unica/disparo.txt]
+permissions:
+  contents: write
+concurrency:
+  group: bdh-contagem-demo
+  cancel-in-progress: true
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bdh/prospective-records
+          path: records
+          sparse-checkout: |
+            prospective/2026-12-10
+            prospective/2026-12-11
+            reports/2026-12-10
+            reports/2026-12-11
+            ops/e1_tit
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pdfplumber pytest beautifulsoup4 lxml
+      - name: Testes
+        run: python -m pytest ops/tests ops/intel/tests -q
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Medição (cópias)
+        run: bash research/contagem_unica/medir.sh 2>&1 | tee research/contagem_unica/out/LOG.txt
+      - name: Gravar resultado na branch
+        if: always()
+        run: |
+          git config user.name "bdh-bot"; git config user.email "bdh-bot@users.noreply.github.com"
+          git add research/contagem_unica/out
+          git commit -m "Contagem única: medição nas rodadas gravadas ($(date -u +%FT%TZ))" || exit 0
+          git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME}

@@ -319,7 +319,7 @@ def leitura(ctx, pk, g, pid, tid, oid, red, rt, lad=None):
         if doubt:
             con.append("Colega em dúvida muda a distribuição de minutos: " + ", ".join(f"{ctx.names.get(a, a)} ({n1(v, 0)} min/j)" for a, v, _ in doubt) + ".")
     # redistribuição
-    if red and red.get("mensuravel"):
+    if red and red.get("mensuravel") and not CFG.get("contagem_unica"):
         d = red["delta_metrica"]
         if abs(d) >= 0.05 * max(L, 1):
             good = (d > 0) == over

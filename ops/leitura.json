@@ -21,6 +21,8 @@
     "janela_recente": 10,
     "chance_corte": 0.55
   },
+  "contagem_unica": false,
+  "contagem_unica_nota": "Correção da contagem dupla (Eduardo 12/12): o V7.1 já redistribui quem está FORA no boletim. Com true, a redistribuição continua mostrada como informação, mas não soma ponto na força nem dispara o alerta de 'mudaria a seleção'.",
   "roteiro": {"handicap_elastico": 9.5, "minutos_baixos": 24},
   "ligacao": {"min_jogos_juntos": 8, "encolhimento_k": 20, "temporadas": 2},
   "candidatas": {"max_por_jogo": 3, "folga_min": 0.08, "l10_min": 7, "forca_min": "moderada", "idade_max_min": 90}

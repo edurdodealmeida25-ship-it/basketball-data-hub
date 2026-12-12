@@ -8,5 +8,7 @@
   "ganha_minutos_min": 3.0,
   "efeito_pp": 0.02,
   "regra": {"chance_min": 0.55, "odd_min_casa": 1.30, "exige_valor": true},
-  "novas": {"max_por_jogo": 3, "idade_max_min": 90}
+  "novas": {"max_por_jogo": 3, "idade_max_min": 90},
+  "contagem_unica": false,
+  "contagem_unica_nota": "Correção da contagem dupla (Eduardo 12/12): o V7.1 já redistribui os minutos e o volume de quem está FORA no boletim usado na projeção. Com contagem_unica = true, a pós-escalação só redistribui ausências que o motor ainda não conhecia (ex.: inativo na escalação sem estar fora no boletim). As duas versões são sempre registradas (chance_contagem_unica e chance_contagem_dupla) para a auditoria."
 }

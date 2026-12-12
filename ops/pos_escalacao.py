@@ -76,7 +76,7 @@ def starter_minutes(p, S, target):
 
 
 # ------------------------------------------------------------------ recálculo de um jogador
-def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0, banco_e1=True):
+def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0, banco_e1=True, no_motor=frozenset()):
     """x = entrada do search (n, t, mn, m{metric:{v3, lad}}). Devolve dict com minutos/projeções depois e o motivo, ou None."""
     C = CFG
     pid = ctx.pid(x["n"], x.get("t"))
@@ -106,9 +106,10 @@ def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0, banco_e1=True):
         md, rate = mn, False
     # redistribuição pelas ausências confirmadas (só quando a titularidade não foi o motor da mudança)
     dmet = {}
-    if not rate and out_ids:
+    redis_ids = [a for a in out_ids if a not in no_motor]   # contagem única: o V7.1 já redistribuiu quem estava fora no boletim
+    if not rate and redis_ids:
         dmin = 0.0
-        for aid in out_ids:
+        for aid in redis_ids:
             for m in (x.get("m") or {}):
                 r = LT.com_sem(ctx, tid, pid, aid, m)
                 if r["mensuravel"]:
@@ -118,7 +119,9 @@ def recalcula(ctx, x, tid, esc_t, out_ids, e1, st_hist, doubt0, banco_e1=True):
                         n_j = (n_j or 0) + r["n_sem"]
         if dmet:
             md = mn + dmin
-            motivo.append("sem " + ", ".join(ctx.names.get(a, str(a)) for a in out_ids) + f" ({n_j} jogos da equipe sem ele(s) na temporada, com encolhimento)")
+            motivo.append("sem " + ", ".join(ctx.names.get(a, str(a)) for a in redis_ids) + f" ({n_j} jogos da equipe sem ele(s) na temporada, com encolhimento)")
+    if not rate and out_ids and not redis_ids:
+        motivo.append("ausências já embutidas na projeção do motor (fora no boletim)")
     if pid in doubt0:
         motivo.append(f"estava {doubt0[pid]} no boletim e está na escalação: projeção normal")
     proj = {}
@@ -209,6 +212,9 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
             continue
         gname = f"{g['away']} @ {g['home']}"
         R = {}
+        no_motor = frozenset(pid for pid, s in ctx.status.items() if s == "out")
+        unica = bool(CFG.get("contagem_unica"))
+        R_alt = {}
         for ab, tid in tids.items():
             t = esc[tid]
             out = {pid: "inativo na escalação" for pid in t["inativos"]}
@@ -219,11 +225,16 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
             blk["fora"] += [dict(jogador=ctx.names.get(pid, t["nomes"].get(pid, str(pid))), time=ab, motivo=why) for pid, why in out.items()]
             doubt0 = {pid: {"questionable": "questionável", "doubtful": "duvidoso"}[s] for pid, s in status0.items() if s in ("questionable", "doubtful")}
             for x in (s for s in D.get("search", []) if s.get("g") == gname and s.get("t") == ab):
-                r = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0)
-                rb = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0, banco_e1=False)   # variante auditada: banco mantém o V3
+                nm_ = no_motor if unica else frozenset()
+                r = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0, no_motor=nm_)
+                rb = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0, banco_e1=False, no_motor=nm_)   # variante auditada: banco mantém o V3
+                ra = recalcula(ctx, x, tid, t, out, e1, st_hist, doubt0, no_motor=frozenset() if unica else no_motor)   # a outra contagem
+                if ra is not None:
+                    R_alt[x["n"]] = ra
                 if r is not None:
                     jog.append(dict(jogo=g["id"], jogador=x["n"], pid=r["pid"], time=ab, fora=r["fora"], min_antes=r["min_antes"],
                                     min_completo=round(r["min_depois"], 2), min_sem_e1=round(rb["min_depois"], 2) if rb else None,
+                                    **{("min_contagem_dupla" if unica else "min_contagem_unica"): round(ra["min_depois"], 2) if ra else None},
                                     proj={m: dict(antes=a, completo=round(b, 2), sem_e1=round(rb["proj"][m][1], 2) if rb and m in rb["proj"] else None)
                                           for m, (a, b) in r["proj"].items() if a is not None}))
                 if not mudou(r):
@@ -245,11 +256,25 @@ def build(D, ctx, esc, esc_name, esc_time, e1, st_hist, status0, now):
             if r is None:
                 continue
             me = efeito_pick(pk, r, lads.get((pk["n"], pk["m"])))
+            ra = R_alt.get(pk["n"])
+            ma = efeito_pick(pk, ra, lads.get((pk["n"], pk["m"]))) if ra is not None else me
+            me["chance_contagem_unica" if unica else "chance_contagem_dupla"] = me["chance_depois"]
+            me["chance_contagem_dupla" if unica else "chance_contagem_unica"] = ma["chance_depois"]
             pk["mudou_escalacao"] = me
             if me["efeito"] != "neutro" and "leitura" in pk:
                 (pk["leitura"]["fatores"] if me["efeito"] == "reforça" else pk["leitura"]["contra"]).insert(0, "Escalação: " + me["motivo"])
         # novas por escalação (linha real de uma casa, coleta recente)
-        g["picks"] += novas(ctx, g, D, R, lads, now)
+        nv = novas(ctx, g, D, R, lads, now)
+        for pk in nv:   # a outra contagem para a mesma linha (auditoria única × dupla)
+            me, ra = pk["mudou_escalacao"], R_alt.get(pk["n"])
+            alt = me["chance_antes"]
+            if ra is not None and pk["m"] in ra["proj"]:
+                a_, d_ = ra["proj"][pk["m"]]
+                _, c = chance_lado(lads.get((pk["n"], pk["m"])), float(pk["line"]), pk["side"], (d_ or 0) - (a_ or 0), me["chance_antes"])
+                alt = round(c, 3) if c is not None else alt
+            me["chance_contagem_unica" if unica else "chance_contagem_dupla"] = me["chance_depois"]
+            me["chance_contagem_dupla" if unica else "chance_contagem_unica"] = alt
+        g["picks"] += nv
         for pk in g["picks"]:
             if "mudou_escalacao" in pk or pk.get("nova_por_escalacao"):
                 me = pk.get("mudou_escalacao", {})
@@ -354,6 +379,7 @@ def auditar(day_dir, day, p, ledger):
         v = None if r is None or not r.mins else float(sum(getattr(r, c) for c in LT.COMP[x["mk"]]))
         rows.append(dict(target_date=day, tipo="selecao", jogo=x["jogo"], jogador=x["jogador"], mk=x["mk"], lado=x["lado"], linha=x["linha"],
                          grupo="nova" if x.get("nova") else x.get("efeito"), antes=x.get("chance_antes"), completo=x.get("chance_depois"), real=v,
+                         unica=x.get("chance_contagem_unica"), dupla=x.get("chance_contagem_dupla"),
                          bateu=LT._hit(v, x["lado"], x["linha"])))
     A = pd.DataFrame(rows)
     f = Path(ledger)
@@ -382,6 +408,13 @@ def resumo(A):
                            chance_antes=round(float(d.antes.mean()), 3), brier_mostrada=round(float(((d.completo - y) ** 2).mean()), 4),
                            brier_antes=round(float(((d.antes - y) ** 2).mean()), 4))
     out["calibracao"] = cal
+    if "unica" in S and S.unica.notna().any():   # contagem única × dupla (Eduardo 12/12), só itens que têm as duas
+        d = S[S.unica.notna() & S.dupla.notna()]
+        y = d.bateu.astype(bool).astype(float)
+        out["contagem"] = dict(n=int(len(d)), acerto=round(float(y.mean()), 3) if len(d) else None,
+                               chance_unica=round(float(d.unica.mean()), 3) if len(d) else None, chance_dupla=round(float(d.dupla.mean()), 3) if len(d) else None,
+                               brier_unica=round(float(((d.unica - y) ** 2).mean()), 4) if len(d) else None,
+                               brier_dupla=round(float(((d.dupla - y) ** 2).mean()), 4) if len(d) else None)
     out["nota"] = "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo."
     return out
 
