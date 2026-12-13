@@ -1,0 +1,40 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T00:51:17.787650+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T005115Z_8039bd89",
+ "rec_dir": "records/prospective/2026-12-12/20261213T005024Z",
+ "games_in_calendar": 5,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910093",
+   "matchup": "GSW@CLE",
+   "start_utc": "2026-12-13T01:00:00+00:00",
+   "start_sp": "2026-12-12 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-12_GSW-CLE_espn401910093_T30_20261213T005117Z.html",
+   "sha256": "74d856290bcc063a572e90d5b8cb8833e6215e710c22bed62ddf3d70eea5e00e",
+   "players": 27,
+   "generated_at_utc": "2026-12-13T00:51:18.189472+00:00",
+   "minutes_before_tip": 8.7
+  },
+  {
+   "game_id": "espn:401910094",
+   "matchup": "NYK@MIA",
+   "start_utc": "2026-12-13T01:30:00+00:00",
+   "start_sp": "2026-12-12 22:30",
+   "t60_due_sp": "21:30",
+   "file": "BDH_2026-12-12_NYK-MIA_espn401910094_T30_20261213T005117Z.html",
+   "sha256": "e5ffa293ec6ed708f0045df16c2bfc17a5efbc26520eb2907dde09715037ecf1",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T00:51:18.574506+00:00",
+   "minutes_before_tip": 38.7
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 19:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49047691672"
+}
