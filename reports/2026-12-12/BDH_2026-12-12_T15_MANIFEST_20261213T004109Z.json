@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T00:41:09.440406+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T004107Z_8cdaea66",
+ "rec_dir": "records/prospective/2026-12-12/20261213T004025Z",
+ "games_in_calendar": 5,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910093",
+   "matchup": "GSW@CLE",
+   "start_utc": "2026-12-13T01:00:00+00:00",
+   "start_sp": "2026-12-12 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-12_GSW-CLE_espn401910093_T15_20261213T004109Z.html",
+   "sha256": "32bb0830b93417bbe2e354d872fc3289aaacf481ce99fcce6c11746975319001",
+   "players": 27,
+   "generated_at_utc": "2026-12-13T00:41:09.751553+00:00",
+   "minutes_before_tip": 18.8
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 19:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49046773754"
+}
