@@ -63,3 +63,11 @@ target_date,hyp,reading,n,value
 2026-12-10,H14,2 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),2,0.0
 2026-12-10,H15,em 2 de 6 seleções o ambiente desviou no mesmo sentido do resultado,6,0.3333333333333333
 2026-12-10,H16,3 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),3,0.3333333333333333
+2026-12-12,H9,0 dessas com alta apoiada em mais minutos (função/rotação); 0 acerto(s),0,
+2026-12-12,H10,"ambiente explica 20% do desvio absoluto (minutos 13%, participação 67%)",1,0.1974449473543957
+2026-12-12,H11,volume e conversão do time explicam 50% do desvio; participação (proxy) 27%,1,0.4960614007411462
+2026-12-12,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,3,0.0
+2026-12-12,H13,"6 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Jerami Grant (MEM), Jericho Sims (MIL), Tyler Kolek (NYK), Svi Mykhailiuk (UTA), Isaiah Collier (UTA), Jock Landale (ATL); efeito nos companheiros no bloco 4",6,6.0
+2026-12-12,H14,2 seleção(ões) de alta em ambiente reduzido; 2 acerto(s),2,1.0
+2026-12-12,H15,em 0 de 3 seleções o ambiente desviou no mesmo sentido do resultado,3,0.0
+2026-12-12,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),1,1.0
