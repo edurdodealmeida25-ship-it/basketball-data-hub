@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T01:11:15.974375+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T011113Z_652faa50",
+ "rec_dir": "records/prospective/2026-12-12/20261213T011031Z",
+ "games_in_calendar": 4,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910094",
+   "matchup": "NYK@MIA",
+   "start_utc": "2026-12-13T01:30:00+00:00",
+   "start_sp": "2026-12-12 22:30",
+   "t60_due_sp": "21:30",
+   "file": "BDH_2026-12-12_NYK-MIA_espn401910094_T15_20261213T011115Z.html",
+   "sha256": "7931bd454b6b0ce93fcab42485a4ca2d7535ff8da1ca6cba85ac747847323942",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T01:11:16.305566+00:00",
+   "minutes_before_tip": 18.7
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 20:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49049531696"
+}
