@@ -1,0 +1,344 @@
+{
+ "versao": "camadas-1 (2026-12-12)",
+ "camada": "radar",
+ "data_jogo": "2026-12-15",
+ "gerada_utc": "2026-12-13T10:44:10+00:00",
+ "pagina": "BDH_2026-12-15_RADAR_ENXUTO_20261213T104410Z.html",
+ "base_ate": "2026-12-12",
+ "linhas": null,
+ "jogos": 2,
+ "desfalques": [
+  {
+   "jogo": "SAS @ CLE",
+   "jogador": "De'Aaron Fox",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 29.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-13",
+   "motivo": "Injury/Illness - Right Hamstring Soreness"
+  },
+  {
+   "jogo": "SAS @ CLE",
+   "jogador": "Keldon Johnson",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 23.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-13",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "DEN @ POR",
+   "jogador": "Bryce Hopkins",
+   "time": "DEN",
+   "status": "out",
+   "min_temporada": 13.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T02:15:00+00:00",
+   "jogo_do_boletim": "2026-12-12",
+   "motivo": null
+  },
+  {
+   "jogo": "DEN @ POR",
+   "jogador": "Spencer Jones",
+   "time": "DEN",
+   "status": "out",
+   "min_temporada": 17.7,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T02:15:00+00:00",
+   "jogo_do_boletim": "2026-12-12",
+   "motivo": null
+  },
+  {
+   "jogo": "DEN @ POR",
+   "jogador": "Jrue Holiday",
+   "time": "POR",
+   "status": "out",
+   "min_temporada": 28.0,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T02:30:00+00:00",
+   "jogo_do_boletim": "2026-12-12",
+   "motivo": null
+  },
+  {
+   "jogo": "DEN @ POR",
+   "jogador": "Vít Krejčí",
+   "time": "POR",
+   "status": "out",
+   "min_temporada": 10.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T02:30:00+00:00",
+   "jogo_do_boletim": "2026-12-12",
+   "motivo": null
+  },
+  {
+   "jogo": "DEN @ POR",
+   "jogador": "Damian Lillard",
+   "time": "POR",
+   "status": "out",
+   "min_temporada": 29.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-13T02:30:00+00:00",
+   "jogo_do_boletim": "2026-12-12",
+   "motivo": null
+  }
+ ],
+ "itens": [
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "inicio_utc": "2026-12-16T01:00:00+00:00",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "time": "SAS",
+   "adv": "CLE",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.52,
+   "odd_min": 1.53,
+   "chance": 65.7,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 17.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 17 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,0 do motor (33% de folga) e 7 de 10 na direção.",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (−0,5 arremessos, −1,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CLE: bateu em 2 de 2 confrontos recentes.",
+    "Projeção 1,0 com folga de 33% para a linha.",
+    "Redistribuição: −0,3 bolas de 3 com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): CLE é o 4º que mais cede em bolas de 3.",
+    "Zonas (proxy ESPN): 59% dos arremessos dele em zonas onde CLE cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 3,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -3.7,
+       "fga": -1.52,
+       "fg3a": -1.1,
+       "fta": -0.38,
+       "m": -1.1
+      },
+      "ajustado": {
+       "mins": -1.11,
+       "fga": -0.46,
+       "fg3a": -0.33,
+       "fta": -0.11,
+       "m": -0.33
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 0,
+      "jogos_com": 24,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.1,
+    "delta_fga": -0.5,
+    "delta_metrica": -0.33,
+    "projecao_original": 1.0,
+    "projecao_redistribuida": 0.7,
+    "minutos_original": 17.0,
+    "minutos_redistribuidos": 15.9,
+    "chance_original": 0.657,
+    "chance_redistribuida": 0.721,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: −1,1 min e −0,5 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,0 → 0,7 (−0,3); chance na linha 66% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "inicio_utc": "2026-12-16T01:00:00+00:00",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "time": "CLE",
+   "adv": "SAS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.55,
+   "odd_min": 1.56,
+   "chance": 64.5,
+   "v3": 2.0,
+   "med": 2.0,
+   "minutos": 24.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,0 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra SAS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): SAS é o 10º que menos cede em assistências.",
+    "Projeção 2,0 com folga de 20% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "inicio_utc": "2026-12-16T01:00:00+00:00",
+   "jogador": "Meleek Thomas",
+   "pid": 1643509,
+   "time": "CLE",
+   "adv": "SAS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.44,
+   "odd_min": 1.44,
+   "chance": 69.6,
+   "v3": 1.9,
+   "med": 2.0,
+   "minutos": 22.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 22 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 1,9 do motor (24% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): SAS é o 10º que menos cede em assistências.",
+    "Projeção 1,9 com folga de 24% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "inicio_utc": "2026-12-16T04:00:00+00:00",
+   "jogador": "Tyus Jones",
+   "pid": 1626145,
+   "time": "DEN",
+   "adv": "POR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.32,
+   "odd_min": 1.33,
+   "chance": 75.5,
+   "v3": 0.2,
+   "med": 0.0,
+   "minutos": 8.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 8 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,2 do motor (60% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): POR é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,2 com folga de 60% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "inicio_utc": "2026-12-16T04:00:00+00:00",
+   "jogador": "DeMar DeRozan",
+   "pid": 201942,
+   "time": "DEN",
+   "adv": "POR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.36,
+   "odd_min": 1.36,
+   "chance": 73.6,
+   "v3": 0.1,
+   "med": 0.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,1 do motor (80% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): POR é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,1 com folga de 80% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "inicio_utc": "2026-12-16T04:00:00+00:00",
+   "jogador": "Ryan Nembhard",
+   "pid": 1642948,
+   "time": "DEN",
+   "adv": "POR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.68,
+   "odd_min": 1.68,
+   "chance": 59.6,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 15.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 15 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra POR: bateu em 2 de 2 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): POR é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,3 com folga de 40% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ]
+}
