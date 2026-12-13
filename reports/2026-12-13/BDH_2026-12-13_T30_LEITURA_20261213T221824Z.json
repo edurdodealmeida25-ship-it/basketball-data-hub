@@ -1,0 +1,37 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-13T22:18:49+00:00",
+ "pagina": "BDH_2026-12-13_T30_ENXUTO_20261213T221824Z.html",
+ "itens": [
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Zion Williamson",
+   "pid": 1629627,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 20.5,
+   "origem": "motor",
+   "chance": 64.5,
+   "odd": "1,56",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Titular com 35 min projetados; nas últimas 5 atuações faz 27,4 pontos por jogo, contra 23,1 na temporada — origem: combinada (minutos + volume por minuto); FGA 14,1 → 16,2, FTA 7,6 → 8,0, TS% 66% → 69%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,8 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra SAC: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: SAC é o 2º que mais cede em pontos.",
+    "Projeção 24,1 com folga de 18% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ],
+ "combinadas": []
+}
