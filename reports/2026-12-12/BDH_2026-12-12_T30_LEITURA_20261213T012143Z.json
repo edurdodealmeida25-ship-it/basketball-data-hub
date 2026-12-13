@@ -1,0 +1,1388 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-13T01:22:16+00:00",
+ "pagina": "BDH_2026-12-12_T30_ENXUTO_20261213T012143Z.html",
+ "itens": [
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Mikal Bridges",
+   "pid": 1628969,
+   "time": "NYK",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 65.0,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 15,0 pontos por jogo, contra 10,1 na temporada, em 33 min (temporada 29) — origem: combinada (minutos + volume por minuto); minutos 29 → 33, FGA 9,4 → 13,2, FTA 0,4 → 0,4, TS% 53% → 56%.",
+    "Roteiro provável: MIA favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação forte na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MIA: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 11,9 com folga de 13% para a linha.",
+    "Zonas (proxy ESPN): 50% dos arremessos dele em zonas onde MIA cede."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Davion Mitchell",
+   "pid": 1630558,
+   "time": "MIA",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 16.5,
+   "origem": "motor",
+   "chance": 65.7,
+   "odd": "1,53",
+   "forca": "moderada",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 12,8 pontos por jogo, contra 16,0 na temporada — origem: volume; FGA 11,6 → 9,6, FTA 2,9 → 2,0, TS% 62% → 61%.",
+    "Roteiro provável: MIA favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra NYK: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: NYK é o 8º que menos cede em pontos.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Pelle Larsson",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.54,
+       "fga": 0.5,
+       "fg3a": 1.0,
+       "fta": 0.92,
+       "m": 1.92
+      },
+      "ajustado": {
+       "mins": -0.18,
+       "fga": 0.17,
+       "fg3a": 0.34,
+       "fta": 0.31,
+       "m": 0.65
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.2,
+    "delta_fga": 0.2,
+    "delta_metrica": 0.65,
+    "projecao_original": 15.4,
+    "projecao_redistribuida": 16.1,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 32.8,
+    "chance_original": 0.657,
+    "chance_redistribuida": 0.619,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Pelle Larsson fora: −0,2 min e +0,2 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de pontos 15,4 → 16,1 (+0,7); chance na linha 66% → 62%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Ryan Conwell",
+   "pid": 1643553,
+   "time": "MIA",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 54.9,
+   "odd": "1,71",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 22 min projetados; linha principal das casas 1,5 contra projeção 1,9 do motor (27% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: MIA favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Pelle Larsson fora, o volume dele muda (+1,7 arremessos, +4,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 1,9 com folga de 27% para a linha.",
+    "Redistribuição: +0,2 bolas de 3 com Pelle Larsson fora.",
+    "Zonas (proxy ESPN): 54% dos arremessos dele em zonas onde NYK cede."
+   ],
+   "contra": [
+    "Minutos de reserva (22 projetados): volume instável."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Pelle Larsson",
+      "jogos_sem": 3,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.04,
+       "fga": 5.17,
+       "fg3a": 3.61,
+       "fta": 3.61,
+       "m": 0.72
+      },
+      "ajustado": {
+       "mins": 4.06,
+       "fga": 1.74,
+       "fg3a": 1.22,
+       "fta": 1.22,
+       "m": 0.24
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 4.1,
+    "delta_fga": 1.7,
+    "delta_metrica": 0.24,
+    "projecao_original": 1.9,
+    "projecao_redistribuida": 2.1,
+    "minutos_original": 22.0,
+    "minutos_redistribuidos": 26.1,
+    "chance_original": 0.549,
+    "chance_redistribuida": 0.616,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Pelle Larsson fora: +4,1 min e +1,7 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,9 → 2,1 (+0,2); chance na linha 55% → 62%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Bobby Portis Jr.",
+   "pid": 1626171,
+   "time": "MIA",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 6.5,
+   "origem": "leitura",
+   "chance": 60.8,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 18 min projetados; linha principal das casas 6,5 contra projeção 7,7 do motor (18% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: MIA favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Pelle Larsson fora, o volume dele muda (+0,8 arremessos, −0,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 7,7 com folga de 18% para a linha.",
+    "Redistribuição: +0,7 pontos com Pelle Larsson fora."
+   ],
+   "contra": [
+    "Minutos de reserva (18 projetados): volume instável.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Pelle Larsson",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.36,
+       "fga": 2.28,
+       "fg3a": 0.53,
+       "fta": -0.08,
+       "m": 1.98
+      },
+      "ajustado": {
+       "mins": -0.12,
+       "fga": 0.77,
+       "fg3a": 0.18,
+       "fta": -0.03,
+       "m": 0.67
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.1,
+    "delta_fga": 0.8,
+    "delta_metrica": 0.67,
+    "projecao_original": 7.7,
+    "projecao_redistribuida": 8.4,
+    "minutos_original": 18.0,
+    "minutos_redistribuidos": 17.9,
+    "chance_original": 0.608,
+    "chance_redistribuida": 0.654,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Pelle Larsson fora: −0,1 min e +0,8 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de pontos 7,7 → 8,4 (+0,7); chance na linha 61% → 65%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nyk-mia",
+   "sigla": "NYK@MIA",
+   "jogador": "Davion Mitchell",
+   "pid": 1630558,
+   "time": "MIA",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 7.5,
+   "origem": "leitura",
+   "chance": 52.9,
+   "odd": "1,77",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 7,5 contra projeção 8,6 do motor (15% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: MIA favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Pelle Larsson fora, o volume dele muda (+0,2 arremessos, −0,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 8,6 com folga de 15% para a linha.",
+    "Redistribuição: +1,3 assistências com Pelle Larsson fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Pelle Larsson",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.54,
+       "fga": 0.5,
+       "fg3a": 1.0,
+       "fta": 0.92,
+       "m": 3.8
+      },
+      "ajustado": {
+       "mins": -0.18,
+       "fga": 0.17,
+       "fg3a": 0.34,
+       "fta": 0.31,
+       "m": 1.28
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.2,
+    "delta_fga": 0.2,
+    "delta_metrica": 1.28,
+    "projecao_original": 8.6,
+    "projecao_redistribuida": 9.9,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 32.8,
+    "chance_original": 0.529,
+    "chance_redistribuida": 0.684,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Pelle Larsson fora: −0,2 min e +0,2 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de assistências 8,6 → 9,9 (+1,3); chance na linha 53% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "min-phx",
+   "sigla": "MIN@PHX",
+   "jogador": "Rudy Gobert",
+   "pid": 203497,
+   "time": "MIN",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 65.6,
+   "odd": "1,53",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 31 min projetados; nas últimas 5 atuações faz 12,2 pontos por jogo, contra 8,7 na temporada — origem: volume; FGA 6,2 → 8,6, FTA 5,2 → 6,8, TS% 51% → 53%.",
+    "Roteiro provável: MIN favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (98,3 posses).",
+    "Com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora, o volume dele muda (+0,7 arremessos, +0,4 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra PHX: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: PHX é o 9º que mais cede em pontos.",
+    "Redistribuição: +1,1 pontos com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 19,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "LaMelo Ball",
+      "jogos_sem": 5,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.24,
+       "fga": 3.04,
+       "fg3a": 0.03,
+       "fta": 2.02,
+       "m": 4.53
+      },
+      "ajustado": {
+       "mins": 0.56,
+       "fga": 0.76,
+       "fg3a": 0.01,
+       "fta": 0.51,
+       "m": 1.13
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.5
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.32,
+       "fga": -0.25,
+       "fg3a": 0.18,
+       "fta": 1.67,
+       "m": 0.02
+      },
+      "ajustado": {
+       "mins": -0.12,
+       "fga": -0.09,
+       "fg3a": 0.07,
+       "fta": 0.63,
+       "m": 0.01
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.4,
+    "delta_fga": 0.7,
+    "delta_metrica": 1.14,
+    "projecao_original": 9.3,
+    "projecao_redistribuida": 10.4,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.4,
+    "chance_original": 0.656,
+    "chance_redistribuida": 0.723,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora: +0,4 min e +0,7 arremessos por jogo para ele (5 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de pontos 9,3 → 10,4 (+1,1); chance na linha 66% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "min-phx",
+   "sigla": "MIN@PHX",
+   "jogador": "Bones Hyland",
+   "pid": 1630538,
+   "time": "MIN",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 54.6,
+   "odd": "1,67",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 23 min projetados; linha principal das casas 2,5 contra projeção 2,8 do motor (12% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: MIN favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (98,3 posses).",
+    "Com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora, o volume dele muda (+1,7 arremessos, +0,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,8 com folga de 12% para a linha.",
+    "Redistribuição: +0,5 bolas de 3 com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora."
+   ],
+   "contra": [
+    "Minutos de reserva (23 projetados): volume instável."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "LaMelo Ball",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 11.05,
+       "fga": 5.96,
+       "fg3a": 3.87,
+       "fta": 1.14,
+       "m": 2.71
+      },
+      "ajustado": {
+       "mins": 2.41,
+       "fga": 1.3,
+       "fg3a": 0.84,
+       "fta": 0.25,
+       "m": 0.59
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 3,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -4.14,
+       "fga": 0.98,
+       "fg3a": 0.12,
+       "fta": -0.53,
+       "m": -0.12
+      },
+      "ajustado": {
+       "mins": -1.55,
+       "fga": 0.37,
+       "fg3a": 0.05,
+       "fta": -0.2,
+       "m": -0.05
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 1.7,
+    "delta_metrica": 0.54,
+    "projecao_original": 2.8,
+    "projecao_redistribuida": 3.3,
+    "minutos_original": 23.0,
+    "minutos_redistribuidos": 23.9,
+    "chance_original": 0.546,
+    "chance_redistribuida": 0.666,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora: +0,9 min e +1,7 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,8 → 3,3 (+0,5); chance na linha 55% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "min-phx",
+   "sigla": "MIN@PHX",
+   "jogador": "Bones Hyland",
+   "pid": 1630538,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "leitura",
+   "chance": 75.7,
+   "odd": "1,74",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 23 min projetados; linha principal das casas 5,5 contra projeção 3,4 do motor (38% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: MIN favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (98,3 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 3,4 com folga de 38% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "LaMelo Ball",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 11.05,
+       "fga": 5.96,
+       "fg3a": 3.87,
+       "fta": 1.14,
+       "m": 1.05
+      },
+      "ajustado": {
+       "mins": 2.41,
+       "fga": 1.3,
+       "fg3a": 0.84,
+       "fta": 0.25,
+       "m": 0.23
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 3,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -4.14,
+       "fga": 0.98,
+       "fg3a": 0.12,
+       "fta": -0.53,
+       "m": -0.98
+      },
+      "ajustado": {
+       "mins": -1.55,
+       "fga": 0.37,
+       "fg3a": 0.05,
+       "fta": -0.2,
+       "m": -0.37
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 1.7,
+    "delta_metrica": -0.14,
+    "projecao_original": 3.4,
+    "projecao_redistribuida": 3.3,
+    "minutos_original": 23.0,
+    "minutos_redistribuidos": 23.9,
+    "chance_original": 0.757,
+    "chance_redistribuida": 0.771,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora: +0,9 min e +1,7 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 3,4 → 3,3 (−0,1); chance na linha 76% → 77%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "min-phx",
+   "sigla": "MIN@PHX",
+   "jogador": "Ayo Dosunmu",
+   "pid": 1630245,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 4.5,
+   "origem": "leitura",
+   "chance": 72.3,
+   "odd": "1,69",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 34 min projetados; linha principal das casas 4,5 contra projeção 3,4 do motor (24% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: MIN favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (98,3 posses).",
+    "Com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora, o volume dele muda (+1,8 arremessos, +2,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 3,4 com folga de 24% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Redistribuição: +1,1 assistências com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "LaMelo Ball",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.98,
+       "fga": 1.64,
+       "fg3a": 0.72,
+       "fta": 0.33,
+       "m": -0.03
+      },
+      "ajustado": {
+       "mins": 0.65,
+       "fga": 0.36,
+       "fg3a": 0.16,
+       "fta": 0.07,
+       "m": -0.01
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 3,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.06,
+       "fga": 3.88,
+       "fg3a": -0.14,
+       "fta": 1.42,
+       "m": 2.82
+      },
+      "ajustado": {
+       "mins": 1.9,
+       "fga": 1.45,
+       "fg3a": -0.05,
+       "fta": 0.53,
+       "m": 1.06
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.5,
+    "delta_fga": 1.8,
+    "delta_metrica": 1.05,
+    "projecao_original": 3.4,
+    "projecao_redistribuida": 4.5,
+    "minutos_original": 34.0,
+    "minutos_redistribuidos": 36.5,
+    "chance_original": 0.723,
+    "chance_redistribuida": 0.551,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, LaMelo Ball, Terrence Shannon Jr fora: +2,5 min e +1,8 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 3,4 → 4,5 (+1,1); chance na linha 72% → 55%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Jamal Murray",
+   "pid": 1627750,
+   "time": "DEN",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 61.7,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 36 min projetados; nas últimas 5 atuações faz 4,2 assistências por jogo, contra 5,3 na temporada — origem: volume; assistências por 36 min 5,3 → 4,4, FG% dos companheiros 48% → 47%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra UTA: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: UTA é o 4º que menos cede em assistências."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 11.5,
+   "origem": "motor",
+   "chance": 64.5,
+   "odd": "1,55",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 14,8 pontos por jogo, contra 11,4 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, FGA 9,3 → 12,6, FTA 1,0 → 0,8, TS% 59% → 57%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 7º que mais cede em pontos.",
+    "Projeção 12,7 com folga de 10% para a linha.",
+    "Contra defesas parecidas: 6 de 7 na direção da aposta."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jusuf Nurkić (20 min/j), Svi Mykhailiuk (20 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 65.0,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 2,8 cestas de 3 por jogo, contra 2,0 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, 3PA 4,8 → 7,2, 3PA por minuto 0,237 → 0,246, 3P% 41% → 39%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 5º que mais cede em bolas de 3.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Contra defesas parecidas: 3 de 4 na direção da aposta."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jusuf Nurkić (20 min/j), Svi Mykhailiuk (20 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "motor",
+   "chance": 59.9,
+   "odd": "1,67",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 1,8 cestas de 3 por jogo, contra 3,1 na temporada — origem: combinada (volume por minuto + eficiência); 3PA 9,4 → 7,2, 3PA por minuto 0,298 → 0,230, 3P% 33% → 25%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: POR é o 5º que menos cede em bolas de 3.",
+    "Projeção 2,9 com folga de 17% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.64,
+       "fga": -1.11,
+       "fg3a": -2.36,
+       "fta": -0.21,
+       "m": -1.13
+      },
+      "ajustado": {
+       "mins": -0.04,
+       "fga": -0.07,
+       "fg3a": -0.15,
+       "fta": -0.01,
+       "m": -0.07
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Luguentz Dort",
+      "jogos_sem": 1,
+      "jogos_com": 22,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.0,
+    "delta_fga": -0.1,
+    "delta_metrica": -0.07,
+    "projecao_original": 2.9,
+    "projecao_redistribuida": 2.8,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.0,
+    "chance_original": 0.599,
+    "chance_redistribuida": 0.611,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Luguentz Dort fora: −0,0 min e −0,1 arremessos por jogo para ele (9 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,9 → 2,8 (−0,1); chance na linha 60% → 61%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 16.5,
+     "chance": 0.657,
+     "origem": "motor",
+     "pid": 1630558
+    },
+    {
+     "jogador": "Bobby Portis Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.608,
+     "origem": "leitura",
+     "pid": 1626171
+    }
+   ],
+   "chance_independente": 0.3995,
+   "chance_conjunta": 0.4423,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Mikal Bridges",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1628969
+    },
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 16.5,
+     "chance": 0.657,
+     "origem": "motor",
+     "pid": 1630558
+    }
+   ],
+   "chance_independente": 0.4271,
+   "chance_conjunta": 0.4271,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Mikal Bridges",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1628969
+    },
+    {
+     "jogador": "Bobby Portis Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.608,
+     "origem": "leitura",
+     "pid": 1626171
+    }
+   ],
+   "chance_independente": 0.3952,
+   "chance_conjunta": 0.3952,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 16.5,
+     "chance": 0.657,
+     "origem": "motor",
+     "pid": 1630558
+    },
+    {
+     "jogador": "Ryan Conwell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.5489999999999999,
+     "origem": "leitura",
+     "pid": 1643553
+    }
+   ],
+   "chance_independente": 0.3607,
+   "chance_conjunta": 0.3659,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Ryan Conwell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.5489999999999999,
+     "origem": "leitura",
+     "pid": 1643553
+    },
+    {
+     "jogador": "Bobby Portis Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.608,
+     "origem": "leitura",
+     "pid": 1626171
+    }
+   ],
+   "chance_independente": 0.3338,
+   "chance_conjunta": 0.3637,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Mikal Bridges",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1628969
+    },
+    {
+     "jogador": "Ryan Conwell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.5489999999999999,
+     "origem": "leitura",
+     "pid": 1643553
+    }
+   ],
+   "chance_independente": 0.3568,
+   "chance_conjunta": 0.3568,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Mikal Bridges",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1628969
+    },
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.529,
+     "origem": "leitura",
+     "pid": 1630558
+    }
+   ],
+   "chance_independente": 0.3439,
+   "chance_conjunta": 0.3439,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 16.5,
+     "chance": 0.657,
+     "origem": "motor",
+     "pid": 1630558
+    },
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.529,
+     "origem": "leitura",
+     "pid": 1630558
+    }
+   ],
+   "chance_independente": 0.3476,
+   "chance_conjunta": 0.3384,
+   "n_juntos": 93
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Bobby Portis Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.608,
+     "origem": "leitura",
+     "pid": 1626171
+    },
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.529,
+     "origem": "leitura",
+     "pid": 1630558
+    }
+   ],
+   "chance_independente": 0.3216,
+   "chance_conjunta": 0.3057,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "nyk-mia",
+   "pernas": [
+    {
+     "jogador": "Ryan Conwell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.5489999999999999,
+     "origem": "leitura",
+     "pid": 1643553
+    },
+    {
+     "jogador": "Davion Mitchell",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.529,
+     "origem": "leitura",
+     "pid": 1630558
+    }
+   ],
+   "chance_independente": 0.2904,
+   "chance_conjunta": 0.2837,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Bones Hyland",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630538
+    },
+    {
+     "jogador": "Ayo Dosunmu",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.723,
+     "origem": "leitura",
+     "pid": 1630245
+    }
+   ],
+   "chance_independente": 0.5473,
+   "chance_conjunta": 0.5406,
+   "n_juntos": 50
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 203497
+    },
+    {
+     "jogador": "Bones Hyland",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630538
+    }
+   ],
+   "chance_independente": 0.4966,
+   "chance_conjunta": 0.4984,
+   "n_juntos": 90
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 203497
+    },
+    {
+     "jogador": "Ayo Dosunmu",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.723,
+     "origem": "leitura",
+     "pid": 1630245
+    }
+   ],
+   "chance_independente": 0.4743,
+   "chance_conjunta": 0.4429,
+   "n_juntos": 47
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 203497
+    },
+    {
+     "jogador": "Bones Hyland",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.546,
+     "origem": "leitura",
+     "pid": 1630538
+    }
+   ],
+   "chance_independente": 0.3582,
+   "chance_conjunta": 0.3888,
+   "n_juntos": 90
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Bones Hyland",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.546,
+     "origem": "leitura",
+     "pid": 1630538
+    },
+    {
+     "jogador": "Bones Hyland",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630538
+    }
+   ],
+   "chance_independente": 0.4133,
+   "chance_conjunta": 0.3745,
+   "n_juntos": 96
+  },
+  {
+   "jogo": "min-phx",
+   "pernas": [
+    {
+     "jogador": "Bones Hyland",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.546,
+     "origem": "leitura",
+     "pid": 1630538
+    },
+    {
+     "jogador": "Ayo Dosunmu",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.723,
+     "origem": "leitura",
+     "pid": 1630245
+    }
+   ],
+   "chance_independente": 0.3948,
+   "chance_conjunta": 0.3447,
+   "n_juntos": 50
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.4193,
+   "chance_conjunta": 0.5704,
+   "n_juntos": 100
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.4011,
+   "chance_conjunta": 0.4011,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.398,
+   "chance_conjunta": 0.398,
+   "n_juntos": 5
+  }
+ ]
+}
