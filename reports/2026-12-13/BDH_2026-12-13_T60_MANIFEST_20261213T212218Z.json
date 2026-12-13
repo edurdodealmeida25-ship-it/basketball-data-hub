@@ -1,0 +1,40 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-13",
+ "generated_at_utc": "2026-12-13T21:22:18.103651+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T212216Z_19b9b30e",
+ "rec_dir": "records/prospective/2026-12-13/20261213T212146Z",
+ "games_in_calendar": 4,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910100",
+   "matchup": "DET@IND",
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "start_sp": "2026-12-13 19:00",
+   "t60_due_sp": "18:00",
+   "file": "BDH_2026-12-13_DET-IND_espn401910100_T60_20261213T212218Z.html",
+   "sha256": "0d5ebfddac250aa1bec2030a838b5d177a1f0ae0adeacfcf587dfef36f823a09",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T21:22:18.350187+00:00",
+   "minutes_before_tip": 37.7
+  },
+  {
+   "game_id": "espn:401910101",
+   "matchup": "HOU@CHI",
+   "start_utc": "2026-12-13T23:00:00+00:00",
+   "start_sp": "2026-12-13 20:00",
+   "t60_due_sp": "19:00",
+   "file": "BDH_2026-12-13_HOU-CHI_espn401910101_T60_20261213T212218Z.html",
+   "sha256": "f620a79ba6fc0fbc88e161c0d93bd7b51ef66aecf05b44da49c0f8a819a22eaa",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T21:22:18.589876+00:00",
+   "minutes_before_tip": 97.7
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-13 16:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49165395239"
+}
