@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T00:10:40.336312+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T001038Z_ec93932a",
+ "rec_dir": "records/prospective/2026-12-12/20261213T000952Z",
+ "games_in_calendar": 6,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910092",
+   "matchup": "ORL@PHI",
+   "start_utc": "2026-12-13T00:30:00+00:00",
+   "start_sp": "2026-12-12 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-12_ORL-PHI_espn401910092_T15_20261213T001040Z.html",
+   "sha256": "be5e9902d8c880f4cc7de197f793040708c0fc246efce637cebf7e99557932ac",
+   "players": 24,
+   "generated_at_utc": "2026-12-13T00:10:40.633990+00:00",
+   "minutes_before_tip": 19.3
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49044002310"
+}
