@@ -1,0 +1,40 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-13",
+ "generated_at_utc": "2026-12-13T19:49:17.590575+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T194916Z_36352d00",
+ "rec_dir": "records/prospective/2026-12-13/20261213T194834Z",
+ "games_in_calendar": 6,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910098",
+   "matchup": "BOS@BKN",
+   "start_utc": "2026-12-13T20:00:00+00:00",
+   "start_sp": "2026-12-13 17:00",
+   "t60_due_sp": "16:00",
+   "file": "BDH_2026-12-13_BOS-BKN_espn401910098_T30_20261213T194917Z.html",
+   "sha256": "49ec6139b8d14cf3133290cf8b60d8245a30f4bb5d3e432c340996f822469168",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T19:49:17.888813+00:00",
+   "minutes_before_tip": 10.7
+  },
+  {
+   "game_id": "espn:401910099",
+   "matchup": "TOR@OKC",
+   "start_utc": "2026-12-13T20:30:00+00:00",
+   "start_sp": "2026-12-13 17:30",
+   "t60_due_sp": "16:30",
+   "file": "BDH_2026-12-13_TOR-OKC_espn401910099_T30_20261213T194917Z.html",
+   "sha256": "79441a78f71941285481d175910606bfe286e023d2b0ae868a1d99bef3877294",
+   "players": 25,
+   "generated_at_utc": "2026-12-13T19:49:18.179702+00:00",
+   "minutes_before_tip": 40.7
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-13 14:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49155384077"
+}
