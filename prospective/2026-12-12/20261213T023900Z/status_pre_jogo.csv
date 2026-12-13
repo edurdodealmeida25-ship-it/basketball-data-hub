@@ -1,0 +1,12 @@
+player_id,team_id,status,observed_at,source,matchup,player
+1629652,1610612737,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Dort, Luguentz"
+1631243,1610612737,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Gueye, Mouhamed"
+203468,1610612737,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"McCollum, CJ"
+1642854,1610612737,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Newell, Asa"
+1643539,1610612737,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Veesaar, Henri"
+1630592,1610612737,available,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Wilson, Jalen"
+201950,1610612757,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Holiday, Jrue"
+1630249,1610612757,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Krejci, Vit"
+203081,1610612757,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Lillard, Damian"
+1631101,1610612757,out,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Sharpe, Shaedon"
+1642905,1610612757,available,2026-12-13T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_09_30PM.pdf,ATL@POR,"Yang, Hansen"

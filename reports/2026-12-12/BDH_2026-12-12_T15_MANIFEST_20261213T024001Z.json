@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T02:40:01.943255+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T023959Z_7c097707",
+ "rec_dir": "records/prospective/2026-12-12/20261213T023900Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910097",
+   "matchup": "ATL@POR",
+   "start_utc": "2026-12-13T03:00:00+00:00",
+   "start_sp": "2026-12-13 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-12-12_ATL-POR_espn401910097_T15_20261213T024001Z.html",
+   "sha256": "d3de6de86e8d497ec4200c2c1678ddc4c50998309ef0d7c7a6e5883b1b6fe6eb",
+   "players": 23,
+   "generated_at_utc": "2026-12-13T02:40:02.401199+00:00",
+   "minutes_before_tip": 20.0
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 21:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49057301063"
+}
