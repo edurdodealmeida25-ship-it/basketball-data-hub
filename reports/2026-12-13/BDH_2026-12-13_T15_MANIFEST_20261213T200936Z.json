@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-13",
+ "generated_at_utc": "2026-12-13T20:09:36.626852+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T200934Z_ec4e0f53",
+ "rec_dir": "records/prospective/2026-12-13/20261213T200842Z",
+ "games_in_calendar": 5,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910099",
+   "matchup": "TOR@OKC",
+   "start_utc": "2026-12-13T20:30:00+00:00",
+   "start_sp": "2026-12-13 17:30",
+   "t60_due_sp": "16:30",
+   "file": "BDH_2026-12-13_TOR-OKC_espn401910099_T15_20261213T200936Z.html",
+   "sha256": "b3645a99cd48a8ddec547908e4b77d4eeaebbc2041d2251b52cecb2294d8e8b0",
+   "players": 25,
+   "generated_at_utc": "2026-12-13T20:09:37.000233+00:00",
+   "minutes_before_tip": 20.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-13 15:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49157518005"
+}
