@@ -1,0 +1,1092 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-13T02:20:01+00:00",
+ "pagina": "BDH_2026-12-12_T30_ENXUTO_20261213T021929Z.html",
+ "itens": [
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Jamal Murray",
+   "pid": 1627750,
+   "time": "DEN",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 61.7,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 36 min projetados; nas últimas 5 atuações faz 4,2 assistências por jogo, contra 5,3 na temporada — origem: volume; assistências por 36 min 5,3 → 4,4, FG% dos companheiros 48% → 47%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra UTA: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: UTA é o 4º que menos cede em assistências."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 11.5,
+   "origem": "motor",
+   "chance": 64.5,
+   "odd": "1,55",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 14,8 pontos por jogo, contra 11,4 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, FGA 9,3 → 12,6, FTA 1,0 → 0,8, TS% 59% → 57%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 7º que mais cede em pontos.",
+    "Projeção 12,7 com folga de 10% para a linha.",
+    "Contra defesas parecidas: 6 de 7 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Brice Sensabaugh",
+   "pid": 1641729,
+   "time": "UTA",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 65.0,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 2,8 cestas de 3 por jogo, contra 2,0 na temporada, em 29 min (temporada 20) — origem: minutos; minutos 20 → 29, 3PA 4,8 → 7,2, 3PA por minuto 0,237 → 0,246, 3P% 41% → 39%.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 5º que mais cede em bolas de 3.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Contra defesas parecidas: 3 de 4 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jaren Jackson Jr.",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Jaren Jackson Jr. fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Aaron Gordon",
+   "pid": 203932,
+   "time": "DEN",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 72.8,
+   "odd": "1,48",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 1,5 contra projeção 0,8 do motor (47% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 0,8 com folga de 47% para a linha.",
+    "Zonas (proxy ESPN): 51% dos arremessos dele em zonas onde UTA restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "DeMar DeRozan",
+   "pid": 201942,
+   "time": "DEN",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 59.4,
+   "odd": "1,59",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 1,5 contra projeção 2,1 do motor (40% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Minutos de reserva (21 projetados): volume instável."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "den-uta",
+   "sigla": "DEN@UTA",
+   "jogador": "Christian Braun",
+   "pid": 1631128,
+   "time": "DEN",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 50.7,
+   "odd": "2,05",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 2,5 contra projeção 2,8 do motor (12% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,2 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,8 com folga de 12% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "motor",
+   "chance": 59.9,
+   "odd": "1,67",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 1,8 cestas de 3 por jogo, contra 3,1 na temporada — origem: combinada (volume por minuto + eficiência); 3PA 9,4 → 7,2, 3PA por minuto 0,298 → 0,230, 3P% 33% → 25%.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: POR é o 5º que menos cede em bolas de 3.",
+    "Projeção 2,9 com folga de 17% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.64,
+       "fga": -1.11,
+       "fg3a": -2.36,
+       "fta": -0.21,
+       "m": -1.13
+      },
+      "ajustado": {
+       "mins": -0.04,
+       "fga": -0.07,
+       "fg3a": -0.15,
+       "fta": -0.01,
+       "m": -0.07
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Luguentz Dort",
+      "jogos_sem": 1,
+      "jogos_com": 22,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.0,
+    "delta_fga": -0.1,
+    "delta_metrica": -0.07,
+    "projecao_original": 2.9,
+    "projecao_redistribuida": 2.8,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.0,
+    "chance_original": 0.599,
+    "chance_redistribuida": 0.611,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Luguentz Dort fora: −0,0 min e −0,1 arremessos por jogo para ele (9 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,9 → 2,8 (−0,1); chance na linha 60% → 61%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 56.8,
+   "odd": "1,74",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 28 min projetados; linha principal das casas 2,5 contra projeção 3,0 do motor (20% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,5 posses).",
+    "Com Jrue Holiday, Damian Lillard fora, o volume dele muda (+1,1 arremessos, +2,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 3,0 com folga de 20% para a linha.",
+    "Redistribuição: +0,4 rebotes com Jrue Holiday, Damian Lillard fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jrue Holiday",
+      "jogos_sem": 2,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.0,
+       "fga": 0.95,
+       "fg3a": 1.59,
+       "fta": -0.77,
+       "m": 0.36
+      },
+      "ajustado": {
+       "mins": 0.69,
+       "fga": 0.22,
+       "fg3a": 0.36,
+       "fta": -0.18,
+       "m": 0.08
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 6,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.01,
+       "fga": 4.06,
+       "fg3a": 2.17,
+       "fta": 0.39,
+       "m": 1.56
+      },
+      "ajustado": {
+       "mins": 1.53,
+       "fga": 0.88,
+       "fg3a": 0.47,
+       "fta": 0.08,
+       "m": 0.34
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.2,
+    "delta_fga": 1.1,
+    "delta_metrica": 0.42,
+    "projecao_original": 3.0,
+    "projecao_redistribuida": 3.4,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 30.2,
+    "chance_original": 0.568,
+    "chance_redistribuida": 0.648,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Jrue Holiday, Damian Lillard fora: +2,2 min e +1,1 arremessos por jogo para ele (2 jogos sem; 6 jogos sem na temporada, ajuste encolhido); projeção de rebotes 3,0 → 3,4 (+0,4); chance na linha 57% → 65%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Robert Williams III",
+   "pid": 1629057,
+   "time": "POR",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 73.0,
+   "odd": "1,53",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 17 min projetados; linha principal das casas 1,5 contra projeção 0,9 do motor (40% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,5 posses).",
+    "Com Jrue Holiday, Damian Lillard fora, o volume dele muda (+0,3 arremessos, +0,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 0,9 com folga de 40% para a linha.",
+    "Redistribuição: −0,3 assistências com Jrue Holiday, Damian Lillard fora."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jrue Holiday",
+      "jogos_sem": 2,
+      "jogos_com": 16,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.49,
+       "fga": 0.0,
+       "fg3a": 0.5,
+       "fta": -0.19,
+       "m": -0.5
+      },
+      "ajustado": {
+       "mins": 0.34,
+       "fga": 0.0,
+       "fg3a": 0.11,
+       "fta": -0.04,
+       "m": -0.11
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 3,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.56,
+       "fga": 1.2,
+       "fg3a": 0.33,
+       "fta": 0.2,
+       "m": -0.73
+      },
+      "ajustado": {
+       "mins": 0.15,
+       "fga": 0.32,
+       "fg3a": 0.09,
+       "fta": 0.05,
+       "m": -0.19
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.5,
+    "delta_fga": 0.3,
+    "delta_metrica": -0.3,
+    "projecao_original": 0.9,
+    "projecao_redistribuida": 0.6,
+    "minutos_original": 17.0,
+    "minutos_redistribuidos": 17.5,
+    "chance_original": 0.73,
+    "chance_redistribuida": 0.777,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Jrue Holiday, Damian Lillard fora: +0,5 min e +0,3 arremessos por jogo para ele (2 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,9 → 0,6 (−0,3); chance na linha 73% → 78%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-por",
+   "sigla": "ATL@POR",
+   "jogador": "Robert Williams III",
+   "pid": 1629057,
+   "time": "POR",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "leitura",
+   "chance": 59.7,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 17 min projetados; linha principal das casas 6,5 contra projeção 5,5 do motor (15% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,5 posses).",
+    "Com Jrue Holiday, Damian Lillard fora, o volume dele muda (+0,3 arremessos, +0,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 5,5 com folga de 15% para a linha.",
+    "Redistribuição: −1,4 pontos com Jrue Holiday, Damian Lillard fora."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo.",
+    "Zonas (proxy ESPN): 79% dos arremessos dele em zonas onde ATL cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jrue Holiday",
+      "jogos_sem": 2,
+      "jogos_com": 16,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.49,
+       "fga": 0.0,
+       "fg3a": 0.5,
+       "fta": -0.19,
+       "m": -5.0
+      },
+      "ajustado": {
+       "mins": 0.34,
+       "fga": 0.0,
+       "fg3a": 0.11,
+       "fta": -0.04,
+       "m": -1.14
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 3,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.56,
+       "fga": 1.2,
+       "fg3a": 0.33,
+       "fta": 0.2,
+       "m": -1.13
+      },
+      "ajustado": {
+       "mins": 0.15,
+       "fga": 0.32,
+       "fg3a": 0.09,
+       "fta": 0.05,
+       "m": -0.3
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.5,
+    "delta_fga": 0.3,
+    "delta_metrica": -1.44,
+    "projecao_original": 5.5,
+    "projecao_redistribuida": 4.1,
+    "minutos_original": 17.0,
+    "minutos_redistribuidos": 17.5,
+    "chance_original": 0.597,
+    "chance_redistribuida": 0.692,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Jrue Holiday, Damian Lillard fora: +0,5 min e +0,3 arremessos por jogo para ele (2 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de pontos 5,5 → 4,1 (−1,4); chance na linha 60% → 69%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.4193,
+   "chance_conjunta": 0.5704,
+   "n_juntos": 100
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Aaron Gordon",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 203932
+    }
+   ],
+   "chance_independente": 0.4492,
+   "chance_conjunta": 0.479,
+   "n_juntos": 54
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Aaron Gordon",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 203932
+    }
+   ],
+   "chance_independente": 0.4732,
+   "chance_conjunta": 0.4732,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Aaron Gordon",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 203932
+    }
+   ],
+   "chance_independente": 0.4696,
+   "chance_conjunta": 0.4696,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Aaron Gordon",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 203932
+    },
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.594,
+     "origem": "leitura",
+     "pid": 201942
+    }
+   ],
+   "chance_independente": 0.4324,
+   "chance_conjunta": 0.4506,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.4011,
+   "chance_conjunta": 0.4011,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    }
+   ],
+   "chance_independente": 0.398,
+   "chance_conjunta": 0.398,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.594,
+     "origem": "leitura",
+     "pid": 201942
+    }
+   ],
+   "chance_independente": 0.3861,
+   "chance_conjunta": 0.3861,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Aaron Gordon",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 203932
+    },
+    {
+     "jogador": "Christian Braun",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.507,
+     "origem": "leitura",
+     "pid": 1631128
+    }
+   ],
+   "chance_independente": 0.3691,
+   "chance_conjunta": 0.384,
+   "n_juntos": 47
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.594,
+     "origem": "leitura",
+     "pid": 201942
+    }
+   ],
+   "chance_independente": 0.3831,
+   "chance_conjunta": 0.3831,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.594,
+     "origem": "leitura",
+     "pid": 201942
+    }
+   ],
+   "chance_independente": 0.3665,
+   "chance_conjunta": 0.3665,
+   "n_juntos": 24
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Jamal Murray",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.617,
+     "origem": "motor",
+     "pid": 1627750
+    },
+    {
+     "jogador": "Christian Braun",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.507,
+     "origem": "leitura",
+     "pid": 1631128
+    }
+   ],
+   "chance_independente": 0.3128,
+   "chance_conjunta": 0.3513,
+   "n_juntos": 63
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Christian Braun",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.507,
+     "origem": "leitura",
+     "pid": 1631128
+    }
+   ],
+   "chance_independente": 0.3296,
+   "chance_conjunta": 0.3296,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "Brice Sensabaugh",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 11.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1641729
+    },
+    {
+     "jogador": "Christian Braun",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.507,
+     "origem": "leitura",
+     "pid": 1631128
+    }
+   ],
+   "chance_independente": 0.327,
+   "chance_conjunta": 0.327,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "den-uta",
+   "pernas": [
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.594,
+     "origem": "leitura",
+     "pid": 201942
+    },
+    {
+     "jogador": "Christian Braun",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.507,
+     "origem": "leitura",
+     "pid": 1631128
+    }
+   ],
+   "chance_independente": 0.3012,
+   "chance_conjunta": 0.315,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Robert Williams III",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.73,
+     "origem": "leitura",
+     "pid": 1629057
+    },
+    {
+     "jogador": "Robert Williams III",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.597,
+     "origem": "leitura",
+     "pid": 1629057
+    }
+   ],
+   "chance_independente": 0.4358,
+   "chance_conjunta": 0.4505,
+   "n_juntos": 77
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.599,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Robert Williams III",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.73,
+     "origem": "leitura",
+     "pid": 1629057
+    }
+   ],
+   "chance_independente": 0.4373,
+   "chance_conjunta": 0.4373,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Robert Williams III",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.73,
+     "origem": "leitura",
+     "pid": 1629057
+    }
+   ],
+   "chance_independente": 0.4146,
+   "chance_conjunta": 0.4146,
+   "n_juntos": 42
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Robert Williams III",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.597,
+     "origem": "leitura",
+     "pid": 1629057
+    }
+   ],
+   "chance_independente": 0.3391,
+   "chance_conjunta": 0.3719,
+   "n_juntos": 42
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.599,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Robert Williams III",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.597,
+     "origem": "leitura",
+     "pid": 1629057
+    }
+   ],
+   "chance_independente": 0.3576,
+   "chance_conjunta": 0.3576,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "atl-por",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.599,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3402,
+   "chance_conjunta": 0.3402,
+   "n_juntos": 1
+  }
+ ]
+}

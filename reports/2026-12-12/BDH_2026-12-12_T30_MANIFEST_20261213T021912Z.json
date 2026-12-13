@@ -1,0 +1,40 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-12",
+ "generated_at_utc": "2026-12-13T02:19:12.987711+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T021911Z_722828a6",
+ "rec_dir": "records/prospective/2026-12-12/20261213T021834Z",
+ "games_in_calendar": 2,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910096",
+   "matchup": "DEN@UTA",
+   "start_utc": "2026-12-13T02:30:00+00:00",
+   "start_sp": "2026-12-12 23:30",
+   "t60_due_sp": "22:30",
+   "file": "BDH_2026-12-12_DEN-UTA_espn401910096_T30_20261213T021912Z.html",
+   "sha256": "f886424bd64d76e49f6f66b5d1a0b180ba6aa16d1f85dc9c41406a7a53d36ba0",
+   "players": 21,
+   "generated_at_utc": "2026-12-13T02:19:13.258171+00:00",
+   "minutes_before_tip": 10.8
+  },
+  {
+   "game_id": "espn:401910097",
+   "matchup": "ATL@POR",
+   "start_utc": "2026-12-13T03:00:00+00:00",
+   "start_sp": "2026-12-13 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-12-12_ATL-POR_espn401910097_T30_20261213T021912Z.html",
+   "sha256": "50f0286d64fb5efad6cce6b1442aecf6e3aa37ef05c1952dd36e997329611de4",
+   "players": 23,
+   "generated_at_utc": "2026-12-13T02:19:13.540663+00:00",
+   "minutes_before_tip": 40.8
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-12 21:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49055544342"
+}
