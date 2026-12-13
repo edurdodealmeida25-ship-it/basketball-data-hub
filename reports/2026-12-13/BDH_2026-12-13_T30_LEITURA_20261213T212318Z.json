@@ -1,0 +1,964 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-13T21:23:43+00:00",
+ "pagina": "BDH_2026-12-13_T30_ENXUTO_20261213T212318Z.html",
+ "itens": [
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "Isaiah Joe",
+   "pid": 1630198,
+   "time": "DET",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "motor",
+   "chance": 65.6,
+   "odd": "1,53",
+   "forca": "forte",
+   "pontos": 6.0,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 3,8 cestas de 3 por jogo, contra 3,0 na temporada, em 33 min (temporada 25) — origem: não explicada; minutos 25 → 33, 3PA 7,7 → 8,8, 3PA por minuto 0,310 → 0,270, 3P% 39% → 43%.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Paul Reed, Cade Cunningham fora, o volume dele muda (+0,8 arremessos, +3,2 min)."
+   ],
+   "fatores": [
+    "Sustentação forte na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Concessão coletiva: IND é o 9º que mais cede em bolas de 3.",
+    "Projeção 3,2 com folga de 28% para a linha.",
+    "Redistribuição: +0,3 bolas de 3 com Paul Reed, Cade Cunningham fora."
+   ],
+   "contra": [
+    "Contra IND: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Paul Reed",
+      "jogos_sem": 2,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.35,
+       "fga": 1.45,
+       "fg3a": 1.55,
+       "fta": -0.64,
+       "m": 0.0
+      },
+      "ajustado": {
+       "mins": 1.68,
+       "fga": 0.33,
+       "fg3a": 0.35,
+       "fta": -0.15,
+       "m": 0.0
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 8,
+      "jogos_com": 5,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.23,
+       "fga": 4.18,
+       "fg3a": 3.4,
+       "fta": -0.42,
+       "m": 2.6
+      },
+      "ajustado": {
+       "mins": 1.5,
+       "fga": 0.51,
+       "fg3a": 0.42,
+       "fta": -0.05,
+       "m": 0.32
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.2,
+    "delta_fga": 0.8,
+    "delta_metrica": 0.32,
+    "projecao_original": 3.2,
+    "projecao_redistribuida": 3.5,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 33.2,
+    "chance_original": 0.656,
+    "chance_redistribuida": 0.715,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Paul Reed, Cade Cunningham fora: +3,2 min e +0,8 arremessos por jogo para ele (2 jogos sem; 8 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 3,2 → 3,5 (+0,3); chance na linha 66% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "Ivica Zubac",
+   "pid": 1627826,
+   "time": "IND",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 66.5,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 27 min projetados; nas últimas 5 atuações faz 11,2 rebotes por jogo, contra 10,0 na temporada, em 28 min (temporada 25) — origem: minutos; minutos 25 → 28, rebotes por 36 min 14,3 → 14,5, % dos rebotes do time 23% → 27%.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (+0,7 arremessos, +1,6 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra DET: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: DET é o 2º que mais cede em rebotes.",
+    "Projeção 10,5 com folga de 24% para a linha.",
+    "Redistribuição: +1,0 rebotes com Tyrese Haliburton, Quenton Jackson fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 13,
+      "jogos_com": 6,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.26,
+       "fga": 1.96,
+       "fg3a": 0.0,
+       "fta": -0.56,
+       "m": -0.73
+      },
+      "ajustado": {
+       "mins": 0.06,
+       "fga": 0.42,
+       "fg3a": 0.0,
+       "fta": -0.12,
+       "m": -0.16
+      },
+      "encolhimento": 0.722,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 3,
+      "jogos_com": 16,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.81,
+       "fga": 0.98,
+       "fg3a": 0.0,
+       "fta": 1.25,
+       "m": 4.35
+      },
+      "ajustado": {
+       "mins": 1.53,
+       "fga": 0.26,
+       "fg3a": 0.0,
+       "fta": 0.33,
+       "m": 1.14
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.6,
+    "delta_fga": 0.7,
+    "delta_metrica": 0.98,
+    "projecao_original": 10.5,
+    "projecao_redistribuida": 11.5,
+    "minutos_original": 27.0,
+    "minutos_redistribuidos": 28.6,
+    "chance_original": 0.665,
+    "chance_redistribuida": 0.758,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +1,6 min e +0,7 arremessos por jogo para ele (13 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 10,5 → 11,5 (+1,0); chance na linha 66% → 76%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "Isaiah Joe",
+   "pid": 1630198,
+   "time": "DET",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 14.5,
+   "origem": "motor",
+   "chance": 62.5,
+   "odd": "1,60",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 17,8 pontos por jogo, contra 14,8 na temporada, em 33 min (temporada 25) — origem: minutos; minutos 25 → 33, FGA 10,8 → 12,6, FTA 2,5 → 2,6, TS% 62% → 65%.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Paul Reed, Cade Cunningham fora, o volume dele muda (+0,8 arremessos, +3,2 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Redistribuição: +1,0 pontos com Paul Reed, Cade Cunningham fora."
+   ],
+   "contra": [
+    "Contra IND: bateu em só 1 de 3 confrontos recentes.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Paul Reed",
+      "jogos_sem": 2,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.35,
+       "fga": 1.45,
+       "fg3a": 1.55,
+       "fta": -0.64,
+       "m": 0.18
+      },
+      "ajustado": {
+       "mins": 1.68,
+       "fga": 0.33,
+       "fg3a": 0.35,
+       "fta": -0.15,
+       "m": 0.04
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 8,
+      "jogos_com": 5,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.23,
+       "fga": 4.18,
+       "fg3a": 3.4,
+       "fta": -0.42,
+       "m": 7.88
+      },
+      "ajustado": {
+       "mins": 1.5,
+       "fga": 0.51,
+       "fg3a": 0.42,
+       "fta": -0.05,
+       "m": 0.97
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.2,
+    "delta_fga": 0.8,
+    "delta_metrica": 1.01,
+    "projecao_original": 15.7,
+    "projecao_redistribuida": 16.7,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 33.2,
+    "chance_original": 0.625,
+    "chance_redistribuida": 0.678,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Paul Reed, Cade Cunningham fora: +3,2 min e +0,8 arremessos por jogo para ele (2 jogos sem; 8 jogos sem na temporada, ajuste encolhido); projeção de pontos 15,7 → 16,7 (+1,0); chance na linha 62% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "time": "IND",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 13.5,
+   "origem": "leitura",
+   "chance": 54.8,
+   "odd": "1,84",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 31 min projetados; linha principal das casas 13,5 contra projeção 12,0 do motor (11% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (+0,6 arremessos, +0,4 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 12,0 com folga de 11% para a linha.",
+    "Redistribuição: −1,3 pontos com Tyrese Haliburton, Quenton Jackson fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo.",
+    "Zonas (proxy ESPN): 48% dos arremessos dele em zonas onde DET restringe."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 14,
+      "jogos_com": 6,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.46,
+       "fga": 5.45,
+       "fg3a": 3.14,
+       "fta": 1.5,
+       "m": 4.74
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 1.21,
+       "fg3a": 0.69,
+       "fta": 0.33,
+       "m": 1.05
+      },
+      "encolhimento": 0.737,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 3,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.3,
+       "fga": -2.33,
+       "fg3a": -2.98,
+       "fta": -1.63,
+       "m": -9.0
+      },
+      "ajustado": {
+       "mins": -0.34,
+       "fga": -0.61,
+       "fg3a": -0.78,
+       "fta": -0.43,
+       "m": -2.36
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.4,
+    "delta_fga": 0.6,
+    "delta_metrica": -1.31,
+    "projecao_original": 12.0,
+    "projecao_redistribuida": 10.7,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.4,
+    "chance_original": 0.548,
+    "chance_redistribuida": 0.628,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +0,4 min e +0,6 arremessos por jogo para ele (14 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de pontos 12,0 → 10,7 (−1,3); chance na linha 55% → 63%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "Kelly Oubre Jr.",
+   "pid": 1626162,
+   "time": "IND",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 69.9,
+   "odd": "1,66",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha principal das casas 1,5 contra projeção 0,9 do motor (40% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (+0,3 arremessos, +2,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 0,9 com folga de 40% para a linha.",
+    "Redistribuição: −0,4 assistências com Tyrese Haliburton, Quenton Jackson fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 15,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.07,
+       "fga": 0.33,
+       "fg3a": -0.92,
+       "fta": 1.26,
+       "m": -0.77
+      },
+      "ajustado": {
+       "mins": -0.24,
+       "fga": 0.08,
+       "fg3a": -0.21,
+       "fta": 0.28,
+       "m": -0.17
+      },
+      "encolhimento": 0.75,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 3,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 8.99,
+       "fga": 0.89,
+       "fg3a": 0.51,
+       "fta": 1.16,
+       "m": -0.82
+      },
+      "ajustado": {
+       "mins": 2.36,
+       "fga": 0.23,
+       "fg3a": 0.13,
+       "fta": 0.3,
+       "m": -0.22
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.1,
+    "delta_fga": 0.3,
+    "delta_metrica": -0.39,
+    "projecao_original": 0.9,
+    "projecao_redistribuida": 0.5,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 31.1,
+    "chance_original": 0.699,
+    "chance_redistribuida": 0.768,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +2,1 min e +0,3 arremessos por jogo para ele (15 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,9 → 0,5 (−0,4); chance na linha 70% → 77%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-ind",
+   "sigla": "DET@IND",
+   "jogador": "T.J. McConnell",
+   "pid": 204456,
+   "time": "IND",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "leitura",
+   "chance": 52.5,
+   "odd": "1,93",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 16 min projetados; linha principal das casas 8,5 contra projeção 7,3 do motor (14% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DET favorito por 1,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,7 posses).",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (−0,1 arremessos, +0,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 7,3 com folga de 14% para a linha.",
+    "Redistribuição: −0,6 pontos com Tyrese Haliburton, Quenton Jackson fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 75% dos arremessos dele em zonas onde DET cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 8,
+      "jogos_com": 3,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 3,
+      "jogos_com": 8,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.54,
+       "fga": -0.25,
+       "fg3a": 0.42,
+       "fta": 0.54,
+       "m": -2.21
+      },
+      "ajustado": {
+       "mins": 0.14,
+       "fga": -0.07,
+       "fg3a": 0.11,
+       "fta": 0.14,
+       "m": -0.58
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.1,
+    "delta_fga": -0.1,
+    "delta_metrica": -0.58,
+    "projecao_original": 7.3,
+    "projecao_redistribuida": 6.7,
+    "minutos_original": 16.0,
+    "minutos_redistribuidos": 16.1,
+    "chance_original": 0.525,
+    "chance_redistribuida": 0.558,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +0,1 min e −0,1 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de pontos 7,3 → 6,7 (−0,6); chance na linha 52% → 56%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Zion Williamson",
+   "pid": 1629627,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 20.5,
+   "origem": "motor",
+   "chance": 64.5,
+   "odd": "1,56",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Titular com 35 min projetados; nas últimas 5 atuações faz 27,4 pontos por jogo, contra 23,1 na temporada — origem: combinada (minutos + volume por minuto); FGA 14,1 → 16,2, FTA 7,6 → 8,0, TS% 66% → 69%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,8 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra SAC: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: SAC é o 2º que mais cede em pontos.",
+    "Projeção 24,1 com folga de 18% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 14.5,
+     "chance": 0.625,
+     "origem": "motor",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.41,
+   "chance_conjunta": 0.625,
+   "n_juntos": 84
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Ivica Zubac",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.665,
+     "origem": "motor",
+     "pid": 1627826
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.6990000000000001,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.4648,
+   "chance_conjunta": 0.515,
+   "n_juntos": 19
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.6990000000000001,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.4585,
+   "chance_conjunta": 0.4585,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 14.5,
+     "chance": 0.625,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.6990000000000001,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.4369,
+   "chance_conjunta": 0.4369,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Ivica Zubac",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.665,
+     "origem": "motor",
+     "pid": 1627826
+    }
+   ],
+   "chance_independente": 0.4362,
+   "chance_conjunta": 0.4362,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Ivica Zubac",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.665,
+     "origem": "motor",
+     "pid": 1627826
+    },
+    {
+     "jogador": "T.J. McConnell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.525,
+     "origem": "leitura",
+     "pid": 204456
+    }
+   ],
+   "chance_independente": 0.3491,
+   "chance_conjunta": 0.4177,
+   "n_juntos": 15
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.5479999999999999,
+     "origem": "leitura",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.6990000000000001,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.3831,
+   "chance_conjunta": 0.4158,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Ivica Zubac",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.665,
+     "origem": "motor",
+     "pid": 1627826
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 14.5,
+     "chance": 0.625,
+     "origem": "motor",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.4156,
+   "chance_conjunta": 0.4156,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.6990000000000001,
+     "origem": "leitura",
+     "pid": 1626162
+    },
+    {
+     "jogador": "T.J. McConnell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.525,
+     "origem": "leitura",
+     "pid": 204456
+    }
+   ],
+   "chance_independente": 0.367,
+   "chance_conjunta": 0.4051,
+   "n_juntos": 13
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Ivica Zubac",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 8.5,
+     "chance": 0.665,
+     "origem": "motor",
+     "pid": 1627826
+    },
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.5479999999999999,
+     "origem": "leitura",
+     "pid": 1629614
+    }
+   ],
+   "chance_independente": 0.3644,
+   "chance_conjunta": 0.3685,
+   "n_juntos": 19
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.5479999999999999,
+     "origem": "leitura",
+     "pid": 1629614
+    }
+   ],
+   "chance_independente": 0.3595,
+   "chance_conjunta": 0.3595,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "T.J. McConnell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.525,
+     "origem": "leitura",
+     "pid": 204456
+    }
+   ],
+   "chance_independente": 0.3444,
+   "chance_conjunta": 0.3444,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 14.5,
+     "chance": 0.625,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.5479999999999999,
+     "origem": "leitura",
+     "pid": 1629614
+    }
+   ],
+   "chance_independente": 0.3425,
+   "chance_conjunta": 0.3425,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 14.5,
+     "chance": 0.625,
+     "origem": "motor",
+     "pid": 1630198
+    },
+    {
+     "jogador": "T.J. McConnell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.525,
+     "origem": "leitura",
+     "pid": 204456
+    }
+   ],
+   "chance_independente": 0.3281,
+   "chance_conjunta": 0.3281,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "det-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.5479999999999999,
+     "origem": "leitura",
+     "pid": 1629614
+    },
+    {
+     "jogador": "T.J. McConnell",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.525,
+     "origem": "leitura",
+     "pid": 204456
+    }
+   ],
+   "chance_independente": 0.2877,
+   "chance_conjunta": 0.313,
+   "n_juntos": 58
+  }
+ ]
+}
