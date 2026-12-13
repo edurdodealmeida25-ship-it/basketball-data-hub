@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-13",
+ "generated_at_utc": "2026-12-13T21:42:52.105026+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261213T214250Z_f0240c0c",
+ "rec_dir": "records/prospective/2026-12-13/20261213T214210Z",
+ "games_in_calendar": 4,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910100",
+   "matchup": "DET@IND",
+   "start_utc": "2026-12-13T22:00:00+00:00",
+   "start_sp": "2026-12-13 19:00",
+   "t60_due_sp": "18:00",
+   "file": "BDH_2026-12-13_DET-IND_espn401910100_T15_20261213T214252Z.html",
+   "sha256": "904f05264020a587cd2c15f3ef0fa18cd2dbbf27cadb2a156e0d3499d358c1c8",
+   "players": 26,
+   "generated_at_utc": "2026-12-13T21:42:52.420575+00:00",
+   "minutes_before_tip": 17.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-13 16:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49167550599"
+}
