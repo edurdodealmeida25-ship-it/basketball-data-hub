@@ -1,0 +1,112 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-14",
+ "generated_at_utc": "2026-12-14T23:53:43.859172+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261214T235341Z_9c4dec5b",
+ "rec_dir": "records/prospective/2026-12-14/20261214T235227Z",
+ "games_in_calendar": 11,
+ "games_selected": 8,
+ "reports": [
+  {
+   "game_id": "espn:401910104",
+   "matchup": "TOR@CHA",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_TOR-CHA_espn401910104_T60_20261214T235343Z.html",
+   "sha256": "c9a70eb3a9059a691b2c884e0ef4bc43cfc9468d7958e4b9bbf1d1605316600e",
+   "players": 26,
+   "generated_at_utc": "2026-12-14T23:53:44.370815+00:00",
+   "minutes_before_tip": 6.3
+  },
+  {
+   "game_id": "espn:401910105",
+   "matchup": "BKN@DET",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_BKN-DET_espn401910105_T60_20261214T235343Z.html",
+   "sha256": "34e044824f3a5abb523a87a76a6d1b0e4e7442acc033834946b1e8ccd8fbe884",
+   "players": 27,
+   "generated_at_utc": "2026-12-14T23:53:44.887675+00:00",
+   "minutes_before_tip": 6.3
+  },
+  {
+   "game_id": "espn:401910106",
+   "matchup": "PHI@ORL",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_PHI-ORL_espn401910106_T60_20261214T235343Z.html",
+   "sha256": "412476d0b4518fd20189717ee0838e5066f1d32243e6a3ba8a7e40eb19748b5e",
+   "players": 25,
+   "generated_at_utc": "2026-12-14T23:53:45.372096+00:00",
+   "minutes_before_tip": 6.2
+  },
+  {
+   "game_id": "espn:401910107",
+   "matchup": "WAS@BOS",
+   "start_utc": "2026-12-15T00:30:00+00:00",
+   "start_sp": "2026-12-14 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-14_WAS-BOS_espn401910107_T60_20261214T235343Z.html",
+   "sha256": "75e928105fb4ee5106f7e57e8a13092b72ef5ccce57b451c74aeca52b7712abc",
+   "players": 26,
+   "generated_at_utc": "2026-12-14T23:53:45.879214+00:00",
+   "minutes_before_tip": 36.2
+  },
+  {
+   "game_id": "espn:401910108",
+   "matchup": "MIA@CHI",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_MIA-CHI_espn401910108_T60_20261214T235343Z.html",
+   "sha256": "dfa6b44df3d20486af7fd998812f53a63e4cabb05a6f4005c465459b6ea47017",
+   "players": 26,
+   "generated_at_utc": "2026-12-14T23:53:46.407278+00:00",
+   "minutes_before_tip": 66.2
+  },
+  {
+   "game_id": "espn:401910109",
+   "matchup": "MIL@DAL",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_MIL-DAL_espn401910109_T60_20261214T235343Z.html",
+   "sha256": "c829eae11144ed345c64a80ca7cb24437a3184dafe738b20f9c83b5394a3ac07",
+   "players": 26,
+   "generated_at_utc": "2026-12-14T23:53:46.908172+00:00",
+   "minutes_before_tip": 66.2
+  },
+  {
+   "game_id": "espn:401910110",
+   "matchup": "GSW@MEM",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_GSW-MEM_espn401910110_T60_20261214T235343Z.html",
+   "sha256": "1a58f84ba35834389764e11b5467f42b0d57c1d6c0ccbb2978301129339170d4",
+   "players": 28,
+   "generated_at_utc": "2026-12-14T23:53:47.435972+00:00",
+   "minutes_before_tip": 66.2
+  },
+  {
+   "game_id": "espn:401910111",
+   "matchup": "NYK@HOU",
+   "start_utc": "2026-12-15T01:30:00+00:00",
+   "start_sp": "2026-12-14 22:30",
+   "t60_due_sp": "21:30",
+   "file": "BDH_2026-12-14_NYK-HOU_espn401910111_T60_20261214T235343Z.html",
+   "sha256": "ab64a949a3712c04aaed3716f0819e545e632a107b0cad0db0ea7f2412f74a5b",
+   "players": 28,
+   "generated_at_utc": "2026-12-14T23:53:47.971984+00:00",
+   "minutes_before_tip": 96.2
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-14 18:45",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49423341339"
+}
