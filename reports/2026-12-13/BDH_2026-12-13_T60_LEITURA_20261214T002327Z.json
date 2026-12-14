@@ -1,0 +1,534 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-14T00:23:53+00:00",
+ "pagina": "BDH_2026-12-13_T60_ENXUTO_20261214T002327Z.html",
+ "itens": [
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Zion Williamson",
+   "pid": 1629627,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 20.5,
+   "origem": "motor",
+   "chance": 64.5,
+   "odd": "1,56",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Titular com 35 min projetados; nas últimas 5 atuações faz 27,4 pontos por jogo, contra 23,1 na temporada — origem: combinada (minutos + volume por minuto); FGA 14,1 → 16,2, FTA 7,6 → 8,0, TS% 66% → 69%.",
+    "Roteiro provável: NOP favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,8 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra SAC: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: SAC é o 2º que mais cede em pontos.",
+    "Projeção 24,1 com folga de 18% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Domantas Sabonis",
+   "pid": 1627734,
+   "time": "SAC",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 4.5,
+   "origem": "motor",
+   "chance": 58.4,
+   "odd": "1,72",
+   "forca": "fraca",
+   "pontos": 1.0,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 3,2 assistências por jogo, contra 5,0 na temporada, em 28 min (temporada 32) — origem: volume; minutos 32 → 28, assistências por 36 min 5,6 → 4,2, FG% dos companheiros 43% → 42%.",
+    "Roteiro provável: NOP favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,8 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor."
+   ],
+   "contra": [
+    "Contra NOP: bateu em só 1 de 3 confrontos recentes.",
+    "Projeção 4,5 colada na linha 4,5 (folga 0%).",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 7,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.61,
+       "fga": 0.07,
+       "fg3a": -0.37,
+       "fta": -1.24,
+       "m": 0.21
+      },
+      "ajustado": {
+       "mins": 2.69,
+       "fga": 0.04,
+       "fg3a": -0.22,
+       "fta": -0.72,
+       "m": 0.12
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.7,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.12,
+    "projecao_original": 4.5,
+    "projecao_redistribuida": 4.6,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 32.7,
+    "chance_original": 0.584,
+    "chance_redistribuida": 0.563,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: +2,7 min e +0,0 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de assistências 4,5 → 4,6 (+0,1); chance na linha 58% → 56%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Domantas Sabonis",
+   "pid": 1627734,
+   "time": "SAC",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "origem": "leitura",
+   "chance": 78.7,
+   "odd": "1,33",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 30 min projetados; linha principal das casas 0,5 contra projeção 0,2 do motor (60% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: NOP favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,8 posses).",
+    "Com Keegan Murray fora, o volume dele muda (+0,0 arremessos, +2,7 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 0,2 com folga de 60% para a linha.",
+    "Redistribuição: −0,1 bolas de 3 com Keegan Murray fora."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 51% dos arremessos dele em zonas onde NOP cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 7,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.61,
+       "fga": 0.07,
+       "fg3a": -0.37,
+       "fta": -1.24,
+       "m": -0.12
+      },
+      "ajustado": {
+       "mins": 2.69,
+       "fga": 0.04,
+       "fg3a": -0.22,
+       "fta": -0.72,
+       "m": -0.07
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.7,
+    "delta_fga": 0.0,
+    "delta_metrica": -0.07,
+    "projecao_original": 0.2,
+    "projecao_redistribuida": 0.1,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 32.7,
+    "chance_original": 0.787,
+    "chance_redistribuida": 0.799,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: +2,7 min e +0,0 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 0,2 → 0,1 (−0,1); chance na linha 79% → 80%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Derik Queen",
+   "pid": 1642852,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "leitura",
+   "chance": 53.5,
+   "odd": "2,00",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 10,5 contra projeção 12,0 do motor (14% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: NOP favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,8 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 12,0 com folga de 14% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo.",
+    "Zonas (proxy ESPN): 45% dos arremessos dele em zonas onde SAC cede."
+   ],
+   "contra": [
+    "Minutos de reserva (21 projetados): volume instável."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nop-sac",
+   "sigla": "NOP@SAC",
+   "jogador": "Zach LaVine",
+   "pid": 203897,
+   "time": "SAC",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 70.5,
+   "odd": "1,87",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 2,5 contra projeção 4,0 do motor (60% de folga) e 10 de 10 na direção.",
+    "Roteiro provável: NOP favorito por 5,5 pontos no handicap; ritmo esperado acima da média da liga (101,8 posses).",
+    "Com Keegan Murray fora, o volume dele muda (+0,2 arremessos, −0,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Projeção 4,0 com folga de 60% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Redistribuição: −0,7 rebotes com Keegan Murray fora."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 7,
+      "jogos_com": 9,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.55,
+       "fga": 0.54,
+       "fg3a": 0.56,
+       "fta": 1.87,
+       "m": -1.59
+      },
+      "ajustado": {
+       "mins": -0.23,
+       "fga": 0.22,
+       "fg3a": 0.23,
+       "fta": 0.76,
+       "m": -0.65
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.2,
+    "delta_fga": 0.2,
+    "delta_metrica": -0.65,
+    "projecao_original": 4.0,
+    "projecao_redistribuida": 3.4,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 31.8,
+    "chance_original": 0.705,
+    "chance_redistribuida": 0.591,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: −0,2 min e +0,2 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de rebotes 4,0 → 3,4 (−0,7); chance na linha 70% → 59%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 0.5,
+     "chance": 0.787,
+     "origem": "leitura",
+     "pid": 1627734
+    },
+    {
+     "jogador": "Zach LaVine",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.705,
+     "origem": "leitura",
+     "pid": 203897
+    }
+   ],
+   "chance_independente": 0.5548,
+   "chance_conjunta": 0.5118,
+   "n_juntos": 31
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 0.5,
+     "chance": 0.787,
+     "origem": "leitura",
+     "pid": 1627734
+    }
+   ],
+   "chance_independente": 0.5076,
+   "chance_conjunta": 0.5076,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.584,
+     "origem": "motor",
+     "pid": 1627734
+    },
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 0.5,
+     "chance": 0.787,
+     "origem": "leitura",
+     "pid": 1627734
+    }
+   ],
+   "chance_independente": 0.4596,
+   "chance_conjunta": 0.4814,
+   "n_juntos": 41
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Zach LaVine",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.705,
+     "origem": "leitura",
+     "pid": 203897
+    }
+   ],
+   "chance_independente": 0.4547,
+   "chance_conjunta": 0.4547,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 0.5,
+     "chance": 0.787,
+     "origem": "leitura",
+     "pid": 1627734
+    },
+    {
+     "jogador": "Derik Queen",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.535,
+     "origem": "leitura",
+     "pid": 1642852
+    }
+   ],
+   "chance_independente": 0.421,
+   "chance_conjunta": 0.421,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.584,
+     "origem": "motor",
+     "pid": 1627734
+    },
+    {
+     "jogador": "Zach LaVine",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.705,
+     "origem": "leitura",
+     "pid": 203897
+    }
+   ],
+   "chance_independente": 0.4117,
+   "chance_conjunta": 0.3831,
+   "n_juntos": 31
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Derik Queen",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.535,
+     "origem": "leitura",
+     "pid": 1642852
+    },
+    {
+     "jogador": "Zach LaVine",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.705,
+     "origem": "leitura",
+     "pid": 203897
+    }
+   ],
+   "chance_independente": 0.3772,
+   "chance_conjunta": 0.3772,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.584,
+     "origem": "motor",
+     "pid": 1627734
+    }
+   ],
+   "chance_independente": 0.3767,
+   "chance_conjunta": 0.3767,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.645,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Derik Queen",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.535,
+     "origem": "leitura",
+     "pid": 1642852
+    }
+   ],
+   "chance_independente": 0.3451,
+   "chance_conjunta": 0.3644,
+   "n_juntos": 83
+  },
+  {
+   "jogo": "nop-sac",
+   "pernas": [
+    {
+     "jogador": "Domantas Sabonis",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.584,
+     "origem": "motor",
+     "pid": 1627734
+    },
+    {
+     "jogador": "Derik Queen",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.535,
+     "origem": "leitura",
+     "pid": 1642852
+    }
+   ],
+   "chance_independente": 0.3124,
+   "chance_conjunta": 0.3124,
+   "n_juntos": 2
+  }
+ ]
+}
