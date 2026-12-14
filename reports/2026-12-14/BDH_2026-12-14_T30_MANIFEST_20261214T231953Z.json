@@ -1,0 +1,52 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-14",
+ "generated_at_utc": "2026-12-14T23:19:53.134218+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261214T231951Z_3636090f",
+ "rec_dir": "records/prospective/2026-12-14/20261214T231903Z",
+ "games_in_calendar": 11,
+ "games_selected": 3,
+ "reports": [
+  {
+   "game_id": "espn:401910104",
+   "matchup": "TOR@CHA",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_TOR-CHA_espn401910104_T30_20261214T231953Z.html",
+   "sha256": "ab74e1868805638580eca1945a1e4eeffd1d2e5160b5cbe807f63cce4caccbc8",
+   "players": 26,
+   "generated_at_utc": "2026-12-14T23:19:53.444195+00:00",
+   "minutes_before_tip": 40.1
+  },
+  {
+   "game_id": "espn:401910105",
+   "matchup": "BKN@DET",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_BKN-DET_espn401910105_T30_20261214T231953Z.html",
+   "sha256": "2d20f2aea09f439ed31afa93658086d1a62ac4ba41b3cf9c88782b082663868e",
+   "players": 27,
+   "generated_at_utc": "2026-12-14T23:19:53.756643+00:00",
+   "minutes_before_tip": 40.1
+  },
+  {
+   "game_id": "espn:401910106",
+   "matchup": "PHI@ORL",
+   "start_utc": "2026-12-15T00:00:00+00:00",
+   "start_sp": "2026-12-14 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-14_PHI-ORL_espn401910106_T30_20261214T231953Z.html",
+   "sha256": "d9df856e149faf11c433078169b344f9d4d0b3c7bc914559498780ace4e8646a",
+   "players": 25,
+   "generated_at_utc": "2026-12-14T23:19:54.050508+00:00",
+   "minutes_before_tip": 40.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-14 18:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49417802481"
+}
