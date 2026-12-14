@@ -65,3 +65,30 @@ target_date,jogo,jogador,mk,lado,linha,odd,dec_banca,min_prev,min_real,valor,res
 2026-12-12,atl-por,Scoot Henderson,reb,Over,2.5,"1,74",,28.0,25.3,3.0,ganhou,,
 2026-12-12,atl-por,Robert Williams III,ast,Under,1.5,"1,53",,17.0,12.6,1.0,ganhou,,
 2026-12-12,atl-por,Robert Williams III,pts,Under,6.5,"1,80",,17.0,12.6,0.0,ganhou,,
+2026-12-13,bos-bkn,Danny Wolf,reb,Over,5.5,"1,73",cortada,26.0,32.3,6.0,ganhou,,
+2026-12-13,bos-bkn,Egor Dëmin,pts,Under,11.5,"1,63",condicional,20.0,17.2,10.0,ganhou,,
+2026-12-13,bos-bkn,Mitchell Robinson,reb,Under,8.5,"2,10",,19.0,27.6,7.0,ganhou,,
+2026-12-13,bos-bkn,Mitchell Robinson,pts,Under,7.5,"2,05",,19.0,27.6,7.0,ganhou,,
+2026-12-13,bos-bkn,Jordan Walsh,reb,Under,3.5,"1,88",,14.0,13.5,3.0,ganhou,,
+2026-12-13,tor-okc,Scottie Barnes,ast,Over,5.5,"1,80",aprovada,37.0,34.7,6.0,ganhou,,
+2026-12-13,tor-okc,RJ Barrett,ast,Over,3.5,"1,73",cortada,33.0,29.4,5.0,ganhou,,
+2026-12-13,tor-okc,Ja'Kobe Walter,fg3m,Under,2.5,"1,62",,31.0,35.8,3.0,perdeu,desfalque_inesperado,Collin Murray-Boyles não jogou; 35.8 min de 31.0
+2026-12-13,tor-okc,Jakob Poeltl,ast,Over,1.5,"1,68",,28.0,33.2,1.0,perdeu,volume,volume por minuto -60% contra a temporada
+2026-12-13,tor-okc,Ajay Mitchell,fg3m,Over,0.5,"1,50",,32.0,34.8,1.0,ganhou,,
+2026-12-13,det-ind,Isaiah Joe,fg3m,Over,2.5,"1,53",condicional,30.0,32.1,1.0,perdeu,volume,volume por minuto -40% contra a temporada
+2026-12-13,det-ind,Ivica Zubac,reb,Over,8.5,"1,51",condicional,27.0,35.8,16.0,ganhou,,
+2026-12-13,det-ind,Isaiah Joe,pts,Over,14.5,"1,60",cortada,30.0,32.1,5.0,perdeu,volume,volume por minuto -42% contra a temporada
+2026-12-13,det-ind,Andrew Nembhard,pts,Under,13.5,"1,84",,31.0,37.6,11.0,ganhou,,
+2026-12-13,det-ind,Kelly Oubre Jr.,ast,Under,1.5,"1,66",,29.0,31.0,2.0,perdeu,volume,volume por minuto +59% contra a temporada
+2026-12-13,det-ind,T.J. McConnell,pts,Under,8.5,"1,93",,16.0,18.1,8.0,ganhou,,
+2026-12-13,hou-chi,Jalen Smith,ast,Over,1.5,"1,74",,25.0,24.5,4.0,ganhou,,
+2026-12-13,hou-chi,Jalen Smith,fg3m,Over,1.5,"1,69",,25.0,24.5,0.0,perdeu,volume,volume por minuto -43% contra a temporada
+2026-12-13,hou-chi,Matas Buzelis,fg3m,Over,1.5,"1,56",,28.0,37.0,3.0,ganhou,,
+2026-12-13,lac-sas,Devin Vassell,fg3m,Over,1.5,"1,53",,32.0,37.9,2.0,ganhou,,
+2026-12-13,lac-sas,Luke Kornet,reb,Under,6.5,"2,10",,15.0,11.3,0.0,ganhou,,
+2026-12-13,lac-sas,Luke Kornet,pts,Under,7.5,"1,98",,15.0,11.3,0.0,ganhou,,
+2026-12-13,nop-sac,Zion Williamson,pts,Over,20.5,"1,56",condicional,35.0,35.5,23.0,ganhou,,
+2026-12-13,nop-sac,Domantas Sabonis,ast,Under,4.5,"1,72",cortada,30.0,18.6,1.0,ganhou,,
+2026-12-13,nop-sac,Domantas Sabonis,fg3m,Under,0.5,"1,31",,30.0,18.6,0.0,ganhou,,
+2026-12-13,nop-sac,Derik Queen,pts,Over,10.5,"1,91",,21.0,28.5,14.0,ganhou,,
+2026-12-13,nop-sac,Zach LaVine,reb,Over,2.5,"1,77",,32.0,32.3,8.0,ganhou,,
