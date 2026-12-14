@@ -71,3 +71,11 @@ target_date,hyp,reading,n,value
 2026-12-12,H14,2 seleção(ões) de alta em ambiente reduzido; 2 acerto(s),2,1.0
 2026-12-12,H15,em 0 de 3 seleções o ambiente desviou no mesmo sentido do resultado,3,0.0
 2026-12-12,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),1,1.0
+2026-12-13,H9,0 dessas com alta apoiada em mais minutos (função/rotação); 0 acerto(s),0,
+2026-12-13,H10,sem seleções de rebotes,0,
+2026-12-13,H11,volume e conversão do time explicam 21% do desvio; participação (proxy) 55%,2,0.21097620197987466
+2026-12-13,H12,1 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos: RJ Barrett assistências,2,0.5
+2026-12-13,H13,"3 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Jaylin Williams (OKC), Ja'Kobi Gillespie (SAS), Zach LaVine (SAC); efeito nos companheiros no bloco 4",3,3.0
+2026-12-13,H14,1 seleção(ões) de alta em ambiente reduzido; 1 acerto(s),1,1.0
+2026-12-13,H15,em 0 de 2 seleções o ambiente desviou no mesmo sentido do resultado,2,0.0
+2026-12-13,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),1,1.0
