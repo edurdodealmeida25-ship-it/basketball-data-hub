@@ -1,0 +1,52 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-14",
+ "generated_at_utc": "2026-12-15T00:38:36.392426+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261215T003834Z_ae3819c5",
+ "rec_dir": "records/prospective/2026-12-14/20261215T003752Z",
+ "games_in_calendar": 7,
+ "games_selected": 3,
+ "reports": [
+  {
+   "game_id": "espn:401910108",
+   "matchup": "MIA@CHI",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_MIA-CHI_espn401910108_T15_20261215T003836Z.html",
+   "sha256": "23aa4089e78e2edd53221e74725318b681eddfb19bc7850dc32c6f3340426e34",
+   "players": 26,
+   "generated_at_utc": "2026-12-15T00:38:36.745083+00:00",
+   "minutes_before_tip": 21.4
+  },
+  {
+   "game_id": "espn:401910109",
+   "matchup": "MIL@DAL",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_MIL-DAL_espn401910109_T15_20261215T003836Z.html",
+   "sha256": "a0593d4258acb04ba9c9bce4d6dbf25cd3d2db99db1e01c7a2a7fd4b3bfd2f2e",
+   "players": 26,
+   "generated_at_utc": "2026-12-15T00:38:37.056552+00:00",
+   "minutes_before_tip": 21.4
+  },
+  {
+   "game_id": "espn:401910110",
+   "matchup": "GSW@MEM",
+   "start_utc": "2026-12-15T01:00:00+00:00",
+   "start_sp": "2026-12-14 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-14_GSW-MEM_espn401910110_T15_20261215T003836Z.html",
+   "sha256": "6d9b4b613111189197c648a4bfaf0f9394c9450c3464a3dce698541618641083",
+   "players": 28,
+   "generated_at_utc": "2026-12-15T00:38:37.385463+00:00",
+   "minutes_before_tip": 21.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-14 19:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49430544709"
+}
