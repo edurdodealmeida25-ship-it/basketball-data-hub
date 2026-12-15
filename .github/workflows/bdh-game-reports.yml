@@ -1,35 +1,62 @@
 name: BDH game reports
 on: workflow_dispatch
 permissions:
-  contents: write
-concurrency: bdh-preliminar-odds-20261215
+  contents: read
 jobs:
   preco:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          sparse-checkout: ops
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: bdh/prospective-records
-          path: records
-          sparse-checkout: |
-            reports/2026-12-15
-            ops
-      - run: python3 -m pip install pandas==2.2.3 numpy==2.2.6
-      - name: Consultar somente a prévia registrada
+      - name: NBA 15 de dezembro
         env:
           ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
         run: |
-          python3 ops/odds_br.py coletar --out records/reports/2026-12-15 --mode PRELIMINAR --ledger records/ops/oddsbr_usage.csv
-      - name: Registrar somente preços e consumo
-        working-directory: records
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,urllib.error,datetime as dt,gzip,re
+          key=os.environ['ODDS_API_NET_KEY']
+          assert key
+          def get(path,**params):
+              url='https://api.odds-api.net/v1/'+path+'?'+urllib.parse.urlencode(params)
+              req=urllib.request.Request(url,headers={'X-API-Key':key,'accept':'application/json','User-Agent':'bdh-odds-br'})
+              try:
+                  with urllib.request.urlopen(req,timeout=100) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print('HTTP',e.code,str(e.read(350)).replace(key,'***'))
+                  raise
+          def ts(v):return int(dt.datetime.fromisoformat(v+'+00:00').timestamp())
+          events=get('events',sport='basketball',league='NBA',start_from=ts('2026-12-16T00:00'),start_to=ts('2026-12-16T06:00'),limit=100,include_bookmaker_ids='true')['items']
+          print('events',len(events))
+          assert 0<len(events)<=2
+          out=[]
+          for ev in events:
+              eid=str(ev['event_id'])
+              assert re.fullmatch('[a-zA-Z0-9_-]+',eid)
+              data=get('events/'+eid+'/odds/snapshot',price_fields='all')
+              print(ev['home_team'],list(data.keys()),len(data['items']),len(ev.get('bookmakers',{})),len(set(x.get('bookmaker') for x in data['items'])))
+              out.append(dict(at=dt.datetime.now(dt.timezone.utc).isoformat(),event=ev,data=data))
+          with gzip.open('market.gz','wt') as f:json.dump(out,f)
+          PY
+      - name: Proteger cotações
         run: |
-          git config user.name github-actions[bot]
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add ops/oddsbr_usage.csv reports/2026-12-15/BDH_2026-12-15_PRELIMINAR_ODDSBR_*
-          git diff --cached --quiet || git commit -m "Registrar preços da prévia NBA de 15/12 sem alterar projeções"
-          git push origin HEAD:bdh/prospective-records
+          cat > export.pub <<'EOF'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuWbXi29vY8+zVPGV/T+3
+          b6Oz5fx7HOMekK0l1z5LD1mcVY93koxxVCiQbhey0nRMJ1BUiNZPEA5E27fXhfOq
+          a166CY0f/HvfpkLLFdEF+eHOqtMqcprORicCz2MV+UjdLKuL02KEdBa0C9ZOl9q5
+          vYpWJo8MGbpSZ2Q5IiTuHnRxeIJXaPBToTG8bISiNcHotL1kQOBS5lrskBbH3n5Q
+          FmTBopSmJnaWdr0eR1E7yTF44i+ss+dKV2wzWlJjWdFBFL3xLspj3QgUGRXdgx2N
+          r1JKp/Lcm87WE9SmMh9JOUvB7woIdnXaPztS78aYaT1P5U0xA5Fmi/UjmUTUsAVR
+          PLu4fFYeOaY2QKad2OI7epfWM/2Cxr+X0RajdlphWQASx5fnBY5uPB4kQmxWNuwe
+          DUj5elOGRc0DJ2mubfcDKqZ49sij35jv/D5mRQXjonH9g6SRT9BNml/ifasodk92
+          x+d98ISNMLaHhj9UkVxXm+4vhhEOg4nuRGwLd6aIlbrpAgMBAAE=
+          -----END PUBLIC KEY-----
+          EOF
+          openssl rand -hex 32 > pass
+          openssl enc -aes-256-cbc -salt -pbkdf2 -in market.gz -out market.enc -pass file:pass
+          openssl pkeyutl -encrypt -pubin -inkey export.pub -in pass -out key.enc -pkeyopt rsa_padding_mode:oaep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba15
+          path: '*.enc'
+          retention-days: 1
