@@ -1,0 +1,28 @@
+{
+ "mode": "T15",
+ "target_date": "2026-12-14",
+ "generated_at_utc": "2026-12-15T00:13:34.611345+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261215T001332Z_020eb1c7",
+ "rec_dir": "records/prospective/2026-12-14/20261215T001232Z",
+ "games_in_calendar": 8,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910107",
+   "matchup": "WAS@BOS",
+   "start_utc": "2026-12-15T00:30:00+00:00",
+   "start_sp": "2026-12-14 21:30",
+   "t60_due_sp": "20:30",
+   "file": "BDH_2026-12-14_WAS-BOS_espn401910107_T15_20261215T001334Z.html",
+   "sha256": "7ae6590e8e1ed08aa8bca58df92b3f0ad68dde1384d0738e4163e9d594447ab6",
+   "players": 26,
+   "generated_at_utc": "2026-12-15T00:13:35.016315+00:00",
+   "minutes_before_tip": 16.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-14 19:00",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49426600441"
+}
