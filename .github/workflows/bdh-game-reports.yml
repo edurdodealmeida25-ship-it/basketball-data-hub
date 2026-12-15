@@ -5,7 +5,7 @@ permissions:
 jobs:
   preco:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - name: NBA 15 de dezembro
         env:
@@ -32,9 +32,20 @@ jobs:
           for ev in events:
               eid=str(ev['event_id'])
               assert re.fullmatch('[a-zA-Z0-9_-]+',eid)
-              data=get('events/'+eid+'/odds/snapshot',price_fields='all')
-              print(ev['home_team'],list(data.keys()),len(data['items']),len(ev.get('bookmakers',{})),len(set(x.get('bookmaker') for x in data['items'])))
-              out.append(dict(at=dt.datetime.now(dt.timezone.utc).isoformat(),event=ev,data=data))
+              import time
+              params=dict(price_fields='all')
+              seen=set()
+              for n in range(85):
+                  time.sleep(1.15)
+                  data=get('events/'+eid+'/odds/snapshot',**params)
+                  print(eid,n,len(data['items']),data['complete'],flush=True)
+                  out.append(dict(at=dt.datetime.now(dt.timezone.utc).isoformat(),event=ev,data=data))
+                  if data['complete']:break
+                  c=data['next_cursor']
+                  assert c and c not in seen
+                  seen.add(c)
+                  params['cursor']=c
+              assert data['complete']
           with gzip.open('market.gz','wt') as f:json.dump(out,f)
           PY
       - name: Proteger cotações
