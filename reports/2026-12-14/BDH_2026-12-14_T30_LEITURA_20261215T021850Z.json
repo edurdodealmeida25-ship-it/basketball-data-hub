@@ -1,0 +1,398 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-15T02:19:18+00:00",
+ "pagina": "BDH_2026-12-14_T30_ENXUTO_20261215T021850Z.html",
+ "itens": [
+  {
+   "jogo": "nop-lal",
+   "sigla": "NOP@LAL",
+   "jogador": "Saddiq Bey",
+   "pid": 1630180,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 15.5,
+   "origem": "motor",
+   "chance": 64.0,
+   "odd": "1,57",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Rotação principal com 28 min projetados; nas últimas 5 atuações faz 11,4 pontos por jogo, contra 14,6 na temporada, em 27 min (temporada 30) — origem: volume; minutos 30 → 27, FGA 12,0 → 9,2, FTA 3,3 → 2,6, TS% 54% → 55%.",
+    "Roteiro provável: LAL favorito por 7,5 pontos no handicap; ritmo esperado acima da média da liga (102,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva: LAL é o 10º que menos cede em pontos.",
+    "Projeção 13,4 com folga de 14% para a linha."
+   ],
+   "contra": [
+    "Contra LAL: bateu em só 0 de 3 confrontos recentes.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nop-lal",
+   "sigla": "NOP@LAL",
+   "jogador": "Quentin Grimes",
+   "pid": 1629656,
+   "time": "LAL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 72.6,
+   "odd": "1,57",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 30 min projetados; linha principal das casas 2,5 contra projeção 1,9 do motor (24% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 7,5 pontos no handicap; ritmo esperado acima da média da liga (102,4 posses).",
+    "Com Luka Dončić fora, o volume dele muda (+2,4 arremessos, +3,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,9 com folga de 24% para a linha.",
+    "Redistribuição: −0,2 bolas de 3 com Luka Dončić fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Luka Dončić",
+      "jogos_sem": 3,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 8.96,
+       "fga": 7.09,
+       "fg3a": 0.86,
+       "fta": 5.82,
+       "m": -0.51
+      },
+      "ajustado": {
+       "mins": 3.02,
+       "fga": 2.39,
+       "fg3a": 0.29,
+       "fta": 1.97,
+       "m": -0.17
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 2.4,
+    "delta_metrica": -0.17,
+    "projecao_original": 1.9,
+    "projecao_redistribuida": 1.7,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 33.0,
+    "chance_original": 0.726,
+    "chance_redistribuida": 0.752,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Luka Dončić fora: +3,0 min e +2,4 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,9 → 1,7 (−0,2); chance na linha 73% → 75%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nop-lal",
+   "sigla": "NOP@LAL",
+   "jogador": "Quentin Grimes",
+   "pid": 1629656,
+   "time": "LAL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 69.6,
+   "odd": "2,00",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 30 min projetados; linha principal das casas 3,5 contra projeção 2,6 do motor (26% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 7,5 pontos no handicap; ritmo esperado acima da média da liga (102,4 posses).",
+    "Com Luka Dončić fora, o volume dele muda (+2,4 arremessos, +3,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,6 com folga de 26% para a linha.",
+    "Redistribuição: −0,3 rebotes com Luka Dončić fora."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Luka Dončić",
+      "jogos_sem": 3,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 8.96,
+       "fga": 7.09,
+       "fg3a": 0.86,
+       "fta": 5.82,
+       "m": -0.95
+      },
+      "ajustado": {
+       "mins": 3.02,
+       "fga": 2.39,
+       "fg3a": 0.29,
+       "fta": 1.97,
+       "m": -0.32
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 2.4,
+    "delta_metrica": -0.32,
+    "projecao_original": 2.6,
+    "projecao_redistribuida": 2.3,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 33.0,
+    "chance_original": 0.696,
+    "chance_redistribuida": 0.734,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Luka Dončić fora: +3,0 min e +2,4 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 2,6 → 2,3 (−0,3); chance na linha 70% → 73%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "nop-lal",
+   "sigla": "NOP@LAL",
+   "jogador": "Sandro Mamukelashvili",
+   "pid": 1630572,
+   "time": "LAL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 65.0,
+   "odd": "1,51",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 18 min projetados; linha principal das casas 1,5 contra projeção 1,3 do motor (13% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 7,5 pontos no handicap; ritmo esperado acima da média da liga (102,4 posses).",
+    "Com Luka Dončić fora, o volume dele muda (+0,7 arremessos, +0,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,3 com folga de 13% para a linha.",
+    "Redistribuição: −0,1 bolas de 3 com Luka Dončić fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Luka Dončić",
+      "jogos_sem": 3,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.36,
+       "fga": 2.0,
+       "fg3a": 0.33,
+       "fta": -1.19,
+       "m": -0.33
+      },
+      "ajustado": {
+       "mins": 0.12,
+       "fga": 0.68,
+       "fg3a": 0.11,
+       "fta": -0.4,
+       "m": -0.11
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.1,
+    "delta_fga": 0.7,
+    "delta_metrica": -0.11,
+    "projecao_original": 1.3,
+    "projecao_redistribuida": 1.2,
+    "minutos_original": 18.0,
+    "minutos_redistribuidos": 18.1,
+    "chance_original": 0.65,
+    "chance_redistribuida": 0.671,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Luka Dončić fora: +0,1 min e +0,7 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,3 → 1,2 (−0,1); chance na linha 65% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.726,
+     "origem": "leitura",
+     "pid": 1629656
+    },
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.696,
+     "origem": "leitura",
+     "pid": 1629656
+    }
+   ],
+   "chance_independente": 0.5053,
+   "chance_conjunta": 0.5635,
+   "n_juntos": 97
+  },
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1630180
+    },
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.726,
+     "origem": "leitura",
+     "pid": 1629656
+    }
+   ],
+   "chance_independente": 0.4646,
+   "chance_conjunta": 0.4646,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.696,
+     "origem": "leitura",
+     "pid": 1629656
+    },
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "leitura",
+     "pid": 1630572
+    }
+   ],
+   "chance_independente": 0.4524,
+   "chance_conjunta": 0.4574,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.726,
+     "origem": "leitura",
+     "pid": 1629656
+    },
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "leitura",
+     "pid": 1630572
+    }
+   ],
+   "chance_independente": 0.4719,
+   "chance_conjunta": 0.4528,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1630180
+    },
+    {
+     "jogador": "Quentin Grimes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.696,
+     "origem": "leitura",
+     "pid": 1629656
+    }
+   ],
+   "chance_independente": 0.4454,
+   "chance_conjunta": 0.4454,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nop-lal",
+   "pernas": [
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1630180
+    },
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.65,
+     "origem": "leitura",
+     "pid": 1630572
+    }
+   ],
+   "chance_independente": 0.416,
+   "chance_conjunta": 0.416,
+   "n_juntos": 3
+  }
+ ]
+}

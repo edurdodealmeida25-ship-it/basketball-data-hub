@@ -1,0 +1,28 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-14",
+ "generated_at_utc": "2026-12-15T02:18:34.418664+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261215T021832Z_e3ebafc6",
+ "rec_dir": "records/prospective/2026-12-14/20261215T021758Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910114",
+   "matchup": "NOP@LAL",
+   "start_utc": "2026-12-15T03:00:00+00:00",
+   "start_sp": "2026-12-15 00:00",
+   "t60_due_sp": "23:00",
+   "file": "BDH_2026-12-14_NOP-LAL_espn401910114_T30_20261215T021834Z.html",
+   "sha256": "cb2265d130622754656a0d18e4cc3a962f4ed6cb7b809c55102f0f8b0120f4f6",
+   "players": 22,
+   "generated_at_utc": "2026-12-15T02:18:34.675605+00:00",
+   "minutes_before_tip": 41.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-14 21:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49445357123"
+}

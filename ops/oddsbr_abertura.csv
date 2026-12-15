@@ -190,3 +190,5 @@ checked_at_utc,data_d1,event_id,jogo,start_utc,betano_mapeado,bet365_mapeado,pin
 2026-12-15T00:19:58.671974+00:00,2026-12-15,1068088334,Denver Nuggets @ Portland Trail Blazers,2026-12-16T04:00:00+00:00,False,False,False,0,0,3
 2026-12-15T01:22:05.626515+00:00,2026-12-15,4184142902,San Antonio Spurs @ Cleveland Cavaliers,2026-12-16T01:00:00+00:00,False,False,False,0,0,13
 2026-12-15T01:22:05.626515+00:00,2026-12-15,1068088334,Denver Nuggets @ Portland Trail Blazers,2026-12-16T04:00:00+00:00,False,False,False,0,0,3
+2026-12-15T02:19:07.509462+00:00,2026-12-15,4184142902,San Antonio Spurs @ Cleveland Cavaliers,2026-12-16T01:00:00+00:00,True,False,False,0,0,112
+2026-12-15T02:19:07.509462+00:00,2026-12-15,1068088334,Denver Nuggets @ Portland Trail Blazers,2026-12-16T04:00:00+00:00,False,False,False,0,0,3
