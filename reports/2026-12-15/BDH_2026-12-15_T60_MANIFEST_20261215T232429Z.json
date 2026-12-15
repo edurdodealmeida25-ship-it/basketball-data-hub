@@ -1,0 +1,28 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-15",
+ "generated_at_utc": "2026-12-15T23:24:29.590487+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261215T232428Z_f63cbce4",
+ "rec_dir": "records/prospective/2026-12-15/20261215T232346Z",
+ "games_in_calendar": 2,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910115",
+   "matchup": "SAS@CLE",
+   "start_utc": "2026-12-16T01:00:00+00:00",
+   "start_sp": "2026-12-15 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-15_SAS-CLE_espn401910115_T60_20261215T232429Z.html",
+   "sha256": "98a7fd7ddc7a3275ff22667cdf43eeffc7d76189754b2b0e30c9f25949ed84ea",
+   "players": 24,
+   "generated_at_utc": "2026-12-15T23:24:29.883968+00:00",
+   "minutes_before_tip": 95.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-15 18:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49672989349"
+}

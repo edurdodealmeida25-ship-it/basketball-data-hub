@@ -203,3 +203,14 @@ checked_at_utc,data_d1,event_id,jogo,start_utc,betano_mapeado,bet365_mapeado,pin
 2026-12-15T10:33:04.424581+00:00,2026-12-16,2834614790,Miami Heat @ Memphis Grizzlies,2026-12-17T01:00:00+00:00,False,False,False,0,0,2
 2026-12-15T10:33:04.424581+00:00,2026-12-16,2634230908,Milwaukee Bucks @ Houston Rockets,2026-12-17T01:30:00+00:00,False,False,False,0,0,2
 2026-12-15T10:33:04.424581+00:00,2026-12-16,2732733417,Los Angeles Lakers @ Minnesota Timberwolves,2026-12-17T02:30:00+00:00,False,False,False,0,0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,1031239188,LA Clippers @ Charlotte Hornets,2026-12-17T00:00:00+00:00,True,True,False,0.0,0.0,132
+2026-12-15T23:25:01.325492+00:00,2026-12-16,1319565146,Golden State Warriors @ Indiana Pacers,2026-12-17T00:00:00+00:00,True,False,False,,0.0,59
+2026-12-15T23:25:01.325492+00:00,2026-12-16,2170639229,Phoenix Suns @ Detroit Pistons,2026-12-17T00:00:00+00:00,True,False,False,,0.0,130
+2026-12-15T23:25:01.325492+00:00,2026-12-16,2306696323,Washington Wizards @ Boston Celtics,2026-12-17T00:00:00+00:00,True,True,False,,,131
+2026-12-15T23:25:01.325492+00:00,2026-12-16,555680586,Cleveland Cavaliers @ Orlando Magic,2026-12-17T00:00:00+00:00,False,False,False,0.0,0.0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,1302933663,Dallas Mavericks @ Brooklyn Nets,2026-12-17T00:30:00+00:00,False,False,False,0.0,0.0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,3332721016,San Antonio Spurs @ Toronto Raptors,2026-12-17T00:30:00+00:00,False,False,False,0.0,0.0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,16156627,Utah Jazz @ Chicago Bulls,2026-12-17T01:00:00+00:00,False,False,False,0.0,0.0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,2834614790,Miami Heat @ Memphis Grizzlies,2026-12-17T01:00:00+00:00,True,False,False,,0.0,128
+2026-12-15T23:25:01.325492+00:00,2026-12-16,2634230908,Milwaukee Bucks @ Houston Rockets,2026-12-17T01:30:00+00:00,False,False,False,0.0,0.0,2
+2026-12-15T23:25:01.325492+00:00,2026-12-16,2732733417,Los Angeles Lakers @ Minnesota Timberwolves,2026-12-17T02:30:00+00:00,False,False,False,0.0,0.0,2
