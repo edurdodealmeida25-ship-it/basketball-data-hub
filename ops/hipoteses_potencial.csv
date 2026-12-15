@@ -79,3 +79,11 @@ target_date,hyp,reading,n,value
 2026-12-13,H14,1 seleção(ões) de alta em ambiente reduzido; 1 acerto(s),1,1.0
 2026-12-13,H15,em 0 de 2 seleções o ambiente desviou no mesmo sentido do resultado,2,0.0
 2026-12-13,H16,1 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),1,1.0
+2026-12-14,H9,0 dessas com alta apoiada em mais minutos (função/rotação); 0 acerto(s),0,
+2026-12-14,H10,"ambiente explica 4% do desvio absoluto (minutos 14%, participação 82%)",2,0.04227330151210296
+2026-12-14,H11,volume e conversão do time explicam 51% do desvio; participação (proxy) 12%,1,0.5065676925849698
+2026-12-14,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,5,0.0
+2026-12-14,H13,"5 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Malachi Smith (TOR), Bub Carrington (WAS), Norman Powell (CHI), Jaren Jackson Jr. (UTA), LaMelo Ball (MIN); efeito nos companheiros no bloco 4",5,5.0
+2026-12-14,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
+2026-12-14,H15,em 0 de 5 seleções o ambiente desviou no mesmo sentido do resultado,5,0.0
+2026-12-14,H16,2 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),2,0.5

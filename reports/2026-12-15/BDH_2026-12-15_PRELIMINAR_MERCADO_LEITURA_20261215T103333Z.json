@@ -1,0 +1,198 @@
+{
+ "versao": "mercado-portatil-0.1",
+ "gerado_em_utc": "2026-12-15T10:33:34Z",
+ "itens": [
+  {
+   "chave": "2026-12-15|DEN@POR|prop:rebotes|Nikola Jokić|under|11.5",
+   "aposta": {
+    "id": "2026-12-15|DEN@POR|prop:rebotes|Nikola Jokić|under|11.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Denver Nuggets",
+    "evento_id": "aRJY74u7FYGOKZPlpkG1",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-16T04:00:00Z",
+    "jogo": "DEN@POR",
+    "tip": "01h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Nikola Jokić",
+    "jogador_bdh": "Nikola Jokić",
+    "player_id": 203999,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 11.5,
+    "chance_modelo": 0.6976,
+    "odd_min_bdh": 1.44,
+    "melhor": false,
+    "odd": 1.769,
+    "casa": "bovada",
+    "preco_coleta_utc": "2026-12-15T10:33:05Z",
+    "registrado_em_utc": "2026-12-15T10:33:05Z",
+    "multi_id": "D",
+    "multi_ids": [
+     "D"
+    ]
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "aRJY74u7FYGOKZPlpkG1",
+    "mandante": "Portland Trail Blazers",
+    "visitante": "Denver Nuggets",
+    "inicio_utc": "2026-12-16T04:00:00Z",
+    "capturas": 1
+   },
+   "mercado_leitura": {
+    "mercado": "prop:rebotes",
+    "jogador": "Nikola Jokić",
+    "selecao": "under",
+    "linha": 11.5,
+    "capturas": 1,
+    "primeira_utc": "2026-12-15T10:33:05Z",
+    "ultima_utc": "2026-12-15T10:33:05Z",
+    "chance_abertura": 0.522,
+    "chance_mercado": 0.522,
+    "fonte_chance": "consenso de 6 casas",
+    "casas_com_preco": 6,
+    "odd_justa_mercado": 1.92,
+    "odd_melhor_agora": 1.8333,
+    "linha_principal_abertura": 11.5,
+    "linha_principal_agora": 11.5,
+    "pontos_a_favor_vs_principal": 0.0,
+    "movimento": "só 1 captura",
+    "valor_vs_mercado": -0.077,
+    "selo": "mercado contra"
+   }
+  },
+  {
+   "chave": "2026-12-15|SAS@CLE|prop:pontos|Meleek Thomas|over|8.5",
+   "aposta": {
+    "id": "2026-12-15|SAS@CLE|prop:pontos|Meleek Thomas|over|8.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Cleveland Cavaliers",
+    "visitante": "San Antonio Spurs",
+    "evento_id": "8ZVlLYMpdvvIupWmKLBz",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-16T01:00:00Z",
+    "jogo": "SAS@CLE",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Meleek Thomas",
+    "jogador_bdh": "Meleek Thomas",
+    "player_id": 1643509,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 8.5,
+    "chance_modelo": 0.6542,
+    "odd_min_bdh": 1.53,
+    "melhor": false,
+    "odd": 1.909,
+    "casa": "bovada",
+    "preco_coleta_utc": "2026-12-15T10:33:05Z",
+    "registrado_em_utc": "2026-12-15T10:33:05Z",
+    "multi_id": "D",
+    "multi_ids": [
+     "D"
+    ]
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "8ZVlLYMpdvvIupWmKLBz",
+    "mandante": "Cleveland Cavaliers",
+    "visitante": "San Antonio Spurs",
+    "inicio_utc": "2026-12-16T01:00:00Z",
+    "capturas": 1
+   },
+   "mercado_leitura": {
+    "mercado": "prop:pontos",
+    "jogador": "Meleek Thomas",
+    "selecao": "over",
+    "linha": 8.5,
+    "capturas": 1,
+    "primeira_utc": "2026-12-15T10:33:05Z",
+    "ultima_utc": "2026-12-15T10:33:05Z",
+    "chance_abertura": 0.505,
+    "chance_mercado": 0.505,
+    "fonte_chance": "consenso de 5 casas",
+    "casas_com_preco": 5,
+    "odd_justa_mercado": 1.98,
+    "odd_melhor_agora": 1.9259,
+    "linha_principal_abertura": 8.5,
+    "linha_principal_agora": 8.5,
+    "pontos_a_favor_vs_principal": 0.0,
+    "movimento": "só 1 captura",
+    "valor_vs_mercado": -0.036,
+    "selo": "neutro"
+   }
+  },
+  {
+   "chave": "2026-12-15|SAS@CLE|prop:rebotes|Evan Mobley|under|7.5",
+   "aposta": {
+    "id": "2026-12-15|SAS@CLE|prop:rebotes|Evan Mobley|under|7.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Cleveland Cavaliers",
+    "visitante": "San Antonio Spurs",
+    "evento_id": "8ZVlLYMpdvvIupWmKLBz",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-16T01:00:00Z",
+    "jogo": "SAS@CLE",
+    "tip": "22h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Evan Mobley",
+    "jogador_bdh": "Evan Mobley",
+    "player_id": 1630596,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 7.5,
+    "chance_modelo": 0.6059,
+    "odd_min_bdh": 1.66,
+    "melhor": true,
+    "odd": 1.917,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-15T10:33:05Z",
+    "registrado_em_utc": "2026-12-15T10:33:05Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "8ZVlLYMpdvvIupWmKLBz",
+    "mandante": "Cleveland Cavaliers",
+    "visitante": "San Antonio Spurs",
+    "inicio_utc": "2026-12-16T01:00:00Z",
+    "capturas": 1
+   },
+   "mercado_leitura": {
+    "mercado": "prop:rebotes",
+    "jogador": "Evan Mobley",
+    "selecao": "under",
+    "linha": 7.5,
+    "capturas": 1,
+    "primeira_utc": "2026-12-15T10:33:05Z",
+    "ultima_utc": "2026-12-15T10:33:05Z",
+    "chance_abertura": 0.498,
+    "chance_mercado": 0.498,
+    "fonte_chance": "consenso de 6 casas",
+    "casas_com_preco": 6,
+    "odd_justa_mercado": 2.01,
+    "odd_melhor_agora": 1.9174,
+    "linha_principal_abertura": 7.5,
+    "linha_principal_agora": 7.5,
+    "pontos_a_favor_vs_principal": 0.0,
+    "movimento": "só 1 captura",
+    "valor_vs_mercado": -0.044,
+    "selo": "neutro"
+   }
+  }
+ ],
+ "resumo": {
+  "apostas": 3,
+  "selos": {
+   "mercado contra": 1,
+   "neutro": 2
+  }
+ },
+ "coletas": [
+  "BDH_2026-12-15_PRELIMINAR_ODDSMANHA_20261215T103305Z.json"
+ ]
+}

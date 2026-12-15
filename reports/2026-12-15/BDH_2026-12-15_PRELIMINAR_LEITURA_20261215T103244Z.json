@@ -1,0 +1,584 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-15T10:33:34+00:00",
+ "pagina": "BDH_2026-12-15_PRELIMINAR_ENXUTO_20261215T103244Z.html",
+ "itens": [
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Evan Mobley",
+   "pid": 1630596,
+   "time": "CLE",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 7.5,
+   "origem": "motor",
+   "chance": 60.6,
+   "odd": "1,66",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 31 min projetados; nas últimas 5 atuações faz 6,4 rebotes por jogo, contra 7,4 na temporada — origem: volume; rebotes por 36 min 8,4 → 7,7, % dos rebotes do time 17% → 16%.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,2 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10."
+   ],
+   "contra": [
+    "Contra SAS: bateu em só 1 de 3 confrontos recentes.",
+    "Concessão relativa: SAS é o 8º que mais cede em rebotes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "time": "SAS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 59.8,
+   "odd": "1,61",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 3,5 contra projeção 3,1 do motor (11% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,2 posses).",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (+1,1 arremessos, +1,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 3,1 com folga de 11% para a linha.",
+    "Redistribuição: −0,7 assistências com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Dylan Harper (30 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 4,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.87,
+       "fga": 3.65,
+       "fg3a": 0.6,
+       "fta": -0.45,
+       "m": -2.15
+      },
+      "ajustado": {
+       "mins": 1.52,
+       "fga": 1.14,
+       "fg3a": 0.19,
+       "fta": -0.14,
+       "m": -0.67
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.7
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 1,
+      "jogos_com": 23,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.5,
+    "delta_fga": 1.1,
+    "delta_metrica": -0.67,
+    "projecao_original": 3.1,
+    "projecao_redistribuida": 2.4,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 34.5,
+    "chance_original": 0.598,
+    "chance_redistribuida": 0.704,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +1,5 min e +1,1 arremessos por jogo para ele (4 jogos sem na temporada, ajuste encolhido); projeção de assistências 3,1 → 2,4 (−0,7); chance na linha 60% → 70%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Dylan Harper",
+   "pid": 1642844,
+   "time": "SAS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 4.5,
+   "origem": "leitura",
+   "chance": 69.5,
+   "odd": "2,00",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 4,5 contra projeção 4,0 do motor (11% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,2 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 4,0 com folga de 11% para a linha."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 1,
+      "jogos_com": 19,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 0,
+      "jogos_com": 20,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: De'Aaron Fox, Keldon Johnson fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "time": "SAS",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 65.8,
+   "odd": "1,61",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 35 min projetados; linha principal das casas 1,5 contra projeção 2,5 do motor (67% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,2 posses).",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (+0,9 arremessos, +1,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 2,5 com folga de 67% para a linha."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Dylan Harper (30 min/j).",
+    "Redistribuição: −0,3 bolas de 3 com De'Aaron Fox, Keldon Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.08,
+       "fga": 3.04,
+       "fg3a": -0.58,
+       "fta": 4.49,
+       "m": -0.82
+      },
+      "ajustado": {
+       "mins": 1.89,
+       "fga": 0.94,
+       "fg3a": -0.18,
+       "fta": 1.4,
+       "m": -0.26
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.7
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 1,
+      "jogos_com": 24,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.9,
+    "delta_fga": 0.9,
+    "delta_metrica": -0.26,
+    "projecao_original": 2.5,
+    "projecao_redistribuida": 2.2,
+    "minutos_original": 35.0,
+    "minutos_redistribuidos": 36.9,
+    "chance_original": 0.658,
+    "chance_redistribuida": 0.595,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +1,9 min e +0,9 arremessos por jogo para ele (4 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,5 → 2,2 (−0,3); chance na linha 66% → 60%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "jogador": "Ja Morant",
+   "pid": 1629630,
+   "time": "POR",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 70.7,
+   "odd": "1,61",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 3,5 contra projeção 2,4 do motor (31% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (99,9 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,4 com folga de 31% para a linha."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Damian Lillard (30 min/j), Toumani Camara (31 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Jrue Holiday",
+      "jogos_sem": 3,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 8.16,
+       "fga": 3.1,
+       "fg3a": 1.71,
+       "fta": 2.14,
+       "m": -0.24
+      },
+      "ajustado": {
+       "mins": 2.14,
+       "fga": 0.81,
+       "fg3a": 0.45,
+       "fta": 0.56,
+       "m": -0.06
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.1,
+    "delta_fga": 0.8,
+    "delta_metrica": -0.06,
+    "projecao_original": 2.4,
+    "projecao_redistribuida": 2.3,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 34.1,
+    "chance_original": 0.707,
+    "chance_redistribuida": 0.714,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Jrue Holiday fora: +2,1 min e +0,8 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 2,4 → 2,3 (−0,1); chance na linha 71% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "jogador": "DeMar DeRozan",
+   "pid": 201942,
+   "time": "DEN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 63.8,
+   "odd": "1,51",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 2,5 contra projeção 2,0 do motor (20% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (99,9 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,0 com folga de 20% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "den-por",
+   "sigla": "DEN@POR",
+   "jogador": "Cameron Johnson",
+   "pid": 1629661,
+   "time": "DEN",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 60.3,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 1,5 contra projeção 2,1 do motor (40% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (99,9 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,1 com folga de 40% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Dylan Harper",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.695,
+     "origem": "leitura",
+     "pid": 1642844
+    },
+    {
+     "jogador": "Stephon Castle",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6579999999999999,
+     "origem": "leitura",
+     "pid": 1642264
+    }
+   ],
+   "chance_independente": 0.4573,
+   "chance_conjunta": 0.4437,
+   "n_juntos": 77
+  },
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Evan Mobley",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.606,
+     "origem": "motor",
+     "pid": 1630596
+    },
+    {
+     "jogador": "Dylan Harper",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.695,
+     "origem": "leitura",
+     "pid": 1642844
+    }
+   ],
+   "chance_independente": 0.4212,
+   "chance_conjunta": 0.4212,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Devin Vassell",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.598,
+     "origem": "leitura",
+     "pid": 1630170
+    },
+    {
+     "jogador": "Dylan Harper",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 4.5,
+     "chance": 0.695,
+     "origem": "leitura",
+     "pid": 1642844
+    }
+   ],
+   "chance_independente": 0.4156,
+   "chance_conjunta": 0.4189,
+   "n_juntos": 72
+  },
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Evan Mobley",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.606,
+     "origem": "motor",
+     "pid": 1630596
+    },
+    {
+     "jogador": "Stephon Castle",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6579999999999999,
+     "origem": "leitura",
+     "pid": 1642264
+    }
+   ],
+   "chance_independente": 0.3987,
+   "chance_conjunta": 0.3987,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Devin Vassell",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.598,
+     "origem": "leitura",
+     "pid": 1630170
+    },
+    {
+     "jogador": "Stephon Castle",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6579999999999999,
+     "origem": "leitura",
+     "pid": 1642264
+    }
+   ],
+   "chance_independente": 0.3935,
+   "chance_conjunta": 0.3675,
+   "n_juntos": 77
+  },
+  {
+   "jogo": "sas-cle",
+   "pernas": [
+    {
+     "jogador": "Evan Mobley",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.606,
+     "origem": "motor",
+     "pid": 1630596
+    },
+    {
+     "jogador": "Devin Vassell",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.598,
+     "origem": "leitura",
+     "pid": 1630170
+    }
+   ],
+   "chance_independente": 0.3624,
+   "chance_conjunta": 0.3624,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "den-por",
+   "pernas": [
+    {
+     "jogador": "Ja Morant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.7070000000000001,
+     "origem": "leitura",
+     "pid": 1629630
+    },
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.638,
+     "origem": "leitura",
+     "pid": 201942
+    }
+   ],
+   "chance_independente": 0.4511,
+   "chance_conjunta": 0.4511,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "den-por",
+   "pernas": [
+    {
+     "jogador": "Ja Morant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.7070000000000001,
+     "origem": "leitura",
+     "pid": 1629630
+    },
+    {
+     "jogador": "Cameron Johnson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.603,
+     "origem": "leitura",
+     "pid": 1629661
+    }
+   ],
+   "chance_independente": 0.4263,
+   "chance_conjunta": 0.4263,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "den-por",
+   "pernas": [
+    {
+     "jogador": "DeMar DeRozan",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.638,
+     "origem": "leitura",
+     "pid": 201942
+    },
+    {
+     "jogador": "Cameron Johnson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.603,
+     "origem": "leitura",
+     "pid": 1629661
+    }
+   ],
+   "chance_independente": 0.3847,
+   "chance_conjunta": 0.4105,
+   "n_juntos": 22
+  }
+ ]
+}

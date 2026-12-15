@@ -1,0 +1,40 @@
+{
+ "mode": "PRELIMINAR",
+ "target_date": "2026-12-15",
+ "generated_at_utc": "2026-12-15T10:32:27.498919+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261215T103224Z_4e36fe90",
+ "rec_dir": "records/prospective/2026-12-15/20261215T103142Z",
+ "games_in_calendar": 2,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910115",
+   "matchup": "SAS@CLE",
+   "start_utc": "2026-12-16T01:00:00+00:00",
+   "start_sp": "2026-12-15 22:00",
+   "t60_due_sp": "21:00",
+   "file": "BDH_2026-12-15_SAS-CLE_espn401910115_PRELIMINAR_20261215T103227Z.html",
+   "sha256": "50c888441f820018ddfff746a27264c356cca0ac03a7fa149ccffa8bf2e346b8",
+   "players": 24,
+   "generated_at_utc": "2026-12-15T10:32:27.794400+00:00",
+   "minutes_before_tip": 867.5
+  },
+  {
+   "game_id": "espn:401910116",
+   "matchup": "DEN@POR",
+   "start_utc": "2026-12-16T04:00:00+00:00",
+   "start_sp": "2026-12-16 01:00",
+   "t60_due_sp": "00:00",
+   "file": "BDH_2026-12-15_DEN-POR_espn401910116_PRELIMINAR_20261215T103227Z.html",
+   "sha256": "a5075d0c13f7c4bf6a871bd8afe87930fa407c71dc88da6cd524c776d71e1784",
+   "players": 24,
+   "generated_at_utc": "2026-12-15T10:32:28.089130+00:00",
+   "minutes_before_tip": 1047.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-15 05:30",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49519155723"
+}
