@@ -1,0 +1,10 @@
+player_id,team_id,status,observed_at,source,matchup,player
+1643738,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Dia, Malik"
+1642358,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Johnson, AJ"
+1631097,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Mathurin, Bennedict"
+1631255,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Matkovic, Karlo"
+1643555,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Pierre Jr., Jaron"
+1642882,1610612740,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Reese, Julian"
+1629029,1610612747,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Doncic, Luka"
+1629656,1610612747,available,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"Grimes, Quentin"
+1642355,1610612747,out,2026-12-15T02:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-14_09_30PM.pdf,NOP@LAL,"James, Bronny"
