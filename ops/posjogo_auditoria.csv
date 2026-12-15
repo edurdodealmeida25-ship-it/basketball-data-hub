@@ -92,3 +92,59 @@ target_date,jogo,jogador,mk,lado,linha,odd,dec_banca,min_prev,min_real,valor,res
 2026-12-13,nop-sac,Domantas Sabonis,fg3m,Under,0.5,"1,31",,30.0,18.6,0.0,ganhou,,
 2026-12-13,nop-sac,Derik Queen,pts,Over,10.5,"1,91",,21.0,28.5,14.0,ganhou,,
 2026-12-13,nop-sac,Zach LaVine,reb,Over,2.5,"1,77",,32.0,32.3,8.0,ganhou,,
+2026-12-14,bkn-det,Daniss Jenkins,fg3m,Over,1.5,"1,56",cortada,33.0,34.8,5.0,ganhou,,
+2026-12-14,bkn-det,John Collins,pts,Over,10.5,"1,53",condicional,27.0,17.6,8.0,perdeu,faltas,5 faltas; 17.6 min de 27.0 previstos
+2026-12-14,bkn-det,John Collins,reb,Under,5.5,"1,75",cortada,27.0,17.6,1.0,ganhou,,
+2026-12-14,bkn-det,Isaiah Joe,fg3m,Over,2.5,"1,59",condicional,30.0,34.6,3.0,ganhou,,
+2026-12-14,bkn-det,Danny Wolf,reb,Over,5.5,"1,69",cortada,27.0,15.0,3.0,perdeu,desfalque_inesperado,"Nolan Traore, Trey Murphy III não jogou; 15.0 min de 27.0"
+2026-12-14,bkn-det,Egor Dëmin,pts,Under,11.5,"1,59",cortada,20.0,26.5,19.0,perdeu,desfalque_inesperado,"Nolan Traore, Trey Murphy III não jogou; 26.5 min de 20.0"
+2026-12-14,bkn-det,Tolu Smith,pts,Under,7.5,"1,85",,13.0,25.2,4.0,ganhou,,
+2026-12-14,bkn-det,Tolu Smith,reb,Under,6.5,"1,92",,13.0,25.2,9.0,perdeu,desfalque_inesperado,"Cade Cunningham, Paul Reed não jogou; 25.2 min de 13.0"
+2026-12-14,bkn-det,Daniss Jenkins,ast,Under,5.5,"1,71",,33.0,34.8,3.0,ganhou,,
+2026-12-14,phi-orl,Tyrese Maxey,ast,Under,5.5,"1,69",condicional,34.0,30.9,2.0,ganhou,,
+2026-12-14,phi-orl,Joel Embiid,ast,Over,3.5,"1,52",condicional,32.0,28.9,4.0,ganhou,,
+2026-12-14,phi-orl,Anthony Black,fg3m,Under,1.5,"1,57",cortada,29.0,31.2,5.0,perdeu,volume,volume por minuto +43% contra a temporada
+2026-12-14,phi-orl,Tyrese Maxey,fg3m,Under,2.5,"1,55",,34.0,30.9,1.0,ganhou,,
+2026-12-14,phi-orl,Anthony Black,pts,Under,13.5,"1,86",,29.0,31.2,26.0,perdeu,volume,volume por minuto +13% contra a temporada
+2026-12-14,phi-orl,VJ Edgecombe,ast,Over,4.5,"2,25",,34.0,33.5,4.0,perdeu,blowout,placar elástico (margem 32); 33.5 min de 34.0 previstos
+2026-12-14,tor-cha,Ja'Kobe Walter,fg3m,Under,2.5,"1,54",,32.0,30.1,0.0,ganhou,,
+2026-12-14,tor-cha,Jakob Poeltl,ast,Over,1.5,"1,61",,29.0,29.2,0.0,perdeu,volume,volume por minuto -100% contra a temporada
+2026-12-14,tor-cha,Allen Graves,fg3m,Over,0.5,"1,51",,22.0,15.2,1.0,ganhou,,
+2026-12-14,was-bos,Alex Sarr,reb,Under,6.5,"1,51",cortada,26.0,30.7,4.0,ganhou,,
+2026-12-14,was-bos,AJ Dybantsa,reb,Over,6.5,"1,52",cortada,35.0,34.3,4.0,perdeu,blowout,placar elástico (margem 31); 34.3 min de 35.0 previstos
+2026-12-14,was-bos,Alex Sarr,pts,Under,10.5,"1,61",cortada,26.0,30.7,17.0,perdeu,minutos,30.7 min de 26.0 previstos
+2026-12-14,was-bos,Bilal Coulibaly,pts,Under,7.5,"1,56",cortada,23.0,12.0,0.0,ganhou,,
+2026-12-14,was-bos,Baylor Scheierman,ast,Under,2.5,"1,71",,20.0,26.3,5.0,perdeu,desfalque_inesperado,"Jayson Tatum, Mitchell Robinson, Payton Pritchard não jogou; 26.3 min de 20.0"
+2026-12-14,was-bos,Hugo González,reb,Under,4.5,"1,70",,15.0,28.3,8.0,perdeu,desfalque_inesperado,"Jayson Tatum, Mitchell Robinson, Payton Pritchard não jogou; 28.3 min de 15.0"
+2026-12-14,was-bos,Paul George,ast,Under,5.5,"1,69",,32.0,25.5,6.0,perdeu,volume,volume por minuto +84% contra a temporada
+2026-12-14,gsw-mem,Draymond Green,ast,Under,5.5,"1,81",cortada,25.0,31.8,7.0,perdeu,minutos,31.8 min de 25.0 previstos
+2026-12-14,gsw-mem,Jaylen Wells,reb,Over,2.5,"1,69",,24.0,23.4,0.0,perdeu,volume,volume por minuto -100% contra a temporada
+2026-12-14,gsw-mem,Zach Edey,ast,Under,1.5,"1,41",,20.0,25.7,2.0,perdeu,desfalque_inesperado,Ty Jerome não jogou; 25.7 min de 20.0
+2026-12-14,gsw-mem,Cam Spencer,ast,Under,7.5,"2,06",,30.0,34.5,6.0,ganhou,,
+2026-12-14,mia-chi,Bam Adebayo,reb,Over,7.5,"1,73",cortada,32.0,35.5,7.0,perdeu,volume,volume por minuto -24% contra a temporada
+2026-12-14,mia-chi,Tre Jones,pts,Over,10.5,"1,51",cortada,23.0,17.7,13.0,ganhou,,
+2026-12-14,mia-chi,Norman Powell,ast,Over,1.5,"1,57",,29.0,34.2,2.0,ganhou,,
+2026-12-14,mia-chi,Buddy Hield,pts,Over,10.5,"2,00",,22.0,13.4,6.0,perdeu,desfalque_inesperado,Jordan Hawkins não jogou; 13.4 min de 22.0
+2026-12-14,mia-chi,Jalen Smith,ast,Over,1.5,"1,73",,25.0,28.6,3.0,ganhou,,
+2026-12-14,mil-dal,Daniel Gafford,reb,Over,5.5,"1,66",cortada,27.0,28.8,11.0,ganhou,,
+2026-12-14,mil-dal,Cooper Flagg,pts,Over,22.5,"1,61",cortada,37.0,38.2,35.0,ganhou,,
+2026-12-14,mil-dal,Cooper Flagg,ast,Over,6.5,"1,69",cortada,37.0,38.2,11.0,ganhou,,
+2026-12-14,mil-dal,Daniel Gafford,pts,Over,9.5,"1,59",cortada,27.0,28.8,16.0,ganhou,,
+2026-12-14,mil-dal,Caleb Martin,pts,Over,4.5,"1,62",cortada,21.0,27.6,4.0,perdeu,eficiencia,aproveitamento -56% contra a temporada
+2026-12-14,mil-dal,Daniel Gafford,fg3m,Under,0.5,"1,15",,27.0,28.8,1.0,perdeu,volume,volume por minuto +434% contra a temporada
+2026-12-14,mil-dal,Nate Ament,pts,Under,8.5,"1,91",,19.0,31.8,19.0,perdeu,desfalque_inesperado,"Jaime Jaquez Jr., Kyle Kuzma, Myles Turner não jogou; 31.8 min de 19.0"
+2026-12-14,mil-dal,Ryan Rollins,reb,Under,4.5,"1,70",,25.0,32.0,3.0,ganhou,,
+2026-12-14,nyk-hou,Tari Eason,pts,Under,10.5,"1,59",cortada,22.0,36.5,16.0,perdeu,desfalque_inesperado,"Alperen Sengun, Fred VanVleet não jogou; 36.5 min de 22.0"
+2026-12-14,nyk-hou,Kevin Durant,reb,Under,5.5,"1,71",,34.0,37.1,9.0,perdeu,volume,volume por minuto +60% contra a temporada
+2026-12-14,nyk-hou,Amen Thompson,reb,Under,7.5,"1,71",,33.0,41.9,17.0,perdeu,desfalque_inesperado,"Alperen Sengun, Fred VanVleet não jogou; 41.9 min de 33.0"
+2026-12-14,nyk-hou,Tari Eason,fg3m,Under,1.5,"1,74",,22.0,36.5,2.0,perdeu,desfalque_inesperado,"Alperen Sengun, Fred VanVleet não jogou; 36.5 min de 22.0"
+2026-12-14,atl-phx,Dejounte Murray,ast,Under,4.5,"1,69",,25.0,17.6,1.0,ganhou,,
+2026-12-14,atl-phx,Luguentz Dort,ast,Under,1.5,"1,63",,22.0,28.5,1.0,ganhou,,
+2026-12-14,atl-phx,Nickeil Alexander-Walker,ast,Under,3.5,"1,62",,33.0,31.4,3.0,ganhou,,
+2026-12-14,min-uta,Rudy Gobert,ast,Over,1.5,"1,69",,32.0,36.4,2.0,ganhou,,
+2026-12-14,min-uta,LaMelo Ball,fg3m,Over,2.5,"1,80",,30.0,30.0,7.0,ganhou,,
+2026-12-14,min-uta,Bones Hyland,fg3m,Over,2.5,"1,77",,25.0,25.1,4.0,ganhou,,
+2026-12-14,nop-lal,Saddiq Bey,pts,Under,15.5,"1,57",cortada,28.0,22.7,5.0,ganhou,,
+2026-12-14,nop-lal,Quentin Grimes,fg3m,Under,2.5,"1,57",,30.0,40.2,5.0,perdeu,minutos,40.2 min de 30.0 previstos
+2026-12-14,nop-lal,Quentin Grimes,reb,Under,3.5,"2,00",,30.0,40.2,8.0,perdeu,minutos,40.2 min de 30.0 previstos
+2026-12-14,nop-lal,Sandro Mamukelashvili,fg3m,Under,1.5,"1,51",,18.0,22.1,0.0,ganhou,,
