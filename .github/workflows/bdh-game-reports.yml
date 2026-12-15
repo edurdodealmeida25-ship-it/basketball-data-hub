@@ -1,33 +1,51 @@
 name: BDH game reports
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        required: true
+        type: string
+      window:
+        required: true
+        type: string
+concurrency: nba-full-market
 permissions:
   contents: read
 jobs:
   preco:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 48
     steps:
-      - name: NBA 15 de dezembro
+      - name: Mercados da rodada NBA
         env:
+          LIMIT: ${{ inputs.budget }}
+          WINDOW: ${{ inputs.window }}
           ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
         run: |
           python3 - <<'PY'
           import os,json,urllib.request,urllib.parse,urllib.error,datetime as dt,gzip,re
           key=os.environ['ODDS_API_NET_KEY']
           assert key
+          calls=0
           def get(path,**params):
+              global calls
+              calls+=1
+              assert calls<=min(550,int(os.environ['LIMIT']))
+              print('credit',calls,flush=True)
               url='https://api.odds-api.net/v1/'+path+'?'+urllib.parse.urlencode(params)
               req=urllib.request.Request(url,headers={'X-API-Key':key,'accept':'application/json','User-Agent':'bdh-odds-br'})
               try:
                   with urllib.request.urlopen(req,timeout=100) as r:
                       return json.load(r)
               except urllib.error.HTTPError as e:
-                  print('HTTP',e.code,str(e.read(350)).replace(key,'***'))
+                  print('Erro HTTP',e.code)
                   raise
-          def ts(v):return int(dt.datetime.fromisoformat(v+'+00:00').timestamp())
-          events=get('events',sport='basketball',league='NBA',start_from=ts('2026-12-16T00:00'),start_to=ts('2026-12-16T06:00'),limit=100,include_bookmaker_ids='true')['items']
+          now=int(dt.datetime.now(dt.timezone.utc).timestamp())
+          end=min((now-36000)//86400*86400+122400,now+int(os.environ['WINDOW'])*60)
+          events=get('events',sport='basketball',league='NBA',start_from=now,start_to=end,limit=100,include_bookmaker_ids='true')['items']
+          events=[e for e in events if now<int(e['start_time'])<=end]
           print('events',len(events))
-          assert 0<len(events)<=2
+          assert len(events)<=20
           out=[]
           for ev in events:
               eid=str(ev['event_id'])
@@ -46,6 +64,7 @@ jobs:
                   seen.add(c)
                   params['cursor']=c
               assert data['complete']
+          print('credits-used',calls)
           with gzip.open('market.gz','wt') as f:json.dump(out,f)
           PY
       - name: Proteger cotações
@@ -68,6 +87,6 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey export.pub -in pass -out key.enc -pkeyopt rsa_padding_mode:oaep
       - uses: actions/upload-artifact@v4
         with:
-          name: nba15
+          name: nba-markets
           path: '*.enc'
           retention-days: 1
