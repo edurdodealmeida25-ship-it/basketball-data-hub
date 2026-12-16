@@ -86,3 +86,9 @@ O fluxo bdh-t60-cross.yml é acionado por alteração de cross.json na branch de
 O perfil fixture usa exclusivamente dados de teste com chave pública reproduzível. O perfil private exige BDH_T60_LAB_AES_V1 no GitHub Actions Secrets, com 32 bytes aleatórios em Base64 padrão. O valor deve ser o mesmo nas duas execuções. Este perfil não recorre à chave de demonstração. Os testes unitários usam chaves descartáveis em memória. A chave é exclusiva da homologação e não autentica chamadas ao provedor de odds. Nunca coloque o valor no JSON, no histórico Git, em saídas do job ou em artefatos.
 
 Para provisionar em uma sessão administrativa autorizada, confira se o nome está livre e execute `openssl rand -base64 32 | gh secret set BDH_T60_LAB_AES_V1 --repo edurdodealmeida25-ship-it/basketball-data-hub`. A API de segredos exige permissão de escrita. O perfil privado precisa de duas novas execuções com profile igual a private. Não reutilize o artefato fixture.
+
+### Cadastro sem imprimir a chave
+
+Em uma sessão administrativa confiável com Python 3 e GitHub CLI autenticado, execute `python3 provision.py` nesta pasta. O script consulta os nomes, interrompe em caso de erro de acesso e preserva o segredo se já estiver cadastrado. Quando necessário, gera 32 bytes aleatórios e transmite a chave por entrada padrão para gh secret set. A confirmação verifica apenas o nome. Não execute provisionamentos simultâneos. A API de gravação do GitHub não tem operação exclusiva de criação.
+
+A validação privada exige a presença do segredo no runner. Se faltou no primeiro teste, após cadastrar o segredo reexecute o workflow produtor completo para obter uma nova tentativa. Apenas depois de confirmar a criação do artefato atualize source com o ID da execução produtora. Os testes unitários do provisionamento usam mocks e nunca administram segredos no Actions.

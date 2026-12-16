@@ -45,6 +45,7 @@ jobs:
           name: t60-cross-${{ steps.config.outputs.source }}
           path: ${{ runner.temp }}/cross
       - name: Processar sem rede
+        id: process
         working-directory: research/nba_markets_offline
         env:
           MODE: ${{ steps.config.outputs.mode }}
@@ -53,6 +54,11 @@ jobs:
           BDH_T60_LAB_AES_V1: ${{ steps.config.outputs.mode == 'private' && secrets.BDH_T60_LAB_AES_V1 || '' }}
         run: |
           set -euo pipefail
+          if [[ "$MODE" == private && -z "$BDH_T60_LAB_AES_V1" ]]; then
+            echo "::warning::BDH_T60_LAB_AES_V1 indisponível. Validação privada não executada."
+            echo "Sem segredo no runner. Nenhum pacote privado criado." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           cmd=(sudo --preserve-env=BDH_T60_LAB_AES_V1 unshare --net --setgid="$(id -g)" --setuid="$(id -u)" -- "$(command -v python)" cross_run.py)
           if [[ "$SOURCE" == 0 ]]; then
             "${cmd[@]}" produce "$MODE" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUNNER_TEMP/cross"
