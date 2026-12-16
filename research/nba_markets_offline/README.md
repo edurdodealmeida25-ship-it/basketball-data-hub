@@ -38,3 +38,15 @@ O módulo bridge.py usa um Git bare temporário exclusivo. Cada chamada de teste
 Os testes verificam o orçamento pelo leitor real do BDH, substituem a função de rede em events e snapshot e exercitam a decisão T60 do scheduler com agenda sintética e vínculo explícito entre IDs. A chave lógica da janela deve ser estável entre tentativas. O teste de concorrência usa quatro processos e um repositório local. O teto de 400 por dia para mercados é experimental. O limite compartilhado permanece 600 por dia UTC e 40.000 em 30 dias.
 
 A ponte serve apenas para repositórios descartáveis. Ela cria uma árvore mínima, sem preservar outros arquivos. Não aponte para uma branch real. Em produção, usar um serviço comum de reservas com transações ou preservar a árvore remota e condicionar cada gravação à revisão lida. Substituir o lançamento agregado de log_usage ao ativar registros por chamada para evitar duplicação. Os testes não executam os fluxos completos de abertura e coleta. A publicação em diretório temporário espera linhas previamente convertidas. O conversor de snapshots brutos e o transporte entre runners continuam fora deste ensaio.
+
+## Reservas compartilhadas no laboratório Git
+
+O módulo shared.py mantém a árvore do checkout e altera somente lab/usage.csv e lab/requests.json. Exige a branch bdh/lab-reserva-206, um marcador e uma linha inicial de saldo sintético. Cada cliente lê a revisão, valida a correspondência entre diário e CSV, aplica a mudança e faz push sem força. Quando outro cliente avança a branch, o perdedor relê e recalcula. Se a situação permanecer incerta, a chamada não prossegue. Nunca use dados reais nesse laboratório.
+
+Os testes de test_shared.py criam clientes com checkouts independentes contra um servidor Git em diretório temporário. Exercitam disputa sincronizada, cancelamento, diário incompleto, janela T60, paginação simulada e reentrega em pasta temporária. Execute `python -m unittest -q` nesta pasta com o checkout completo. Não é necessário fornecer token nem chave de odds.
+
+### Ensaio no GitHub
+
+O teste remoto usou a integração GitHub para gravar duas propostas irmãs a partir da revisão 11c86f6b29f83af4c72b00835855ab0a63c19472. A atualização para 488c25a9f7e7680d7bca455f243d4c78ee78c347 venceu. A outra retornou erro genérico. A releitura confirmou 599 + 1 unidades, uma reserva e o marcador intacto. O código de orçamento rejeitou a segunda tentativa com saldo esgotado. A revisão 775957c564942b280b06e902971230dd15122f04 marca resposta fictícia 200. Nenhuma consulta ao fornecedor foi feita.
+
+O caminho HTTPS do cliente Python ainda não foi executado em runners do Actions. O laboratório valida concorrência e integridade, sem substituir o armazenamento de produção. Cada página geraria dois commits, o que pode exceder a capacidade operacional do GitHub em rodadas grandes. Antes da ativação, medir a carga com dados sintéticos e avaliar reservas por lote ou serviço transacional. Preservar histórico e pendências em caso de falha. Não habilitar coletas pagas com este cliente.
