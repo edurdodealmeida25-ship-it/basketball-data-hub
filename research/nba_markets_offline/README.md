@@ -65,8 +65,16 @@ t60.retry recupera lotes liquidados mesmo depois da janela, sem nova consulta ou
 
 ## Pacotes privados de homologação
 
-Passe vault=Vault(diretorio, chave) para t60.execute e t60.retry. Use diretório exclusivo fora do checkout, com permissões 0700 e chave aleatória de 32 bytes fornecida separadamente. A chave de teste é efêmera. O teste com um segundo processo transmite a chave pela entrada padrão e compara os arquivos finais byte a byte. Nenhum pacote ou chave é enviado como artefato do Actions.
+Passe vault=Vault(diretorio, chave) para t60.execute e t60.retry. Use diretório exclusivo fora do checkout, com permissões 0700 e chave aleatória de 32 bytes fornecida separadamente. A chave de teste é efêmera. O teste com um segundo processo transmite a chave pela entrada padrão e compara os arquivos finais byte a byte. O teste entre máquinas usa apenas o artefato sintético descrito abaixo.
 
 O formato usa nonce aleatório de 12 bytes e AES-256-GCM. O identificador lógico da janela autentica o vínculo com o lote. Os arquivos privados têm modo 0600. A entrega final permanece no formato JSON gzip esperado pelo publicador e deve ficar em uma pasta protegida. Um erro de armazenamento mantém a reserva pendente. Uma falha posterior de liquidação pode deixar um objeto órfão. Não o remova sem conferir o diário e as operações em andamento.
 
 Esta implementação exige sistema de arquivos compartilhado entre processos. Runners independentes precisam de armazenamento persistente e gestão de chaves antes do uso real. Não há migração automática de antigos pacotes embutidos no diário.
+
+## Persistência entre executores independentes
+
+O job test cria dois lotes artificiais e envia um único arquivo t60.bin pelo serviço de artefatos do GitHub Actions. A retenção solicitada é de um dia. O job recover baixa pelo ID, em outra máquina, e recebe os dois hashes pelo canal de saídas dos jobs. A rede fica desligada durante a criação e a recuperação. O teste falha se o identificador de inicialização do Linux coincidir ou se a saída gzip não for idêntica à original.
+
+transfer.seal recebe a chave separadamente e cifra os lotes, a cópia do diário e o mapeamento de eventos com AES-GCM. A autenticação vincula o arquivo ao repositório, execução e commit. transfer.restore recria um cofre temporário e usa a rotina de reentrega sem chamar o coletor. O artefato representa uma versão imutável para leitura. Ele não coordena reservas concorrentes nem substitui um banco transacional.
+
+A rotina runner_demo.py usa exclusivamente exemplos fictícios e uma chave de demonstração derivável de informações públicas. Não há confidencialidade para os exemplos. Nunca use essa rotina para dados reais. Para operação contínua, forneça chave privada de 32 bytes por um gerenciador de segredos aos dois executores, defina a política de retenção e mantenha uma referência confiável ao ID, escopo e hashes fora do pacote. O workflow atual recupera na mesma execução. Não instala agendamento nem publica no site.
