@@ -1,0 +1,6 @@
+fetched_at_utc,run_id,mode,kind,credits,games_requested,events_found,http_fail
+2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL,mercados_teste,3,2,2,0
+2026-12-15T23:04:16.102959+00:00,49669870510,MANUAL,mercados_manual,83,2,2,0
+2026-12-15T23:25:46.597252+00:00,49673621670,MANUAL,mercados_site,43,1,1,0
+2026-12-16T00:26:51.654802+00:00,49683425930,MANUAL,mercados_site,34,1,1,0
+2026-12-16T00:56:39.070304+00:00,49688149879,MANUAL,mercados_site,43,1,1,0
