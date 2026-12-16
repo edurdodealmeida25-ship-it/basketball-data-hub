@@ -104,3 +104,5 @@ A verificação local usou uma captura histórica filtrada de 644 ofertas e um e
 ## Entrega privada de homologação
 
 private_sender.py prepara a amostra de teste localmente após aprovação da revisão pelo Actions. Aceita apenas o SHA-256 sintético fixado no teste. Cifra o pacote para lab_receiver.pub usando X25519 efêmero, HKDF-SHA256 e AES-GCM. A revisão, o ID da execução e o destino integram os dados autenticados. Só a chave pública do laboratório fica neste checkout. O agente do destinatário acompanha a execução e transporta o envelope para uma branch privada. Nenhum token do destinatário é fornecido ao produtor. Não remova a restrição da amostra para enviar dados reais.
+
+O agente local verifica a última execução da branch a cada dois minutos. Ele usa o ID da execução como identificador de entrega e recusa substituir uma entrega existente. A prévia é descartável e a publicação oficial permanece fora do fluxo.
