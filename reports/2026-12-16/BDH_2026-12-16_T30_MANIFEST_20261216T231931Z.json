@@ -1,0 +1,76 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-16",
+ "generated_at_utc": "2026-12-16T23:19:31.981254+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261216T231930Z_140e6e3e",
+ "rec_dir": "records/prospective/2026-12-16/20261216T231850Z",
+ "games_in_calendar": 13,
+ "games_selected": 5,
+ "reports": [
+  {
+   "game_id": "espn:401910117",
+   "matchup": "WAS@BOS",
+   "start_utc": "2026-12-17T00:00:00+00:00",
+   "start_sp": "2026-12-16 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-16_WAS-BOS_espn401910117_T30_20261216T231931Z.html",
+   "sha256": "c0a8f1ee70b059584a2f027cc27abf8994acd143d1cdf98c31958209563ba89c",
+   "players": 26,
+   "generated_at_utc": "2026-12-16T23:19:32.222647+00:00",
+   "minutes_before_tip": 40.5
+  },
+  {
+   "game_id": "espn:401910118",
+   "matchup": "LAC@CHA",
+   "start_utc": "2026-12-17T00:00:00+00:00",
+   "start_sp": "2026-12-16 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-16_LAC-CHA_espn401910118_T30_20261216T231931Z.html",
+   "sha256": "d2c4425c2a372b04316d8c0734bdee2f5ef871466fc48275e15140df934c670a",
+   "players": 24,
+   "generated_at_utc": "2026-12-16T23:19:32.442519+00:00",
+   "minutes_before_tip": 40.5
+  },
+  {
+   "game_id": "espn:401910119",
+   "matchup": "PHX@DET",
+   "start_utc": "2026-12-17T00:00:00+00:00",
+   "start_sp": "2026-12-16 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-16_PHX-DET_espn401910119_T30_20261216T231931Z.html",
+   "sha256": "b307de94c569f59302740167e153a4d1017c9eca1cd0392af6a9f0dc2a119e40",
+   "players": 26,
+   "generated_at_utc": "2026-12-16T23:19:32.664477+00:00",
+   "minutes_before_tip": 40.5
+  },
+  {
+   "game_id": "espn:401910120",
+   "matchup": "GSW@IND",
+   "start_utc": "2026-12-17T00:00:00+00:00",
+   "start_sp": "2026-12-16 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-16_GSW-IND_espn401910120_T30_20261216T231931Z.html",
+   "sha256": "8a87f723aa9eff755db159d992533ffd8196ca6a9769ff04f6235e517b0befe9",
+   "players": 28,
+   "generated_at_utc": "2026-12-16T23:19:32.905229+00:00",
+   "minutes_before_tip": 40.5
+  },
+  {
+   "game_id": "espn:401910121",
+   "matchup": "CLE@ORL",
+   "start_utc": "2026-12-17T00:00:00+00:00",
+   "start_sp": "2026-12-16 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-16_CLE-ORL_espn401910121_T30_20261216T231931Z.html",
+   "sha256": "5de87751f08fd653cbc8be06a667ab84a057a7d73724836394e84afb837cec34",
+   "players": 25,
+   "generated_at_utc": "2026-12-16T23:19:33.129012+00:00",
+   "minutes_before_tip": 40.4
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-16 18:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49929904934"
+}
