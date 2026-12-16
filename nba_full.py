@@ -40,7 +40,12 @@ def ledger(final=False):
             if not any(v[1]==r[1] for v in rows):rows.append(r)
         day,month=[sum(int(r[4]) for r in rows if dt.datetime.fromisoformat(r[0])>=cut) for cut in (start.replace(hour=0,minute=0,second=0,microsecond=0),start-dt.timedelta(days=30))]
         print('Usage',day,month,flush=True)
-        require(day+limit<=500 and month+limit<=39900 and start.hour!=23)
+        if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
+            print('Budget or UTC rollover guard')
+            raise SystemExit(0)
+        if any(r[2]=='NBA_FULL' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<1200 for r in rows):
+            print('Recent batch')
+            raise SystemExit(0)
         rows.append([stamp,run,'NBA_FULL','reserved',limit,0,0,0])
     f=io.StringIO()
     csv.writer(f,lineterminator='\n').writerows([header]+rows)
@@ -64,8 +69,20 @@ if __name__=='__main__':
     key=os.environ['ODDS_API_NET_KEY']
     run=os.environ['GITHUB_RUN_ID']
     require(key and run.isdigit())
+    if os.getenv('NBA_RECEIVER_PUBLIC'):
+        peer=bytes.fromhex(os.environ['NBA_RECEIVER_PUBLIC'])
+        require(len(peer)==32)
     start=now()
-    limit=140
+    limit=55
+    if os.getenv('GITHUB_EVENT_NAME')=='schedule':
+        day=(start-dt.timedelta(hours=10)).date().isoformat()
+        listing=read('prospective/'+day)
+        dirs=[x['path'] for x in listing if x['type']=='dir']
+        fixtures=read(max(dirs)+'/fixtures.csv')
+        rows=csv.DictReader(io.StringIO(base64.b64decode(fixtures['content']).decode()))
+        if not any(0<(dt.datetime.fromisoformat(r['start_utc'])-start).total_seconds()<5*3600 for r in rows):
+            print('Sem jogos na janela')
+            raise SystemExit(0)
     games=[];events=[];calls=0;failed=True
     ledger()
     try:

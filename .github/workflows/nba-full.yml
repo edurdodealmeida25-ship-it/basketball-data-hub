@@ -1,5 +1,8 @@
 name: NBA - lote completo
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12,42 19-23,0-2 * * *'
 permissions:
   contents: write
 concurrency:
@@ -7,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   capture:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NBA_RECEIVER_PUBLIC != '')
     timeout-minutes: 18
     runs-on: ubuntu-latest
     steps:
@@ -20,4 +23,5 @@ jobs:
       - run: python3 nba_full.py
         env:
           ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
+          NBA_RECEIVER_PUBLIC: ${{ vars.NBA_RECEIVER_PUBLIC }}
           GH_TOKEN: ${{ github.token }}
