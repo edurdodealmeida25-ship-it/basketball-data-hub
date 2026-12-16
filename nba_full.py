@@ -36,12 +36,7 @@ def ledger(final=False):
         matches[0][3:]=['full',calls,len(events),len({p["event"]["event_id"] for p in games}),int(failed)]
     else:
         require(not any(r[1]==run for r in rows))
-        for r in csv.reader(io.StringIO(2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL_EST,mercados_teste,3,2,2,0
-2026-12-15T23:04:16.102959+00:00,49669870510,MANUAL_EST,mercados_manual,83,2,2,0
-2026-12-15T23:25:46.597252+00:00,49673621670,MANUAL_EST,mercados_site,43,1,1,0
-2026-12-16T00:26:51.654802+00:00,49683425930,MANUAL_EST,mercados_site,34,1,1,0
-2026-12-16T00:56:39.070304+00:00,49688149879,MANUAL_EST,mercados_site,43,1,1,0
-UST)):
+        for r in csv.reader(io.StringIO(ADJUST)):
             if not any(v[1]==r[1] for v in rows):rows.append(r)
         day,month=[sum(int(r[4]) for r in rows if dt.datetime.fromisoformat(r[0])>=cut) for cut in (start.replace(hour=0,minute=0,second=0,microsecond=0),start-dt.timedelta(days=30))]
         print('Usage',day,month,flush=True)
@@ -59,12 +54,7 @@ def get(path,**params):
     req=urllib.request.Request('https://api.odds-api.net/v1/'+path+'?'+urllib.parse.urlencode(params),headers={'X-API-Key':key,'User-Agent':'bdh-odds-br','Accept':'application/json'})
     calls+=1
     with urllib.request.build_opener(NoRedirect).open(req,timeout=35) as r:return json.load(r)
-2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL_EST,mercados_teste,3,2,2,0
-2026-12-15T23:04:16.102959+00:00,49669870510,MANUAL_EST,mercados_manual,83,2,2,0
-2026-12-15T23:25:46.597252+00:00,49673621670,MANUAL_EST,mercados_site,43,1,1,0
-2026-12-16T00:26:51.654802+00:00,49683425930,MANUAL_EST,mercados_site,34,1,1,0
-2026-12-16T00:56:39.070304+00:00,49688149879,MANUAL_EST,mercados_site,43,1,1,0
-UST="""2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL_EST,mercados_teste,3,2,2,0
+ADJUST="""2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL_EST,mercados_teste,3,2,2,0
 2026-12-15T23:04:16.102959+00:00,49669870510,MANUAL_EST,mercados_manual,83,2,2,0
 2026-12-15T23:25:46.597252+00:00,49673621670,MANUAL_EST,mercados_site,43,1,1,0
 2026-12-16T00:26:51.654802+00:00,49683425930,MANUAL_EST,mercados_site,34,1,1,0
