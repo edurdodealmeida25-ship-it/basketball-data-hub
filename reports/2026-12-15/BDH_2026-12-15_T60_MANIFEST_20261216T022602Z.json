@@ -1,0 +1,28 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-15",
+ "generated_at_utc": "2026-12-16T02:26:02.250210+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "9caa7d3a5dd2449771ca59eff966a708db24ec4e",
+ "projection_run_id": "20261216T022600Z_cd9bcc7e",
+ "rec_dir": "records/prospective/2026-12-15/20261216T022522Z",
+ "games_in_calendar": 1,
+ "games_selected": 1,
+ "reports": [
+  {
+   "game_id": "espn:401910116",
+   "matchup": "DEN@POR",
+   "start_utc": "2026-12-16T04:00:00+00:00",
+   "start_sp": "2026-12-16 01:00",
+   "t60_due_sp": "00:00",
+   "file": "BDH_2026-12-15_DEN-POR_espn401910116_T60_20261216T022602Z.html",
+   "sha256": "8ec72c6e3a4df4bf11928553f86d15f5f95cbe12b1a30ef0301fbc2d6c940cdc",
+   "players": 24,
+   "generated_at_utc": "2026-12-16T02:26:02.539303+00:00",
+   "minutes_before_tip": 94.0
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-15 21:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/49701076715"
+}
