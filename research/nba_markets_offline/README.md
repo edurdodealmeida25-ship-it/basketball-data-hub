@@ -28,3 +28,13 @@ A simulação usa um CSV fixo e SQLite compartilhado localmente. Cada tentativa 
 3. Ligar o planejador ao scheduler em modo de simulação. Consultar agenda local antes de gastar, proteger a cota do motor e calcular o saldo a cada página. Não usar os limites experimentais como autorização para gastar.
 4. Separar coleta de entrega. Persistir pacote validado com hash e data, reenviar sem coletar novamente, impedir regressão de horário e preservar a última versão completa. Testar em inbox isolado.
 5. Rotacionar a chave exposta antes de usar credenciais. Só então avaliar um piloto com autorização de consumo e teto definido.
+
+## Ponte de homologação com o BDH
+
+Rode os testes a partir de research/nba_markets_offline no checkout completo da branch, com Git, pandas e numpy instalados. O arquivo test_bridge.py importa ops/scheduler.py e ops/odds_br.py do mesmo commit. Para executar apenas os testes originais sem essas dependências, use `python -m unittest test_sim`.
+
+O módulo bridge.py usa um Git bare temporário exclusivo. Cada chamada de teste cria primeiro um commit com a reserva no CSV e no diário. A atualização de refs/heads/test-ledger exige que a revisão anterior ainda seja a mesma. Se outra execução vencer, a perdedora relê o saldo. Um segundo commit registra a resposta. Falhas sem resposta permanecem pendentes e continuam no saldo. O campo http_fail igual a zero também pode representar uma reserva pendente. Consulte o diário. Os campos de contagem de jogos ficam zerados no teste por chamada.
+
+Os testes verificam o orçamento pelo leitor real do BDH, substituem a função de rede em events e snapshot e exercitam a decisão T60 do scheduler com agenda sintética e vínculo explícito entre IDs. A chave lógica da janela deve ser estável entre tentativas. O teste de concorrência usa quatro processos e um repositório local. O teto de 400 por dia para mercados é experimental. O limite compartilhado permanece 600 por dia UTC e 40.000 em 30 dias.
+
+A ponte serve apenas para repositórios descartáveis. Ela cria uma árvore mínima, sem preservar outros arquivos. Não aponte para uma branch real. Em produção, usar um serviço comum de reservas com transações ou preservar a árvore remota e condicionar cada gravação à revisão lida. Substituir o lançamento agregado de log_usage ao ativar registros por chamada para evitar duplicação. Os testes não executam os fluxos completos de abertura e coleta. A publicação em diretório temporário espera linhas previamente convertidas. O conversor de snapshots brutos e o transporte entre runners continuam fora deste ensaio.
