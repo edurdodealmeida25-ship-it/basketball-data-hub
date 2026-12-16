@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   capture:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NBA_RECEIVER_PUBLIC != '')
+    if: github.ref == 'refs/heads/main'
     timeout-minutes: 18
     runs-on: ubuntu-latest
     steps:
@@ -27,7 +27,7 @@ jobs:
       - run: python3 -c "import cryptography"
       - name: Verificar destinatário antes de reservar
         env:
-          NBA_RECEIVER_PUBLIC: ${{ vars.NBA_RECEIVER_PUBLIC }}
+          NBA_RECEIVER_PUBLIC: '947ba30b058fe36b6a51f2a4c22c69bd61e9ad84b76efbc01f1b95b4eeb25410'
         run: |
           python3 - <<'PYTHON'
           import os,hashlib,nba_full
@@ -39,5 +39,5 @@ jobs:
         run: python3 nba_full.py
         env:
           ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
-          NBA_RECEIVER_PUBLIC: ${{ vars.NBA_RECEIVER_PUBLIC }}
+          NBA_RECEIVER_PUBLIC: '947ba30b058fe36b6a51f2a4c22c69bd61e9ad84b76efbc01f1b95b4eeb25410'
           GH_TOKEN: ${{ github.token }}
