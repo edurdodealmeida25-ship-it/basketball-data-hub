@@ -80,9 +80,17 @@ def validate(rows,journal):
         i = item['index']
         if (type(i) is not int or not 0 < i < len(rows) or i in indices
                 or str(rows[i]['run_id']) != str(item['run'])
-                or int(rows[i]['credits']) != 1
                 or item['state'] not in ('pending','response')):
             raise ValueError('Reserva inconsistente')
+        reserved = item.get('reserved', 1)
+        used = item.get('used', 1)
+        expected = reserved if item['state'] == 'pending' else used
+        if (type(reserved) is not int or type(used) is not int
+                or not 1 <= used <= reserved <= 400
+                or ('used' in item and item['state'] == 'pending')
+                or ('reserved' in item and item['state'] == 'response' and 'used' not in item)
+                or int(rows[i]['credits']) != expected):
+            raise ValueError('Valor de reserva inconsistente')
         indices.add(i)
     if indices != set(range(1,len(rows))):
         raise ValueError('Diário incompleto')
