@@ -1,0 +1,1031 @@
+{
+ "versao": "posesc-1 (2026-12-11)",
+ "gerada_utc": "2026-12-16T00:39:25+00:00",
+ "base": "BDH_2026-12-15_POSESC_ENXUTO_20261216T001918Z.html",
+ "escalacao": "BDH_2026-12-15_T15_ESCALACAO_20261216T003921Z.json",
+ "sombrae1": "BDH_2026-12-15_T15_SOMBRAE1_20261216T003924Z.csv",
+ "itens": [
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 31.5,
+   "odd": "1,59",
+   "nova": false,
+   "minutos_antes": 35.0,
+   "minutos_depois": 37.4,
+   "projecao_antes": 34.2,
+   "projecao_depois": 39.9,
+   "chance_antes": 0.63,
+   "chance_depois": 0.677,
+   "odd_min_nova": 1.48,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (7 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 7
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,50",
+   "nova": false,
+   "minutos_antes": 35.0,
+   "minutos_depois": 37.4,
+   "projecao_antes": 2.3,
+   "projecao_depois": 2.8,
+   "chance_antes": 0.669,
+   "chance_depois": 0.783,
+   "odd_min_nova": 1.28,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (7 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 7
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 4.5,
+   "odd": "1,53",
+   "nova": false,
+   "minutos_antes": 35.0,
+   "minutos_depois": 37.9,
+   "projecao_antes": 5.7,
+   "projecao_depois": 6.2,
+   "chance_antes": 0.658,
+   "chance_depois": 0.722,
+   "odd_min_nova": 1.39,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (10 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 10
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Harrison Barnes",
+   "pid": 203084,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,48",
+   "nova": false,
+   "minutos_antes": 14.0,
+   "minutos_depois": 16.9,
+   "projecao_antes": 0.8,
+   "projecao_depois": 0.6,
+   "chance_antes": 0.779,
+   "chance_depois": 0.808,
+   "odd_min_nova": 1.24,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (10 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 10
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,61",
+   "nova": false,
+   "minutos_antes": 20.0,
+   "minutos_depois": 28.8,
+   "projecao_antes": 1.0,
+   "projecao_depois": 1.4,
+   "chance_antes": 0.651,
+   "chance_depois": 0.509,
+   "odd_min_nova": 1.97,
+   "efeito": "saiu",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação a chance fica 51%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 0
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,74",
+   "nova": false,
+   "minutos_antes": 33.0,
+   "minutos_depois": 35.5,
+   "projecao_antes": 3.1,
+   "projecao_depois": 2.5,
+   "chance_antes": 0.598,
+   "chance_depois": 0.696,
+   "odd_min_nova": 1.44,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (10 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 10
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,78",
+   "nova": true,
+   "minutos_antes": 20.0,
+   "minutos_depois": 28.8,
+   "projecao_antes": 2.9,
+   "projecao_depois": 4.2,
+   "chance_antes": 0.687,
+   "chance_depois": 0.916,
+   "odd_min_nova": 1.09,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular)",
+   "n_jogos": 0
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Meleek Thomas",
+   "pid": 1643509,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "2,05",
+   "nova": true,
+   "minutos_antes": 22.0,
+   "minutos_depois": 27.2,
+   "projecao_antes": 2.1,
+   "projecao_depois": 2.6,
+   "chance_antes": 0.517,
+   "chance_depois": 0.662,
+   "odd_min_nova": 1.51,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 26,2 min nos 4 jogos como titular",
+   "n_jogos": 4
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,94",
+   "nova": true,
+   "minutos_antes": 35.0,
+   "minutos_depois": 37.4,
+   "projecao_antes": 3.4,
+   "projecao_depois": 4.4,
+   "chance_antes": 0.655,
+   "chance_depois": 0.844,
+   "odd_min_nova": 1.18,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (7 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 7
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,65",
+   "nova": true,
+   "minutos_antes": 24.0,
+   "minutos_depois": 26.2,
+   "projecao_antes": 2.0,
+   "projecao_depois": 2.2,
+   "chance_antes": 0.604,
+   "chance_depois": 0.652,
+   "odd_min_nova": 1.53,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 22,8 min nos 4 jogos como titular",
+   "n_jogos": 4
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 18.5,
+   "odd": "1,83",
+   "nova": true,
+   "minutos_antes": 35.0,
+   "minutos_depois": 37.9,
+   "projecao_antes": 18.5,
+   "projecao_depois": 21.1,
+   "chance_antes": 0.501,
+   "chance_depois": 0.65,
+   "odd_min_nova": 1.54,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, De'Aaron Fox, Luke Kornet, Dylan Harper (10 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 10
+  },
+  {
+   "jogo": "sas-cle",
+   "sigla": "SAS@CLE",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,67",
+   "nova": true,
+   "minutos_antes": 28.0,
+   "minutos_depois": 21.1,
+   "projecao_antes": 1.3,
+   "projecao_depois": 1.0,
+   "chance_antes": 0.566,
+   "chance_depois": 0.637,
+   "odd_min_nova": 1.57,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 80% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  }
+ ],
+ "jogadores": [
+  {
+   "jogo": "sas-cle",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 20.0,
+   "min_completo": 28.8,
+   "min_sem_e1": 28.8,
+   "proj": {
+    "pts": {
+     "antes": 4.1,
+     "completo": 5.9,
+     "sem_e1": 5.9
+    },
+    "reb": {
+     "antes": 2.9,
+     "completo": 4.18,
+     "sem_e1": 4.18
+    },
+    "ast": {
+     "antes": 1.0,
+     "completo": 1.44,
+     "sem_e1": 1.44
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.44,
+     "sem_e1": 1.44
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "De'Aaron Fox",
+   "pid": 1628368,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 31.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 12.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 5.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 35.45,
+   "min_sem_e1": 35.45,
+   "proj": {
+    "pts": {
+     "antes": 12.2,
+     "completo": 13.64,
+     "sem_e1": 13.64
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 4.42,
+     "sem_e1": 4.42
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 2.48,
+     "sem_e1": 2.48
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.52,
+     "sem_e1": 2.52
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Dylan Harper",
+   "pid": 1642844,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 26.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 19.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 4.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Harrison Barnes",
+   "pid": 203084,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 16.86,
+   "min_sem_e1": 16.86,
+   "proj": {
+    "pts": {
+     "antes": 4.5,
+     "completo": 4.65,
+     "sem_e1": 4.65
+    },
+    "reb": {
+     "antes": 1.4,
+     "completo": 1.62,
+     "sem_e1": 1.62
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.48,
+     "sem_e1": 1.48
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Jordan McLaughlin",
+   "pid": 1629162,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 14.64,
+   "min_sem_e1": 14.64,
+   "proj": {
+    "pts": {
+     "antes": 3.0,
+     "completo": 3.54,
+     "sem_e1": 3.54
+    },
+    "reb": {
+     "antes": 1.5,
+     "completo": 1.66,
+     "sem_e1": 1.66
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 1.44,
+     "sem_e1": 1.44
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.29,
+     "sem_e1": 0.29
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 30.96,
+   "min_sem_e1": 30.96,
+   "proj": {
+    "pts": {
+     "antes": 10.1,
+     "completo": 11.51,
+     "sem_e1": 11.51
+    },
+    "reb": {
+     "antes": 4.8,
+     "completo": 4.96,
+     "sem_e1": 4.96
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.71,
+     "sem_e1": 1.71
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.58,
+     "sem_e1": 2.58
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Keldon Johnson",
+   "pid": 1629640,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 21.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Luke Kornet",
+   "pid": 1628436,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 14.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 3.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 37.91,
+   "min_sem_e1": 37.91,
+   "proj": {
+    "pts": {
+     "antes": 18.5,
+     "completo": 21.14,
+     "sem_e1": 21.14
+    },
+    "reb": {
+     "antes": 5.7,
+     "completo": 6.18,
+     "sem_e1": 6.18
+    },
+    "ast": {
+     "antes": 6.8,
+     "completo": 8.32,
+     "sem_e1": 8.32
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.45,
+     "sem_e1": 2.45
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Tarris Reed Jr.",
+   "pid": 1643542,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 8.94,
+   "min_sem_e1": 8.94,
+   "proj": {
+    "pts": {
+     "antes": 1.5,
+     "completo": 2.01,
+     "sem_e1": 2.01
+    },
+    "reb": {
+     "antes": 3.2,
+     "completo": 3.61,
+     "sem_e1": 3.61
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.35,
+     "sem_e1": 0.35
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 37.44,
+   "min_sem_e1": 37.44,
+   "proj": {
+    "pts": {
+     "antes": 34.2,
+     "completo": 39.9,
+     "sem_e1": 39.9
+    },
+    "reb": {
+     "antes": 12.6,
+     "completo": 13.88,
+     "sem_e1": 13.88
+    },
+    "ast": {
+     "antes": 3.4,
+     "completo": 4.39,
+     "sem_e1": 4.39
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.82,
+     "sem_e1": 2.82
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Craig Porter Jr.",
+   "pid": 1641854,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Donovan Mitchell",
+   "pid": 1628378,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.0,
+   "min_sem_e1": 35.0,
+   "proj": {
+    "pts": {
+     "antes": 26.6,
+     "completo": 26.6,
+     "sem_e1": 26.6
+    },
+    "reb": {
+     "antes": 4.3,
+     "completo": 4.3,
+     "sem_e1": 4.3
+    },
+    "ast": {
+     "antes": 5.0,
+     "completo": 5.0,
+     "sem_e1": 5.0
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Evan Mobley",
+   "pid": 1630596,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 31.0,
+   "min_sem_e1": 31.0,
+   "proj": {
+    "pts": {
+     "antes": 15.7,
+     "completo": 15.7,
+     "sem_e1": 15.7
+    },
+    "reb": {
+     "antes": 7.2,
+     "completo": 7.2,
+     "sem_e1": 7.2
+    },
+    "ast": {
+     "antes": 3.4,
+     "completo": 3.4,
+     "sem_e1": 3.4
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "James Harden",
+   "pid": 201935,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 19.3,
+     "completo": 19.3,
+     "sem_e1": 19.3
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "ast": {
+     "antes": 6.5,
+     "completo": 6.5,
+     "sem_e1": 6.5
+    },
+    "fg3m": {
+     "antes": 2.9,
+     "completo": 2.9,
+     "sem_e1": 2.9
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Jarrett Allen",
+   "pid": 1628386,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 28.0,
+   "min_sem_e1": 28.0,
+   "proj": {
+    "pts": {
+     "antes": 12.3,
+     "completo": 12.3,
+     "sem_e1": 12.3
+    },
+    "reb": {
+     "antes": 8.1,
+     "completo": 8.1,
+     "sem_e1": 8.1
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.1,
+     "sem_e1": 0.1
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Jaylon Tyson",
+   "pid": 1642281,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 27.0,
+   "min_completo": 19.89,
+   "min_sem_e1": 27.0,
+   "proj": {
+    "pts": {
+     "antes": 7.3,
+     "completo": 5.38,
+     "sem_e1": 7.3
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 2.58,
+     "sem_e1": 3.5
+    },
+    "ast": {
+     "antes": 2.2,
+     "completo": 1.62,
+     "sem_e1": 2.2
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 0.96,
+     "sem_e1": 1.3
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Mario Hezonja",
+   "pid": 1626209,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 7.3,
+     "completo": 7.3,
+     "sem_e1": 7.3
+    },
+    "reb": {
+     "antes": 4.9,
+     "completo": 4.9,
+     "sem_e1": 4.9
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Meleek Thomas",
+   "pid": 1643509,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 22.0,
+   "min_completo": 22.0,
+   "min_sem_e1": 22.0,
+   "proj": {
+    "pts": {
+     "antes": 11.3,
+     "completo": 11.3,
+     "sem_e1": 11.3
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "fg3m": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 21.12,
+   "min_sem_e1": 28.0,
+   "proj": {
+    "pts": {
+     "antes": 11.0,
+     "completo": 8.3,
+     "sem_e1": 11.0
+    },
+    "reb": {
+     "antes": 4.3,
+     "completo": 3.24,
+     "sem_e1": 4.3
+    },
+    "ast": {
+     "antes": 2.2,
+     "completo": 1.66,
+     "sem_e1": 2.2
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 0.98,
+     "sem_e1": 1.3
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 24.0,
+   "min_completo": 26.24,
+   "min_sem_e1": 26.24,
+   "proj": {
+    "pts": {
+     "antes": 7.9,
+     "completo": 8.64,
+     "sem_e1": 8.64
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.84,
+     "sem_e1": 2.84
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 2.19,
+     "sem_e1": 2.19
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.64,
+     "sem_e1": 1.64
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Thomas Bryant",
+   "pid": 1628418,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 6.9,
+     "completo": 6.9,
+     "sem_e1": 6.9
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "sas-cle",
+   "jogador": "Tyrese Proctor",
+   "pid": 1642878,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 19.0,
+   "min_sem_e1": 19.0,
+   "proj": {
+    "pts": {
+     "antes": 7.2,
+     "completo": 7.2,
+     "sem_e1": 7.2
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 2.4,
+     "sem_e1": 2.4
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    }
+   }
+  }
+ ]
+}
