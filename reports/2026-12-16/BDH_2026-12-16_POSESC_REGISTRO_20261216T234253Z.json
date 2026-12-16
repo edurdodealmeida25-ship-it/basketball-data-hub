@@ -1,0 +1,7199 @@
+{
+ "versao": "posesc-1 (2026-12-11)",
+ "gerada_utc": "2026-12-16T23:42:53+00:00",
+ "base": "BDH_2026-12-16_POSESC_ENXUTO_20261216T232833Z.html",
+ "escalacao": "BDH_2026-12-16_T15_ESCALACAO_20261216T234248Z.json",
+ "sombrae1": "BDH_2026-12-16_T15_SOMBRAE1_20261216T234252Z.csv",
+ "itens": [
+  {
+   "jogo": "cle-orl",
+   "sigla": "CLE@ORL",
+   "jogador": "Tristan da Silva",
+   "pid": 1641783,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 2.5,
+   "odd": "1,63",
+   "nova": true,
+   "minutos_antes": 30.0,
+   "minutos_depois": 34.4,
+   "projecao_antes": 3.6,
+   "projecao_depois": 4.1,
+   "chance_antes": 0.696,
+   "chance_depois": 0.807,
+   "odd_min_nova": 1.24,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 34,4 min nos 3 jogos como titular",
+   "n_jogos": 3
+  },
+  {
+   "jogo": "cle-orl",
+   "sigla": "CLE@ORL",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,63",
+   "nova": true,
+   "minutos_antes": 26.0,
+   "minutos_depois": 21.4,
+   "projecao_antes": 1.2,
+   "projecao_depois": 1.0,
+   "chance_antes": 0.64,
+   "chance_depois": 0.686,
+   "odd_min_nova": 1.46,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 60% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  },
+  {
+   "jogo": "cle-orl",
+   "sigla": "CLE@ORL",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "2,05",
+   "nova": true,
+   "minutos_antes": 26.0,
+   "minutos_depois": 21.4,
+   "projecao_antes": 4.1,
+   "projecao_depois": 3.4,
+   "chance_antes": 0.573,
+   "chance_depois": 0.689,
+   "odd_min_nova": 1.45,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 60% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  },
+  {
+   "jogo": "cle-orl",
+   "sigla": "CLE@ORL",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 8.5,
+   "odd": "2,08",
+   "nova": true,
+   "minutos_antes": 25.0,
+   "minutos_depois": 27.2,
+   "projecao_antes": 8.3,
+   "projecao_depois": 9.0,
+   "chance_antes": 0.5,
+   "chance_depois": 0.556,
+   "odd_min_nova": 1.8,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 24,3 min nos 5 jogos como titular",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "cle-orl",
+   "sigla": "CLE@ORL",
+   "jogador": "Tristan da Silva",
+   "pid": 1641783,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 14.5,
+   "odd": "1,96",
+   "nova": true,
+   "minutos_antes": 30.0,
+   "minutos_depois": 34.4,
+   "projecao_antes": 14.5,
+   "projecao_depois": 16.6,
+   "chance_antes": 0.409,
+   "chance_depois": 0.552,
+   "odd_min_nova": 1.81,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 34,4 min nos 3 jogos como titular",
+   "n_jogos": 3
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 15.5,
+   "odd": "1,53",
+   "nova": false,
+   "minutos_antes": 32.0,
+   "minutos_depois": 31.6,
+   "projecao_antes": 11.9,
+   "projecao_depois": 8.1,
+   "chance_antes": 0.655,
+   "chance_depois": 0.702,
+   "odd_min_nova": 1.42,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (28 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 28
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Kelly Oubre Jr.",
+   "pid": 1626162,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "2,05",
+   "nova": false,
+   "minutos_antes": 29.0,
+   "minutos_depois": 33.6,
+   "projecao_antes": 1.7,
+   "projecao_depois": 1.9,
+   "chance_antes": 0.498,
+   "chance_depois": 0.552,
+   "odd_min_nova": 1.81,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (29 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 29
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Pascal Siakam",
+   "pid": 1627783,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,82",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 28.6,
+   "projecao_antes": 2.0,
+   "projecao_depois": 2.4,
+   "chance_antes": 0.531,
+   "chance_depois": 0.649,
+   "odd_min_nova": 1.54,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (29 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 29
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "T.J. McConnell",
+   "pid": 204456,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "odd": "1,92",
+   "nova": false,
+   "minutos_antes": 16.0,
+   "minutos_depois": 16.9,
+   "projecao_antes": 7.4,
+   "projecao_depois": 7.5,
+   "chance_antes": 0.521,
+   "chance_depois": 0.515,
+   "odd_min_nova": 1.94,
+   "efeito": "saiu",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (10 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação a chance fica 51%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 10
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Obi Toppin",
+   "pid": 1630167,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,56",
+   "nova": true,
+   "minutos_antes": 19.0,
+   "minutos_depois": 18.7,
+   "projecao_antes": 1.5,
+   "projecao_depois": 0.8,
+   "chance_antes": 0.72,
+   "chance_depois": 0.869,
+   "odd_min_nova": 1.15,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (29 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 29
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "2,03",
+   "nova": true,
+   "minutos_antes": 32.0,
+   "minutos_depois": 31.6,
+   "projecao_antes": 1.9,
+   "projecao_depois": 1.0,
+   "chance_antes": 0.693,
+   "chance_depois": 0.912,
+   "odd_min_nova": 1.1,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (28 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 28
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Charles Bassey",
+   "pid": 1629646,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 10.5,
+   "odd": "1,92",
+   "nova": true,
+   "minutos_antes": 20.0,
+   "minutos_depois": 21.9,
+   "projecao_antes": 10.3,
+   "projecao_depois": 10.8,
+   "chance_antes": 0.681,
+   "chance_depois": 0.648,
+   "odd_min_nova": 1.54,
+   "efeito": "enfraquece",
+   "motivo": "sem Stephen Curry, De'Anthony Melton (11 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 11
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Ivica Zubac",
+   "pid": 1627826,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 11.5,
+   "odd": "2,00",
+   "nova": true,
+   "minutos_antes": 29.0,
+   "minutos_depois": 31.9,
+   "projecao_antes": 11.0,
+   "projecao_depois": 13.0,
+   "chance_antes": 0.444,
+   "chance_depois": 0.634,
+   "odd_min_nova": 1.58,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (28 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 28
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Pascal Siakam",
+   "pid": 1627783,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,62",
+   "nova": true,
+   "minutos_antes": 30.0,
+   "minutos_depois": 28.6,
+   "projecao_antes": 3.4,
+   "projecao_depois": 3.2,
+   "chance_antes": 0.593,
+   "chance_depois": 0.621,
+   "odd_min_nova": 1.61,
+   "efeito": "reforça",
+   "motivo": "sem Braden Smith, Ben Sheppard, Kobe Brown, Quenton Jackson (29 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 29
+  },
+  {
+   "jogo": "gsw-ind",
+   "sigla": "GSW@IND",
+   "jogador": "Brandon Williams",
+   "pid": 1630314,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "odd": "1,99",
+   "nova": true,
+   "minutos_antes": 15.0,
+   "minutos_depois": 16.1,
+   "projecao_antes": 11.1,
+   "projecao_depois": 12.3,
+   "chance_antes": 0.533,
+   "chance_depois": 0.616,
+   "odd_min_nova": 1.62,
+   "efeito": "reforça",
+   "motivo": "sem Stephen Curry, De'Anthony Melton (6 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 6
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Naz Reid",
+   "pid": 1629675,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 7.5,
+   "odd": "1,71",
+   "nova": false,
+   "minutos_antes": 34.0,
+   "minutos_depois": 34.3,
+   "projecao_antes": 8.6,
+   "projecao_depois": 8.9,
+   "chance_antes": 0.587,
+   "chance_depois": 0.625,
+   "odd_min_nova": 1.6,
+   "efeito": "reforça",
+   "motivo": "sem Hannes Steinbach (16 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 16
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Moussa Diabaté",
+   "pid": 1631217,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 8.5,
+   "odd": "1,64",
+   "nova": false,
+   "minutos_antes": 31.0,
+   "minutos_depois": 31.1,
+   "projecao_antes": 11.1,
+   "projecao_depois": 11.4,
+   "chance_antes": 0.61,
+   "chance_depois": 0.628,
+   "odd_min_nova": 1.59,
+   "efeito": "neutro",
+   "motivo": "sem Hannes Steinbach (16 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 16
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Brook Lopez",
+   "pid": 201572,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 14.5,
+   "odd": "1,51",
+   "nova": false,
+   "minutos_antes": 25.0,
+   "minutos_depois": 25.1,
+   "projecao_antes": 12.0,
+   "projecao_depois": 11.7,
+   "chance_antes": 0.663,
+   "chance_depois": 0.679,
+   "odd_min_nova": 1.47,
+   "efeito": "neutro",
+   "motivo": "sem Yanic Konan Niederhäuser (19 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 19
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Brandon Miller",
+   "pid": 1641706,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,68",
+   "nova": false,
+   "minutos_antes": 33.0,
+   "minutos_depois": 33.8,
+   "projecao_antes": 2.9,
+   "projecao_depois": 3.1,
+   "chance_antes": 0.647,
+   "chance_depois": 0.616,
+   "odd_min_nova": 1.62,
+   "efeito": "enfraquece",
+   "motivo": "sem Hannes Steinbach (15 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 15
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Coby White",
+   "pid": 1629632,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,80",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 30.9,
+   "projecao_antes": 2.7,
+   "projecao_depois": 2.8,
+   "chance_antes": 0.636,
+   "chance_depois": 0.618,
+   "odd_min_nova": 1.62,
+   "efeito": "neutro",
+   "motivo": "sem Hannes Steinbach (11 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 11
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Moussa Diabaté",
+   "pid": 1631217,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,61",
+   "nova": false,
+   "minutos_antes": 31.0,
+   "minutos_depois": 31.1,
+   "projecao_antes": 2.4,
+   "projecao_depois": 2.5,
+   "chance_antes": 0.666,
+   "chance_depois": 0.688,
+   "odd_min_nova": 1.45,
+   "efeito": "reforça",
+   "motivo": "sem Hannes Steinbach (16 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 16
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Coby White",
+   "pid": 1629632,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 20.5,
+   "odd": "1,94",
+   "nova": true,
+   "minutos_antes": 30.0,
+   "minutos_depois": 30.9,
+   "projecao_antes": 19.4,
+   "projecao_depois": 20.2,
+   "chance_antes": 0.59,
+   "chance_depois": 0.631,
+   "odd_min_nova": 1.58,
+   "efeito": "reforça",
+   "motivo": "sem Hannes Steinbach (11 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 11
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Grayson Allen",
+   "pid": 1628960,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "odd": "1,82",
+   "nova": true,
+   "minutos_antes": 29.0,
+   "minutos_depois": 29.9,
+   "projecao_antes": 13.9,
+   "projecao_depois": 14.4,
+   "chance_antes": 0.581,
+   "chance_depois": 0.616,
+   "odd_min_nova": 1.62,
+   "efeito": "reforça",
+   "motivo": "sem Hannes Steinbach (14 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 14
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Max Strus",
+   "pid": 1629622,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "odd": "2,42",
+   "nova": true,
+   "minutos_antes": 25.0,
+   "minutos_depois": 24.3,
+   "projecao_antes": 2.8,
+   "projecao_depois": 3.0,
+   "chance_antes": 0.568,
+   "chance_depois": 0.62,
+   "odd_min_nova": 1.61,
+   "efeito": "reforça",
+   "motivo": "sem Yanic Konan Niederhäuser (13 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 13
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Brook Lopez",
+   "pid": 201572,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,91",
+   "nova": true,
+   "minutos_antes": 25.0,
+   "minutos_depois": 25.1,
+   "projecao_antes": 1.8,
+   "projecao_depois": 1.9,
+   "chance_antes": 0.524,
+   "chance_depois": 0.562,
+   "odd_min_nova": 1.78,
+   "efeito": "reforça",
+   "motivo": "sem Yanic Konan Niederhäuser (19 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 19
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Isaiah Jackson",
+   "pid": 1630543,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 4.5,
+   "odd": "2,15",
+   "nova": true,
+   "minutos_antes": 17.0,
+   "minutos_depois": 19.9,
+   "projecao_antes": 4.4,
+   "projecao_depois": 5.0,
+   "chance_antes": 0.467,
+   "chance_depois": 0.56,
+   "odd_min_nova": 1.79,
+   "efeito": "reforça",
+   "motivo": "sem Yanic Konan Niederhäuser (18 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 18
+  },
+  {
+   "jogo": "lac-cha",
+   "sigla": "LAC@CHA",
+   "jogador": "Darius Garland",
+   "pid": 1629636,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 6.5,
+   "odd": "2,08",
+   "nova": true,
+   "minutos_antes": 33.0,
+   "minutos_depois": 33.0,
+   "projecao_antes": 6.8,
+   "projecao_depois": 7.3,
+   "chance_antes": 0.494,
+   "chance_depois": 0.557,
+   "odd_min_nova": 1.79,
+   "efeito": "reforça",
+   "motivo": "sem Yanic Konan Niederhäuser (19 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 19
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Devin Booker",
+   "pid": 1626164,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "odd": "1,56",
+   "nova": false,
+   "minutos_antes": 36.0,
+   "minutos_depois": 35.8,
+   "projecao_antes": 4.9,
+   "projecao_depois": 4.3,
+   "chance_antes": 0.644,
+   "chance_depois": 0.715,
+   "odd_min_nova": 1.4,
+   "efeito": "reforça",
+   "motivo": "sem Collin Gillespie, Luke Kennard (4 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 4
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Daniss Jenkins",
+   "pid": 1642450,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "odd": "1,52",
+   "nova": false,
+   "minutos_antes": 33.0,
+   "minutos_depois": 31.9,
+   "projecao_antes": 16.3,
+   "projecao_depois": 18.6,
+   "chance_antes": 0.662,
+   "chance_depois": 0.715,
+   "odd_min_nova": 1.4,
+   "efeito": "reforça",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (27 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 27
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Daniss Jenkins",
+   "pid": 1642450,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,51",
+   "nova": false,
+   "minutos_antes": 33.0,
+   "minutos_depois": 31.9,
+   "projecao_antes": 2.6,
+   "projecao_depois": 3.6,
+   "chance_antes": 0.665,
+   "chance_depois": 0.888,
+   "odd_min_nova": 1.13,
+   "efeito": "reforça",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (27 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 27
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 5.5,
+   "odd": "1,54",
+   "nova": false,
+   "minutos_antes": 25.0,
+   "minutos_depois": 24.3,
+   "projecao_antes": 4.9,
+   "projecao_depois": 4.2,
+   "chance_antes": 0.65,
+   "chance_depois": 0.736,
+   "odd_min_nova": 1.36,
+   "efeito": "reforça",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (27 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 27
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Jordan Goodwin",
+   "pid": 1630692,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,78",
+   "nova": false,
+   "minutos_antes": 21.0,
+   "minutos_depois": 21.3,
+   "projecao_antes": 1.5,
+   "projecao_depois": 1.4,
+   "chance_antes": 0.565,
+   "chance_depois": 0.596,
+   "odd_min_nova": 1.68,
+   "efeito": "reforça",
+   "motivo": "sem Collin Gillespie, Luke Kennard (4 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 4
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Duncan Robinson",
+   "pid": 1629130,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,62",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 30.4,
+   "projecao_antes": 3.0,
+   "projecao_depois": 2.2,
+   "chance_antes": 0.615,
+   "chance_depois": 0.745,
+   "odd_min_nova": 1.34,
+   "efeito": "reforça",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (22 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 22
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Dejounte Murray",
+   "pid": 1627749,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 4.5,
+   "odd": "1,85",
+   "nova": false,
+   "minutos_antes": 23.0,
+   "minutos_depois": 30.7,
+   "projecao_antes": 3.6,
+   "projecao_depois": 4.8,
+   "chance_antes": 0.773,
+   "chance_depois": 0.58,
+   "odd_min_nova": 1.73,
+   "efeito": "enfraquece",
+   "motivo": "titular hoje (titular em 40% dos últimos jogos); média de 31,4 min nos 9 jogos como titular",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,58",
+   "nova": false,
+   "minutos_antes": 25.0,
+   "minutos_depois": 24.3,
+   "projecao_antes": 0.9,
+   "projecao_depois": 1.2,
+   "chance_antes": 0.733,
+   "chance_depois": 0.644,
+   "odd_min_nova": 1.55,
+   "efeito": "enfraquece",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (27 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 27
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Kevin Huerter",
+   "pid": 1628989,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "odd": "1,67",
+   "nova": true,
+   "minutos_antes": 26.0,
+   "minutos_depois": 24.5,
+   "projecao_antes": 3.2,
+   "projecao_depois": 2.7,
+   "chance_antes": 0.723,
+   "chance_depois": 0.628,
+   "odd_min_nova": 1.59,
+   "efeito": "enfraquece",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 12.5,
+   "odd": "1,94",
+   "nova": true,
+   "minutos_antes": 25.0,
+   "minutos_depois": 24.3,
+   "projecao_antes": 13.1,
+   "projecao_depois": 13.0,
+   "chance_antes": 0.714,
+   "chance_depois": 0.718,
+   "odd_min_nova": 1.39,
+   "efeito": "neutro",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (27 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 27
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Dejounte Murray",
+   "pid": 1627749,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,67",
+   "nova": true,
+   "minutos_antes": 23.0,
+   "minutos_depois": 30.7,
+   "projecao_antes": 4.0,
+   "projecao_depois": 5.3,
+   "chance_antes": 0.705,
+   "chance_depois": 0.942,
+   "odd_min_nova": 1.06,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 40% dos últimos jogos); média de 31,4 min nos 9 jogos como titular",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Kevin Huerter",
+   "pid": 1628989,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,61",
+   "nova": true,
+   "minutos_antes": 26.0,
+   "minutos_depois": 24.5,
+   "projecao_antes": 3.3,
+   "projecao_depois": 2.6,
+   "chance_antes": 0.602,
+   "chance_depois": 0.699,
+   "odd_min_nova": 1.43,
+   "efeito": "reforça",
+   "motivo": "sem Cade Cunningham, Paul Reed, Isaiah Joe, Javonte Green (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Dejounte Murray",
+   "pid": 1627749,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "odd": "1,91",
+   "nova": true,
+   "minutos_antes": 23.0,
+   "minutos_depois": 30.7,
+   "projecao_antes": 11.8,
+   "projecao_depois": 15.7,
+   "chance_antes": 0.377,
+   "chance_depois": 0.643,
+   "odd_min_nova": 1.55,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 40% dos últimos jogos); média de 31,4 min nos 9 jogos como titular",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "phx-det",
+   "sigla": "PHX@DET",
+   "jogador": "Jordan Goodwin",
+   "pid": 1630692,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "odd": "1,83",
+   "nova": true,
+   "minutos_antes": 21.0,
+   "minutos_depois": 21.3,
+   "projecao_antes": 2.6,
+   "projecao_depois": 2.1,
+   "chance_antes": 0.536,
+   "chance_depois": 0.636,
+   "odd_min_nova": 1.57,
+   "efeito": "reforça",
+   "motivo": "sem Collin Gillespie, Luke Kennard (4 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 4
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Alex Sarr",
+   "pid": 1642259,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 6.5,
+   "odd": "1,50",
+   "nova": false,
+   "minutos_antes": 27.0,
+   "minutos_depois": 27.0,
+   "projecao_antes": 5.6,
+   "projecao_depois": 5.6,
+   "chance_antes": 0.668,
+   "chance_depois": 0.668,
+   "odd_min_nova": 1.5,
+   "efeito": "neutro",
+   "motivo": "estava questionável no boletim e está na escalação: projeção normal",
+   "n_jogos": null
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,58",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 35.3,
+   "projecao_antes": 4.4,
+   "projecao_depois": 5.2,
+   "chance_antes": 0.634,
+   "chance_depois": 0.759,
+   "odd_min_nova": 1.32,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Alex Sarr",
+   "pid": 1642259,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 11.5,
+   "odd": "1,56",
+   "nova": false,
+   "minutos_antes": 27.0,
+   "minutos_depois": 27.0,
+   "projecao_antes": 10.1,
+   "projecao_depois": 10.1,
+   "chance_antes": 0.642,
+   "chance_depois": 0.642,
+   "odd_min_nova": 1.56,
+   "efeito": "neutro",
+   "motivo": "estava questionável no boletim e está na escalação: projeção normal",
+   "n_jogos": null
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 5.5,
+   "odd": "1,70",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 35.3,
+   "projecao_antes": 4.4,
+   "projecao_depois": 5.2,
+   "chance_antes": 0.687,
+   "chance_depois": 0.571,
+   "odd_min_nova": 1.75,
+   "efeito": "saiu",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação a chance fica 57%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "1,65",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 35.3,
+   "projecao_antes": 2.7,
+   "projecao_depois": 3.2,
+   "chance_antes": 0.67,
+   "chance_depois": 0.586,
+   "odd_min_nova": 1.71,
+   "efeito": "saiu",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação a chance fica 59%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 16.5,
+   "odd": "1,87",
+   "nova": false,
+   "minutos_antes": 30.0,
+   "minutos_depois": 35.3,
+   "projecao_antes": 14.2,
+   "projecao_depois": 16.7,
+   "chance_antes": 0.596,
+   "chance_depois": 0.452,
+   "odd_min_nova": 2.21,
+   "efeito": "saiu",
+   "motivo": "titular hoje (titular em 0% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação a chance fica 45%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,61",
+   "nova": true,
+   "minutos_antes": 21.0,
+   "minutos_depois": 26.3,
+   "projecao_antes": 2.3,
+   "projecao_depois": 2.9,
+   "chance_antes": 0.599,
+   "chance_depois": 0.748,
+   "odd_min_nova": 1.34,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 25,4 min nos 5 jogos como titular",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 7.5,
+   "odd": "1,89",
+   "nova": true,
+   "minutos_antes": 21.0,
+   "minutos_depois": 26.3,
+   "projecao_antes": 8.3,
+   "projecao_depois": 10.4,
+   "chance_antes": 0.509,
+   "chance_depois": 0.662,
+   "odd_min_nova": 1.51,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 25,4 min nos 5 jogos como titular",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "was-bos",
+   "sigla": "WAS@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 2.5,
+   "odd": "1,61",
+   "nova": true,
+   "minutos_antes": 21.0,
+   "minutos_depois": 26.3,
+   "projecao_antes": 2.7,
+   "projecao_depois": 3.4,
+   "chance_antes": 0.485,
+   "chance_depois": 0.625,
+   "odd_min_nova": 1.6,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); média de 25,4 min nos 5 jogos como titular",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Cooper Flagg",
+   "pid": 1642843,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 6.5,
+   "odd": "1,59",
+   "nova": false,
+   "minutos_antes": 37.0,
+   "minutos_depois": 36.7,
+   "projecao_antes": 7.7,
+   "projecao_depois": 7.4,
+   "chance_antes": 0.631,
+   "chance_depois": 0.594,
+   "odd_min_nova": 1.68,
+   "efeito": "saiu",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação a chance fica 59%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Cooper Flagg",
+   "pid": 1642843,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 22.5,
+   "odd": "1,52",
+   "nova": false,
+   "minutos_antes": 37.0,
+   "minutos_depois": 36.7,
+   "projecao_antes": 26.6,
+   "projecao_depois": 26.4,
+   "chance_antes": 0.659,
+   "chance_depois": 0.652,
+   "odd_min_nova": 1.53,
+   "efeito": "saiu",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação a chance fica 65%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Kyrie Irving",
+   "pid": 202681,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 4.5,
+   "odd": "1,69",
+   "nova": false,
+   "minutos_antes": 33.0,
+   "minutos_depois": 33.0,
+   "projecao_antes": 5.3,
+   "projecao_depois": 5.6,
+   "chance_antes": 0.593,
+   "chance_depois": 0.633,
+   "odd_min_nova": 1.58,
+   "efeito": "reforça",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento); estava questionável no boletim e está na escalação: projeção normal",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Daniel Gafford",
+   "pid": 1629655,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 9.5,
+   "odd": "1,54",
+   "nova": false,
+   "minutos_antes": 28.0,
+   "minutos_depois": 29.4,
+   "projecao_antes": 11.5,
+   "projecao_depois": 11.4,
+   "chance_antes": 0.653,
+   "chance_depois": 0.649,
+   "odd_min_nova": 1.54,
+   "efeito": "saiu",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação a chance fica 65%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Caleb Martin",
+   "pid": 1628997,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 4.5,
+   "odd": "1,58",
+   "nova": false,
+   "minutos_antes": 23.0,
+   "minutos_depois": 23.7,
+   "projecao_antes": 6.7,
+   "projecao_depois": 6.7,
+   "chance_antes": 0.636,
+   "chance_depois": 0.638,
+   "odd_min_nova": 1.57,
+   "efeito": "neutro",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Santi Aldama",
+   "pid": 1630583,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,69",
+   "nova": false,
+   "minutos_antes": 17.0,
+   "minutos_depois": 23.7,
+   "projecao_antes": 1.1,
+   "projecao_depois": 1.5,
+   "chance_antes": 0.647,
+   "chance_depois": 0.51,
+   "odd_min_nova": 1.96,
+   "efeito": "saiu",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação a chance fica 51%: deixa de passar na regra (≥ 55%, odd × chance ≥ 1)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Santi Aldama",
+   "pid": 1630583,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 7.5,
+   "odd": "2,05",
+   "nova": false,
+   "minutos_antes": 17.0,
+   "minutos_depois": 23.7,
+   "projecao_antes": 6.1,
+   "projecao_depois": 8.5,
+   "chance_antes": 0.619,
+   "chance_depois": 0.428,
+   "odd_min_nova": 2.33,
+   "efeito": "inverte",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular). Com a escalação o lado oposto passa a 57%",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Zaccharie Risacher",
+   "pid": 1642258,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "odd": "1,61",
+   "nova": false,
+   "minutos_antes": 23.0,
+   "minutos_depois": 18.5,
+   "projecao_antes": 0.9,
+   "projecao_depois": 0.7,
+   "chance_antes": 0.689,
+   "chance_depois": 0.721,
+   "odd_min_nova": 1.39,
+   "efeito": "reforça",
+   "motivo": "fora do quinteto hoje (titular em 60% dos últimos jogos); minutos do modelo do E1",
+   "n_jogos": null
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Santi Aldama",
+   "pid": 1630583,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,82",
+   "nova": true,
+   "minutos_antes": 17.0,
+   "minutos_depois": 23.7,
+   "projecao_antes": 3.1,
+   "projecao_depois": 4.3,
+   "chance_antes": 0.428,
+   "chance_depois": 0.652,
+   "odd_min_nova": 1.53,
+   "efeito": "reforça",
+   "motivo": "titular hoje (titular em 20% dos últimos jogos); minutos do modelo do E1 (poucos jogos como titular)",
+   "n_jogos": 1
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Cooper Flagg",
+   "pid": 1642843,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,77",
+   "nova": true,
+   "minutos_antes": 37.0,
+   "minutos_depois": 36.7,
+   "projecao_antes": 1.5,
+   "projecao_depois": 1.9,
+   "chance_antes": 0.507,
+   "chance_depois": 0.617,
+   "odd_min_nova": 1.62,
+   "efeito": "reforça",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "dal-bkn",
+   "sigla": "DAL@BKN",
+   "jogador": "Naji Marshall",
+   "pid": 1630230,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "odd": "1,91",
+   "nova": true,
+   "minutos_antes": 19.0,
+   "minutos_depois": 18.3,
+   "projecao_antes": 8.6,
+   "projecao_depois": 7.4,
+   "chance_antes": 0.529,
+   "chance_depois": 0.595,
+   "odd_min_nova": 1.68,
+   "efeito": "reforça",
+   "motivo": "sem Sergio de Larrea, P.J. Washington (2 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 2
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Jakob Poeltl",
+   "pid": 1627751,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 9.5,
+   "odd": "1,50",
+   "nova": false,
+   "minutos_antes": 29.0,
+   "minutos_depois": 30.9,
+   "projecao_antes": 11.1,
+   "projecao_depois": 12.4,
+   "chance_antes": 0.669,
+   "chance_depois": 0.724,
+   "odd_min_nova": 1.38,
+   "efeito": "reforça",
+   "motivo": "sem Kawhi Leonard, Collin Murray-Boyles, Jamison Battle (5 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,67",
+   "nova": false,
+   "minutos_antes": 34.0,
+   "minutos_depois": 36.3,
+   "projecao_antes": 2.3,
+   "projecao_depois": 2.6,
+   "chance_antes": 0.652,
+   "chance_depois": 0.733,
+   "odd_min_nova": 1.37,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, Tobias Harris, De'Aaron Fox, Luke Kornet (8 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 8
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,77",
+   "nova": false,
+   "minutos_antes": 34.0,
+   "minutos_depois": 37.9,
+   "projecao_antes": 2.0,
+   "projecao_depois": 2.3,
+   "chance_antes": 0.601,
+   "chance_depois": 0.688,
+   "odd_min_nova": 1.45,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, Tobias Harris, De'Aaron Fox, Luke Kornet (9 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Jakob Poeltl",
+   "pid": 1627751,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,67",
+   "nova": false,
+   "minutos_antes": 29.0,
+   "minutos_depois": 30.9,
+   "projecao_antes": 1.9,
+   "projecao_depois": 2.0,
+   "chance_antes": 0.589,
+   "chance_depois": 0.626,
+   "odd_min_nova": 1.6,
+   "efeito": "reforça",
+   "motivo": "sem Kawhi Leonard, Collin Murray-Boyles, Jamison Battle (5 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 5
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "odd": "1,59",
+   "nova": true,
+   "minutos_antes": 30.0,
+   "minutos_depois": 32.7,
+   "projecao_antes": 2.4,
+   "projecao_depois": 1.3,
+   "chance_antes": 0.538,
+   "chance_depois": 0.747,
+   "odd_min_nova": 1.34,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, Tobias Harris, De'Aaron Fox, Luke Kornet (9 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "odd": "2,38",
+   "nova": true,
+   "minutos_antes": 34.0,
+   "minutos_depois": 37.9,
+   "projecao_antes": 2.8,
+   "projecao_depois": 1.4,
+   "chance_antes": 0.452,
+   "chance_depois": 0.706,
+   "odd_min_nova": 1.42,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, Tobias Harris, De'Aaron Fox, Luke Kornet (9 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 9
+  },
+  {
+   "jogo": "sas-tor",
+   "sigla": "SAS@TOR",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "odd": "2,04",
+   "nova": true,
+   "minutos_antes": 34.0,
+   "minutos_depois": 37.9,
+   "projecao_antes": 12.5,
+   "projecao_depois": 14.6,
+   "chance_antes": 0.529,
+   "chance_depois": 0.666,
+   "odd_min_nova": 1.5,
+   "efeito": "reforça",
+   "motivo": "sem Keldon Johnson, Tobias Harris, De'Aaron Fox, Luke Kornet (9 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 9
+  }
+ ],
+ "jogadores": [
+  {
+   "jogo": "cle-orl",
+   "jogador": "Craig Porter Jr.",
+   "pid": 1641854,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Donovan Mitchell",
+   "pid": 1628378,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.0,
+   "min_sem_e1": 35.0,
+   "proj": {
+    "pts": {
+     "antes": 26.3,
+     "completo": 26.3,
+     "sem_e1": 26.3
+    },
+    "reb": {
+     "antes": 4.4,
+     "completo": 4.4,
+     "sem_e1": 4.4
+    },
+    "ast": {
+     "antes": 5.2,
+     "completo": 5.2,
+     "sem_e1": 5.2
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Evan Mobley",
+   "pid": 1630596,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 32.0,
+   "min_sem_e1": 32.0,
+   "proj": {
+    "pts": {
+     "antes": 15.3,
+     "completo": 15.3,
+     "sem_e1": 15.3
+    },
+    "reb": {
+     "antes": 7.3,
+     "completo": 7.3,
+     "sem_e1": 7.3
+    },
+    "ast": {
+     "antes": 3.5,
+     "completo": 3.5,
+     "sem_e1": 3.5
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "James Harden",
+   "pid": 201935,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 19.7,
+     "completo": 19.7,
+     "sem_e1": 19.7
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "ast": {
+     "antes": 6.7,
+     "completo": 6.7,
+     "sem_e1": 6.7
+    },
+    "fg3m": {
+     "antes": 2.9,
+     "completo": 2.9,
+     "sem_e1": 2.9
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jarrett Allen",
+   "pid": 1628386,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 29.0,
+   "min_sem_e1": 29.0,
+   "proj": {
+    "pts": {
+     "antes": 12.5,
+     "completo": 12.5,
+     "sem_e1": 12.5
+    },
+    "reb": {
+     "antes": 8.4,
+     "completo": 8.4,
+     "sem_e1": 8.4
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.1,
+     "sem_e1": 0.1
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jaylon Tyson",
+   "pid": 1642281,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 24.0,
+   "min_completo": 18.74,
+   "min_sem_e1": 24.0,
+   "proj": {
+    "pts": {
+     "antes": 6.6,
+     "completo": 5.15,
+     "sem_e1": 6.6
+    },
+    "reb": {
+     "antes": 3.2,
+     "completo": 2.5,
+     "sem_e1": 3.2
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.48,
+     "sem_e1": 1.9
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 0.94,
+     "sem_e1": 1.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Mario Hezonja",
+   "pid": 1626209,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 7.3,
+     "completo": 7.3,
+     "sem_e1": 7.3
+    },
+    "reb": {
+     "antes": 4.9,
+     "completo": 4.9,
+     "sem_e1": 4.9
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Meleek Thomas",
+   "pid": 1643509,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.0,
+   "min_sem_e1": 21.0,
+   "proj": {
+    "pts": {
+     "antes": 11.4,
+     "completo": 11.4,
+     "sem_e1": 11.4
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    },
+    "fg3m": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Norchad Omier",
+   "pid": 1641807,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 14.0,
+   "min_sem_e1": 14.0,
+   "proj": {
+    "pts": {
+     "antes": 3.8,
+     "completo": 3.8,
+     "sem_e1": 3.8
+    },
+    "reb": {
+     "antes": 5.1,
+     "completo": 5.1,
+     "sem_e1": 5.1
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 26.0,
+   "min_completo": 21.43,
+   "min_sem_e1": 26.0,
+   "proj": {
+    "pts": {
+     "antes": 10.9,
+     "completo": 8.98,
+     "sem_e1": 10.9
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 3.38,
+     "sem_e1": 4.1
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 1.65,
+     "sem_e1": 2.0
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 0.99,
+     "sem_e1": 1.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 27.21,
+   "min_sem_e1": 27.21,
+   "proj": {
+    "pts": {
+     "antes": 8.3,
+     "completo": 9.04,
+     "sem_e1": 9.04
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.72,
+     "sem_e1": 2.72
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 2.18,
+     "sem_e1": 2.18
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.85,
+     "sem_e1": 1.85
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Thomas Bryant",
+   "pid": 1628418,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 6.9,
+     "completo": 6.9,
+     "sem_e1": 6.9
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Tyrese Proctor",
+   "pid": 1642878,
+   "time": "CLE",
+   "fora": false,
+   "min_antes": 16.0,
+   "min_completo": 16.0,
+   "min_sem_e1": 16.0,
+   "proj": {
+    "pts": {
+     "antes": 6.6,
+     "completo": 6.6,
+     "sem_e1": 6.6
+    },
+    "reb": {
+     "antes": 2.3,
+     "completo": 2.3,
+     "sem_e1": 2.3
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Alex Morales",
+   "pid": 1631457,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 8.0,
+   "min_sem_e1": 8.0,
+   "proj": {
+    "pts": {
+     "antes": 1.4,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    },
+    "reb": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "ast": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Anthony Black",
+   "pid": 1641710,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.0,
+   "min_sem_e1": 30.0,
+   "proj": {
+    "pts": {
+     "antes": 13.4,
+     "completo": 13.4,
+     "sem_e1": 13.4
+    },
+    "reb": {
+     "antes": 5.2,
+     "completo": 5.2,
+     "sem_e1": 5.2
+    },
+    "ast": {
+     "antes": 5.5,
+     "completo": 5.5,
+     "sem_e1": 5.5
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Desmond Bane",
+   "pid": 1630217,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.0,
+   "min_sem_e1": 33.0,
+   "proj": {
+    "pts": {
+     "antes": 19.1,
+     "completo": 19.1,
+     "sem_e1": 19.1
+    },
+    "reb": {
+     "antes": 3.4,
+     "completo": 3.4,
+     "sem_e1": 3.4
+    },
+    "ast": {
+     "antes": 3.2,
+     "completo": 3.2,
+     "sem_e1": 3.2
+    },
+    "fg3m": {
+     "antes": 4.2,
+     "completo": 4.2,
+     "sem_e1": 4.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Franz Wagner",
+   "pid": 1630532,
+   "time": "ORL",
+   "fora": true,
+   "min_antes": 33.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 25.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 6.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 7.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Goga Bitadze",
+   "pid": 1629048,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 24.0,
+   "min_completo": 24.0,
+   "min_sem_e1": 24.0,
+   "proj": {
+    "pts": {
+     "antes": 6.0,
+     "completo": 6.0,
+     "sem_e1": 6.0
+    },
+    "reb": {
+     "antes": 6.2,
+     "completo": 6.2,
+     "sem_e1": 6.2
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jalen Suggs",
+   "pid": 1630591,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 28.0,
+   "min_sem_e1": 28.0,
+   "proj": {
+    "pts": {
+     "antes": 11.5,
+     "completo": 11.5,
+     "sem_e1": 11.5
+    },
+    "reb": {
+     "antes": 5.8,
+     "completo": 5.8,
+     "sem_e1": 5.8
+    },
+    "ast": {
+     "antes": 4.6,
+     "completo": 4.6,
+     "sem_e1": 4.6
+    },
+    "fg3m": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jamal Cain",
+   "pid": 1631288,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 6.0,
+   "min_completo": 6.0,
+   "min_sem_e1": 6.0,
+   "proj": {
+    "pts": {
+     "antes": 3.3,
+     "completo": 3.3,
+     "sem_e1": 3.3
+    },
+    "reb": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jase Richardson",
+   "pid": 1642859,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 8.0,
+   "min_sem_e1": 8.0,
+   "proj": {
+    "pts": {
+     "antes": 3.9,
+     "completo": 3.9,
+     "sem_e1": 3.9
+    },
+    "reb": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.4,
+     "sem_e1": 0.4
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Jevon Carter",
+   "pid": 1628975,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 10.0,
+   "min_completo": 10.0,
+   "min_sem_e1": 10.0,
+   "proj": {
+    "pts": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "reb": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Nikola Vučević",
+   "pid": 202696,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 13.0,
+   "min_sem_e1": 13.0,
+   "proj": {
+    "pts": {
+     "antes": 3.9,
+     "completo": 3.9,
+     "sem_e1": 3.9
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.8,
+     "sem_e1": 3.8
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Tristan da Silva",
+   "pid": 1641783,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 34.41,
+   "min_sem_e1": 34.41,
+   "proj": {
+    "pts": {
+     "antes": 14.5,
+     "completo": 16.63,
+     "sem_e1": 16.63
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 4.36,
+     "sem_e1": 4.36
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.95,
+     "sem_e1": 1.95
+    },
+    "fg3m": {
+     "antes": 3.6,
+     "completo": 4.13,
+     "sem_e1": 4.13
+    }
+   }
+  },
+  {
+   "jogo": "cle-orl",
+   "jogador": "Wendell Carter Jr.",
+   "pid": 1628976,
+   "time": "ORL",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.0,
+   "min_sem_e1": 30.0,
+   "proj": {
+    "pts": {
+     "antes": 11.5,
+     "completo": 11.5,
+     "sem_e1": 11.5
+    },
+    "reb": {
+     "antes": 8.7,
+     "completo": 8.7,
+     "sem_e1": 8.7
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Al Horford",
+   "pid": 201143,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 14.95,
+   "min_sem_e1": 14.95,
+   "proj": {
+    "pts": {
+     "antes": 4.0,
+     "completo": 3.88,
+     "sem_e1": 3.88
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 4.12,
+     "sem_e1": 4.12
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.89,
+     "sem_e1": 1.89
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.84,
+     "sem_e1": 0.84
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Brandin Podziemski",
+   "pid": 1641764,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 33.75,
+   "min_sem_e1": 33.75,
+   "proj": {
+    "pts": {
+     "antes": 16.4,
+     "completo": 16.09,
+     "sem_e1": 16.09
+    },
+    "reb": {
+     "antes": 5.0,
+     "completo": 4.64,
+     "sem_e1": 4.64
+    },
+    "ast": {
+     "antes": 3.9,
+     "completo": 3.77,
+     "sem_e1": 3.77
+    },
+    "fg3m": {
+     "antes": 2.8,
+     "completo": 2.69,
+     "sem_e1": 2.69
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Brandon Williams",
+   "pid": 1630314,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 16.08,
+   "min_sem_e1": 16.08,
+   "proj": {
+    "pts": {
+     "antes": 11.1,
+     "completo": 12.35,
+     "sem_e1": 12.35
+    },
+    "reb": {
+     "antes": 1.9,
+     "completo": 2.28,
+     "sem_e1": 2.28
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.99,
+     "sem_e1": 0.99
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Charles Bassey",
+   "pid": 1629646,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 20.0,
+   "min_completo": 21.86,
+   "min_sem_e1": 21.86,
+   "proj": {
+    "pts": {
+     "antes": 10.3,
+     "completo": 10.79,
+     "sem_e1": 10.79
+    },
+    "reb": {
+     "antes": 7.0,
+     "completo": 7.45,
+     "sem_e1": 7.45
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.27,
+     "sem_e1": 1.27
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "De'Anthony Melton",
+   "pid": 1629001,
+   "time": "GSW",
+   "fora": true,
+   "min_antes": 25.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 10.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 3.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Draymond Green",
+   "pid": 203110,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 27.0,
+   "min_completo": 26.63,
+   "min_sem_e1": 26.63,
+   "proj": {
+    "pts": {
+     "antes": 5.0,
+     "completo": 5.13,
+     "sem_e1": 5.13
+    },
+    "reb": {
+     "antes": 4.7,
+     "completo": 4.55,
+     "sem_e1": 4.55
+    },
+    "ast": {
+     "antes": 5.6,
+     "completo": 5.11,
+     "sem_e1": 5.11
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Gary Payton II",
+   "pid": 1627780,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 14.48,
+   "min_sem_e1": 14.48,
+   "proj": {
+    "pts": {
+     "antes": 4.2,
+     "completo": 4.31,
+     "sem_e1": 4.31
+    },
+    "reb": {
+     "antes": 2.2,
+     "completo": 2.26,
+     "sem_e1": 2.26
+    },
+    "ast": {
+     "antes": 1.0,
+     "completo": 1.02,
+     "sem_e1": 1.02
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.34,
+     "sem_e1": 0.34
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Georges Niang",
+   "pid": 1627777,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 16.87,
+   "min_sem_e1": 16.87,
+   "proj": {
+    "pts": {
+     "antes": 6.3,
+     "completo": 5.41,
+     "sem_e1": 5.41
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 2.15,
+     "sem_e1": 2.15
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.23,
+     "sem_e1": 1.23
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.13,
+     "sem_e1": 1.13
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Graham Ike",
+   "pid": 1643633,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 6.0,
+   "min_completo": 7.92,
+   "min_sem_e1": 7.92,
+   "proj": {
+    "pts": {
+     "antes": 3.3,
+     "completo": 3.83,
+     "sem_e1": 3.83
+    },
+    "reb": {
+     "antes": 1.9,
+     "completo": 2.65,
+     "sem_e1": 2.65
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 1.12,
+     "sem_e1": 1.12
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.21,
+     "sem_e1": 0.21
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Gui Santos",
+   "pid": 1630611,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 22.0,
+   "min_completo": 21.59,
+   "min_sem_e1": 21.59,
+   "proj": {
+    "pts": {
+     "antes": 8.5,
+     "completo": 8.95,
+     "sem_e1": 8.95
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 3.55,
+     "sem_e1": 3.55
+    },
+    "ast": {
+     "antes": 2.3,
+     "completo": 2.28,
+     "sem_e1": 2.28
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.92,
+     "sem_e1": 0.92
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "LJ Cryer",
+   "pid": 1643018,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 10.0,
+   "min_completo": 11.67,
+   "min_sem_e1": 11.67,
+   "proj": {
+    "pts": {
+     "antes": 6.3,
+     "completo": 6.58,
+     "sem_e1": 6.58
+    },
+    "reb": {
+     "antes": 0.3,
+     "completo": 0.36,
+     "sem_e1": 0.36
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.65,
+     "sem_e1": 1.65
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.56,
+     "sem_e1": 1.56
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Malevy Leons",
+   "pid": 1642502,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 5.0,
+   "min_completo": 5.48,
+   "min_sem_e1": 5.48,
+   "proj": {
+    "pts": {
+     "antes": 0.9,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    },
+    "reb": {
+     "antes": 1.2,
+     "completo": 1.04,
+     "sem_e1": 1.04
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.27,
+     "sem_e1": 0.27
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.15,
+     "sem_e1": 0.15
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Stephen Curry",
+   "pid": 201939,
+   "time": "GSW",
+   "fora": true,
+   "min_antes": 28.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 29.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 3.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 5.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Will Richard",
+   "pid": 1642954,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 16.0,
+   "min_completo": 16.91,
+   "min_sem_e1": 16.91,
+   "proj": {
+    "pts": {
+     "antes": 5.2,
+     "completo": 5.58,
+     "sem_e1": 5.58
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 2.37,
+     "sem_e1": 2.37
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.86,
+     "sem_e1": 0.86
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Yaxel Lendeborg",
+   "pid": 1642865,
+   "time": "GSW",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.21,
+   "min_sem_e1": 33.21,
+   "proj": {
+    "pts": {
+     "antes": 18.7,
+     "completo": 18.69,
+     "sem_e1": 18.69
+    },
+    "reb": {
+     "antes": 7.7,
+     "completo": 7.56,
+     "sem_e1": 7.56
+    },
+    "ast": {
+     "antes": 4.2,
+     "completo": 4.13,
+     "sem_e1": 4.13
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.87,
+     "sem_e1": 1.87
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Aaron Nesmith",
+   "pid": 1630174,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 33.85,
+   "min_sem_e1": 33.85,
+   "proj": {
+    "pts": {
+     "antes": 12.9,
+     "completo": 14.86,
+     "sem_e1": 14.86
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 5.03,
+     "sem_e1": 5.03
+    },
+    "ast": {
+     "antes": 2.7,
+     "completo": 3.03,
+     "sem_e1": 3.03
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 2.12,
+     "sem_e1": 2.12
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 31.61,
+   "min_sem_e1": 31.61,
+   "proj": {
+    "pts": {
+     "antes": 11.9,
+     "completo": 8.07,
+     "sem_e1": 8.07
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.47,
+     "sem_e1": 2.47
+    },
+    "ast": {
+     "antes": 7.4,
+     "completo": 6.84,
+     "sem_e1": 6.84
+    },
+    "fg3m": {
+     "antes": 1.9,
+     "completo": 1.02,
+     "sem_e1": 1.02
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Braden Smith",
+   "pid": 1643552,
+   "time": "IND",
+   "fora": true,
+   "min_antes": 15.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 4.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 1.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 3.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Ivica Zubac",
+   "pid": 1627826,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 31.91,
+   "min_sem_e1": 31.91,
+   "proj": {
+    "pts": {
+     "antes": 12.8,
+     "completo": 14.72,
+     "sem_e1": 14.72
+    },
+    "reb": {
+     "antes": 11.0,
+     "completo": 12.98,
+     "sem_e1": 12.98
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 2.05,
+     "sem_e1": 2.05
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Jalen Slawson",
+   "pid": 1641771,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 8.74,
+   "min_sem_e1": 8.74,
+   "proj": {
+    "pts": {
+     "antes": 4.6,
+     "completo": 2.78,
+     "sem_e1": 2.78
+    },
+    "reb": {
+     "antes": 3.1,
+     "completo": 1.88,
+     "sem_e1": 1.88
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.36,
+     "sem_e1": 0.36
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Jarace Walker",
+   "pid": 1641716,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 6.46,
+   "min_sem_e1": 6.46,
+   "proj": {
+    "pts": {
+     "antes": 4.7,
+     "completo": 2.15,
+     "sem_e1": 2.15
+    },
+    "reb": {
+     "antes": 3.9,
+     "completo": 2.04,
+     "sem_e1": 2.04
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 0.84,
+     "sem_e1": 0.84
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.36,
+     "sem_e1": 0.36
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Jay Huff",
+   "pid": 1630643,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 7.22,
+   "min_sem_e1": 7.22,
+   "proj": {
+    "pts": {
+     "antes": 6.8,
+     "completo": 6.71,
+     "sem_e1": 6.71
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 1.96,
+     "sem_e1": 1.96
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.68,
+     "sem_e1": 0.68
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Kelly Oubre Jr.",
+   "pid": 1626162,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 33.63,
+   "min_sem_e1": 33.63,
+   "proj": {
+    "pts": {
+     "antes": 13.5,
+     "completo": 14.23,
+     "sem_e1": 14.23
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 4.79,
+     "sem_e1": 4.79
+    },
+    "ast": {
+     "antes": 1.0,
+     "completo": 1.05,
+     "sem_e1": 1.05
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.88,
+     "sem_e1": 1.88
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Larry Nance Jr.",
+   "pid": 1626204,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 10.33,
+   "min_sem_e1": 10.33,
+   "proj": {
+    "pts": {
+     "antes": 4.6,
+     "completo": 4.4,
+     "sem_e1": 4.4
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.88,
+     "sem_e1": 2.88
+    },
+    "ast": {
+     "antes": 0.6,
+     "completo": 0.61,
+     "sem_e1": 0.61
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.39,
+     "sem_e1": 0.39
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Obi Toppin",
+   "pid": 1630167,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 18.69,
+   "min_sem_e1": 18.69,
+   "proj": {
+    "pts": {
+     "antes": 10.4,
+     "completo": 10.9,
+     "sem_e1": 10.9
+    },
+    "reb": {
+     "antes": 3.9,
+     "completo": 3.62,
+     "sem_e1": 3.62
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 0.81,
+     "sem_e1": 0.81
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 1.72,
+     "sem_e1": 1.72
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Pascal Siakam",
+   "pid": 1627783,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 28.55,
+   "min_sem_e1": 28.55,
+   "proj": {
+    "pts": {
+     "antes": 22.2,
+     "completo": 22.97,
+     "sem_e1": 22.97
+    },
+    "reb": {
+     "antes": 5.2,
+     "completo": 4.23,
+     "sem_e1": 4.23
+    },
+    "ast": {
+     "antes": 3.4,
+     "completo": 3.22,
+     "sem_e1": 3.22
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.41,
+     "sem_e1": 2.41
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "Quenton Jackson",
+   "pid": 1631245,
+   "time": "IND",
+   "fora": true,
+   "min_antes": 19.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 9.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "gsw-ind",
+   "jogador": "T.J. McConnell",
+   "pid": 204456,
+   "time": "IND",
+   "fora": false,
+   "min_antes": 16.0,
+   "min_completo": 16.87,
+   "min_sem_e1": 16.87,
+   "proj": {
+    "pts": {
+     "antes": 7.4,
+     "completo": 7.48,
+     "sem_e1": 7.48
+    },
+    "reb": {
+     "antes": 2.1,
+     "completo": 2.12,
+     "sem_e1": 2.12
+    },
+    "ast": {
+     "antes": 4.1,
+     "completo": 4.27,
+     "sem_e1": 4.27
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.13,
+     "sem_e1": 0.13
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Baba Miller",
+   "pid": 1642394,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 8.0,
+   "min_sem_e1": 8.0,
+   "proj": {
+    "pts": {
+     "antes": 4.3,
+     "completo": 4.3,
+     "sem_e1": 4.3
+    },
+    "reb": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Brook Lopez",
+   "pid": 201572,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 25.15,
+   "min_sem_e1": 25.15,
+   "proj": {
+    "pts": {
+     "antes": 12.0,
+     "completo": 11.67,
+     "sem_e1": 11.67
+    },
+    "reb": {
+     "antes": 5.1,
+     "completo": 5.41,
+     "sem_e1": 5.41
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 1.94,
+     "sem_e1": 1.94
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.33,
+     "sem_e1": 1.33
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Darius Garland",
+   "pid": 1629636,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 32.99,
+   "min_sem_e1": 32.99,
+   "proj": {
+    "pts": {
+     "antes": 19.8,
+     "completo": 20.17,
+     "sem_e1": 20.17
+    },
+    "reb": {
+     "antes": 2.2,
+     "completo": 2.41,
+     "sem_e1": 2.41
+    },
+    "ast": {
+     "antes": 6.8,
+     "completo": 7.26,
+     "sem_e1": 7.26
+    },
+    "fg3m": {
+     "antes": 2.4,
+     "completo": 2.25,
+     "sem_e1": 2.25
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Derrick Jones Jr.",
+   "pid": 1627884,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 30.06,
+   "min_sem_e1": 30.06,
+   "proj": {
+    "pts": {
+     "antes": 11.3,
+     "completo": 12.88,
+     "sem_e1": 12.88
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.85,
+     "sem_e1": 4.85
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.09,
+     "sem_e1": 1.09
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.89,
+     "sem_e1": 1.89
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Gradey Dick",
+   "pid": 1641711,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 13.0,
+   "min_sem_e1": 13.0,
+   "proj": {
+    "pts": {
+     "antes": 6.0,
+     "completo": 6.0,
+     "sem_e1": 6.0
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Isaiah Jackson",
+   "pid": 1630543,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 19.95,
+   "min_sem_e1": 19.95,
+   "proj": {
+    "pts": {
+     "antes": 7.8,
+     "completo": 8.91,
+     "sem_e1": 8.91
+    },
+    "reb": {
+     "antes": 4.4,
+     "completo": 4.98,
+     "sem_e1": 4.98
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.51,
+     "sem_e1": 1.51
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.15,
+     "sem_e1": 0.15
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Keaton Wagler",
+   "pid": 1643413,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 19.26,
+   "min_sem_e1": 19.26,
+   "proj": {
+    "pts": {
+     "antes": 10.6,
+     "completo": 12.36,
+     "sem_e1": 12.36
+    },
+    "reb": {
+     "antes": 3.2,
+     "completo": 3.01,
+     "sem_e1": 3.01
+    },
+    "ast": {
+     "antes": 2.3,
+     "completo": 2.76,
+     "sem_e1": 2.76
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.56,
+     "sem_e1": 1.56
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Kobe Sanders",
+   "pid": 1642920,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 17.86,
+   "min_sem_e1": 17.86,
+   "proj": {
+    "pts": {
+     "antes": 5.4,
+     "completo": 7.07,
+     "sem_e1": 7.07
+    },
+    "reb": {
+     "antes": 2.1,
+     "completo": 2.83,
+     "sem_e1": 2.83
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 2.07,
+     "sem_e1": 2.07
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.31,
+     "sem_e1": 1.31
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Kris Dunn",
+   "pid": 1627739,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 20.0,
+   "min_completo": 21.16,
+   "min_sem_e1": 21.16,
+   "proj": {
+    "pts": {
+     "antes": 5.6,
+     "completo": 5.59,
+     "sem_e1": 5.59
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.45,
+     "sem_e1": 3.45
+    },
+    "ast": {
+     "antes": 3.3,
+     "completo": 3.26,
+     "sem_e1": 3.26
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.57,
+     "sem_e1": 0.57
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Max Strus",
+   "pid": 1629622,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 24.3,
+   "min_sem_e1": 24.3,
+   "proj": {
+    "pts": {
+     "antes": 6.9,
+     "completo": 6.7,
+     "sem_e1": 6.7
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.35,
+     "sem_e1": 4.35
+    },
+    "ast": {
+     "antes": 2.8,
+     "completo": 3.04,
+     "sem_e1": 3.04
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.63,
+     "sem_e1": 1.63
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Rui Hachimura",
+   "pid": 1629060,
+   "time": "LAC",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 29.63,
+   "min_sem_e1": 29.63,
+   "proj": {
+    "pts": {
+     "antes": 14.6,
+     "completo": 13.49,
+     "sem_e1": 13.49
+    },
+    "reb": {
+     "antes": 6.3,
+     "completo": 5.72,
+     "sem_e1": 5.72
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.06,
+     "sem_e1": 1.06
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.14,
+     "sem_e1": 2.14
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Brandon Miller",
+   "pid": 1641706,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.8,
+   "min_sem_e1": 33.8,
+   "proj": {
+    "pts": {
+     "antes": 19.1,
+     "completo": 20.41,
+     "sem_e1": 20.41
+    },
+    "reb": {
+     "antes": 4.3,
+     "completo": 4.86,
+     "sem_e1": 4.86
+    },
+    "ast": {
+     "antes": 2.9,
+     "completo": 3.06,
+     "sem_e1": 3.06
+    },
+    "fg3m": {
+     "antes": 2.7,
+     "completo": 2.91,
+     "sem_e1": 2.91
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Christian Anderson",
+   "pid": 1643515,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 15.98,
+   "min_sem_e1": 15.98,
+   "proj": {
+    "pts": {
+     "antes": 7.6,
+     "completo": 6.82,
+     "sem_e1": 6.82
+    },
+    "reb": {
+     "antes": 1.9,
+     "completo": 1.91,
+     "sem_e1": 1.91
+    },
+    "ast": {
+     "antes": 2.5,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.36,
+     "sem_e1": 1.36
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Coby White",
+   "pid": 1629632,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.89,
+   "min_sem_e1": 30.89,
+   "proj": {
+    "pts": {
+     "antes": 19.4,
+     "completo": 20.16,
+     "sem_e1": 20.16
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 2.8,
+     "sem_e1": 2.8
+    },
+    "ast": {
+     "antes": 4.8,
+     "completo": 4.9,
+     "sem_e1": 4.9
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.71,
+     "sem_e1": 2.71
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Dennis Schröder",
+   "pid": 203471,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 20.0,
+   "min_completo": 20.0,
+   "min_sem_e1": 20.0,
+   "proj": {
+    "pts": {
+     "antes": 7.9,
+     "completo": 7.9,
+     "sem_e1": 7.9
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "ast": {
+     "antes": 3.8,
+     "completo": 3.8,
+     "sem_e1": 3.8
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Grant Williams",
+   "pid": 1629684,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.0,
+   "min_sem_e1": 21.0,
+   "proj": {
+    "pts": {
+     "antes": 7.4,
+     "completo": 7.4,
+     "sem_e1": 7.4
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Grayson Allen",
+   "pid": 1628960,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 29.9,
+   "min_sem_e1": 29.9,
+   "proj": {
+    "pts": {
+     "antes": 13.9,
+     "completo": 14.44,
+     "sem_e1": 14.44
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 3.52,
+     "sem_e1": 3.52
+    },
+    "ast": {
+     "antes": 2.9,
+     "completo": 2.97,
+     "sem_e1": 2.97
+    },
+    "fg3m": {
+     "antes": 3.0,
+     "completo": 3.12,
+     "sem_e1": 3.12
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Liam McNeeley",
+   "pid": 1642862,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 5.82,
+   "min_sem_e1": 5.82,
+   "proj": {
+    "pts": {
+     "antes": 2.8,
+     "completo": 1.78,
+     "sem_e1": 1.78
+    },
+    "reb": {
+     "antes": 1.2,
+     "completo": 0.84,
+     "sem_e1": 0.84
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.28,
+     "sem_e1": 0.28
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.22,
+     "sem_e1": 0.22
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Moussa Diabaté",
+   "pid": 1631217,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 31.15,
+   "min_sem_e1": 31.15,
+   "proj": {
+    "pts": {
+     "antes": 11.1,
+     "completo": 11.36,
+     "sem_e1": 11.36
+    },
+    "reb": {
+     "antes": 11.0,
+     "completo": 11.01,
+     "sem_e1": 11.01
+    },
+    "ast": {
+     "antes": 2.4,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Naz Reid",
+   "pid": 1629675,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.31,
+   "min_sem_e1": 34.31,
+   "proj": {
+    "pts": {
+     "antes": 16.6,
+     "completo": 16.04,
+     "sem_e1": 16.04
+    },
+    "reb": {
+     "antes": 8.6,
+     "completo": 8.93,
+     "sem_e1": 8.93
+    },
+    "ast": {
+     "antes": 2.3,
+     "completo": 2.31,
+     "sem_e1": 2.31
+    },
+    "fg3m": {
+     "antes": 2.2,
+     "completo": 2.17,
+     "sem_e1": 2.17
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Royce O'Neale",
+   "pid": 1626220,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 18.9,
+   "min_sem_e1": 18.9,
+   "proj": {
+    "pts": {
+     "antes": 4.7,
+     "completo": 5.27,
+     "sem_e1": 5.27
+    },
+    "reb": {
+     "antes": 3.1,
+     "completo": 3.06,
+     "sem_e1": 3.06
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.71,
+     "sem_e1": 0.71
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Ryan Kalkbrenner",
+   "pid": 1641750,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 16.0,
+   "min_completo": 15.4,
+   "min_sem_e1": 15.4,
+   "proj": {
+    "pts": {
+     "antes": 4.1,
+     "completo": 4.04,
+     "sem_e1": 4.04
+    },
+    "reb": {
+     "antes": 4.4,
+     "completo": 4.02,
+     "sem_e1": 4.02
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 1.55,
+     "sem_e1": 1.55
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Sion James",
+   "pid": 1642883,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 13.19,
+   "min_sem_e1": 13.19,
+   "proj": {
+    "pts": {
+     "antes": 4.1,
+     "completo": 3.4,
+     "sem_e1": 3.4
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 3.26,
+     "sem_e1": 3.26
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.41,
+     "sem_e1": 0.41
+    }
+   }
+  },
+  {
+   "jogo": "lac-cha",
+   "jogador": "Tidjane Salaün",
+   "pid": 1642275,
+   "time": "CHA",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 10.16,
+   "min_sem_e1": 10.16,
+   "proj": {
+    "pts": {
+     "antes": 4.6,
+     "completo": 4.13,
+     "sem_e1": 4.13
+    },
+    "reb": {
+     "antes": 2.8,
+     "completo": 2.61,
+     "sem_e1": 2.61
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.18,
+     "sem_e1": 0.18
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.83,
+     "sem_e1": 0.83
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Collin Gillespie",
+   "pid": 1631221,
+   "time": "PHX",
+   "fora": true,
+   "min_antes": 28.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 11.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 4.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Dejounte Murray",
+   "pid": 1627749,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 23.0,
+   "min_completo": 30.66,
+   "min_sem_e1": 30.66,
+   "proj": {
+    "pts": {
+     "antes": 11.8,
+     "completo": 15.73,
+     "sem_e1": 15.73
+    },
+    "reb": {
+     "antes": 4.0,
+     "completo": 5.33,
+     "sem_e1": 5.33
+    },
+    "ast": {
+     "antes": 3.6,
+     "completo": 4.8,
+     "sem_e1": 4.8
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 1.07,
+     "sem_e1": 1.07
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Devin Booker",
+   "pid": 1626164,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 36.0,
+   "min_completo": 35.77,
+   "min_sem_e1": 35.77,
+   "proj": {
+    "pts": {
+     "antes": 24.9,
+     "completo": 24.7,
+     "sem_e1": 24.7
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 2.18,
+     "sem_e1": 2.18
+    },
+    "ast": {
+     "antes": 4.9,
+     "completo": 4.33,
+     "sem_e1": 4.33
+    },
+    "fg3m": {
+     "antes": 2.1,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Dillon Brooks",
+   "pid": 1628415,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 31.51,
+   "min_sem_e1": 31.51,
+   "proj": {
+    "pts": {
+     "antes": 19.1,
+     "completo": 20.73,
+     "sem_e1": 20.73
+    },
+    "reb": {
+     "antes": 3.4,
+     "completo": 3.3,
+     "sem_e1": 3.3
+    },
+    "ast": {
+     "antes": 2.3,
+     "completo": 2.07,
+     "sem_e1": 2.07
+    },
+    "fg3m": {
+     "antes": 2.2,
+     "completo": 2.34,
+     "sem_e1": 2.34
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Jamaree Bouyea",
+   "pid": 1631123,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 4.0,
+   "min_completo": 3.42,
+   "min_sem_e1": 3.42,
+   "proj": {
+    "pts": {
+     "antes": 2.1,
+     "completo": 2.26,
+     "sem_e1": 2.26
+    },
+    "reb": {
+     "antes": 0.4,
+     "completo": 0.44,
+     "sem_e1": 0.44
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.24,
+     "sem_e1": 1.24
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.06,
+     "sem_e1": 0.06
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Jordan Goodwin",
+   "pid": 1630692,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.26,
+   "min_sem_e1": 21.26,
+   "proj": {
+    "pts": {
+     "antes": 7.2,
+     "completo": 6.83,
+     "sem_e1": 6.83
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.43,
+     "sem_e1": 4.43
+    },
+    "ast": {
+     "antes": 2.6,
+     "completo": 2.07,
+     "sem_e1": 2.07
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.36,
+     "sem_e1": 1.36
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Khaman Maluach",
+   "pid": 1642863,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 22.0,
+   "min_completo": 22.87,
+   "min_sem_e1": 22.87,
+   "proj": {
+    "pts": {
+     "antes": 7.5,
+     "completo": 6.35,
+     "sem_e1": 6.35
+    },
+    "reb": {
+     "antes": 6.7,
+     "completo": 7.14,
+     "sem_e1": 7.14
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.84,
+     "sem_e1": 0.84
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.07,
+     "sem_e1": 0.07
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Koa Peat",
+   "pid": 1643520,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 5.0,
+   "min_completo": 6.18,
+   "min_sem_e1": 6.18,
+   "proj": {
+    "pts": {
+     "antes": 2.7,
+     "completo": 3.22,
+     "sem_e1": 3.22
+    },
+    "reb": {
+     "antes": 0.7,
+     "completo": 0.81,
+     "sem_e1": 0.81
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.27,
+     "sem_e1": 0.27
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Luke Kennard",
+   "pid": 1628379,
+   "time": "PHX",
+   "fora": true,
+   "min_antes": 18.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 6.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 1.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Miles Bridges",
+   "pid": 1628970,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 28.93,
+   "min_sem_e1": 28.93,
+   "proj": {
+    "pts": {
+     "antes": 14.8,
+     "completo": 15.32,
+     "sem_e1": 15.32
+    },
+    "reb": {
+     "antes": 6.7,
+     "completo": 6.1,
+     "sem_e1": 6.1
+    },
+    "ast": {
+     "antes": 2.8,
+     "completo": 2.26,
+     "sem_e1": 2.26
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.46,
+     "sem_e1": 1.46
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Oso Ighodaro",
+   "pid": 1642345,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 18.77,
+   "min_sem_e1": 18.77,
+   "proj": {
+    "pts": {
+     "antes": 5.5,
+     "completo": 4.91,
+     "sem_e1": 4.91
+    },
+    "reb": {
+     "antes": 4.7,
+     "completo": 4.37,
+     "sem_e1": 4.37
+    },
+    "ast": {
+     "antes": 2.8,
+     "completo": 2.41,
+     "sem_e1": 2.41
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Rasheer Fleming",
+   "pid": 1642853,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 4.0,
+   "min_completo": 3.9,
+   "min_sem_e1": 3.9,
+   "proj": {
+    "pts": {
+     "antes": 1.1,
+     "completo": 0.94,
+     "sem_e1": 0.94
+    },
+    "reb": {
+     "antes": 0.7,
+     "completo": 0.57,
+     "sem_e1": 0.57
+    },
+    "ast": {
+     "antes": 0.1,
+     "completo": 0.06,
+     "sem_e1": 0.06
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.06,
+     "sem_e1": 0.06
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Ryan Dunn",
+   "pid": 1642346,
+   "time": "PHX",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 18.23,
+   "min_sem_e1": 18.23,
+   "proj": {
+    "pts": {
+     "antes": 3.8,
+     "completo": 3.36,
+     "sem_e1": 3.36
+    },
+    "reb": {
+     "antes": 3.7,
+     "completo": 3.6,
+     "sem_e1": 3.6
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 0.98,
+     "sem_e1": 0.98
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.44,
+     "sem_e1": 0.44
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Ausar Thompson",
+   "pid": 1641709,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 29.18,
+   "min_sem_e1": 29.18,
+   "proj": {
+    "pts": {
+     "antes": 11.5,
+     "completo": 11.2,
+     "sem_e1": 11.2
+    },
+    "reb": {
+     "antes": 8.3,
+     "completo": 9.11,
+     "sem_e1": 9.11
+    },
+    "ast": {
+     "antes": 5.8,
+     "completo": 5.72,
+     "sem_e1": 5.72
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Cade Cunningham",
+   "pid": 1630595,
+   "time": "DET",
+   "fora": true,
+   "min_antes": 36.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 24.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 5.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 8.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Chaz Lanier",
+   "pid": 1642404,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 6.63,
+   "min_sem_e1": 6.63,
+   "proj": {
+    "pts": {
+     "antes": 3.2,
+     "completo": 3.0,
+     "sem_e1": 3.0
+    },
+    "reb": {
+     "antes": 0.5,
+     "completo": 0.34,
+     "sem_e1": 0.34
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.14,
+     "sem_e1": 0.14
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.68,
+     "sem_e1": 0.68
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Daniss Jenkins",
+   "pid": 1642450,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 31.93,
+   "min_sem_e1": 31.93,
+   "proj": {
+    "pts": {
+     "antes": 16.3,
+     "completo": 18.62,
+     "sem_e1": 18.62
+    },
+    "reb": {
+     "antes": 3.1,
+     "completo": 2.11,
+     "sem_e1": 2.11
+    },
+    "ast": {
+     "antes": 4.3,
+     "completo": 4.08,
+     "sem_e1": 4.08
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 3.63,
+     "sem_e1": 3.63
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Duncan Robinson",
+   "pid": 1629130,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.41,
+   "min_sem_e1": 30.41,
+   "proj": {
+    "pts": {
+     "antes": 14.7,
+     "completo": 12.82,
+     "sem_e1": 12.82
+    },
+    "reb": {
+     "antes": 1.9,
+     "completo": 2.3,
+     "sem_e1": 2.3
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "fg3m": {
+     "antes": 3.0,
+     "completo": 2.2,
+     "sem_e1": 2.2
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Elijah Harkless",
+   "pid": 1641989,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 6.93,
+   "min_sem_e1": 6.93,
+   "proj": {
+    "pts": {
+     "antes": 3.4,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "reb": {
+     "antes": 1.4,
+     "completo": 1.01,
+     "sem_e1": 1.01
+    },
+    "ast": {
+     "antes": 2.8,
+     "completo": 1.89,
+     "sem_e1": 1.89
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.36,
+     "sem_e1": 0.36
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Isaiah Joe",
+   "pid": 1630198,
+   "time": "DET",
+   "fora": true,
+   "min_antes": 31.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 14.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 3.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 3.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Javonte Green",
+   "pid": 1629750,
+   "time": "DET",
+   "fora": true,
+   "min_antes": 15.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 6.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 0.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 24.28,
+   "min_sem_e1": 24.28,
+   "proj": {
+    "pts": {
+     "antes": 13.1,
+     "completo": 13.03,
+     "sem_e1": 13.03
+    },
+    "reb": {
+     "antes": 4.9,
+     "completo": 4.16,
+     "sem_e1": 4.16
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 1.19,
+     "sem_e1": 1.19
+    },
+    "fg3m": {
+     "antes": 1.7,
+     "completo": 1.43,
+     "sem_e1": 1.43
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Kevin Huerter",
+   "pid": 1628989,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 26.0,
+   "min_completo": 24.47,
+   "min_sem_e1": 24.47,
+   "proj": {
+    "pts": {
+     "antes": 9.9,
+     "completo": 10.89,
+     "sem_e1": 10.89
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "ast": {
+     "antes": 3.2,
+     "completo": 2.71,
+     "sem_e1": 2.71
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.29,
+     "sem_e1": 1.29
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Paul Reed",
+   "pid": 1630194,
+   "time": "DET",
+   "fora": true,
+   "min_antes": 23.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 10.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 6.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Ronald Holland II",
+   "pid": 1641842,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 17.88,
+   "min_sem_e1": 17.88,
+   "proj": {
+    "pts": {
+     "antes": 6.5,
+     "completo": 6.45,
+     "sem_e1": 6.45
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 2.78,
+     "sem_e1": 2.78
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.55,
+     "sem_e1": 0.55
+    }
+   }
+  },
+  {
+   "jogo": "phx-det",
+   "jogador": "Tolu Smith",
+   "pid": 1642449,
+   "time": "DET",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 23.67,
+   "min_sem_e1": 23.67,
+   "proj": {
+    "pts": {
+     "antes": 3.6,
+     "completo": 6.45,
+     "sem_e1": 6.45
+    },
+    "reb": {
+     "antes": 4.2,
+     "completo": 7.59,
+     "sem_e1": 7.59
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 1.78,
+     "sem_e1": 1.78
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "AJ Dybantsa",
+   "pid": 1643407,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.0,
+   "min_sem_e1": 35.0,
+   "proj": {
+    "pts": {
+     "antes": 17.2,
+     "completo": 17.2,
+     "sem_e1": 17.2
+    },
+    "reb": {
+     "antes": 8.0,
+     "completo": 8.0,
+     "sem_e1": 8.0
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 3.1,
+     "sem_e1": 3.1
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Alex Sarr",
+   "pid": 1642259,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 27.0,
+   "min_completo": 27.0,
+   "min_sem_e1": 27.0,
+   "proj": {
+    "pts": {
+     "antes": 10.1,
+     "completo": 10.1,
+     "sem_e1": 10.1
+    },
+    "reb": {
+     "antes": 5.6,
+     "completo": 5.6,
+     "sem_e1": 5.6
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Anthony Davis",
+   "pid": 203076,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.0,
+   "min_sem_e1": 35.0,
+   "proj": {
+    "pts": {
+     "antes": 24.1,
+     "completo": 24.1,
+     "sem_e1": 24.1
+    },
+    "reb": {
+     "antes": 11.4,
+     "completo": 11.4,
+     "sem_e1": 11.4
+    },
+    "ast": {
+     "antes": 2.7,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Bilal Coulibaly",
+   "pid": 1641731,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.0,
+   "min_sem_e1": 21.0,
+   "proj": {
+    "pts": {
+     "antes": 5.9,
+     "completo": 5.9,
+     "sem_e1": 5.9
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 3.3,
+     "sem_e1": 3.3
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Bub Carrington",
+   "pid": 1642267,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 12.0,
+   "min_sem_e1": 12.0,
+   "proj": {
+    "pts": {
+     "antes": 3.5,
+     "completo": 3.5,
+     "sem_e1": 3.5
+    },
+    "reb": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Deandre Ayton",
+   "pid": 1629028,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 11.0,
+   "min_sem_e1": 11.0,
+   "proj": {
+    "pts": {
+     "antes": 3.0,
+     "completo": 3.0,
+     "sem_e1": 3.0
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 3.5,
+     "sem_e1": 3.5
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Khris Middleton",
+   "pid": 203114,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 13.0,
+   "min_sem_e1": 13.0,
+   "proj": {
+    "pts": {
+     "antes": 3.4,
+     "completo": 3.4,
+     "sem_e1": 3.4
+    },
+    "reb": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Kyshawn George",
+   "pid": 1642273,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 16.8,
+     "completo": 16.8,
+     "sem_e1": 16.8
+    },
+    "reb": {
+     "antes": 5.4,
+     "completo": 5.4,
+     "sem_e1": 5.4
+    },
+    "ast": {
+     "antes": 4.4,
+     "completo": 4.4,
+     "sem_e1": 4.4
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Trae Young",
+   "pid": 1629027,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.0,
+   "min_sem_e1": 33.0,
+   "proj": {
+    "pts": {
+     "antes": 17.3,
+     "completo": 17.3,
+     "sem_e1": 17.3
+    },
+    "reb": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "ast": {
+     "antes": 8.6,
+     "completo": 8.6,
+     "sem_e1": 8.6
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Tre Johnson",
+   "pid": 1642848,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 17.0,
+   "min_sem_e1": 17.0,
+   "proj": {
+    "pts": {
+     "antes": 8.2,
+     "completo": 8.2,
+     "sem_e1": 8.2
+    },
+    "reb": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Tre Mann",
+   "pid": 1630544,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 4.0,
+   "min_completo": 4.0,
+   "min_sem_e1": 4.0,
+   "proj": {
+    "pts": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "reb": {
+     "antes": 0.4,
+     "completo": 0.4,
+     "sem_e1": 0.4
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.1,
+     "completo": 0.1,
+     "sem_e1": 0.1
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Will Riley",
+   "pid": 1642860,
+   "time": "WAS",
+   "fora": false,
+   "min_antes": 16.0,
+   "min_completo": 16.0,
+   "min_sem_e1": 16.0,
+   "proj": {
+    "pts": {
+     "antes": 4.4,
+     "completo": 4.4,
+     "sem_e1": 4.4
+    },
+    "reb": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Baylor Scheierman",
+   "pid": 1631248,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.0,
+   "min_sem_e1": 21.0,
+   "proj": {
+    "pts": {
+     "antes": 7.9,
+     "completo": 7.9,
+     "sem_e1": 7.9
+    },
+    "reb": {
+     "antes": 4.5,
+     "completo": 4.5,
+     "sem_e1": 4.5
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.5,
+     "sem_e1": 1.5
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Chris Cenac Jr.",
+   "pid": 1643416,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 2.3,
+     "completo": 2.3,
+     "sem_e1": 2.3
+    },
+    "reb": {
+     "antes": 2.8,
+     "completo": 2.8,
+     "sem_e1": 2.8
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.2,
+     "sem_e1": 0.2
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Derrick White",
+   "pid": 1628401,
+   "time": "BOS",
+   "fora": true,
+   "min_antes": 32.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 14.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 5.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 2.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Hugo González",
+   "pid": 1642864,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 17.0,
+   "min_sem_e1": 17.0,
+   "proj": {
+    "pts": {
+     "antes": 4.3,
+     "completo": 4.3,
+     "sem_e1": 4.3
+    },
+    "reb": {
+     "antes": 3.2,
+     "completo": 3.2,
+     "sem_e1": 3.2
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Jayson Tatum",
+   "pid": 1628369,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 36.0,
+   "min_completo": 36.0,
+   "min_sem_e1": 36.0,
+   "proj": {
+    "pts": {
+     "antes": 27.0,
+     "completo": 27.0,
+     "sem_e1": 27.0
+    },
+    "reb": {
+     "antes": 7.5,
+     "completo": 7.5,
+     "sem_e1": 7.5
+    },
+    "ast": {
+     "antes": 6.8,
+     "completo": 6.8,
+     "sem_e1": 6.8
+    },
+    "fg3m": {
+     "antes": 3.1,
+     "completo": 3.1,
+     "sem_e1": 3.1
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Jordan Walsh",
+   "pid": 1641775,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 5.9,
+     "completo": 5.9,
+     "sem_e1": 5.9
+    },
+    "reb": {
+     "antes": 2.9,
+     "completo": 2.9,
+     "sem_e1": 2.9
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Luka Garza",
+   "pid": 1630568,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 13.0,
+   "min_sem_e1": 13.0,
+   "proj": {
+    "pts": {
+     "antes": 5.6,
+     "completo": 5.6,
+     "sem_e1": 5.6
+    },
+    "reb": {
+     "antes": 2.2,
+     "completo": 2.2,
+     "sem_e1": 2.2
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Mike Conley",
+   "pid": 201144,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 11.0,
+   "min_sem_e1": 11.0,
+   "proj": {
+    "pts": {
+     "antes": 5.0,
+     "completo": 5.0,
+     "sem_e1": 5.0
+    },
+    "reb": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "ast": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "fg3m": {
+     "antes": 1.4,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Mitchell Robinson",
+   "pid": 1629011,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 21.0,
+   "min_sem_e1": 21.0,
+   "proj": {
+    "pts": {
+     "antes": 5.0,
+     "completo": 5.0,
+     "sem_e1": 5.0
+    },
+    "reb": {
+     "antes": 6.5,
+     "completo": 6.5,
+     "sem_e1": 6.5
+    },
+    "ast": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Neemias Queta",
+   "pid": 1629674,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 25.0,
+   "min_sem_e1": 25.0,
+   "proj": {
+    "pts": {
+     "antes": 11.4,
+     "completo": 11.4,
+     "sem_e1": 11.4
+    },
+    "reb": {
+     "antes": 7.4,
+     "completo": 7.4,
+     "sem_e1": 7.4
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.4,
+     "sem_e1": 0.4
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Paul George",
+   "pid": 202331,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 24.53,
+   "min_sem_e1": 30.0,
+   "proj": {
+    "pts": {
+     "antes": 16.8,
+     "completo": 13.74,
+     "sem_e1": 16.8
+    },
+    "reb": {
+     "antes": 5.0,
+     "completo": 4.09,
+     "sem_e1": 5.0
+    },
+    "ast": {
+     "antes": 4.0,
+     "completo": 3.27,
+     "sem_e1": 4.0
+    },
+    "fg3m": {
+     "antes": 2.7,
+     "completo": 2.21,
+     "sem_e1": 2.7
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Payton Pritchard",
+   "pid": 1630202,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 35.26,
+   "min_sem_e1": 35.26,
+   "proj": {
+    "pts": {
+     "antes": 14.2,
+     "completo": 16.69,
+     "sem_e1": 16.69
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 3.17,
+     "sem_e1": 3.17
+    },
+    "ast": {
+     "antes": 4.4,
+     "completo": 5.17,
+     "sem_e1": 5.17
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Ron Harper Jr.",
+   "pid": 1631199,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 11.0,
+   "min_sem_e1": 11.0,
+   "proj": {
+    "pts": {
+     "antes": 3.2,
+     "completo": 3.2,
+     "sem_e1": 3.2
+    },
+    "reb": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    }
+   }
+  },
+  {
+   "jogo": "was-bos",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "time": "BOS",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 26.32,
+   "min_sem_e1": 26.32,
+   "proj": {
+    "pts": {
+     "antes": 8.3,
+     "completo": 10.4,
+     "sem_e1": 10.4
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 3.38,
+     "sem_e1": 3.38
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.88,
+     "sem_e1": 1.88
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.88,
+     "sem_e1": 2.88
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Caleb Martin",
+   "pid": 1628997,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 23.0,
+   "min_completo": 23.71,
+   "min_sem_e1": 23.71,
+   "proj": {
+    "pts": {
+     "antes": 6.7,
+     "completo": 6.72,
+     "sem_e1": 6.72
+    },
+    "reb": {
+     "antes": 3.5,
+     "completo": 3.91,
+     "sem_e1": 3.91
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 3.29,
+     "sem_e1": 3.29
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 1.37,
+     "sem_e1": 1.37
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Cooper Flagg",
+   "pid": 1642843,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 37.0,
+   "min_completo": 36.74,
+   "min_sem_e1": 36.74,
+   "proj": {
+    "pts": {
+     "antes": 26.6,
+     "completo": 26.44,
+     "sem_e1": 26.44
+    },
+    "reb": {
+     "antes": 6.7,
+     "completo": 6.18,
+     "sem_e1": 6.18
+    },
+    "ast": {
+     "antes": 7.7,
+     "completo": 7.4,
+     "sem_e1": 7.4
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.87,
+     "sem_e1": 1.87
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Daniel Gafford",
+   "pid": 1629655,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 29.41,
+   "min_sem_e1": 29.41,
+   "proj": {
+    "pts": {
+     "antes": 11.5,
+     "completo": 11.44,
+     "sem_e1": 11.44
+    },
+    "reb": {
+     "antes": 6.5,
+     "completo": 6.74,
+     "sem_e1": 6.74
+    },
+    "ast": {
+     "antes": 2.0,
+     "completo": 2.36,
+     "sem_e1": 2.36
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.32,
+     "sem_e1": 0.32
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Kyrie Irving",
+   "pid": 202681,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 32.95,
+   "min_sem_e1": 32.95,
+   "proj": {
+    "pts": {
+     "antes": 19.3,
+     "completo": 19.39,
+     "sem_e1": 19.39
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.74,
+     "sem_e1": 3.74
+    },
+    "ast": {
+     "antes": 5.3,
+     "completo": 5.56,
+     "sem_e1": 5.56
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.71,
+     "sem_e1": 2.71
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Marcus Sasser",
+   "pid": 1631204,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 7.0,
+   "min_completo": 7.0,
+   "min_sem_e1": 7.0,
+   "proj": {
+    "pts": {
+     "antes": 3.5,
+     "completo": 3.5,
+     "sem_e1": 3.5
+    },
+    "reb": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Max Christie",
+   "pid": 1631108,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.72,
+   "min_sem_e1": 15.72,
+   "proj": {
+    "pts": {
+     "antes": 6.4,
+     "completo": 6.82,
+     "sem_e1": 6.82
+    },
+    "reb": {
+     "antes": 2.1,
+     "completo": 2.24,
+     "sem_e1": 2.24
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.47,
+     "sem_e1": 0.47
+    },
+    "fg3m": {
+     "antes": 1.4,
+     "completo": 1.56,
+     "sem_e1": 1.56
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Morez Johnson Jr.",
+   "pid": 1643516,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 19.07,
+   "min_sem_e1": 19.07,
+   "proj": {
+    "pts": {
+     "antes": 6.2,
+     "completo": 6.6,
+     "sem_e1": 6.6
+    },
+    "reb": {
+     "antes": 4.8,
+     "completo": 5.25,
+     "sem_e1": 5.25
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 1.73,
+     "sem_e1": 1.73
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.4,
+     "sem_e1": 0.4
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Moussa Cisse",
+   "pid": 1630619,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 3.0,
+   "min_completo": 3.0,
+   "min_sem_e1": 3.0,
+   "proj": {
+    "pts": {
+     "antes": 0.9,
+     "completo": 0.9,
+     "sem_e1": 0.9
+    },
+    "reb": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    },
+    "ast": {
+     "antes": 0.1,
+     "completo": 0.1,
+     "sem_e1": 0.1
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Naji Marshall",
+   "pid": 1630230,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 18.27,
+   "min_sem_e1": 18.27,
+   "proj": {
+    "pts": {
+     "antes": 8.6,
+     "completo": 7.43,
+     "sem_e1": 7.43
+    },
+    "reb": {
+     "antes": 2.3,
+     "completo": 2.05,
+     "sem_e1": 2.05
+    },
+    "ast": {
+     "antes": 2.6,
+     "completo": 2.44,
+     "sem_e1": 2.44
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.71,
+     "sem_e1": 0.71
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "P.J. Washington",
+   "pid": 1629023,
+   "time": "DAL",
+   "fora": true,
+   "min_antes": 30.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 14.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 6.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Santi Aldama",
+   "pid": 1630583,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 23.68,
+   "min_sem_e1": 23.68,
+   "proj": {
+    "pts": {
+     "antes": 6.1,
+     "completo": 8.5,
+     "sem_e1": 8.5
+    },
+    "reb": {
+     "antes": 3.1,
+     "completo": 4.32,
+     "sem_e1": 4.32
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.53,
+     "sem_e1": 1.53
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 1.11,
+     "sem_e1": 1.11
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Walter Clayton Jr.",
+   "pid": 1642383,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 15.49,
+   "min_sem_e1": 15.49,
+   "proj": {
+    "pts": {
+     "antes": 7.4,
+     "completo": 8.71,
+     "sem_e1": 8.71
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 2.04,
+     "sem_e1": 2.04
+    },
+    "ast": {
+     "antes": 2.5,
+     "completo": 2.29,
+     "sem_e1": 2.29
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.4,
+     "sem_e1": 1.4
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Zaccharie Risacher",
+   "pid": 1642258,
+   "time": "DAL",
+   "fora": false,
+   "min_antes": 23.0,
+   "min_completo": 18.48,
+   "min_sem_e1": 24.08,
+   "proj": {
+    "pts": {
+     "antes": 8.9,
+     "completo": 7.15,
+     "sem_e1": 9.96
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 3.29,
+     "sem_e1": 4.85
+    },
+    "ast": {
+     "antes": 1.0,
+     "completo": 0.8,
+     "sem_e1": 1.09
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.72,
+     "sem_e1": 0.79
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Chaney Johnson",
+   "pid": 1643052,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 4.76,
+   "min_sem_e1": 4.76,
+   "proj": {
+    "pts": {
+     "antes": 3.4,
+     "completo": 3.13,
+     "sem_e1": 3.13
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 1.35,
+     "sem_e1": 1.35
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.51,
+     "sem_e1": 0.51
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.53,
+     "sem_e1": 0.53
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Danny Wolf",
+   "pid": 1642874,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 25.32,
+   "min_sem_e1": 25.32,
+   "proj": {
+    "pts": {
+     "antes": 9.5,
+     "completo": 9.41,
+     "sem_e1": 9.41
+    },
+    "reb": {
+     "antes": 5.9,
+     "completo": 6.07,
+     "sem_e1": 6.07
+    },
+    "ast": {
+     "antes": 2.3,
+     "completo": 2.36,
+     "sem_e1": 2.36
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.34,
+     "sem_e1": 2.34
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Day'Ron Sharpe",
+   "pid": 1630549,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 28.37,
+   "min_sem_e1": 28.37,
+   "proj": {
+    "pts": {
+     "antes": 9.0,
+     "completo": 9.02,
+     "sem_e1": 9.02
+    },
+    "reb": {
+     "antes": 8.1,
+     "completo": 8.14,
+     "sem_e1": 8.14
+    },
+    "ast": {
+     "antes": 3.9,
+     "completo": 3.82,
+     "sem_e1": 3.82
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.29,
+     "sem_e1": 0.29
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Egor Dëmin",
+   "pid": 1642856,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 20.45,
+   "min_sem_e1": 20.45,
+   "proj": {
+    "pts": {
+     "antes": 10.5,
+     "completo": 10.24,
+     "sem_e1": 10.24
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 3.13,
+     "sem_e1": 3.13
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.55,
+     "sem_e1": 1.55
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Jordan Poole",
+   "pid": 1629673,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 19.0,
+   "min_completo": 19.0,
+   "min_sem_e1": 19.0,
+   "proj": {
+    "pts": {
+     "antes": 12.1,
+     "completo": 12.1,
+     "sem_e1": 12.1
+    },
+    "reb": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "ast": {
+     "antes": 2.6,
+     "completo": 2.6,
+     "sem_e1": 2.6
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Josh Minott",
+   "pid": 1631169,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 5.0,
+   "min_completo": 4.56,
+   "min_sem_e1": 4.56,
+   "proj": {
+    "pts": {
+     "antes": 2.0,
+     "completo": 1.12,
+     "sem_e1": 1.12
+    },
+    "reb": {
+     "antes": 0.9,
+     "completo": 0.5,
+     "sem_e1": 0.5
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.15,
+     "sem_e1": 0.15
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.36,
+     "sem_e1": 0.36
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Julius Randle",
+   "pid": 203944,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.15,
+   "min_sem_e1": 35.15,
+   "proj": {
+    "pts": {
+     "antes": 23.6,
+     "completo": 23.88,
+     "sem_e1": 23.88
+    },
+    "reb": {
+     "antes": 6.4,
+     "completo": 6.49,
+     "sem_e1": 6.49
+    },
+    "ast": {
+     "antes": 4.1,
+     "completo": 4.03,
+     "sem_e1": 4.03
+    },
+    "fg3m": {
+     "antes": 1.8,
+     "completo": 1.83,
+     "sem_e1": 1.83
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Keon Ellis",
+   "pid": 1631165,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 17.97,
+   "min_sem_e1": 17.97,
+   "proj": {
+    "pts": {
+     "antes": 3.8,
+     "completo": 3.65,
+     "sem_e1": 3.65
+    },
+    "reb": {
+     "antes": 1.8,
+     "completo": 1.87,
+     "sem_e1": 1.87
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 1.37,
+     "sem_e1": 1.37
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.75,
+     "sem_e1": 0.75
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Mikel Brown Jr.",
+   "pid": 1643414,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 29.72,
+   "min_sem_e1": 29.72,
+   "proj": {
+    "pts": {
+     "antes": 15.6,
+     "completo": 16.35,
+     "sem_e1": 16.35
+    },
+    "reb": {
+     "antes": 2.2,
+     "completo": 2.25,
+     "sem_e1": 2.25
+    },
+    "ast": {
+     "antes": 4.2,
+     "completo": 4.31,
+     "sem_e1": 4.31
+    },
+    "fg3m": {
+     "antes": 2.6,
+     "completo": 2.74,
+     "sem_e1": 2.74
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Moritz Wagner",
+   "pid": 1629021,
+   "time": "BKN",
+   "fora": true,
+   "min_antes": 15.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 2.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Noah Clowney",
+   "pid": 1641730,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 29.67,
+   "min_sem_e1": 29.67,
+   "proj": {
+    "pts": {
+     "antes": 9.9,
+     "completo": 10.35,
+     "sem_e1": 10.35
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.74,
+     "sem_e1": 3.74
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 1.49,
+     "sem_e1": 1.49
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 1.59,
+     "sem_e1": 1.59
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Terance Mann",
+   "pid": 1629611,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 7.0,
+   "min_completo": 4.16,
+   "min_sem_e1": 4.16,
+   "proj": {
+    "pts": {
+     "antes": 1.2,
+     "completo": 1.79,
+     "sem_e1": 1.79
+    },
+    "reb": {
+     "antes": 0.6,
+     "completo": 0.15,
+     "sem_e1": 0.15
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.37,
+     "sem_e1": 0.37
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.25,
+     "sem_e1": 0.25
+    }
+   }
+  },
+  {
+   "jogo": "dal-bkn",
+   "jogador": "Trey Murphy III",
+   "pid": 1630530,
+   "time": "BKN",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.0,
+   "min_sem_e1": 33.0,
+   "proj": {
+    "pts": {
+     "antes": 17.5,
+     "completo": 17.5,
+     "sem_e1": 17.5
+    },
+    "reb": {
+     "antes": 4.7,
+     "completo": 4.7,
+     "sem_e1": 4.7
+    },
+    "ast": {
+     "antes": 2.7,
+     "completo": 2.7,
+     "sem_e1": 2.7
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Carter Bryant",
+   "pid": 1642868,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 21.0,
+   "min_completo": 27.32,
+   "min_sem_e1": 27.32,
+   "proj": {
+    "pts": {
+     "antes": 4.2,
+     "completo": 3.75,
+     "sem_e1": 3.75
+    },
+    "reb": {
+     "antes": 2.9,
+     "completo": 4.11,
+     "sem_e1": 4.11
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 2.01,
+     "sem_e1": 2.01
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 0.69,
+     "sem_e1": 0.69
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "De'Aaron Fox",
+   "pid": 1628368,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 31.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 12.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 5.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 37.87,
+   "min_sem_e1": 37.87,
+   "proj": {
+    "pts": {
+     "antes": 12.5,
+     "completo": 14.55,
+     "sem_e1": 14.55
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 3.47,
+     "sem_e1": 3.47
+    },
+    "ast": {
+     "antes": 2.8,
+     "completo": 1.38,
+     "sem_e1": 1.38
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.34,
+     "sem_e1": 2.34
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Dylan Harper",
+   "pid": 1642844,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 26.0,
+   "min_completo": 26.0,
+   "min_sem_e1": 26.0,
+   "proj": {
+    "pts": {
+     "antes": 19.2,
+     "completo": 19.2,
+     "sem_e1": 19.2
+    },
+    "reb": {
+     "antes": 4.6,
+     "completo": 4.6,
+     "sem_e1": 4.6
+    },
+    "ast": {
+     "antes": 4.0,
+     "completo": 4.0,
+     "sem_e1": 4.0
+    },
+    "fg3m": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Harrison Barnes",
+   "pid": 203084,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 14.0,
+   "min_completo": 15.34,
+   "min_sem_e1": 15.34,
+   "proj": {
+    "pts": {
+     "antes": 4.4,
+     "completo": 3.39,
+     "sem_e1": 3.39
+    },
+    "reb": {
+     "antes": 1.4,
+     "completo": 1.73,
+     "sem_e1": 1.73
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.61,
+     "sem_e1": 1.61
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.52,
+     "sem_e1": 0.52
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Jordan McLaughlin",
+   "pid": 1629162,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 16.48,
+   "min_sem_e1": 16.48,
+   "proj": {
+    "pts": {
+     "antes": 3.2,
+     "completo": 5.09,
+     "sem_e1": 5.09
+    },
+    "reb": {
+     "antes": 1.5,
+     "completo": 1.39,
+     "sem_e1": 1.39
+    },
+    "ast": {
+     "antes": 1.6,
+     "completo": 2.33,
+     "sem_e1": 2.33
+    },
+    "fg3m": {
+     "antes": 0.4,
+     "completo": 0.87,
+     "sem_e1": 0.87
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Julian Champagnie",
+   "pid": 1630577,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 32.66,
+   "min_sem_e1": 32.66,
+   "proj": {
+    "pts": {
+     "antes": 9.8,
+     "completo": 6.71,
+     "sem_e1": 6.71
+    },
+    "reb": {
+     "antes": 4.7,
+     "completo": 4.91,
+     "sem_e1": 4.91
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.55,
+     "sem_e1": 1.55
+    },
+    "fg3m": {
+     "antes": 2.4,
+     "completo": 1.35,
+     "sem_e1": 1.35
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Keldon Johnson",
+   "pid": 1629640,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 21.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Luke Kornet",
+   "pid": 1628436,
+   "time": "SAS",
+   "fora": true,
+   "min_antes": 14.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 3.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Stephon Castle",
+   "pid": 1642264,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 38.94,
+   "min_sem_e1": 38.94,
+   "proj": {
+    "pts": {
+     "antes": 18.9,
+     "completo": 21.79,
+     "sem_e1": 21.79
+    },
+    "reb": {
+     "antes": 5.7,
+     "completo": 5.82,
+     "sem_e1": 5.82
+    },
+    "ast": {
+     "antes": 7.3,
+     "completo": 9.84,
+     "sem_e1": 9.84
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.23,
+     "sem_e1": 2.23
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Tarris Reed Jr.",
+   "pid": 1643542,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 10.0,
+   "min_completo": 14.0,
+   "min_sem_e1": 14.0,
+   "proj": {
+    "pts": {
+     "antes": 2.1,
+     "completo": 4.07,
+     "sem_e1": 4.07
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 3.8,
+     "sem_e1": 3.8
+    },
+    "ast": {
+     "antes": 0.2,
+     "completo": 0.09,
+     "sem_e1": 0.09
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "time": "SAS",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 36.27,
+   "min_sem_e1": 36.27,
+   "proj": {
+    "pts": {
+     "antes": 34.6,
+     "completo": 40.57,
+     "sem_e1": 40.57
+    },
+    "reb": {
+     "antes": 12.6,
+     "completo": 13.56,
+     "sem_e1": 13.56
+    },
+    "ast": {
+     "antes": 3.2,
+     "completo": 3.49,
+     "sem_e1": 3.49
+    },
+    "fg3m": {
+     "antes": 2.3,
+     "completo": 2.65,
+     "sem_e1": 2.65
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Alijah Martin",
+   "pid": 1642918,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 17.83,
+   "min_sem_e1": 17.83,
+   "proj": {
+    "pts": {
+     "antes": 4.9,
+     "completo": 4.69,
+     "sem_e1": 4.69
+    },
+    "reb": {
+     "antes": 2.0,
+     "completo": 2.43,
+     "sem_e1": 2.43
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 1.19,
+     "sem_e1": 1.19
+    },
+    "fg3m": {
+     "antes": 0.7,
+     "completo": 0.57,
+     "sem_e1": 0.57
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Allen Graves",
+   "pid": 1643512,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 20.0,
+   "min_completo": 15.85,
+   "min_sem_e1": 21.2,
+   "proj": {
+    "pts": {
+     "antes": 6.8,
+     "completo": 5.39,
+     "sem_e1": 8.55
+    },
+    "reb": {
+     "antes": 4.0,
+     "completo": 3.17,
+     "sem_e1": 4.48
+    },
+    "ast": {
+     "antes": 0.7,
+     "completo": 0.55,
+     "sem_e1": 0.79
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 0.79,
+     "sem_e1": 1.18
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Collin Murray-Boyles",
+   "pid": 1642867,
+   "time": "TOR",
+   "fora": true,
+   "min_antes": 23.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 10.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 5.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Immanuel Quickley",
+   "pid": 1630193,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.03,
+   "min_sem_e1": 33.03,
+   "proj": {
+    "pts": {
+     "antes": 16.5,
+     "completo": 16.12,
+     "sem_e1": 16.12
+    },
+    "reb": {
+     "antes": 4.2,
+     "completo": 4.32,
+     "sem_e1": 4.32
+    },
+    "ast": {
+     "antes": 7.9,
+     "completo": 8.01,
+     "sem_e1": 8.01
+    },
+    "fg3m": {
+     "antes": 2.4,
+     "completo": 2.06,
+     "sem_e1": 2.06
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Ja'Kobe Walter",
+   "pid": 1642266,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 31.0,
+   "min_completo": 30.73,
+   "min_sem_e1": 30.73,
+   "proj": {
+    "pts": {
+     "antes": 10.6,
+     "completo": 10.27,
+     "sem_e1": 10.27
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.86,
+     "sem_e1": 3.86
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "fg3m": {
+     "antes": 1.9,
+     "completo": 1.72,
+     "sem_e1": 1.72
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Jaden Bradley",
+   "pid": 1643558,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 6.0,
+   "min_completo": 7.02,
+   "min_sem_e1": 7.02,
+   "proj": {
+    "pts": {
+     "antes": 1.6,
+     "completo": 1.37,
+     "sem_e1": 1.37
+    },
+    "reb": {
+     "antes": 0.5,
+     "completo": 0.54,
+     "sem_e1": 0.54
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.99,
+     "sem_e1": 0.99
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Jakob Poeltl",
+   "pid": 1627751,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 29.0,
+   "min_completo": 30.91,
+   "min_sem_e1": 30.91,
+   "proj": {
+    "pts": {
+     "antes": 11.1,
+     "completo": 12.45,
+     "sem_e1": 12.45
+    },
+    "reb": {
+     "antes": 7.8,
+     "completo": 8.0,
+     "sem_e1": 8.0
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 2.04,
+     "sem_e1": 2.04
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Jamal Shead",
+   "pid": 1642347,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 22.0,
+   "min_completo": 22.77,
+   "min_sem_e1": 22.77,
+   "proj": {
+    "pts": {
+     "antes": 8.3,
+     "completo": 9.42,
+     "sem_e1": 9.42
+    },
+    "reb": {
+     "antes": 1.6,
+     "completo": 1.39,
+     "sem_e1": 1.39
+    },
+    "ast": {
+     "antes": 5.5,
+     "completo": 5.32,
+     "sem_e1": 5.32
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.23,
+     "sem_e1": 1.23
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Jamison Battle",
+   "pid": 1642419,
+   "time": "TOR",
+   "fora": true,
+   "min_antes": 24.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 10.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 0.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 2.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Kyle Anderson",
+   "pid": 203937,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 7.0,
+   "min_completo": 8.11,
+   "min_sem_e1": 8.11,
+   "proj": {
+    "pts": {
+     "antes": 1.6,
+     "completo": 2.24,
+     "sem_e1": 2.24
+    },
+    "reb": {
+     "antes": 1.3,
+     "completo": 1.56,
+     "sem_e1": 1.56
+    },
+    "ast": {
+     "antes": 1.5,
+     "completo": 1.67,
+     "sem_e1": 1.67
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "RJ Barrett",
+   "pid": 1629628,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 31.84,
+   "min_sem_e1": 31.84,
+   "proj": {
+    "pts": {
+     "antes": 20.0,
+     "completo": 19.27,
+     "sem_e1": 19.27
+    },
+    "reb": {
+     "antes": 5.8,
+     "completo": 4.9,
+     "sem_e1": 4.9
+    },
+    "ast": {
+     "antes": 4.4,
+     "completo": 4.2,
+     "sem_e1": 4.2
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 1.58,
+     "sem_e1": 1.58
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Scottie Barnes",
+   "pid": 1630567,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 37.0,
+   "min_completo": 37.18,
+   "min_sem_e1": 37.18,
+   "proj": {
+    "pts": {
+     "antes": 30.3,
+     "completo": 29.86,
+     "sem_e1": 29.86
+    },
+    "reb": {
+     "antes": 7.0,
+     "completo": 7.43,
+     "sem_e1": 7.43
+    },
+    "ast": {
+     "antes": 6.1,
+     "completo": 6.09,
+     "sem_e1": 6.09
+    },
+    "fg3m": {
+     "antes": 0.9,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "sas-tor",
+   "jogador": "Trayce Jackson-Davis",
+   "pid": 1631218,
+   "time": "TOR",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 10.02,
+   "min_sem_e1": 10.02,
+   "proj": {
+    "pts": {
+     "antes": 3.2,
+     "completo": 3.44,
+     "sem_e1": 3.44
+    },
+    "reb": {
+     "antes": 3.0,
+     "completo": 3.24,
+     "sem_e1": 3.24
+    },
+    "ast": {
+     "antes": 0.5,
+     "completo": 0.54,
+     "sem_e1": 0.54
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  }
+ ]
+}
