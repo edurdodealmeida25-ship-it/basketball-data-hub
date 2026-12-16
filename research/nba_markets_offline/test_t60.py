@@ -1,3 +1,5 @@
+import os
+from vault import Vault
 import gzip
 import json
 from unittest.mock import patch
@@ -15,6 +17,8 @@ class Flow(unittest.TestCase):
     def setUp(self):
         lab.SharedTest.setUp(self)
         self.seed(10)
+        self.key = os.urandom(32)
+        self.vault = Vault(self.repo.parent/"private", self.key)
         self.now = pd.Timestamp(lab.NOW)
         self.games = [dict(id=str(i), name='test', start=int(self.now.timestamp())+60*m)
                       for i,m in enumerate([75,80,115],1)]
@@ -34,7 +38,7 @@ class Flow(unittest.TestCase):
     def execute(self,run=10,inflight=frozenset()):
         return t60.execute(scheduler,self.fx,self.work,'2026-12-16',self.now,self.mapping,
                            shared.Shared(self.repo),run,lambda:lab.NOW,self.fixture,
-                           self.inbox,inflight=inflight)
+                           self.inbox,inflight=inflight,vault=self.vault)
 
     def journal(self):
         return json.loads(self.client.git(self.repo,'show',shared.REF+':lab/requests.json'))
@@ -79,11 +83,69 @@ class Flow(unittest.TestCase):
         starts = {e['id']:e['start'] for e in self.games}
         args = (self.client,'2026-12-16',['1','2'],starts,self.inbox,
                 lambda:'2026-12-16T13:05:00Z')
-        self.assertRaises(LookupError,t60.retry,*args)
+        self.assertRaises(LookupError,t60.retry,*args,vault=self.vault)
         self.assertFalse(self.journal())
         with patch('bridge.stage',side_effect=OSError):
             self.assertRaises(OSError,self.execute)
         head = self.client.git(self.repo,'rev-parse',shared.REF)
-        self.assertTrue(t60.retry(*args).is_file())
+        self.assertTrue(t60.retry(*args,vault=self.vault).is_file())
         self.assertEqual(self.client.git(self.repo,'rev-parse',shared.REF),head)
         self.assertEqual(len(self.calls),6)
+
+    def test_another_process(self):
+        import subprocess
+        import sys
+        source = self.execute()
+        folder = self.repo.parent/'retry'
+        code = """
+import json, sys
+from pathlib import Path
+import shared, t60, vault
+repo, root, dest, events = sys.argv[1:]
+v = vault.Vault(root, sys.stdin.buffer.read())
+allowed = json.loads(events)
+t60.retry(shared.Shared(repo), '2026-12-16', ['1','2'], allowed,
+          Path(dest), lambda:'2026-12-16T13:05:00Z', vault=v)
+"""
+        allowed = {e['id']:e['start'] for e in self.games}
+        subprocess.run([sys.executable,'-c',code,self.repo,self.vault.root,folder,
+                        json.dumps(allowed)],input=self.key,check=True,timeout=30)
+        self.assertEqual(source.read_bytes(),(folder/source.name).read_bytes())
+        for entry in self.journal().values():
+            self.assertNotIn('payload',entry)
+            self.assertEqual((self.vault.root/entry['sha256']).stat().st_mode & 0o777,0o600)
+        print('Encrypted T60 replay: identical bytes in a fresh process')
+
+    def test_wrong_key(self):
+        from cryptography.exceptions import InvalidTag
+        saved = self.execute()
+        before = saved.read_bytes()
+        self.vault = Vault(self.vault.root, os.urandom(32))
+        self.assertRaises(InvalidTag,self.execute,11)
+        self.assertEqual(before,saved.read_bytes())
+        self.assertEqual(len(self.calls),6)
+
+    def test_directory_permissions(self):
+        self.vault.root.chmod(0o755)
+        self.assertRaises(PermissionError,self.execute)
+        self.assertEqual(self.calls,[])
+        self.assertFalse(self.journal())
+
+    def test_corrupt_packet(self):
+        self.execute()
+        path = next(iter(self.vault.root.iterdir()))
+        path.write_bytes(b'damaged')
+        self.assertRaisesRegex(ValueError,'alterado',self.execute,11)
+        self.assertEqual(len(self.calls),6)
+
+    def test_swap(self):
+        from cryptography.exceptions import InvalidTag
+        digest = self.vault.put('first',b'example')
+        self.assertRaises(InvalidTag,self.vault.get,'other',digest)
+
+    def test_storage_failure(self):
+        with patch.object(self.vault,'put',side_effect=OSError):
+            self.assertRaises(OSError,self.execute)
+        self.assertEqual(next(iter(self.journal().values()))['state'],'pending')
+        self.assertRaises(RuntimeError,self.execute,11)
+        self.assertEqual(len(self.calls),3)

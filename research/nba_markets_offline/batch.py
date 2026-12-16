@@ -1,5 +1,4 @@
 """One durable reservation per market window. Fixtures only, no HTTP client."""
-import base64
 import gzip
 import hashlib
 import json
@@ -12,8 +11,8 @@ class Replay(Exception):
     """Stop the transaction before any write when a result already exists."""
 
 
-def collect(store, run_id, window, clock, fixture, maximum=50, *, cache=False, replay_only=False):
-    if cache and getattr(store, "protocol", None) != "file":
+def collect(store, run_id, window, clock, fixture, maximum=50, *, vault=None, replay_only=False):
+    if vault is not None and getattr(store, "protocol", None) != "file":
         raise ValueError("Cache restrito a testes locais")
     if type(maximum) is not int or not 1 <= maximum <= 400:
         raise ValueError('Lote inválido')
@@ -28,10 +27,8 @@ def collect(store, run_id, window, clock, fixture, maximum=50, *, cache=False, r
     def reserve(rows, journal):
         if key in journal:
             saved = journal[key]
-            if cache and saved['state'] == 'response' and 'payload' in saved:
-                data = base64.b64decode(saved['payload'], validate=True)
-                if hashlib.sha256(data).hexdigest() != saved['sha256']:
-                    raise ValueError('Pacote alterado')
+            if vault is not None and saved['state'] == 'response' and 'sha256' in saved:
+                data = vault.get(key, saved['sha256'])
                 raise Replay(json.loads(gzip.decompress(data)))
             raise RuntimeError('Janela já reservada')
         if replay_only:
@@ -77,8 +74,10 @@ def collect(store, run_id, window, clock, fixture, maximum=50, *, cache=False, r
     # inside a Git conflict loop.
     games = sim.collect(Ticket(), window, clock, fixture, maximum)
 
-    if cache:
+    if vault is not None:
         packed = gzip.compress(json.dumps(games, allow_nan=False).encode(), mtime=0)
+
+        digest = vault.put(key, packed)
 
     def settle(rows, journal):
         item = journal[key]
@@ -90,9 +89,8 @@ def collect(store, run_id, window, clock, fixture, maximum=50, *, cache=False, r
         row.update(credits=len(calls), games_requested=len(games), events_found=len(games),
                    fetched_at_utc=last.isoformat(timespec='microseconds'))
         item.update(state='response', used=len(calls))
-        if cache:
-            item.update(payload=base64.b64encode(packed).decode(),
-                        sha256=hashlib.sha256(packed).hexdigest())
+        if vault is not None:
+            item.update(sha256=digest)
 
     store.change(settle)
     return games

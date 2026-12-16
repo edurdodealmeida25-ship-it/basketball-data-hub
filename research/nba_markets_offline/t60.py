@@ -9,7 +9,10 @@ import sim
 
 
 def execute(scheduler, fx, records, date, now, mapping, store, run, clock,
-            fixture, folder, maximum=50, inflight=frozenset()):
+            fixture, folder, maximum=50, inflight=frozenset(), *, vault):
+    if vault is None:
+        raise ValueError('Cofre obrigatório')
+    vault.check()
     if store.protocol != 'file':
         raise ValueError('Somente laboratório local')
     allowed = {}
@@ -36,7 +39,7 @@ def execute(scheduler, fx, records, date, now, mapping, store, run, clock,
             return dict(items=matches)
 
         window = f'{date}-T60-{eid}'
-        games = batch.collect(store, run, window, clock, selected, maximum, cache=True)
+        games = batch.collect(store, run, window, clock, selected, maximum, vault=vault)
         if len(games) != 1 or games[0]['id'] != eid:
             raise ValueError('Lote sem o jogo programado')
         updates.extend(games)
@@ -56,12 +59,12 @@ def deliver(folder, allowed, updates):
         return bridge.stage(old, updates, folder, allowed)
 
 
-def retry(store, date, ids, allowed, folder, clock):
+def retry(store, date, ids, allowed, folder, clock, *, vault):
     """Read settled local batches without a provider callback or scheduler."""
     updates = []
     for eid in ids:
         games = batch.collect(store, 0, f'{date}-T60-{eid}', clock, None,
-                              cache=True, replay_only=True)
+                              vault=vault, replay_only=True)
         if len(games) != 1 or games[0]['id'] != eid:
             raise ValueError('Evento divergente')
         updates.extend(games)

@@ -31,7 +31,7 @@ A simulação usa um CSV fixo e SQLite compartilhado localmente. Cada tentativa 
 
 ## Ponte de homologação com o BDH
 
-Rode os testes a partir de research/nba_markets_offline no checkout completo da branch, com Git, pandas e numpy instalados. O arquivo test_bridge.py importa ops/scheduler.py e ops/odds_br.py do mesmo commit. Para executar apenas os testes originais sem essas dependências, use `python -m unittest test_sim`.
+Rode os testes a partir de research/nba_markets_offline no checkout completo da branch, com Git, pandas, numpy e cryptography instalados. O arquivo test_bridge.py importa ops/scheduler.py e ops/odds_br.py do mesmo commit. Para executar apenas os testes originais sem essas dependências, use `python -m unittest test_sim`.
 
 O módulo bridge.py usa um Git bare temporário exclusivo. Cada chamada de teste cria primeiro um commit com a reserva no CSV e no diário. A atualização de refs/heads/test-ledger exige que a revisão anterior ainda seja a mesma. Se outra execução vencer, a perdedora relê o saldo. Um segundo commit registra a resposta. Falhas sem resposta permanecem pendentes e continuam no saldo. O campo http_fail igual a zero também pode representar uma reserva pendente. Consulte o diário. Os campos de contagem de jogos ficam zerados no teste por chamada.
 
@@ -59,6 +59,14 @@ Em caso de interrupção, paginação incompleta, mudança do dia UTC ou erro de
 
 ## Integração T60 e reentrega offline
 
-t60.execute usa o plano do scheduler e o mapeamento explícito ESPN para selecionar apenas jogos T60. Cada jogo tem uma janela estável por data e ID. A reserva padrão de 50 por jogo inclui a busca de eventos. A resposta normalizada e seu SHA-256 são gravados na mesma revisão que liquida o lote. A entrega reúne os jogos em um arquivo temporário e preserva a versão anterior se a validação falhar. Use uma pasta de teste por rodada.
+t60.execute usa o plano do scheduler e o mapeamento explícito ESPN para selecionar apenas jogos T60. Cada jogo tem uma janela estável por data e ID. A reserva padrão de 50 por jogo inclui a busca de eventos. A resposta normalizada é compactada e cifrada antes da liquidação. O diário recebe o SHA-256 do arquivo cifrado. A entrega reúne os jogos em um arquivo temporário e preserva a versão anterior se a validação falhar. Use uma pasta de teste por rodada.
 
-t60.retry recupera lotes liquidados mesmo depois da janela, sem nova consulta ou gravação de consumo. Se um lote faltar, estiver pendente ou não passar na conferência, a entrega para. O conteúdo comprimido no diário é exclusivo de testes sintéticos locais. Não usar o diário público para dados brutos ou pacotes reais. Em produção será necessário armazenamento privado durável com controle de acesso, retenção e limites de tamanho. A proteção de arquivo vale apenas para processos no mesmo sistema de arquivos. Os testes exercitam a entrada normalizada, sem acesso à API ou publicação no site.
+t60.retry recupera lotes liquidados mesmo depois da janela, sem nova consulta ou gravação de consumo. Se um lote faltar, estiver pendente ou não passar na conferência, a entrega para. Não usar o diário público para dados brutos ou pacotes reais. Em produção será necessário armazenamento privado durável com controle de acesso, retenção e limites de tamanho. A proteção de arquivo vale apenas para processos no mesmo sistema de arquivos. Os testes exercitam a entrada normalizada, sem acesso à API ou publicação no site.
+
+## Pacotes privados de homologação
+
+Passe vault=Vault(diretorio, chave) para t60.execute e t60.retry. Use diretório exclusivo fora do checkout, com permissões 0700 e chave aleatória de 32 bytes fornecida separadamente. A chave de teste é efêmera. O teste com um segundo processo transmite a chave pela entrada padrão e compara os arquivos finais byte a byte. Nenhum pacote ou chave é enviado como artefato do Actions.
+
+O formato usa nonce aleatório de 12 bytes e AES-256-GCM. O identificador lógico da janela autentica o vínculo com o lote. Os arquivos privados têm modo 0600. A entrega final permanece no formato JSON gzip esperado pelo publicador e deve ficar em uma pasta protegida. Um erro de armazenamento mantém a reserva pendente. Uma falha posterior de liquidação pode deixar um objeto órfão. Não o remova sem conferir o diário e as operações em andamento.
+
+Esta implementação exige sistema de arquivos compartilhado entre processos. Runners independentes precisam de armazenamento persistente e gestão de chaves antes do uso real. Não há migração automática de antigos pacotes embutidos no diário.
