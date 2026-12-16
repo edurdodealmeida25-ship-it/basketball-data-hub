@@ -14,6 +14,19 @@ def make_sample(scope, key, boot):
     case = Flow('test_inflight_and_overlap')
     try:
         case.setUp()
+        import snapshots
+        def raw(path, cursor):
+            case.calls.append(path)
+            if path == 'events':
+                return dict(items=[dict(event_id=e['id'], start_time=e['start'],
+                                        away_team='A',home_team='B',sport='basketball',
+                                        league='NBA') for e in case.games])
+            eid, n = path.split('/')
+            item = dict(event_id=eid, bookmaker='demo', bet_type='player prop',
+                        metric='player assists',period='full time',player_name='demo',
+                        line='over '+n+'.5',odds=1.9)
+            return dict(event_id=eid, items=[item], complete=cursor=='next', next_cursor='next')
+        case.fixture = snapshots.adapt(raw, lambda: case.now.isoformat())
         packet = case.execute().read_bytes()
         rows = list(csv.DictReader(io.StringIO(case.client.git(
             case.repo, 'show', shared.REF+':lab/usage.csv'))))

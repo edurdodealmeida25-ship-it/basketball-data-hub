@@ -99,9 +99,18 @@ def collect(budget, run, clock, fixture, limit):
     for e in plan(events, stamp(clock()).timestamp()):
         rows, seen, cursor = [], set(), None
         first = clock()
+        last_at = first
         for i in range(85):
             page = call(e['id']+'/'+str(i), cursor)
+            if 'captured_at' in page:
+                if i == 0:
+                    first = page['captured_at']
+                elif stamp(page['captured_at']) < stamp(last_at):
+                    raise ValueError('Horário regressivo')
+                last_at = page['captured_at']
             rows.extend(page['items'])
+            if len(rows)>300000:
+                raise ValueError('Limite de linhas')
             if page['complete'] is True:
                 break
             cursor = page['next_cursor']
@@ -111,7 +120,7 @@ def collect(budget, run, clock, fixture, limit):
         else:
             raise ValueError('Paginação incompleta')
         result.append(dict(id=e['id'], name=e['name'], start=e['start'], first=first,
-                           at=clock(), complete=True, rows=rows))
+                           at=page.get("captured_at") or clock(), complete=True, rows=rows))
     return result
 
 

@@ -92,3 +92,11 @@ Para provisionar em uma sessão administrativa autorizada, confira se o nome est
 Em uma sessão administrativa confiável com Python 3 e GitHub CLI autenticado, execute `python3 provision.py` nesta pasta. O script consulta os nomes, interrompe em caso de erro de acesso e preserva o segredo se já estiver cadastrado. Quando necessário, gera 32 bytes aleatórios e transmite a chave por entrada padrão para gh secret set. A confirmação verifica apenas o nome. Não execute provisionamentos simultâneos. A API de gravação do GitHub não tem operação exclusiva de criação.
 
 A validação privada exige a presença do segredo no runner. Se faltou no primeiro teste, após cadastrar o segredo reexecute o workflow produtor completo para obter uma nova tentativa. Apenas depois de confirmar a criação do artefato atualize source com o ID da execução produtora. Os testes unitários do provisionamento usam mocks e nunca administram segredos no Actions.
+
+## Conversão e conferência do publicador
+
+snapshots.convert recebe uma lista ordenada de páginas com event, data e at. O horário é o da captura de cada página. snapshots.adapt envolve uma fonte de respostas injetada no T60. A demonstração usa eventos e ofertas fictícios no formato bruto. Não há cliente de rede no conversor. O campo booleano da posição 11 registra se a casa consta na lista de preços desatualizados daquela página.
+
+publisher_check.verify recebe o módulo do publicador fornecido separadamente e uma lista de páginas. Confere a conversão, o gzip, o índice e a reconstrução dos arquivos de detalhe em diretório temporário. Não copia a implementação do publicador para esta branch nem envia commits ao inbox.
+
+A verificação local usou uma captura histórica filtrada de 644 ofertas e um ensaio de ida e volta de 129.846 linhas já normalizadas, reconstruídas em 84 páginas. A segunda amostra testa preservação de dados, sem comprovar cobertura de todas as variantes brutas. A instalação local não testa o deploy ou a interface web.
