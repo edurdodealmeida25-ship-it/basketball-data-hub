@@ -100,3 +100,7 @@ snapshots.convert recebe uma lista ordenada de páginas com event, data e at. O 
 publisher_check.verify recebe o módulo do publicador fornecido separadamente e uma lista de páginas. Confere a conversão, o gzip, o índice e a reconstrução dos arquivos de detalhe em diretório temporário. Não copia a implementação do publicador para esta branch nem envia commits ao inbox.
 
 A verificação local usou uma captura histórica filtrada de 644 ofertas e um ensaio de ida e volta de 129.846 linhas já normalizadas, reconstruídas em 84 páginas. A segunda amostra testa preservação de dados, sem comprovar cobertura de todas as variantes brutas. A instalação local não testa o deploy ou a interface web.
+
+## Entrega privada de homologação
+
+private_sender.py prepara a amostra de teste localmente após aprovação da revisão pelo Actions. Aceita apenas o SHA-256 sintético fixado no teste. Cifra o pacote para lab_receiver.pub usando X25519 efêmero, HKDF-SHA256 e AES-GCM. A revisão, o ID da execução e o destino integram os dados autenticados. Só a chave pública do laboratório fica neste checkout. O agente do destinatário acompanha a execução e transporta o envelope para uma branch privada. Nenhum token do destinatário é fornecido ao produtor. Não remova a restrição da amostra para enviar dados reais.
