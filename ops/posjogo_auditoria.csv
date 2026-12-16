@@ -148,3 +148,9 @@ target_date,jogo,jogador,mk,lado,linha,odd,dec_banca,min_prev,min_real,valor,res
 2026-12-14,nop-lal,Quentin Grimes,fg3m,Under,2.5,"1,57",,30.0,40.2,5.0,perdeu,minutos,40.2 min de 30.0 previstos
 2026-12-14,nop-lal,Quentin Grimes,reb,Under,3.5,"2,00",,30.0,40.2,8.0,perdeu,minutos,40.2 min de 30.0 previstos
 2026-12-14,nop-lal,Sandro Mamukelashvili,fg3m,Under,1.5,"1,51",,18.0,22.1,0.0,ganhou,,
+2026-12-15,sas-cle,Victor Wembanyama,pts,Over,31.5,"1,59",condicional,35.0,31.0,39.0,ganhou,,
+2026-12-15,sas-cle,Victor Wembanyama,fg3m,Over,1.5,"1,50",cortada,35.0,31.0,2.0,ganhou,,
+2026-12-15,sas-cle,Stephon Castle,reb,Over,4.5,"1,53",cortada,35.0,35.8,6.0,ganhou,,
+2026-12-15,sas-cle,Harrison Barnes,fg3m,Under,1.5,"1,48",,14.0,13.1,1.0,ganhou,,
+2026-12-15,sas-cle,Carter Bryant,fg3m,Under,1.5,"1,61",,20.0,26.3,1.0,ganhou,,
+2026-12-15,sas-cle,Devin Vassell,ast,Under,3.5,"1,74",,33.0,36.1,0.0,ganhou,,
