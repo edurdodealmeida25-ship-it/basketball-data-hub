@@ -73,7 +73,7 @@ if __name__=='__main__':
     require(len(peer)==32)
     start=now()
     limit=55
-    if os.getenv('GITHUB_EVENT_NAME')=='schedule':
+    if os.getenv('GITHUB_EVENT_NAME') in ('schedule','workflow_run'):
         day=(start-dt.timedelta(hours=10)).date().isoformat()
         listing=read('prospective/'+day)
         dirs=[x['path'] for x in listing if x['type']=='dir']

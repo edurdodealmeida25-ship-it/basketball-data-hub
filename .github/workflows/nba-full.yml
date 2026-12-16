@@ -6,6 +6,10 @@ on:
         description: Verificar chave sem consultar odds
         type: boolean
         default: false
+  workflow_run:
+    workflows: ['BDH game reports']
+    branches: [bdh/game-reports]
+    types: [completed]
   schedule:
     - cron: '12,42 19-23,0-2 * * *'
 permissions:
@@ -15,7 +19,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   capture:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.event == 'workflow_dispatch' &&
+        github.event.workflow_run.conclusion == 'success'))
     timeout-minutes: 18
     runs-on: ubuntu-latest
     steps:
