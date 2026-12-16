@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives import hashes
 def require(ok):
     if not ok: raise ValueError('invalid NBA batch')
 def now():return dt.datetime.now(dt.timezone.utc)
-peer=bytes.fromhex('422f55ec5351152f22a5df830ad6b0cbb2a54a11168771cb3271267511019950')
+peer=None
 def seal(payload):
     sk=X25519PrivateKey.generate()
     pub=sk.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)
@@ -69,9 +69,8 @@ if __name__=='__main__':
     key=os.environ['ODDS_API_NET_KEY']
     run=os.environ['GITHUB_RUN_ID']
     require(key and run.isdigit())
-    if os.getenv('NBA_RECEIVER_PUBLIC'):
-        peer=bytes.fromhex(os.environ['NBA_RECEIVER_PUBLIC'])
-        require(len(peer)==32)
+    peer=bytes.fromhex(os.environ['NBA_RECEIVER_PUBLIC'])
+    require(len(peer)==32)
     start=now()
     limit=55
     if os.getenv('GITHUB_EVENT_NAME')=='schedule':

@@ -1,6 +1,11 @@
 name: NBA - lote completo
 on:
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: Verificar chave sem consultar odds
+        type: boolean
+        default: false
   schedule:
     - cron: '12,42 19-23,0-2 * * *'
 permissions:
@@ -20,7 +25,18 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: /nba_full.py
       - run: python3 -c "import cryptography"
-      - run: python3 nba_full.py
+      - name: Verificar destinatário antes de reservar
+        env:
+          NBA_RECEIVER_PUBLIC: ${{ vars.NBA_RECEIVER_PUBLIC }}
+        run: |
+          python3 - <<'PYTHON'
+          import os,hashlib,nba_full
+          nba_full.peer=bytes.fromhex(os.environ['NBA_RECEIVER_PUBLIC'])
+          nba_full.seal(b'test')
+          print('Recipient',hashlib.sha256(nba_full.peer).hexdigest()[:24])
+          PYTHON
+      - if: inputs.check_only != true
+        run: python3 nba_full.py
         env:
           ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
           NBA_RECEIVER_PUBLIC: ${{ vars.NBA_RECEIVER_PUBLIC }}
