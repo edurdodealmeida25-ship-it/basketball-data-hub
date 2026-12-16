@@ -1,0 +1,23 @@
+name: NBA - lote completo
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: nba-full
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 18
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /nba_full.py
+      - run: python3 -c "import cryptography"
+      - run: python3 nba_full.py
+        env:
+          ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
+          GH_TOKEN: ${{ github.token }}
