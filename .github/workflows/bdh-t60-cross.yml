@@ -1,0 +1,68 @@
+name: BDH T60 entre execuções
+on:
+  push:
+    branches: [bdh/simulacao-mercados-206-offline]
+    paths: ['research/nba_markets_offline/cross.json']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ops
+            research/nba_markets_offline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: config
+        working-directory: research/nba_markets_offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode=$(jq -er '.profile | select(.=="private" or .=="fixture")' cross.json)
+          source=$(jq -er '.source | tostring | select(test("^[0-9]+$"))' cross.json)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          if [[ "$source" != 0 ]]; then
+            [[ "$source" != "$GITHUB_RUN_ID" ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$source" > "$RUNNER_TEMP/origin.json"
+            jq -e --arg repo "$GITHUB_REPOSITORY" '.conclusion=="success" and .event=="push" and .head_repository.full_name==$repo and .head_branch=="bdh/simulacao-mercados-206-offline" and .path==".github/workflows/bdh-t60-cross.yml"' "$RUNNER_TEMP/origin.json"
+            echo "sha=$(jq -r .head_sha "$RUNNER_TEMP/origin.json")" >> "$GITHUB_OUTPUT"
+          fi
+      - run: python -m pip install pandas==2.2.3 numpy==2.2.6 cryptography==46.0.7
+      - if: steps.config.outputs.source != '0'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.config.outputs.source }}
+          name: t60-cross-${{ steps.config.outputs.source }}
+          path: ${{ runner.temp }}/cross
+      - name: Processar sem rede
+        working-directory: research/nba_markets_offline
+        env:
+          MODE: ${{ steps.config.outputs.mode }}
+          SOURCE: ${{ steps.config.outputs.source }}
+          ORIGIN_SHA: ${{ steps.config.outputs.sha }}
+          BDH_T60_LAB_AES_V1: ${{ steps.config.outputs.mode == 'private' && secrets.BDH_T60_LAB_AES_V1 || '' }}
+        run: |
+          set -euo pipefail
+          cmd=(sudo --preserve-env=BDH_T60_LAB_AES_V1 unshare --net --setgid="$(id -g)" --setuid="$(id -u)" -- "$(command -v python)" cross_run.py)
+          if [[ "$SOURCE" == 0 ]]; then
+            "${cmd[@]}" produce "$MODE" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$RUNNER_TEMP/cross"
+          else
+            "${cmd[@]}" recover "$MODE" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$ORIGIN_SHA" "$RUNNER_TEMP/cross" "$SOURCE"
+          fi
+      - if: steps.config.outputs.source == '0'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: t60-cross-${{ github.run_id }}
+          path: ${{ runner.temp }}/cross/
+          retention-days: 1
+          if-no-files-found: error
