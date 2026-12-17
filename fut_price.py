@@ -77,11 +77,20 @@ if __name__=='__main__':
             events.extend(e for e in d['items'] if e['league'] in leagues and t<int(e['start_time'])<=end)
             if not d.get('next_cursor'):break
             params['cursor']=d['next_cursor']
-        queue=sorted(events,key=lambda x:int(x['start_time']))
+        # Conference 17/12/2026: reserve remaining calls for missing totals.
+        conference=1797537600-3600 <= t < 1797537600
+        if conference:
+            fixtures={str(e['event_id']):e for e in events
+                      if e['league']=='UEFA Conference League' and int(e['start_time'])==1797537600}
+            queue=sorted(fixtures.values(), key=lambda e:e['home_team'] not in
+                         ('FC Nordsjaelland','Borac Banja Luka'))
+            print('Conference localizada',len(queue),'/18')
+        else:
+            queue=sorted(events,key=lambda x:int(x['start_time']))
         # One retry after primary requests, within the existing reservation.
         work=[(x,False) for x in queue]
         for e,retry in work:
-            if calls>=limit:break
+            if calls>=limit or (conference and now().timestamp()>=1797537600):break
             eid=str(e['event_id'])
             require(eid.isdigit())
             d=get('events/'+eid+'/odds/snapshot',price_fields='all',bookmakers='betano,bet365,pinnacle')
@@ -98,6 +107,7 @@ if __name__=='__main__':
                 if 'total' in i['bet_type'] or 'over' in i['bet_type']:
                     rows.append([i.get(k) for k in ('bookmaker','bet_type','metric','side','line','selection_name','selection_key','odds')])
             print('FDH cobertura',label,'linhas',len(rows),'itens',len(d['items']),'desatualizadas',len(d.get('stale_bookmakers') or []),'retry',retry)
+            if conference and not rows and not retry:work.append((e,True))
             if rows:games.append(dict(event={k:e[k] for k in ('event_id','league','start_time','home_team','away_team')},rows=rows,at=now().isoformat()))
         print('Jogos',len(games),'consultas',calls)
         if games:
