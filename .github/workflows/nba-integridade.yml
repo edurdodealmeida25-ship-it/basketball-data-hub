@@ -5,6 +5,7 @@ on:
     - cron: '17 12,15 * * *'
 permissions:
   contents: read
+  actions: read
 jobs:
   conferir:
     runs-on: ubuntu-latest
@@ -48,3 +49,10 @@ jobs:
           path: |
             resultado/relatorio.md
             resultado/sha256.json
+      - name: Conferir risco de minutos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python nba_audit/risco.py pos
+          cat resultado/minutos.md >> "$GITHUB_STEP_SUMMARY"

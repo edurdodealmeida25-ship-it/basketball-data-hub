@@ -1,0 +1,18 @@
+from risco import *
+import unittest
+class TesteRisco(unittest.TestCase):
+    def test_faixa(self):
+        self.assertAlmostEqual(risco(25),(61+20*BASE)/246)
+        self.assertEqual(risco(15),BASE)
+    def test_ciclo(self):
+        t=pd.Timestamp('2026-12-18T01:00Z')
+        r=dict(game_id='g',player_id=4,target_date='2026-12-17',team_id=1,mode='T30',escopo='universo_m3',start_utc=t,generated_at_utc=t-pd.Timedelta(minutes=30),v3_min=30)
+        a=pd.DataFrame([r,r])
+        self.assertTrue(prever(a,t).empty)
+        p=prever(a,t-pd.Timedelta(minutes=15))
+        self.assertEqual(len(p),1)
+        b=a.iloc[:1].assign(played=True,real_min=24)
+        x=pd.concat([p.assign(recebido=t),p.assign(recebido=t-pd.Timedelta(minutes=10))])
+        self.assertEqual(avaliar(x,b)['erros_6min'],1)
+        self.assertEqual(avaliar(x,b.assign(played=False))['avaliados'],0)
+        self.assertEqual(avaliar(x,b.assign(game_id='h'))['pendentes'],1)
