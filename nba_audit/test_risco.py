@@ -26,3 +26,8 @@ class TesteRisco(unittest.TestCase):
         self.assertEqual(cobertura([m,m],[c.iloc[:1]],agora),(2,3,2,1))
         self.assertEqual(cobertura([m],[c.assign(recebido=t)],agora),(2,3,3,2))
         self.assertEqual(cobertura([m],[c,c],agora),(2,3,0,0))
+
+    def test_reserva(self):
+        t=pd.Timestamp('2026-12-18T01:00Z')
+        x=pd.DataFrame({'start_utc':[t+pd.Timedelta(minutes=i) for i in [-1,0,1,30,31]]})
+        self.assertEqual(reserva(x,t).index.tolist(),[2,3])

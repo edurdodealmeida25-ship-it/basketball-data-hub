@@ -38,13 +38,18 @@ def avaliar(x,livro):
                 erros_6min=int(y.sum()),brier_base=((y-BASE)**2).mean() if len(a) else None,
                 brier_risco=((y-a.risco)**2).mean() if len(a) else None)
 
-def coletar():
+def reserva(x,agora):
+    restante=stamp(x.start_utc)-agora
+    return x[(restante>pd.Timedelta(0)) & (restante<=pd.Timedelta(minutes=30))]
+
+def coletar(modo):
     agora=pd.Timestamp.now(tz='UTC')
     files=sorted(Path('registros/reports').glob('*/*_T[36]0_SOMBRA_M_*.csv'))
     if not files: raise ValueError('Sem arquivos M3')
     recentes=[f for f in files if f.parent.name >= str((agora-pd.Timedelta(days=1)).date())]
     x=prever(pd.concat(map(pd.read_csv,recentes or files[-1:]),ignore_index=True),agora)
-    print('Previsões abertas',len(x))
+    if modo=='reserva': x=reserva(x,agora)
+    print('Modo',modo,'· Previsões abertas',len(x))
     if len(x): x.to_csv('previsoes.csv',index=False)
 
 def cobertura(relatorios, capturas, agora):
@@ -103,4 +108,6 @@ def conferir():
     Path('resultado/minutos.md').write_text('## Risco de minutos · janela de retenção de 90 dias\n'+msg+'\n')
 
 if __name__=='__main__':
-    (coletar if sys.argv[1]=='pre' else conferir)()
+    if sys.argv[1] in ('pre','reserva'): coletar(sys.argv[1])
+    elif sys.argv[1]=='pos': conferir()
+    else: raise ValueError('Modo desconhecido')
