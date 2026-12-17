@@ -95,6 +95,8 @@ def conferir():
     msg+=f"\n\nCobertura M3 dos últimos 7 dias desde a ativação · {jogos} jogos · {n-faltam}/{n} atleta-jogo · {ausentes} jogos sem captura."
     if faltam:
         print(f"::warning::{faltam} pares atleta-jogo sem captura válida, incluindo {ausentes} jogos inteiros.")
+    from agenda import resumo
+    msg+="\n\n"+resumo(recentes,agora)
     print(msg)
     Path('resultado/minutos.md').write_text('## Risco de minutos · janela de retenção de 90 dias\n'+msg+'\n')
 

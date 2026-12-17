@@ -24,6 +24,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /ledger/*.csv
+            /ops/*/sla_scheduler.csv
             /reports/*/*_T[36]0_SOMBRA_M_*.csv
             /ops/sombra_m_avaliacao.csv
             /ops/selecoes_preco.csv
