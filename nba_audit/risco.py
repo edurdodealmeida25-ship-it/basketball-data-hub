@@ -23,9 +23,23 @@ def prever(x,agora):
     x['risco']=x.v3_min.map(risco)
     return x[KEY+['team_id','start_utc','generated_at_utc','v3_min','risco']]
 
+def consolidar(x):
+    x=x.copy()
+    for col in ['generated_at_utc','recebido','start_utc']:
+        x[col]=stamp(x[col])
+    if x[KEY+['generated_at_utc','recebido','start_utc']].isna().any().any():
+        raise ValueError('Captura sem horário ou identificação')
+    x=x[(x.generated_at_utc<=x.recebido)&(x.recebido<x.start_utc)]
+    if not x.v3_min.between(0,60).all() or not x.risco.sub(x.v3_min.map(risco)).abs().le(1e-10).all():
+        raise ValueError('Risco incompatível com os minutos')
+    versao=KEY+['generated_at_utc']
+    if x.groupby(versao)[['v3_min','start_utc','team_id']].nunique(dropna=False).gt(1).any().any():
+        raise ValueError('Capturas conflitantes da mesma versão')
+    return (x.sort_values(['generated_at_utc','recebido'],ascending=[True,False])
+            .drop_duplicates(KEY,keep='last').reset_index(drop=True))
+
 def avaliar(x,livro):
-    x=x[(stamp(x.generated_at_utc)<=stamp(x.recebido)) & (stamp(x.recebido)<stamp(x.start_utc))]
-    x=x.sort_values(['generated_at_utc','recebido']).drop_duplicates(KEY,keep='last')
+    x=consolidar(x)
     z=x.merge(livro[KEY+['team_id','start_utc','played','real_min']],on=KEY,how='left',validate='one_to_one',indicator=True)
     pend=z._merge.ne('both')
     if ((~pend)&((stamp(z.start_utc_x)!=stamp(z.start_utc_y))|

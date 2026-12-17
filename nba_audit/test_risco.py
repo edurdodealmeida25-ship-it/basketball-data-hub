@@ -31,3 +31,18 @@ class TesteRisco(unittest.TestCase):
         t=pd.Timestamp('2026-12-18T01:00Z')
         x=pd.DataFrame({'start_utc':[t+pd.Timedelta(minutes=i) for i in [-1,0,1,30,31]]})
         self.assertEqual(reserva(x,t).index.tolist(),[2,3])
+
+    def test_prioridade_utc(self):
+        p=dict(game_id='g',player_id=1,target_date='2026-12-17',team_id=1,
+               start_utc='2026-12-18T01:00Z',recebido='2026-12-18T00:52Z',
+               generated_at_utc='2026-12-18T00:30Z',v3_min=21,risco=risco(21))
+        nova=dict(p,generated_at_utc='2026-12-17T21:40-03:00',v3_min=33,risco=risco(33))
+        x=pd.DataFrame([p,nova,dict(nova,recebido='2026-12-18T00:45Z')])
+        for lote in [x,x.iloc[::-1]]:
+            a=consolidar(lote)
+            self.assertEqual(a.v3_min.tolist(),[33])
+            self.assertEqual(a.recebido.iloc[0],pd.Timestamp('2026-12-18T00:45Z'))
+        with self.assertRaisesRegex(ValueError,'conflitantes'):
+            consolidar(pd.DataFrame([p,dict(nova,generated_at_utc=p['generated_at_utc'])]))
+        with self.assertRaisesRegex(ValueError,'Risco'):
+            consolidar(x.assign(risco=0))
