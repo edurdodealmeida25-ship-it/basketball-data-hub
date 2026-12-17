@@ -292,3 +292,15 @@ checked_at_utc,data_d1,event_id,jogo,start_utc,betano_mapeado,bet365_mapeado,pin
 2026-12-17T16:39:11.731380+00:00,2026-12-18,1673555448,Houston Rockets @ Memphis Grizzlies,2026-12-19T01:00:00+00:00,False,False,False,0,0,2
 2026-12-17T16:39:11.731380+00:00,2026-12-18,3300888451,Chicago Bulls @ San Antonio Spurs,2026-12-19T01:00:00+00:00,False,False,False,0,0,2
 2026-12-17T16:39:11.731380+00:00,2026-12-18,3892776323,Sacramento Kings @ New Orleans Pelicans,2026-12-19T01:00:00+00:00,False,False,False,0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,108261797,Golden State Warriors @ Toronto Raptors,2026-12-19T00:00:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1680801274,Oklahoma City Thunder @ Charlotte Hornets,2026-12-19T00:00:00+00:00,True,False,False,0.0,0,138
+2026-12-17T22:23:01.491149+00:00,2026-12-18,2403481953,New York Knicks @ Washington Wizards,2026-12-19T00:00:00+00:00,True,False,False,,0,137
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1210561811,Cleveland Cavaliers @ Detroit Pistons,2026-12-19T00:30:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,262743088,Orlando Magic @ Brooklyn Nets,2026-12-19T00:30:00+00:00,True,False,False,,0,113
+2026-12-17T22:23:01.491149+00:00,2026-12-18,564609801,Utah Jazz @ Boston Celtics,2026-12-19T00:30:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1016582280,Phoenix Suns @ Milwaukee Bucks,2026-12-19T01:00:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1078424618,LA Clippers @ Miami Heat,2026-12-19T01:00:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1336067062,Los Angeles Lakers @ Minnesota Timberwolves,2026-12-19T01:00:00+00:00,True,False,False,,0,123
+2026-12-17T22:23:01.491149+00:00,2026-12-18,1673555448,Houston Rockets @ Memphis Grizzlies,2026-12-19T01:00:00+00:00,True,False,False,,0,122
+2026-12-17T22:23:01.491149+00:00,2026-12-18,3300888451,Chicago Bulls @ San Antonio Spurs,2026-12-19T01:00:00+00:00,False,False,False,0.0,0,2
+2026-12-17T22:23:01.491149+00:00,2026-12-18,3892776323,Sacramento Kings @ New Orleans Pelicans,2026-12-19T01:00:00+00:00,False,False,False,0.0,0,2

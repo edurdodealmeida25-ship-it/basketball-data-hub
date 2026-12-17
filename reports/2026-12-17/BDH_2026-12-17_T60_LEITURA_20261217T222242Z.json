@@ -1,0 +1,1571 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-17T22:23:09+00:00",
+ "pagina": "BDH_2026-12-17_T60_ENXUTO_20261217T222242Z.html",
+ "itens": [
+  {
+   "jogo": "dal-phi",
+   "sigla": "DAL@PHI",
+   "jogador": "Zaccharie Risacher",
+   "pid": 1642258,
+   "time": "DAL",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 69.6,
+   "odd": "1,54",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha principal das casas 1,5 contra projeção 1,0 do motor (33% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: PHI favorito por 8,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Kyrie Irving, P.J. Washington fora, o volume dele muda (+0,8 arremessos, +2,7 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,0 com folga de 33% para a linha.",
+    "Redistribuição: −0,1 assistências com Kyrie Irving, P.J. Washington fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kyrie Irving",
+      "jogos_sem": 5,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.92,
+       "fga": 0.65,
+       "fg3a": -0.45,
+       "fta": 0.1,
+       "m": -0.4
+      },
+      "ajustado": {
+       "mins": 1.57,
+       "fga": 0.26,
+       "fg3a": -0.18,
+       "fta": 0.04,
+       "m": -0.16
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "P.J. Washington",
+      "jogos_sem": 3,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.16,
+       "fga": 1.88,
+       "fg3a": -0.41,
+       "fta": 1.76,
+       "m": 0.24
+      },
+      "ajustado": {
+       "mins": 1.09,
+       "fga": 0.49,
+       "fg3a": -0.11,
+       "fta": 0.46,
+       "m": 0.06
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.7,
+    "delta_fga": 0.8,
+    "delta_metrica": -0.1,
+    "projecao_original": 1.0,
+    "projecao_redistribuida": 0.9,
+    "minutos_original": 24.0,
+    "minutos_redistribuidos": 26.7,
+    "chance_original": 0.696,
+    "chance_redistribuida": 0.714,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kyrie Irving, P.J. Washington fora: +2,7 min e +0,8 arremessos por jogo para ele (5 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 1,0 → 0,9 (−0,1); chance na linha 70% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "dal-phi",
+   "sigla": "DAL@PHI",
+   "jogador": "Naji Marshall",
+   "pid": 1630230,
+   "time": "DAL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 63.4,
+   "odd": "2,32",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 2,5 contra projeção 2,1 do motor (16% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: PHI favorito por 8,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Kyrie Irving, P.J. Washington fora, o volume dele muda (−0,4 arremessos, +0,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,1 com folga de 16% para a linha.",
+    "Redistribuição: −0,3 rebotes com Kyrie Irving, P.J. Washington fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kyrie Irving",
+      "jogos_sem": 5,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.91,
+       "fga": -0.27,
+       "fg3a": 0.02,
+       "fta": -0.21,
+       "m": 0.31
+      },
+      "ajustado": {
+       "mins": 0.37,
+       "fga": -0.11,
+       "fg3a": 0.01,
+       "fta": -0.08,
+       "m": 0.12
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "P.J. Washington",
+      "jogos_sem": 3,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.09,
+       "fga": -1.25,
+       "fg3a": 1.33,
+       "fta": 3.05,
+       "m": -1.58
+      },
+      "ajustado": {
+       "mins": -0.02,
+       "fga": -0.33,
+       "fg3a": 0.35,
+       "fta": 0.8,
+       "m": -0.41
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": -0.4,
+    "delta_metrica": -0.29,
+    "projecao_original": 2.1,
+    "projecao_redistribuida": 1.8,
+    "minutos_original": 21.0,
+    "minutos_redistribuidos": 21.4,
+    "chance_original": 0.634,
+    "chance_redistribuida": 0.678,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kyrie Irving, P.J. Washington fora: +0,3 min e −0,4 arremessos por jogo para ele (5 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 2,1 → 1,8 (−0,3); chance na linha 63% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "dal-phi",
+   "sigla": "DAL@PHI",
+   "jogador": "Santi Aldama",
+   "pid": 1630583,
+   "time": "DAL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 62.2,
+   "odd": "1,74",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 16 min projetados; linha principal das casas 3,5 contra projeção 2,9 do motor (17% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: PHI favorito por 8,5 pontos no handicap; ritmo esperado abaixo da média da liga (97,4 posses).",
+    "Com Kyrie Irving, P.J. Washington fora, o volume dele muda (−0,4 arremessos, −0,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,9 com folga de 17% para a linha.",
+    "Redistribuição: −0,5 rebotes com Kyrie Irving, P.J. Washington fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kyrie Irving",
+      "jogos_sem": 2,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.97,
+       "fga": -1.86,
+       "fg3a": -1.5,
+       "fta": 1.43,
+       "m": -1.07
+      },
+      "ajustado": {
+       "mins": -0.22,
+       "fga": -0.42,
+       "fg3a": -0.34,
+       "fta": 0.33,
+       "m": -0.24
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "P.J. Washington",
+      "jogos_sem": 3,
+      "jogos_com": 13,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.33,
+       "fga": 0.05,
+       "fg3a": -0.38,
+       "fta": -1.13,
+       "m": -1.15
+      },
+      "ajustado": {
+       "mins": -0.35,
+       "fga": 0.01,
+       "fg3a": -0.1,
+       "fta": -0.3,
+       "m": -0.3
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.6,
+    "delta_fga": -0.4,
+    "delta_metrica": -0.54,
+    "projecao_original": 2.9,
+    "projecao_redistribuida": 2.4,
+    "minutos_original": 16.0,
+    "minutos_redistribuidos": 15.4,
+    "chance_original": 0.622,
+    "chance_redistribuida": 0.696,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kyrie Irving, P.J. Washington fora: −0,6 min e −0,4 arremessos por jogo para ele (2 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 2,9 → 2,4 (−0,5); chance na linha 62% → 70%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "time": "IND",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 14.5,
+   "origem": "motor",
+   "chance": 63.6,
+   "odd": "1,58",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 7,6 pontos por jogo, contra 13,3 na temporada — origem: combinada (volume por minuto + eficiência); FGA 11,3 → 8,6, FTA 2,8 → 0,6, TS% 53% → 43%.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: POR é o 7º que menos cede em pontos.",
+    "Projeção 11,6 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 15,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.83,
+       "fga": 5.7,
+       "fg3a": 3.49,
+       "fta": 1.55,
+       "m": 4.8
+      },
+      "ajustado": {
+       "mins": 1.15,
+       "fga": 1.71,
+       "fg3a": 1.05,
+       "fta": 0.47,
+       "m": 1.44
+      },
+      "encolhimento": 0.75,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 5,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.39,
+       "fga": -3.0,
+       "fg3a": -2.45,
+       "fta": -2.29,
+       "m": -7.6
+      },
+      "ajustado": {
+       "mins": -0.1,
+       "fga": -0.75,
+       "fg3a": -0.61,
+       "fta": -0.57,
+       "m": -1.9
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.5
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.0,
+    "delta_fga": 1.0,
+    "delta_metrica": -0.46,
+    "projecao_original": 11.6,
+    "projecao_redistribuida": 11.1,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 33.0,
+    "chance_original": 0.636,
+    "chance_redistribuida": 0.66,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +1,0 min e +1,0 arremessos por jogo para ele (15 jogos sem; 5 jogos sem na temporada, ajuste encolhido); projeção de pontos 11,6 → 11,1 (−0,5); chance na linha 64% → 66%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 66.6,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 28 min projetados; nas últimas 5 atuações faz 16,0 pontos por jogo, contra 11,8 na temporada, em 29 min (temporada 25) — origem: combinada (minutos + eficiência); minutos 25 → 29, FGA 10,2 → 12,0, FTA 3,1 → 2,6, TS% 51% → 61%.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,5 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra IND: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 13,2 com folga de 26% para a linha.",
+    "Redistribuição: +0,8 pontos com Damian Lillard fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.29,
+       "fga": 3.64,
+       "fg3a": 2.5,
+       "fta": 0.01,
+       "m": 6.18
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 0.45,
+       "fg3a": 0.31,
+       "fta": 0.0,
+       "m": 0.76
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.5,
+    "delta_metrica": 0.76,
+    "projecao_original": 13.2,
+    "projecao_redistribuida": 14.0,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 28.8,
+    "chance_original": 0.666,
+    "chance_redistribuida": 0.706,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,8 min e +0,5 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de pontos 13,2 → 14,0 (+0,8); chance na linha 67% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 58.1,
+   "odd": "1,73",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 28 min projetados; nas últimas 5 atuações faz 3,0 cestas de 3 por jogo, contra 1,5 na temporada, em 29 min (temporada 25) — origem: não explicada; minutos 25 → 29, 3PA 5,3 → 7,2, 3PA por minuto 0,210 → 0,252, 3P% 29% → 42%.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,5 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra IND: bateu em 2 de 3 confrontos recentes.",
+    "Concessão relativa: IND é o 10º que mais cede em bolas de 3.",
+    "Projeção 1,8 com folga de 20% para a linha.",
+    "Redistribuição: +0,1 bolas de 3 com Damian Lillard fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.29,
+       "fga": 3.64,
+       "fg3a": 2.5,
+       "fta": 0.01,
+       "m": 1.21
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 0.45,
+       "fg3a": 0.31,
+       "fta": 0.0,
+       "m": 0.15
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.5,
+    "delta_metrica": 0.15,
+    "projecao_original": 1.8,
+    "projecao_redistribuida": 1.9,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 28.8,
+    "chance_original": 0.581,
+    "chance_redistribuida": 0.621,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,8 min e +0,5 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,8 → 1,9 (+0,1); chance na linha 58% → 62%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 57.5,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 28 min projetados; linha principal das casas 2,5 contra projeção 3,1 do motor (24% de folga) e 10 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,5 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Projeção 3,1 com folga de 24% para a linha.",
+    "Redistribuição: +0,2 rebotes com Damian Lillard fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.29,
+       "fga": 3.64,
+       "fg3a": 2.5,
+       "fta": 0.01,
+       "m": 1.47
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 0.45,
+       "fg3a": 0.31,
+       "fta": 0.0,
+       "m": 0.18
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.5,
+    "delta_metrica": 0.18,
+    "projecao_original": 3.1,
+    "projecao_redistribuida": 3.3,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 28.8,
+    "chance_original": 0.575,
+    "chance_redistribuida": 0.609,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,8 min e +0,5 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de rebotes 3,1 → 3,3 (+0,2); chance na linha 57% → 61%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Kelly Oubre Jr.",
+   "pid": 1626162,
+   "time": "IND",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 13.5,
+   "origem": "leitura",
+   "chance": 53.4,
+   "odd": "1,93",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha principal das casas 13,5 contra projeção 15,1 do motor (12% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (+0,5 arremessos, +1,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 15,1 com folga de 12% para a linha.",
+    "Redistribuição: +1,3 pontos com Tyrese Haliburton, Quenton Jackson fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 41% dos arremessos dele em zonas onde POR restringe."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 16,
+      "jogos_com": 8,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.19,
+       "fga": -0.69,
+       "fg3a": -1.56,
+       "fta": 1.31,
+       "m": -0.25
+      },
+      "ajustado": {
+       "mins": -0.36,
+       "fga": -0.21,
+       "fg3a": -0.48,
+       "fta": 0.4,
+       "m": -0.08
+      },
+      "encolhimento": 0.762,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 5,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.82,
+       "fga": 2.69,
+       "fg3a": 2.64,
+       "fta": 0.16,
+       "m": 5.58
+      },
+      "ajustado": {
+       "mins": 1.95,
+       "fga": 0.67,
+       "fg3a": 0.66,
+       "fta": 0.04,
+       "m": 1.39
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.5
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.6,
+    "delta_fga": 0.5,
+    "delta_metrica": 1.31,
+    "projecao_original": 15.1,
+    "projecao_redistribuida": 16.4,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 30.6,
+    "chance_original": 0.534,
+    "chance_redistribuida": 0.614,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +1,6 min e +0,5 arremessos por jogo para ele (16 jogos sem; 5 jogos sem na temporada, ajuste encolhido); projeção de pontos 15,1 → 16,4 (+1,3); chance na linha 53% → 61%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Sidy Cissoko",
+   "pid": 1631321,
+   "time": "POR",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 60.7,
+   "odd": "1,56",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 27 min projetados; linha principal das casas 1,5 contra projeção 1,3 do motor (13% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: POR favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,1 arremessos, +0,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 1,3 com folga de 13% para a linha.",
+    "Redistribuição: −0,1 bolas de 3 com Damian Lillard fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j).",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Zonas (proxy ESPN): 46% dos arremessos dele em zonas onde IND cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.56,
+       "fga": 0.74,
+       "fg3a": 0.19,
+       "fta": -0.06,
+       "m": -0.68
+      },
+      "ajustado": {
+       "mins": 0.31,
+       "fga": 0.09,
+       "fg3a": 0.02,
+       "fta": -0.01,
+       "m": -0.08
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": 0.1,
+    "delta_metrica": -0.08,
+    "projecao_original": 1.3,
+    "projecao_redistribuida": 1.2,
+    "minutos_original": 27.0,
+    "minutos_redistribuidos": 27.3,
+    "chance_original": 0.607,
+    "chance_redistribuida": 0.624,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,3 min e +0,1 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,3 → 1,2 (−0,1); chance na linha 61% → 62%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 23.5,
+   "origem": "motor",
+   "chance": 64.1,
+   "odd": "1,57",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 17,8 pontos por jogo, contra 20,3 na temporada — origem: volume; FGA 16,4 → 14,2, FTA 4,4 → 5,2, TS% 55% → 54%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+1,5 arremessos, +0,2 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 19,7 com folga de 16% para a linha."
+   ],
+   "contra": [
+    "Contra DEN: bateu em só 1 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 9º que mais cede em pontos.",
+    "Redistribuição: +2,6 pontos com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.35,
+       "fga": -1.27,
+       "fg3a": -2.27,
+       "fta": -0.16,
+       "m": -2.45
+      },
+      "ajustado": {
+       "mins": -0.0,
+       "fga": -0.0,
+       "fg3a": -0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.48,
+       "fga": 3.64,
+       "fg3a": 3.74,
+       "fta": -0.73,
+       "m": 6.51
+      },
+      "ajustado": {
+       "mins": 0.19,
+       "fga": 1.46,
+       "fg3a": 1.5,
+       "fta": -0.29,
+       "m": 2.6
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.2,
+    "delta_fga": 1.5,
+    "delta_metrica": 2.6,
+    "projecao_original": 19.7,
+    "projecao_redistribuida": 22.3,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.2,
+    "chance_original": 0.641,
+    "chance_redistribuida": 0.509,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,2 min e +1,5 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de pontos 19,7 → 22,3 (+2,6); chance na linha 64% → 51%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Onyeka Okongwu",
+   "pid": 1630168,
+   "time": "ATL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 66.6,
+   "odd": "1,51",
+   "forca": "fraca",
+   "pontos": 1.5,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 6,2 rebotes por jogo, contra 7,9 na temporada — origem: volume; rebotes por 36 min 9,2 → 7,5, % dos rebotes do time 17% → 14%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+0,1 arremessos, +0,3 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes."
+   ],
+   "contra": [
+    "Redistribuição: +1,1 rebotes com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.88,
+       "fga": 0.76,
+       "fg3a": 1.73,
+       "fta": -0.61,
+       "m": -0.6
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.77,
+       "fga": 0.15,
+       "fg3a": -0.61,
+       "fta": 0.11,
+       "m": 2.82
+      },
+      "ajustado": {
+       "mins": 0.31,
+       "fga": 0.06,
+       "fg3a": -0.24,
+       "fta": 0.04,
+       "m": 1.13
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": 0.1,
+    "delta_metrica": 1.13,
+    "projecao_original": 7.7,
+    "projecao_redistribuida": 8.8,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 30.3,
+    "chance_original": 0.666,
+    "chance_redistribuida": 0.534,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,3 min e +0,1 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de rebotes 7,7 → 8,8 (+1,1); chance na linha 67% → 53%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Kingston Flemings",
+   "pid": 1643412,
+   "time": "ATL",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 55.8,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 7,8 assistências por jogo, contra 5,0 na temporada, em 31 min (temporada 25) — origem: combinada (minutos + taxa por minuto); minutos 25 → 31, assistências por 36 min 7,4 → 9,1, FG% dos companheiros 45% → 45%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: DEN é o 2º que mais cede em assistências.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Projeção 5,6 colada na linha 5,5 (folga 2%)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.05,
+       "fga": 1.61,
+       "fg3a": 0.03,
+       "fta": 1.31,
+       "m": 2.25
+      },
+      "ajustado": {
+       "mins": 0.45,
+       "fga": 0.1,
+       "fg3a": 0.0,
+       "fta": 0.08,
+       "m": 0.14
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.17,
+       "fga": 3.67,
+       "fg3a": 0.28,
+       "fta": -0.94,
+       "m": 0.33
+      },
+      "ajustado": {
+       "mins": 1.07,
+       "fga": 1.24,
+       "fg3a": 0.09,
+       "fta": -0.32,
+       "m": 0.11
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.5,
+    "delta_fga": 1.3,
+    "delta_metrica": 0.25,
+    "projecao_original": 5.6,
+    "projecao_redistribuida": 5.8,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 30.5,
+    "chance_original": 0.558,
+    "chance_redistribuida": 0.594,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +1,5 min e +1,3 arremessos por jogo para ele (9 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 5,6 → 5,8 (+0,2); chance na linha 56% → 59%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "dal-phi",
+   "pernas": [
+    {
+     "jogador": "Zaccharie Risacher",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.696,
+     "origem": "leitura",
+     "pid": 1642258
+    },
+    {
+     "jogador": "Santi Aldama",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.622,
+     "origem": "leitura",
+     "pid": 1630583
+    }
+   ],
+   "chance_independente": 0.4329,
+   "chance_conjunta": 0.4558,
+   "n_juntos": 16
+  },
+  {
+   "jogo": "dal-phi",
+   "pernas": [
+    {
+     "jogador": "Zaccharie Risacher",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.696,
+     "origem": "leitura",
+     "pid": 1642258
+    },
+    {
+     "jogador": "Naji Marshall",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.634,
+     "origem": "leitura",
+     "pid": 1630230
+    }
+   ],
+   "chance_independente": 0.4413,
+   "chance_conjunta": 0.4298,
+   "n_juntos": 24
+  },
+  {
+   "jogo": "dal-phi",
+   "pernas": [
+    {
+     "jogador": "Naji Marshall",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.634,
+     "origem": "leitura",
+     "pid": 1630230
+    },
+    {
+     "jogador": "Santi Aldama",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.622,
+     "origem": "leitura",
+     "pid": 1630583
+    }
+   ],
+   "chance_independente": 0.3943,
+   "chance_conjunta": 0.3757,
+   "n_juntos": 18
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3869,
+   "chance_conjunta": 0.5064,
+   "n_juntos": 56
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.575,
+     "origem": "leitura",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3829,
+   "chance_conjunta": 0.4495,
+   "n_juntos": 56
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Sidy Cissoko",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.607,
+     "origem": "leitura",
+     "pid": 1631321
+    }
+   ],
+   "chance_independente": 0.4043,
+   "chance_conjunta": 0.4489,
+   "n_juntos": 54
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.4236,
+   "chance_conjunta": 0.4236,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Sidy Cissoko",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.607,
+     "origem": "leitura",
+     "pid": 1631321
+    }
+   ],
+   "chance_independente": 0.3861,
+   "chance_conjunta": 0.3861,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.575,
+     "origem": "leitura",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3341,
+   "chance_conjunta": 0.3844,
+   "n_juntos": 56
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 13.5,
+     "chance": 0.534,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.3396,
+   "chance_conjunta": 0.3722,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.575,
+     "origem": "leitura",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Sidy Cissoko",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.607,
+     "origem": "leitura",
+     "pid": 1631321
+    }
+   ],
+   "chance_independente": 0.349,
+   "chance_conjunta": 0.3715,
+   "n_juntos": 54
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3695,
+   "chance_conjunta": 0.3695,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Sidy Cissoko",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.607,
+     "origem": "leitura",
+     "pid": 1631321
+    }
+   ],
+   "chance_independente": 0.3527,
+   "chance_conjunta": 0.3668,
+   "n_juntos": 54
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.575,
+     "origem": "leitura",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3657,
+   "chance_conjunta": 0.3657,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 13.5,
+     "chance": 0.534,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.3556,
+   "chance_conjunta": 0.3556,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 13.5,
+     "chance": 0.534,
+     "origem": "leitura",
+     "pid": 1626162
+    },
+    {
+     "jogador": "Sidy Cissoko",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.607,
+     "origem": "leitura",
+     "pid": 1631321
+    }
+   ],
+   "chance_independente": 0.3241,
+   "chance_conjunta": 0.3241,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 13.5,
+     "chance": 0.534,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.3103,
+   "chance_conjunta": 0.3103,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.575,
+     "origem": "leitura",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Kelly Oubre Jr.",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 13.5,
+     "chance": 0.534,
+     "origem": "leitura",
+     "pid": 1626162
+    }
+   ],
+   "chance_independente": 0.307,
+   "chance_conjunta": 0.307,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    }
+   ],
+   "chance_independente": 0.4269,
+   "chance_conjunta": 0.4182,
+   "n_juntos": 96
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3716,
+   "chance_conjunta": 0.4084,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3577,
+   "chance_conjunta": 0.3348,
+   "n_juntos": 21
+  }
+ ]
+}
