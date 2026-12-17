@@ -1,0 +1,1181 @@
+{
+ "versao": "posesc-1 (2026-12-11)",
+ "gerada_utc": "2026-12-17T01:09:41+00:00",
+ "base": "BDH_2026-12-16_POSESC_ENXUTO_20261217T005719Z.html",
+ "escalacao": "BDH_2026-12-16_T15_ESCALACAO_20261217T010936Z.json",
+ "sombrae1": "BDH_2026-12-16_T15_SOMBRAE1_20261217T010939Z.csv",
+ "itens": [
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Alperen Sengun",
+   "pid": 1630578,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 6.5,
+   "odd": "1,63",
+   "nova": false,
+   "minutos_antes": 34.0,
+   "minutos_depois": 34.0,
+   "projecao_antes": 7.8,
+   "projecao_depois": 7.8,
+   "chance_antes": 0.615,
+   "chance_depois": 0.615,
+   "odd_min_nova": 1.63,
+   "efeito": "neutro",
+   "motivo": "estava questionável no boletim e está na escalação: projeção normal",
+   "n_jogos": null
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Brayden Burries",
+   "pid": 1643415,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "odd": "1,83",
+   "nova": false,
+   "minutos_antes": 24.0,
+   "minutos_depois": 22.9,
+   "projecao_antes": 3.0,
+   "projecao_depois": 3.6,
+   "chance_antes": 0.548,
+   "chance_depois": 0.67,
+   "odd_min_nova": 1.49,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Kel'el Ware",
+   "pid": 1642276,
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 13.5,
+   "odd": "1,98",
+   "nova": false,
+   "minutos_antes": 28.0,
+   "minutos_depois": 34.3,
+   "projecao_antes": 11.6,
+   "projecao_depois": 17.9,
+   "chance_antes": 0.527,
+   "chance_depois": 0.276,
+   "odd_min_nova": 3.62,
+   "efeito": "inverte",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação o lado oposto passa a 72%",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Ousmane Dieng",
+   "pid": 1631172,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "odd": "2,10",
+   "nova": false,
+   "minutos_antes": 18.0,
+   "minutos_depois": 24.9,
+   "projecao_antes": 2.6,
+   "projecao_depois": 4.8,
+   "chance_antes": 0.669,
+   "chance_depois": 0.256,
+   "odd_min_nova": 3.9,
+   "efeito": "inverte",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (22 jogos da equipe sem ele(s) na temporada, com encolhimento). Com a escalação o lado oposto passa a 74%",
+   "n_jogos": 22
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Ousmane Dieng",
+   "pid": 1631172,
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,89",
+   "nova": true,
+   "minutos_antes": 18.0,
+   "minutos_depois": 24.9,
+   "projecao_antes": 3.2,
+   "projecao_depois": 6.3,
+   "chance_antes": 0.948,
+   "chance_depois": 1.0,
+   "odd_min_nova": 1.0,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (22 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 22
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Ryan Rollins",
+   "pid": 1631157,
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "odd": "1,61",
+   "nova": true,
+   "minutos_antes": 27.0,
+   "minutos_depois": 33.0,
+   "projecao_antes": 1.8,
+   "projecao_depois": 3.0,
+   "chance_antes": 0.827,
+   "chance_depois": 1.0,
+   "odd_min_nova": 1.0,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Ryan Rollins",
+   "pid": 1631157,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 14.5,
+   "odd": "1,96",
+   "nova": true,
+   "minutos_antes": 27.0,
+   "minutos_depois": 33.0,
+   "projecao_antes": 12.0,
+   "projecao_depois": 19.0,
+   "chance_antes": 0.769,
+   "chance_depois": 1.0,
+   "odd_min_nova": 1.0,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Ousmane Dieng",
+   "pid": 1631172,
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 3.5,
+   "odd": "1,87",
+   "nova": true,
+   "minutos_antes": 18.0,
+   "minutos_depois": 24.9,
+   "projecao_antes": 2.6,
+   "projecao_depois": 4.8,
+   "chance_antes": 0.331,
+   "chance_depois": 0.744,
+   "odd_min_nova": 1.34,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (22 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 22
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Kel'el Ware",
+   "pid": 1642276,
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 13.5,
+   "odd": "1,87",
+   "nova": true,
+   "minutos_antes": 28.0,
+   "minutos_depois": 34.3,
+   "projecao_antes": 11.6,
+   "projecao_depois": 17.9,
+   "chance_antes": 0.473,
+   "chance_depois": 0.724,
+   "odd_min_nova": 1.38,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  },
+  {
+   "jogo": "mil-hou",
+   "sigla": "MIL@HOU",
+   "jogador": "Brayden Burries",
+   "pid": 1643415,
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 5.5,
+   "odd": "1,87",
+   "nova": true,
+   "minutos_antes": 24.0,
+   "minutos_depois": 22.9,
+   "projecao_antes": 5.7,
+   "projecao_depois": 4.4,
+   "chance_antes": 0.525,
+   "chance_depois": 0.696,
+   "odd_min_nova": 1.44,
+   "efeito": "reforça",
+   "motivo": "sem Jaime Jaquez Jr., Kasparas Jakučionis, Kyle Kuzma, Myles Turner, Nate Ament (25 jogos da equipe sem ele(s) na temporada, com encolhimento)",
+   "n_jogos": 25
+  }
+ ],
+ "jogadores": [
+  {
+   "jogo": "mil-hou",
+   "jogador": "AJ Green",
+   "pid": 1631260,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 17.0,
+   "min_completo": 21.57,
+   "min_sem_e1": 21.57,
+   "proj": {
+    "pts": {
+     "antes": 6.7,
+     "completo": 9.9,
+     "sem_e1": 9.9
+    },
+    "reb": {
+     "antes": 1.4,
+     "completo": 1.79,
+     "sem_e1": 1.79
+    },
+    "ast": {
+     "antes": 1.2,
+     "completo": 1.67,
+     "sem_e1": 1.67
+    },
+    "fg3m": {
+     "antes": 1.9,
+     "completo": 2.58,
+     "sem_e1": 2.58
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Brayden Burries",
+   "pid": 1643415,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 24.0,
+   "min_completo": 22.85,
+   "min_sem_e1": 22.85,
+   "proj": {
+    "pts": {
+     "antes": 13.0,
+     "completo": 15.11,
+     "sem_e1": 15.11
+    },
+    "reb": {
+     "antes": 5.7,
+     "completo": 4.36,
+     "sem_e1": 4.36
+    },
+    "ast": {
+     "antes": 3.0,
+     "completo": 3.58,
+     "sem_e1": 3.58
+    },
+    "fg3m": {
+     "antes": 1.3,
+     "completo": 1.86,
+     "sem_e1": 1.86
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Caris LeVert",
+   "pid": 1627747,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 12.0,
+   "min_completo": 19.0,
+   "min_sem_e1": 19.0,
+   "proj": {
+    "pts": {
+     "antes": 2.3,
+     "completo": 3.64,
+     "sem_e1": 3.64
+    },
+    "reb": {
+     "antes": 1.2,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "ast": {
+     "antes": 0.9,
+     "completo": 1.43,
+     "sem_e1": 1.43
+    },
+    "fg3m": {
+     "antes": 0.2,
+     "completo": 0.32,
+     "sem_e1": 0.32
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Gary Trent Jr.",
+   "pid": 1629018,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 13.0,
+   "min_completo": 13.37,
+   "min_sem_e1": 13.37,
+   "proj": {
+    "pts": {
+     "antes": 4.0,
+     "completo": 2.63,
+     "sem_e1": 2.63
+    },
+    "reb": {
+     "antes": 0.9,
+     "completo": 1.22,
+     "sem_e1": 1.22
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.33,
+     "sem_e1": 0.33
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.31,
+     "sem_e1": 0.31
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Jaime Jaquez Jr.",
+   "pid": 1631170,
+   "time": "MIL",
+   "fora": true,
+   "min_antes": 29.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 14.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Jericho Sims",
+   "pid": 1630579,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 8.0,
+   "min_completo": 6.98,
+   "min_sem_e1": 6.98,
+   "proj": {
+    "pts": {
+     "antes": 1.1,
+     "completo": 0.73,
+     "sem_e1": 0.73
+    },
+    "reb": {
+     "antes": 1.8,
+     "completo": 2.29,
+     "sem_e1": 2.29
+    },
+    "ast": {
+     "antes": 0.4,
+     "completo": 0.54,
+     "sem_e1": 0.54
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Kasparas Jakučionis",
+   "pid": 1642857,
+   "time": "MIL",
+   "fora": true,
+   "min_antes": 12.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 2.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.9,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Kel'el Ware",
+   "pid": 1642276,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 28.0,
+   "min_completo": 34.33,
+   "min_sem_e1": 34.33,
+   "proj": {
+    "pts": {
+     "antes": 11.6,
+     "completo": 17.92,
+     "sem_e1": 17.92
+    },
+    "reb": {
+     "antes": 8.3,
+     "completo": 9.13,
+     "sem_e1": 9.13
+    },
+    "ast": {
+     "antes": 1.4,
+     "completo": 1.93,
+     "sem_e1": 1.93
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.78,
+     "sem_e1": 1.78
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Kyle Kuzma",
+   "pid": 1628398,
+   "time": "MIL",
+   "fora": true,
+   "min_antes": 26.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 13.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 4.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Myles Turner",
+   "pid": 1626167,
+   "time": "MIL",
+   "fora": true,
+   "min_antes": 24.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 8.1,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 6.7,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 2.4,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 1.5,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Nate Ament",
+   "pid": 1643417,
+   "time": "MIL",
+   "fora": true,
+   "min_antes": 22.0,
+   "min_completo": 0.0,
+   "min_sem_e1": 0.0,
+   "proj": {
+    "pts": {
+     "antes": 7.2,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "reb": {
+     "antes": 3.3,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "ast": {
+     "antes": 0.6,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Ousmane Dieng",
+   "pid": 1631172,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 24.93,
+   "min_sem_e1": 24.93,
+   "proj": {
+    "pts": {
+     "antes": 5.9,
+     "completo": 8.35,
+     "sem_e1": 8.35
+    },
+    "reb": {
+     "antes": 2.6,
+     "completo": 4.76,
+     "sem_e1": 4.76
+    },
+    "ast": {
+     "antes": 3.2,
+     "completo": 6.26,
+     "sem_e1": 6.26
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.34,
+     "sem_e1": 1.34
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Pete Nance",
+   "pid": 1631250,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 22.0,
+   "min_completo": 28.56,
+   "min_sem_e1": 28.56,
+   "proj": {
+    "pts": {
+     "antes": 6.6,
+     "completo": 8.57,
+     "sem_e1": 8.57
+    },
+    "reb": {
+     "antes": 2.7,
+     "completo": 3.51,
+     "sem_e1": 3.51
+    },
+    "ast": {
+     "antes": 1.8,
+     "completo": 2.34,
+     "sem_e1": 2.34
+    },
+    "fg3m": {
+     "antes": 1.4,
+     "completo": 1.82,
+     "sem_e1": 1.82
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Ryan Rollins",
+   "pid": 1631157,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 27.0,
+   "min_completo": 33.05,
+   "min_sem_e1": 33.05,
+   "proj": {
+    "pts": {
+     "antes": 12.0,
+     "completo": 19.03,
+     "sem_e1": 19.03
+    },
+    "reb": {
+     "antes": 3.8,
+     "completo": 3.93,
+     "sem_e1": 3.93
+    },
+    "ast": {
+     "antes": 4.1,
+     "completo": 5.2,
+     "sem_e1": 5.2
+    },
+    "fg3m": {
+     "antes": 1.8,
+     "completo": 3.04,
+     "sem_e1": 3.04
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Tyler Herro",
+   "pid": 1629639,
+   "time": "MIL",
+   "fora": false,
+   "min_antes": 32.0,
+   "min_completo": 31.68,
+   "min_sem_e1": 31.68,
+   "proj": {
+    "pts": {
+     "antes": 20.6,
+     "completo": 17.21,
+     "sem_e1": 17.21
+    },
+    "reb": {
+     "antes": 3.9,
+     "completo": 2.19,
+     "sem_e1": 2.19
+    },
+    "ast": {
+     "antes": 4.9,
+     "completo": 5.67,
+     "sem_e1": 5.67
+    },
+    "fg3m": {
+     "antes": 3.0,
+     "completo": 3.23,
+     "sem_e1": 3.23
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Alperen Sengun",
+   "pid": 1630578,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 22.5,
+     "completo": 22.5,
+     "sem_e1": 22.5
+    },
+    "reb": {
+     "antes": 9.0,
+     "completo": 9.0,
+     "sem_e1": 9.0
+    },
+    "ast": {
+     "antes": 7.8,
+     "completo": 7.8,
+     "sem_e1": 7.8
+    },
+    "fg3m": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Amen Thompson",
+   "pid": 1641708,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 35.0,
+   "min_completo": 35.0,
+   "min_sem_e1": 35.0,
+   "proj": {
+    "pts": {
+     "antes": 18.5,
+     "completo": 18.5,
+     "sem_e1": 18.5
+    },
+    "reb": {
+     "antes": 7.5,
+     "completo": 7.5,
+     "sem_e1": 7.5
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 3.1,
+     "sem_e1": 3.1
+    },
+    "fg3m": {
+     "antes": 0.6,
+     "completo": 0.6,
+     "sem_e1": 0.6
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Bogdan Bogdanović",
+   "pid": 203992,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 11.0,
+   "min_completo": 11.0,
+   "min_sem_e1": 11.0,
+   "proj": {
+    "pts": {
+     "antes": 4.6,
+     "completo": 4.6,
+     "sem_e1": 4.6
+    },
+    "reb": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "ast": {
+     "antes": 1.1,
+     "completo": 1.1,
+     "sem_e1": 1.1
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Bruce Thornton",
+   "pid": 1643570,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 3.0,
+   "min_completo": 3.0,
+   "min_sem_e1": 3.0,
+   "proj": {
+    "pts": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    },
+    "reb": {
+     "antes": 0.1,
+     "completo": 0.1,
+     "sem_e1": 0.1
+    },
+    "ast": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Clint Capela",
+   "pid": 203991,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 9.0,
+   "min_completo": 9.0,
+   "min_sem_e1": 9.0,
+   "proj": {
+    "pts": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "reb": {
+     "antes": 3.6,
+     "completo": 3.6,
+     "sem_e1": 3.6
+    },
+    "ast": {
+     "antes": 1.3,
+     "completo": 1.3,
+     "sem_e1": 1.3
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Fred VanVleet",
+   "pid": 1627832,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 30.0,
+   "min_completo": 30.0,
+   "min_sem_e1": 30.0,
+   "proj": {
+    "pts": {
+     "antes": 11.7,
+     "completo": 11.7,
+     "sem_e1": 11.7
+    },
+    "reb": {
+     "antes": 2.4,
+     "completo": 2.4,
+     "sem_e1": 2.4
+    },
+    "ast": {
+     "antes": 6.0,
+     "completo": 6.0,
+     "sem_e1": 6.0
+    },
+    "fg3m": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Isaiah Crawford",
+   "pid": 1642384,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 4.0,
+   "min_completo": 4.0,
+   "min_sem_e1": 4.0,
+   "proj": {
+    "pts": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "reb": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Jabari Smith Jr.",
+   "pid": 1631095,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 33.0,
+   "min_completo": 33.0,
+   "min_sem_e1": 33.0,
+   "proj": {
+    "pts": {
+     "antes": 15.3,
+     "completo": 15.3,
+     "sem_e1": 15.3
+    },
+    "reb": {
+     "antes": 6.5,
+     "completo": 6.5,
+     "sem_e1": 6.5
+    },
+    "ast": {
+     "antes": 1.9,
+     "completo": 1.9,
+     "sem_e1": 1.9
+    },
+    "fg3m": {
+     "antes": 2.2,
+     "completo": 2.2,
+     "sem_e1": 2.2
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Jae'Sean Tate",
+   "pid": 1630256,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 3.0,
+   "min_completo": 3.0,
+   "min_sem_e1": 3.0,
+   "proj": {
+    "pts": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "reb": {
+     "antes": 0.7,
+     "completo": 0.7,
+     "sem_e1": 0.7
+    },
+    "ast": {
+     "antes": 0.3,
+     "completo": 0.3,
+     "sem_e1": 0.3
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Kevin Durant",
+   "pid": 201142,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 34.0,
+   "min_completo": 34.0,
+   "min_sem_e1": 34.0,
+   "proj": {
+    "pts": {
+     "antes": 22.2,
+     "completo": 22.2,
+     "sem_e1": 22.2
+    },
+    "reb": {
+     "antes": 5.0,
+     "completo": 5.0,
+     "sem_e1": 5.0
+    },
+    "ast": {
+     "antes": 4.2,
+     "completo": 4.2,
+     "sem_e1": 4.2
+    },
+    "fg3m": {
+     "antes": 1.8,
+     "completo": 1.8,
+     "sem_e1": 1.8
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Marcus Smart",
+   "pid": 203935,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 25.0,
+   "min_sem_e1": 25.0,
+   "proj": {
+    "pts": {
+     "antes": 6.3,
+     "completo": 6.3,
+     "sem_e1": 6.3
+    },
+    "reb": {
+     "antes": 2.8,
+     "completo": 2.8,
+     "sem_e1": 2.8
+    },
+    "ast": {
+     "antes": 3.1,
+     "completo": 3.1,
+     "sem_e1": 3.1
+    },
+    "fg3m": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Oscar Tshiebwe",
+   "pid": 1631131,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 7.0,
+   "min_completo": 7.0,
+   "min_sem_e1": 7.0,
+   "proj": {
+    "pts": {
+     "antes": 2.5,
+     "completo": 2.5,
+     "sem_e1": 2.5
+    },
+    "reb": {
+     "antes": 3.1,
+     "completo": 3.1,
+     "sem_e1": 3.1
+    },
+    "ast": {
+     "antes": 0.8,
+     "completo": 0.8,
+     "sem_e1": 0.8
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Reed Sheppard",
+   "pid": 1642263,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 18.0,
+   "min_completo": 18.0,
+   "min_sem_e1": 18.0,
+   "proj": {
+    "pts": {
+     "antes": 8.6,
+     "completo": 8.6,
+     "sem_e1": 8.6
+    },
+    "reb": {
+     "antes": 1.6,
+     "completo": 1.6,
+     "sem_e1": 1.6
+    },
+    "ast": {
+     "antes": 2.1,
+     "completo": 2.1,
+     "sem_e1": 2.1
+    },
+    "fg3m": {
+     "antes": 2.0,
+     "completo": 2.0,
+     "sem_e1": 2.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Steven Adams",
+   "pid": 203500,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 15.0,
+   "min_completo": 15.0,
+   "min_sem_e1": 15.0,
+   "proj": {
+    "pts": {
+     "antes": 4.3,
+     "completo": 4.3,
+     "sem_e1": 4.3
+    },
+    "reb": {
+     "antes": 5.6,
+     "completo": 5.6,
+     "sem_e1": 5.6
+    },
+    "ast": {
+     "antes": 1.0,
+     "completo": 1.0,
+     "sem_e1": 1.0
+    },
+    "fg3m": {
+     "antes": 0.0,
+     "completo": 0.0,
+     "sem_e1": 0.0
+    }
+   }
+  },
+  {
+   "jogo": "mil-hou",
+   "jogador": "Tari Eason",
+   "pid": 1631106,
+   "time": "HOU",
+   "fora": false,
+   "min_antes": 25.0,
+   "min_completo": 25.0,
+   "min_sem_e1": 25.0,
+   "proj": {
+    "pts": {
+     "antes": 10.5,
+     "completo": 10.5,
+     "sem_e1": 10.5
+    },
+    "reb": {
+     "antes": 5.8,
+     "completo": 5.8,
+     "sem_e1": 5.8
+    },
+    "ast": {
+     "antes": 1.7,
+     "completo": 1.7,
+     "sem_e1": 1.7
+    },
+    "fg3m": {
+     "antes": 1.2,
+     "completo": 1.2,
+     "sem_e1": 1.2
+    }
+   }
+  }
+ ]
+}
