@@ -606,6 +606,7 @@ def auditar(day_dir, day, p, ledger):
     Separa o acerto por força da leitura (forte / moderada / fraca) e por origem, e as combinadas conjunta × independente (Brier).
     Ledger por acréscimo, uma vez por rodada. Nada volta para o motor."""
     fs = sorted(glob.glob(str(Path(day_dir) / f"BDH_{day}_*_LEITURA_*.json")), key=lambda f: re.search(r"(\d{8}T\d{6}Z)", f).group(1))
+    fs = [f for f in fs if re.fullmatch(rf"BDH_{day}_[A-Z0-9]+_LEITURA_[0-9]{{8}}T[0-9]{{6}}Z\.json", Path(f).name)]
     if not fs:
         return None
     items, combos = {}, {}
@@ -633,6 +634,8 @@ def auditar(day_dir, day, p, ledger):
                              mk=" + ".join(g["mk"] for g in c["pernas"]), lado=" + ".join(g["lado"] for g in c["pernas"]),
                              linha=None, origem=" + ".join(str(g.get("origem")) for g in c["pernas"]), forca=None, pontos=None,
                              chance=c["chance_conjunta"], chance_indep=c["chance_independente"], real=None, bateu=y))
+    if not rows:
+        return None
     A = pd.DataFrame(rows)
     f = Path(ledger)
     old = pd.read_csv(f) if f.exists() else pd.DataFrame()

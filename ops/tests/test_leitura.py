@@ -170,6 +170,7 @@ def test_auditoria_por_forca_e_combinadas(tmp_path):
     old = dict(itens=[dict(it[0], forca="fraca")], combinadas=[])
     (tmp_path / f"BDH_{day}_T60_LEITURA_20261120T220000Z.json").write_text(json.dumps(old), encoding="utf-8")
     (tmp_path / f"BDH_{day}_T30_LEITURA_20261120T230000Z.json").write_text(json.dumps(dict(itens=it, combinadas=cb)), encoding="utf-8")
+    (tmp_path / f"BDH_{day}_T30_MERCADO_LEITURA_20261120T230005Z.json").write_text(json.dumps({"itens":[{"outro":1}]}))
     led = tmp_path / "leitura_auditoria.csv"
     R = LT.auditar(tmp_path, day, p, led)
     assert R["por_forca"]["forte"] == dict(n=1, acertos=1, taxa=1.0)          # a última edição pré-jogo vale

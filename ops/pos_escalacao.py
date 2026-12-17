@@ -355,8 +355,13 @@ def auditar(day_dir, day, p, ledger):
         rows.append(dict(target_date=day, tipo="selecao", jogo=x["jogo"], jogador=x["jogador"], mk=x["mk"], lado=x["lado"], linha=x["linha"],
                          grupo="nova" if x.get("nova") else x.get("efeito"), antes=x.get("chance_antes"), completo=x.get("chance_depois"), real=v,
                          bateu=LT._hit(v, x["lado"], x["linha"])))
-    A = pd.DataFrame(rows)
+    if not rows:
+        return None
+    cols = "target_date tipo jogo jogador mk antes completo sem_e1 real lado linha grupo bateu".split()
+    A = pd.DataFrame(rows).reindex(columns=cols)
     f = Path(ledger)
+    if f.exists() and list(pd.read_csv(f, nrows=0).columns) != cols:
+        raise ValueError("Esquema de pós-escalação incompatível com v2")
     old = pd.read_csv(f) if f.exists() else pd.DataFrame()
     if len(A) and not (len(old) and day in set(old.target_date.astype(str))):
         f.parent.mkdir(parents=True, exist_ok=True)

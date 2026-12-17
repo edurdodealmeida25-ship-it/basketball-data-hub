@@ -108,3 +108,15 @@ def test_duas_versoes_e_auditoria(tmp_path):
     assert {"brier_mostrada", "brier_antes", "chance_mostrada"} <= set(R["calibracao"]["nova"])
     PE.auditar(tmp_path, day, _base(), led)
     assert pd.read_csv(led).target_date.nunique() == 1
+
+
+def test_primeiro_dia_so_selecoes(tmp_path):
+    import json
+    dia="2026-11-19"
+    item=dict(jogo="a",jogador="B",pid=None,mk="pts",lado="Over",linha=10.5,nova=True)
+    (tmp_path / f"BDH_{dia}_POSESC_REGISTRO_20261119T220000Z.json").write_text(json.dumps(dict(itens=[item])))
+    led=tmp_path/"v2.csv"
+    PE.auditar(tmp_path,dia,_base(),led)
+    dados=pd.read_csv(led)
+    assert len(dados.columns)==13 and 'sem_e1' in dados
+    assert dados.lado.iloc[0]=='Over' and dados.linha.iloc[0]==10.5

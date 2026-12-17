@@ -142,6 +142,7 @@ def test_auditoria_manteve_e_acertou(tmp_path):
     res = p[p.game_id == p.game_id.iloc[-1]].copy()
     res["game_date"], res["game_id"] = pd.Timestamp(DATE), "0022699999"
     res.loc[res.player_id == STAR, "pts"] = 30
+    (day_dir / f"BDH_{DATE}_T30_MERCADO_LEITURA_20261213T230005Z.json").write_text(json.dumps({"itens":[{"outro":1}]}))
     R = CM.auditar(recs, DATE, pd.concat([p, res]), tmp_path / "ledger.csv")
     r = R["radar"]
     assert r["acertos"] >= 1 and r["manteve_na_decisao"]["n"] >= 1

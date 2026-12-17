@@ -490,6 +490,8 @@ def decisao_itens(day_dir, day):
     """Última leitura pré-jogo de cada aposta/candidata da edição de decisão (registros *_LEITURA_*.json do D0)."""
     items = {}
     for f in sorted(glob.glob(str(Path(day_dir) / f"BDH_{day}_*_LEITURA_*.json")), key=_stamp):
+        if not re.fullmatch(rf"BDH_{day}_[A-Z0-9]+_LEITURA_[0-9]{{8}}T[0-9]{{6}}Z\.json", Path(f).name):
+            continue
         for x in json.loads(Path(f).read_text(encoding="utf-8")).get("itens", []):
             items[(x["jogador"], x["mk"], x["lado"])] = x
     return items
