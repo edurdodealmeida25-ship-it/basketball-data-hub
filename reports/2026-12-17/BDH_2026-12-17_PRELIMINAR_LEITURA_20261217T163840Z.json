@@ -1,0 +1,616 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-17T16:39:32+00:00",
+ "pagina": "BDH_2026-12-17_PRELIMINAR_ENXUTO_20261217T163840Z.html",
+ "itens": [
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Andrew Nembhard",
+   "pid": 1629614,
+   "time": "IND",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 14.5,
+   "origem": "motor",
+   "chance": 63.6,
+   "odd": "1,58",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 7,6 pontos por jogo, contra 13,3 na temporada — origem: combinada (volume por minuto + eficiência); FGA 11,3 → 8,6, FTA 2,8 → 0,6, TS% 53% → 43%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: POR é o 7º que menos cede em pontos.",
+    "Projeção 11,6 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 66.6,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 28 min projetados; nas últimas 5 atuações faz 16,0 pontos por jogo, contra 11,8 na temporada, em 29 min (temporada 25) — origem: combinada (minutos + eficiência); minutos 25 → 29, FGA 10,2 → 12,0, FTA 3,1 → 2,6, TS% 51% → 61%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,5 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra IND: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 13,2 com folga de 26% para a linha.",
+    "Redistribuição: +0,8 pontos com Damian Lillard fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.29,
+       "fga": 3.64,
+       "fg3a": 2.5,
+       "fta": 0.01,
+       "m": 6.18
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 0.45,
+       "fg3a": 0.31,
+       "fta": 0.0,
+       "m": 0.76
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.5,
+    "delta_metrica": 0.76,
+    "projecao_original": 13.2,
+    "projecao_redistribuida": 14.0,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 28.8,
+    "chance_original": 0.666,
+    "chance_redistribuida": 0.706,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,8 min e +0,5 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de pontos 13,2 → 14,0 (+0,8); chance na linha 67% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-ind",
+   "sigla": "POR@IND",
+   "jogador": "Scoot Henderson",
+   "pid": 1630703,
+   "time": "POR",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 58.1,
+   "odd": "1,73",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Rotação principal com 28 min projetados; nas últimas 5 atuações faz 3,0 cestas de 3 por jogo, contra 1,5 na temporada, em 29 min (temporada 25) — origem: não explicada; minutos 25 → 29, 3PA 5,3 → 7,2, 3PA por minuto 0,210 → 0,252, 3P% 29% → 42%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,1 posses).",
+    "Com Damian Lillard fora, o volume dele muda (+0,5 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra IND: bateu em 2 de 3 confrontos recentes.",
+    "Concessão relativa: IND é o 10º que mais cede em bolas de 3.",
+    "Projeção 1,8 com folga de 20% para a linha.",
+    "Redistribuição: +0,1 bolas de 3 com Damian Lillard fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jrue Holiday (28 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 8,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.29,
+       "fga": 3.64,
+       "fg3a": 2.5,
+       "fta": 0.01,
+       "m": 1.21
+      },
+      "ajustado": {
+       "mins": 0.77,
+       "fga": 0.45,
+       "fg3a": 0.31,
+       "fta": 0.0,
+       "m": 0.15
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.2
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.5,
+    "delta_metrica": 0.15,
+    "projecao_original": 1.8,
+    "projecao_redistribuida": 1.9,
+    "minutos_original": 28.0,
+    "minutos_redistribuidos": 28.8,
+    "chance_original": 0.581,
+    "chance_redistribuida": 0.621,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,8 min e +0,5 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,8 → 1,9 (+0,1); chance na linha 58% → 62%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 23.5,
+   "origem": "motor",
+   "chance": 64.1,
+   "odd": "1,57",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 17,8 pontos por jogo, contra 20,3 na temporada — origem: volume; FGA 16,4 → 14,2, FTA 4,4 → 5,2, TS% 55% → 54%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+1,5 arremessos, +0,2 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 19,7 com folga de 16% para a linha."
+   ],
+   "contra": [
+    "Contra DEN: bateu em só 1 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 9º que mais cede em pontos.",
+    "Redistribuição: +2,6 pontos com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.35,
+       "fga": -1.27,
+       "fg3a": -2.27,
+       "fta": -0.16,
+       "m": -2.45
+      },
+      "ajustado": {
+       "mins": -0.0,
+       "fga": -0.0,
+       "fg3a": -0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.48,
+       "fga": 3.64,
+       "fg3a": 3.74,
+       "fta": -0.73,
+       "m": 6.51
+      },
+      "ajustado": {
+       "mins": 0.19,
+       "fga": 1.46,
+       "fg3a": 1.5,
+       "fta": -0.29,
+       "m": 2.6
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.2,
+    "delta_fga": 1.5,
+    "delta_metrica": 2.6,
+    "projecao_original": 19.7,
+    "projecao_redistribuida": 22.3,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.2,
+    "chance_original": 0.641,
+    "chance_redistribuida": 0.509,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,2 min e +1,5 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de pontos 19,7 → 22,3 (+2,6); chance na linha 64% → 51%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Onyeka Okongwu",
+   "pid": 1630168,
+   "time": "ATL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 66.6,
+   "odd": "1,51",
+   "forca": "fraca",
+   "pontos": 1.5,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 6,2 rebotes por jogo, contra 7,9 na temporada — origem: volume; rebotes por 36 min 9,2 → 7,5, % dos rebotes do time 17% → 14%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+0,1 arremessos, +0,3 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes."
+   ],
+   "contra": [
+    "Redistribuição: +1,1 rebotes com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.88,
+       "fga": 0.76,
+       "fg3a": 1.73,
+       "fta": -0.61,
+       "m": -0.6
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.77,
+       "fga": 0.15,
+       "fg3a": -0.61,
+       "fta": 0.11,
+       "m": 2.82
+      },
+      "ajustado": {
+       "mins": 0.31,
+       "fga": 0.06,
+       "fg3a": -0.24,
+       "fta": 0.04,
+       "m": 1.13
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": 0.1,
+    "delta_metrica": 1.13,
+    "projecao_original": 7.7,
+    "projecao_redistribuida": 8.8,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 30.3,
+    "chance_original": 0.666,
+    "chance_redistribuida": 0.534,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,3 min e +0,1 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de rebotes 7,7 → 8,8 (+1,1); chance na linha 67% → 53%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Kingston Flemings",
+   "pid": 1643412,
+   "time": "ATL",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 55.8,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 7,8 assistências por jogo, contra 5,0 na temporada, em 31 min (temporada 25) — origem: combinada (minutos + taxa por minuto); minutos 25 → 31, assistências por 36 min 7,4 → 9,1, FG% dos companheiros 45% → 45%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: DEN é o 2º que mais cede em assistências.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Projeção 5,6 colada na linha 5,5 (folga 2%)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.05,
+       "fga": 1.61,
+       "fg3a": 0.03,
+       "fta": 1.31,
+       "m": 2.25
+      },
+      "ajustado": {
+       "mins": 0.45,
+       "fga": 0.1,
+       "fg3a": 0.0,
+       "fta": 0.08,
+       "m": 0.14
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.17,
+       "fga": 3.67,
+       "fg3a": 0.28,
+       "fta": -0.94,
+       "m": 0.33
+      },
+      "ajustado": {
+       "mins": 1.07,
+       "fga": 1.24,
+       "fg3a": 0.09,
+       "fta": -0.32,
+       "m": 0.11
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.5,
+    "delta_fga": 1.3,
+    "delta_metrica": 0.25,
+    "projecao_original": 5.6,
+    "projecao_redistribuida": 5.8,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 30.5,
+    "chance_original": 0.558,
+    "chance_redistribuida": 0.594,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +1,5 min e +1,3 arremessos por jogo para ele (9 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 5,6 → 5,8 (+0,2); chance na linha 56% → 59%. Seleção oficial inalterada (motor congelado)."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3869,
+   "chance_conjunta": 0.5064,
+   "n_juntos": 56
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.4236,
+   "chance_conjunta": 0.4236,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "por-ind",
+   "pernas": [
+    {
+     "jogador": "Andrew Nembhard",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.636,
+     "origem": "motor",
+     "pid": 1629614
+    },
+    {
+     "jogador": "Scoot Henderson",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.581,
+     "origem": "motor",
+     "pid": 1630703
+    }
+   ],
+   "chance_independente": 0.3695,
+   "chance_conjunta": 0.3695,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    }
+   ],
+   "chance_independente": 0.4269,
+   "chance_conjunta": 0.4182,
+   "n_juntos": 96
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3716,
+   "chance_conjunta": 0.4084,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3577,
+   "chance_conjunta": 0.3348,
+   "n_juntos": 21
+  }
+ ]
+}
