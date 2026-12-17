@@ -20,11 +20,33 @@ branch='bdh/prospective-records'
 url='repos/edurdodealmeida25-ship-it/basketball-data-hub/contents/'
 def read(file):
     return json.loads(subprocess.check_output(['gh','api',url+file+'?ref='+branch]))
+class Conflict(Exception):
+    pass
+
+def retry_write(operation,*args):
+    # Only retry a rejected Git write. Never replay provider calls.
+    for attempt in range(5):
+        try:
+            return operation(*args)
+        except Conflict:
+            if attempt==4:
+                raise
+            print('Conflito GitHub 409, nova tentativa',attempt+2,flush=True)
+            time.sleep(2**attempt)
+
 def put(file,data,sha=None):
     body=dict(branch=branch,message='NBA full batch '+run+' [skip ci]',content=base64.b64encode(data).decode())
     if sha:body['sha']=sha
-    subprocess.run(['gh','api','-X','PUT',url+file,'--input','-','--silent'],input=json.dumps(body).encode(),check=True)
+    result=subprocess.run(['gh','api','-X','PUT',url+file,'--input','-','--silent'],
+                          input=json.dumps(body).encode(),stderr=subprocess.PIPE)
+    if result.returncode and b'(HTTP 409)' in result.stderr:
+        raise Conflict(file)
+    result.check_returncode()
+
 def ledger(final=False):
+    retry_write(update_usage,final)
+
+def update_usage(final):
     path='ops/oddsbr_usage.csv'
     obj=read(path)
     header,*rows=csv.reader(io.StringIO(base64.b64decode(obj['content']).decode()))
@@ -110,7 +132,7 @@ if __name__=='__main__':
             if calls>=limit:break
         require(games)
         payload=gzip.compress(json.dumps(games,separators=(',',':')).encode())
-        put('private-nba/'+run+'.bin',seal(payload))
+        retry_write(put,'private-nba/'+run+'.bin',seal(payload))
         failed=False
     finally:
         print('Attempts',calls,flush=True)

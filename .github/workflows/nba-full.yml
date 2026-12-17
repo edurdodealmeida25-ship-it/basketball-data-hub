@@ -32,7 +32,10 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /nba_full.py
+          sparse-checkout: |
+            /nba_full.py
+            /test_nba_batch.py
+      - run: python3 -m unittest -q test_nba_batch
       - run: python3 -c "import cryptography"
       - name: Verificar destinatário antes de reservar
         env:
