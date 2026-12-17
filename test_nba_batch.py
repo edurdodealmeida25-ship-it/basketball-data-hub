@@ -42,3 +42,18 @@ class Batch(unittest.TestCase):
             with patch.object(m.subprocess,'run',return_value=response) as mock,self.assertRaises(exc):
                 m.retry_write(m.put,'test',b'test')
             self.assertEqual(mock.call_count,count)
+    def test_morning(self):
+        t=self.start.replace(hour=12)
+        game=[dict(start_utc='2026-12-17T00:00:00Z')]
+        self.assertTrue(m.eligible(t,game))
+        self.assertFalse(m.eligible(t,[]))
+        self.assertFalse(m.eligible(t,[dict(start_utc='2026-12-17T11:00:00Z')]))
+        self.assertFalse(m.eligible(t.replace(hour=16),game))
+        self.assertTrue(m.eligible(self.start,game))
+        self.assertTrue(m.eligible(t.replace(hour=1),[dict(start_utc='2026-12-16T02:00:00Z')]))
+    def test_morning_duplicate(self):
+        m.start=self.start.replace(hour=13)
+        for kind in ('reserved','full'):
+            self.rows[1:]=[f'2026-12-16T12:00:00+00:00,987,NBA_FULL,{kind},5,0,0,0']
+            with patch.object(m,'put') as put,self.assertRaises(SystemExit):m.ledger()
+            put.assert_not_called()

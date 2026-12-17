@@ -65,6 +65,9 @@ def update_usage(final):
         if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
             print('Budget or UTC rollover guard')
             raise SystemExit(0)
+        if morning(start) and any(r[2]=='NBA_FULL' and dt.datetime.fromisoformat(r[0])>=start.replace(hour=10,minute=0,second=0,microsecond=0) for r in rows):
+            print('Lote matinal já reservado ou processado')
+            raise SystemExit(0)
         if any(r[2]=='NBA_FULL' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<1200 for r in rows):
             print('Recent batch')
             raise SystemExit(0)
@@ -87,6 +90,17 @@ ADJUST="""2026-12-15T23:02:33.523091+00:00,49669564224,MANUAL_EST,mercados_teste
 2026-12-16T00:26:51.654802+00:00,49683425930,MANUAL_EST,mercados_site,34,1,1,0
 2026-12-16T00:56:39.070304+00:00,49688149879,MANUAL_EST,mercados_site,43,1,1,0
 """
+def morning(t):
+    return 10 <= t.astimezone(dt.timezone.utc).hour < 15
+
+def eligible(t,rows):
+    end=(t-dt.timedelta(hours=10)).replace(hour=10,minute=0,second=0,microsecond=0)+dt.timedelta(days=1)
+    for r in rows:
+        tip=dt.datetime.fromisoformat(r['start_utc'])
+        if t<tip<end and (morning(t) or tip-t<dt.timedelta(hours=5)):
+            return True
+    return False
+
 if __name__=='__main__':
     key=os.environ['ODDS_API_NET_KEY']
     run=os.environ['GITHUB_RUN_ID']
@@ -95,13 +109,13 @@ if __name__=='__main__':
     require(len(peer)==32)
     start=now()
     limit=55
-    if os.getenv('GITHUB_EVENT_NAME') in ('schedule','workflow_run'):
+    if morning(start) or os.getenv('GITHUB_EVENT_NAME') in ('schedule','workflow_run'):
         day=(start-dt.timedelta(hours=10)).date().isoformat()
         listing=read('prospective/'+day)
         dirs=[x['path'] for x in listing if x['type']=='dir']
         fixtures=read(max(dirs)+'/fixtures.csv')
         rows=csv.DictReader(io.StringIO(base64.b64decode(fixtures['content']).decode()))
-        if not any(0<(dt.datetime.fromisoformat(r['start_utc'])-start).total_seconds()<5*3600 for r in rows):
+        if not eligible(start,rows):
             print('Sem jogos na janela')
             raise SystemExit(0)
     games=[];events=[];calls=0;failed=True
@@ -117,7 +131,7 @@ if __name__=='__main__':
             eid=str(e['event_id'])
             require(eid.isdigit())
             pages=[];seen=set()
-            params=dict(price_fields='all',bookmakers='betano,bet365,pinnacle')
+            params=dict(price_fields='all',bookmakers='betano' if morning(start) else 'betano,bet365,pinnacle')
             while calls<limit:
                 d=get('events/'+eid+'/odds/snapshot',**params)
                 require(str(d['event_id'])==eid)

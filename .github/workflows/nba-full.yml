@@ -11,6 +11,7 @@ on:
     branches: [bdh/game-reports]
     types: [completed]
   schedule:
+    - cron: '12 12 * * *'  # 09h12 em Brasília
     - cron: '12,42 19-23,0-2 * * *'
 permissions:
   contents: write
