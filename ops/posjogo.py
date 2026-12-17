@@ -93,7 +93,7 @@ def referencia(p, day):
 
 
 def titulares_reais(records, day, box_day):
-    """player_ids titulares no dia, pela cache ESPN do E1 (records/ops/e1_tit/<d>.csv). Vazio se a cache não existir."""
+    """Mapa player_id → titularidade conhecida no dia, pela cache ESPN do E1 (records/ops/e1_tit/<d>.csv). Vazio se a cache não existir."""
     try:
         import e1_sombra as E1
         import pandas as pd
@@ -101,8 +101,21 @@ def titulares_reais(records, day, box_day):
         if not f.exists():
             return None
         C = pd.read_csv(f, dtype={"game_id": str, "athlete": str})
+        box_day = box_day.copy()
+        for frame in (C, box_day):
+            ids = pd.to_numeric(frame["team_id"], errors="raise")
+            if (ids.dropna() % 1 != 0).any():
+                raise ValueError("team_id fracionário")
+            frame["team_id"] = ids.astype("Int64")
+        players = pd.to_numeric(box_day["player_id"], errors="raise")
+        if players.isna().any() or (players % 1 != 0).any() or players.duplicated().any():
+            raise ValueError("player_id inválido ou ambíguo")
+        box_day["player_id"] = players.astype("int64")
         S, _ = E1.starters_by_pid(C, box_day)
-        return {int(r.player_id) for r in S.itertuples() if str(r.starter).lower() == "true"}
+        if S.empty:
+            return None
+        return {int(r.player_id): str(r.starter).lower() == "true"
+                for r in S.itertuples() if str(r.starter).lower() in ("true", "false")}
     except Exception as ex:   # noqa: BLE001
         print("::warning::pós-jogo: titulares", repr(ex))
         return None
@@ -203,7 +216,7 @@ def construir(D, p, t, day, records=None, names=None):
             rl = None
             if R is not None:
                 rl = dict(min=_r(R.minutes_numeric), **{c: _r(getattr(R, c, None), 0) for c in ("fga", "fta", "fg3a", "pts", "reb", "ast", "fg3m", "pf")})
-                rl["titular"] = (pid in tit) if tit is not None and jogou else None
+                rl["titular"] = tit.get(pid) if tit is not None and jogou else None
             v = float(sum(getattr(R, c) for c in COMP.get(pk.get("m"), ()))) if jogou and pk.get("m") in COMP else None
             res = resultado(v, pk.get("side"), pk.get("line"))
             oe = det = None

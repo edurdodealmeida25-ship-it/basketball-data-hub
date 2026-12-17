@@ -5,6 +5,21 @@ import sys
 import tempfile
 import shutil
 
+def incluir_final(p):
+    """Somente para a reconstrução. NBA Stats player_game_logs season=2027,
+    jogo 0062600001. A temporada regular (002) não inclui a final da Copa.
+    """
+    import hashlib
+    import io
+    raw=Path(__file__).with_name("copa_20261211.csv").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "e5b68ad40c0ae16c27f75972a2ffa68e2489395dd289945665abbbf5d4447397":
+        raise ValueError("Resultado da Copa alterado")
+    q=pd.read_csv(io.BytesIO(raw),dtype={"game_id":str},parse_dates=["game_date"])
+    if p.game_date.eq(pd.Timestamp("2026-12-11")).any():
+        raise ValueError("Conflito com o calendário da final")
+    return pd.concat([p,q],ignore_index=True)
+
+
 def recuperar(root, p, modulo, nome, dias):
     livro=root/'ops'/'reconstrucao_202612'/nome
     livro.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +53,7 @@ if __name__=='__main__':
     import leitura, pos_escalacao, camadas, potential
     root=Path(sys.argv[1])
     p,_=potential.load(sys.argv[2],sys.argv[3])
+    p=incluir_final(p)
     falhas=[]
     for modulo,nome in [(leitura,'leitura_auditoria.csv'),(pos_escalacao,'posesc_auditoria_v2.csv'),(camadas,'camadas_auditoria.csv')]:
         try:

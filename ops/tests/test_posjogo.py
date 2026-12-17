@@ -161,3 +161,25 @@ def test_promovidos_historico():
     H = SP.historico(p, S, DAY)[5]
     assert H["jogos_titular"] == 3 and H["min_titular"] == 32.0 and H["min_reserva"] == 20.0
     assert H["volume"]["fga"] == dict(reserva=9.0, titular=15.0)
+
+
+def test_ids_texto_e_titular_desconhecido(tmp_path):
+    day = "2026-12-16"
+    cache = tmp_path / "ops" / "e1_tit"
+    cache.mkdir(parents=True)
+    jogos = [dict(game_date=day, team_id=str(MEM), player_id=str(i),
+                  minutes_numeric=18, fga=i, fgm=1, fta=2, ftm=2, reb=1)
+             for i in (1, 2, 3)]
+    pd.DataFrame([dict(date=day, game_id="g", team_id=MEM, athlete=str(i),
+                       starter=i == 1, fga=i, fgm=1, fta=2, ftm=2, reb=1)
+                  for i in (1, 2)]).to_csv(cache / (day+".csv"), index=False)
+    assert PJ.titulares_reais(tmp_path, day, pd.DataFrame(jogos)) == {1: True, 2: False}
+    assert PJ.titulares_reais(tmp_path, day, pd.DataFrame(jogos+jogos)) is None
+
+
+def test_final_separada_da_temporada():
+    import recuperar_auditorias as ra
+    p = pd.DataFrame({"game_date": pd.to_datetime(["2026-12-12"])})
+    q = ra.incluir_final(p).dropna(subset=["player_id"])
+    assert len(p) == 1 and len(q) == q.player_id.nunique() == 22
+    assert q.groupby("team_id").pts.sum().to_dict() == {1610612738: 94, 1610612759: 84}
