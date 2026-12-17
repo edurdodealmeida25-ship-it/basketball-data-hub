@@ -41,7 +41,7 @@ def ledger(final=False):
         if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
             print('Budget or UTC rollover guard')
             raise SystemExit(0)
-        if any(r[2]=='FUT_PRICE' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<120 for r in rows):
+        if any(r[2]=='FUT_PRICE' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<90 for r in rows):
             print('Recent batch')
             raise SystemExit(0)
         rows.append([stamp,run,'FUT_PRICE','reserved',limit,0,0,0])
@@ -64,24 +64,40 @@ if __name__=='__main__':
     peer=bytes.fromhex(os.environ['NBA_RECEIVER_PUBLIC'])
     require(len(peer)==32)
     start=now()
-    limit=5
+    limit=27
     events=[]; games=[]; calls=0; failed=True
     ledger()
     try:
         t=int(start.timestamp())
-        for sport in ['football','soccer']:
-            try:
-                d=get('events',sport=sport,start_from=t+36000,start_to=t+82800,limit=100)
-                events=d['items']
-                print(sport,len(events),list(d),sorted(set(str(e.get('league')) for e in events))[:40])
-                if events:
-                    print(list(events[0]))
-                    break
-            except urllib.error.HTTPError as e:print(e.code)
-        if events:
-            e=next((e for e in events if 'Conference' in str(e)),events[0])
-            d=get('events/'+str(e['event_id'])+'/odds/snapshot',price_fields='all',bookmakers='betano,bet365,pinnacle')
-            print(len(d['items']),list(d['items'][0]) if d['items'] else [])
-            print(sorted(set(str([i.get(k) for k in ('bet_type','metric','period','side')]) for i in d['items']))[:14])
+        end=t+22*3600 if start.hour in (0,22,23) else t+6*3600
+        leagues={'UEFA Conference League','Polish Ekstraklasa','Saudi Pro League','UEFA Champions League','UEFA Europa League','English Premier League','Premier League','La Liga','Serie A','Bundesliga','Ligue 1','Eredivisie','Championship','Serie B','La Liga 2','2. Bundesliga','Primeira Liga','Brazil Serie A','Belgian Pro League','Turkish Super Lig'}
+        params=dict(sport='soccer',start_from=t,start_to=end,limit=100)
+        for page in range(4):
+            d=get('events',**params)
+            events.extend(e for e in d['items'] if e['league'] in leagues and t<int(e['start_time'])<=end)
+            if not d.get('next_cursor'):break
+            params['cursor']=d['next_cursor']
+        for e in sorted(events,key=lambda x:int(x['start_time'])):
+            if calls>=limit:break
+            eid=str(e['event_id'])
+            require(eid.isdigit())
+            d=get('events/'+eid+'/odds/snapshot',price_fields='all',bookmakers='betano,bet365,pinnacle')
+            if not d['complete']:continue
+            rows=[]
+            kinds=set()
+            for i in d['items']:
+                if i['period']!='full time' or i.get('is_available') is not True or i['bookmaker'] in (d.get('stale_bookmakers') or []):continue
+                require(str(i['event_id'])==eid)
+                if i.get('line') is None:continue
+                kinds.add((i['bet_type'],i['metric'],i.get('side')))
+                if 'total' in i['bet_type'] or 'over' in i['bet_type']:
+                    rows.append([i.get(k) for k in ('bookmaker','bet_type','metric','side','line','selection_name','selection_key','odds')])
+            if not games:
+                print('Tipos',sorted(map(str,kinds))[:40])
+                print('Estrutura',[r[1:4]+[str(r[5])[:24],str(r[6])[:40]] for r in rows[:2]])
+            if rows:games.append(dict(event={k:e[k] for k in ('event_id','league','start_time','home_team','away_team')},rows=rows,at=now().isoformat()))
+        print('Jogos',len(games),'consultas',calls)
+        if games:
+            put('private-football/'+run+'.bin',seal(gzip.compress(json.dumps(games).encode())))
         failed=False
     finally:ledger(True)
