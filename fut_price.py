@@ -77,12 +77,19 @@ if __name__=='__main__':
             events.extend(e for e in d['items'] if e['league'] in leagues and t<int(e['start_time'])<=end)
             if not d.get('next_cursor'):break
             params['cursor']=d['next_cursor']
-        for e in sorted(events,key=lambda x:int(x['start_time'])):
+        queue=sorted(events,key=lambda x:int(x['start_time']))
+        # One retry after primary requests, within the existing reservation.
+        work=[(x,False) for x in queue]
+        for e,retry in work:
             if calls>=limit:break
             eid=str(e['event_id'])
             require(eid.isdigit())
             d=get('events/'+eid+'/odds/snapshot',price_fields='all',bookmakers='betano,bet365,pinnacle')
-            if not d['complete']:continue
+            label=json.dumps([e['home_team'],e['away_team']])
+            if not d['complete']:
+                print('FDH incompleto',label,'retry',retry)
+                if not retry:work.append((e,True))
+                continue
             rows=[]
             for i in d['items']:
                 if i['period']!='full time' or i.get('is_available') is not True or i['bookmaker'] in (d.get('stale_bookmakers') or []):continue
@@ -90,6 +97,7 @@ if __name__=='__main__':
                 if i.get('line') is None:continue
                 if 'total' in i['bet_type'] or 'over' in i['bet_type']:
                     rows.append([i.get(k) for k in ('bookmaker','bet_type','metric','side','line','selection_name','selection_key','odds')])
+            print('FDH cobertura',label,'linhas',len(rows),'itens',len(d['items']),'desatualizadas',len(d.get('stale_bookmakers') or []),'retry',retry)
             if rows:games.append(dict(event={k:e[k] for k in ('event_id','league','start_time','home_team','away_team')},rows=rows,at=now().isoformat()))
         print('Jogos',len(games),'consultas',calls)
         if games:
