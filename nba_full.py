@@ -65,9 +65,6 @@ def update_usage(final):
         if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
             print('Budget or UTC rollover guard')
             raise SystemExit(0)
-        if morning(start) and any(r[2]=='NBA_FULL' and dt.datetime.fromisoformat(r[0])>=start.replace(hour=10,minute=0,second=0,microsecond=0) for r in rows):
-            print('Lote matinal já reservado ou processado')
-            raise SystemExit(0)
         if any(r[2]=='NBA_FULL' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<1200 for r in rows):
             print('Recent batch')
             raise SystemExit(0)
@@ -97,7 +94,7 @@ def eligible(t,rows):
     end=(t-dt.timedelta(hours=10)).replace(hour=10,minute=0,second=0,microsecond=0)+dt.timedelta(days=1)
     for r in rows:
         tip=dt.datetime.fromisoformat(r['start_utc'])
-        if t<tip<end and (morning(t) or tip-t<dt.timedelta(hours=5)):
+        if t<tip<end and (10 <= t.hour or tip-t<dt.timedelta(hours=5)):
             return True
     return False
 
@@ -131,7 +128,8 @@ if __name__=='__main__':
             eid=str(e['event_id'])
             require(eid.isdigit())
             pages=[];seen=set()
-            params=dict(price_fields='all',bookmakers='betano' if morning(start) else 'betano,bet365,pinnacle')
+            early = morning(start) or int(e['start_time'])-t > 5*3600
+            params=dict(price_fields='all',bookmakers='betano' if early else 'betano,bet365,pinnacle')
             while calls<limit:
                 d=get('events/'+eid+'/odds/snapshot',**params)
                 require(str(d['event_id'])==eid)

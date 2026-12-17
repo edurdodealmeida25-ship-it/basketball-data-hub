@@ -48,12 +48,21 @@ class Batch(unittest.TestCase):
         self.assertTrue(m.eligible(t,game))
         self.assertFalse(m.eligible(t,[]))
         self.assertFalse(m.eligible(t,[dict(start_utc='2026-12-17T11:00:00Z')]))
-        self.assertFalse(m.eligible(t.replace(hour=16),game))
+        self.assertTrue(m.eligible(t.replace(hour=16),game))
         self.assertTrue(m.eligible(self.start,game))
         self.assertTrue(m.eligible(t.replace(hour=1),[dict(start_utc='2026-12-16T02:00:00Z')]))
     def test_morning_duplicate(self):
         m.start=self.start.replace(hour=13)
         for kind in ('reserved','full'):
-            self.rows[1:]=[f'2026-12-16T12:00:00+00:00,987,NBA_FULL,{kind},5,0,0,0']
+            self.rows[1:]=[f'2026-12-16T12:45:00+00:00,987,NBA_FULL,{kind},5,0,0,0']
             with patch.object(m,'put') as put,self.assertRaises(SystemExit):m.ledger()
             put.assert_not_called()
+
+    def test_refresh_before_expiry(self):
+        m.start=self.start.replace(hour=13)
+        self.rows.append('2026-12-16T12:30:00+00:00,987,NBA_FULL,full,4,3,3,0')
+        with patch.object(m,'put') as put:m.ledger()
+        put.assert_called_once()
+
+    def test_no_tomorrow(self):
+        self.assertFalse(m.eligible(self.start,[dict(start_utc='2026-12-17T15:00:00Z')]))

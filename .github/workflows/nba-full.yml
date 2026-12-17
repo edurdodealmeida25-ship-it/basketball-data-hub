@@ -11,8 +11,9 @@ on:
     branches: [bdh/game-reports]
     types: [completed]
   schedule:
-    - cron: '12 12 * * *'  # 09h12 em Brasília
-    - cron: '12,42 19-23,0-2 * * *'
+    # Brasília 09h20–02h50. Sem partidas futuras, sai antes de reservar.
+    - cron: '20,50 12-22,0-5 * * *'
+    - cron: '20,38 23 * * *'  # preservar bloqueio da virada UTC
 permissions:
   contents: write
 concurrency:
