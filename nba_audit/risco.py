@@ -47,6 +47,27 @@ def coletar():
     print('Previsões abertas',len(x))
     if len(x): x.to_csv('previsoes.csv',index=False)
 
+def cobertura(relatorios, capturas, agora):
+    limite=max(pd.Timestamp('2026-12-17T03:00Z'),agora-pd.Timedelta(days=7))
+    esperados=set()
+    for r in relatorios:
+        m=r[r.escopo.eq('universo_m3') & r['mode'].isin(['T30','T60'])]
+        t=stamp(m.start_utc)
+        g=stamp(m.generated_at_utc)
+        if t.isna().any() or g.isna().any() or m[KEY].isna().any().any():
+            raise ValueError('Relatório sem chave ou horário')
+        m=m[(g>=limite)&(g<t)&(t<=agora-pd.Timedelta(minutes=15))]
+        esperados.update(m[KEY].itertuples(index=False,name=None))
+    recebidos=set()
+    for c in capturas:
+        t=stamp(c.recebido)
+        validos=c[(stamp(c.generated_at_utc)<=t)&(t<stamp(c.start_utc))]
+        recebidos.update(validos[KEY].itertuples(index=False,name=None))
+    faltam=esperados-recebidos
+    jogos={k[:2] for k in esperados}
+    ausentes=jogos-{k[:2] for k in recebidos}
+    return (len(jogos),len(esperados),len(faltam),len(ausentes))
+
 def conferir():
     def gh(*args):
         return subprocess.check_output(['gh',*args],text=True)
@@ -65,6 +86,15 @@ def conferir():
     if frames:
         book=pd.concat(map(pd.read_csv,Path('registros/ledger').glob('*.csv')))
         msg=json.dumps(avaliar(pd.concat(frames,ignore_index=True),book),allow_nan=False)
+    agora=pd.Timestamp.now(tz='UTC')
+    arquivos=list(Path('registros/reports').glob('*/*_T[36]0_SOMBRA_M_*.csv'))
+    if not arquivos:
+        raise ValueError('Sem fonte de relatórios M3')
+    recentes=[f for f in arquivos if f.parent.name>=str((agora-pd.Timedelta(days=9)).date())]
+    jogos,n,faltam,ausentes=cobertura(map(pd.read_csv,recentes),frames,agora)
+    msg+=f"\n\nCobertura M3 dos últimos 7 dias desde a ativação · {jogos} jogos · {n-faltam}/{n} atleta-jogo · {ausentes} jogos sem captura."
+    if faltam:
+        print(f"::warning::{faltam} pares atleta-jogo sem captura válida, incluindo {ausentes} jogos inteiros.")
     print(msg)
     Path('resultado/minutos.md').write_text('## Risco de minutos · janela de retenção de 90 dias\n'+msg+'\n')
 

@@ -16,3 +16,13 @@ class TesteRisco(unittest.TestCase):
         self.assertEqual(avaliar(x,b)['erros_6min'],1)
         self.assertEqual(avaliar(x,b.assign(played=False))['avaliados'],0)
         self.assertEqual(avaliar(x,b.assign(game_id='h'))['pendentes'],1)
+    def test_cobertura(self):
+        t=pd.Timestamp('2026-12-19T01:00Z')
+        m=pd.DataFrame(dict(target_date='2026-12-18',game_id=['a','a','b'],player_id=[1,2,1],
+            mode='T30',escopo='universo_m3',start_utc=t,generated_at_utc=t-pd.Timedelta(minutes=30)))
+        agora=t+pd.Timedelta(hours=1)
+        c=m.assign(recebido=t-pd.Timedelta(minutes=5))
+        self.assertEqual(cobertura([m],[],t),(0,0,0,0))
+        self.assertEqual(cobertura([m,m],[c.iloc[:1]],agora),(2,3,2,1))
+        self.assertEqual(cobertura([m],[c.assign(recebido=t)],agora),(2,3,3,2))
+        self.assertEqual(cobertura([m],[c,c],agora),(2,3,0,0))

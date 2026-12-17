@@ -24,6 +24,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /ledger/*.csv
+            /reports/*/*_T[36]0_SOMBRA_M_*.csv
             /ops/sombra_m_avaliacao.csv
             /ops/selecoes_preco.csv
             /ops/selecoes_resultado.csv
@@ -41,6 +42,15 @@ jobs:
           if test -f resultado/relatorio.md; then
             cat resultado/relatorio.md >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Conferir risco de minutos
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p resultado
+          python nba_audit/risco.py pos
+          cat resultado/minutos.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && hashFiles('resultado/sha256.json') != ''
         with:
@@ -49,10 +59,4 @@ jobs:
           path: |
             resultado/relatorio.md
             resultado/sha256.json
-      - name: Conferir risco de minutos
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          python nba_audit/risco.py pos
-          cat resultado/minutos.md >> "$GITHUB_STEP_SUMMARY"
+            resultado/minutos.md
