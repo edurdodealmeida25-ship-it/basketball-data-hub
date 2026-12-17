@@ -1,0 +1,500 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-17T01:51:19+00:00",
+ "pagina": "BDH_2026-12-16_T30_ENXUTO_20261217T015042Z.html",
+ "itens": [
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Walker Kessler",
+   "pid": 1631117,
+   "time": "LAL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 14.5,
+   "origem": "motor",
+   "chance": 65.0,
+   "odd": "1,54",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 9,8 pontos por jogo, contra 12,8 na temporada — origem: volume; FGA 8,1 → 6,4, FTA 3,8 → 3,4, TS% 66% → 62%.",
+    "Roteiro provável: LAL favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,3 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra MIN: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: MIN é o 2º que menos cede em pontos.",
+    "Projeção 11,9 com folga de 18% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Matisse Thybulle",
+   "pid": 1629680,
+   "time": "LAL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 59.2,
+   "odd": "1,70",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; nas últimas 5 atuações faz 1,0 cestas de 3 por jogo, contra 1,5 na temporada — origem: eficiência; 3PA 4,2 → 3,6, 3PA por minuto 0,172 → 0,162, 3P% 37% → 28%.",
+    "Roteiro provável: LAL favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,3 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MIN: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: MIN é o 1º que menos cede em bolas de 3."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Rudy Gobert",
+   "pid": 203497,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 67.8,
+   "odd": "1,73",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 1,5 contra projeção 2,3 do motor (53% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,3 posses).",
+    "Com Anthony Edwards, Terrence Shannon Jr fora, o volume dele muda (+0,1 arremessos, +0,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,3 com folga de 53% para a linha.",
+    "Redistribuição: +0,1 assistências com Anthony Edwards, Terrence Shannon Jr fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 21,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 5,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.14,
+       "fga": 0.15,
+       "fg3a": 0.05,
+       "fta": 1.2,
+       "m": 0.2
+      },
+      "ajustado": {
+       "mins": 0.86,
+       "fga": 0.06,
+       "fg3a": 0.02,
+       "fta": 0.48,
+       "m": 0.08
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.8
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 0.1,
+    "delta_metrica": 0.08,
+    "projecao_original": 2.3,
+    "projecao_redistribuida": 2.4,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 33.9,
+    "chance_original": 0.678,
+    "chance_redistribuida": 0.695,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, Terrence Shannon Jr fora: +0,9 min e +0,1 arremessos por jogo para ele (5 jogos sem na temporada, ajuste encolhido); projeção de assistências 2,3 → 2,4 (+0,1); chance na linha 68% → 70%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Jaden McDaniels",
+   "pid": 1630183,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 59.5,
+   "odd": "2,05",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 35 min projetados; linha principal das casas 3,5 contra projeção 4,3 do motor (23% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,3 posses).",
+    "Com Anthony Edwards, Terrence Shannon Jr fora, o volume dele muda (+0,3 arremessos, +0,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 4,3 com folga de 23% para a linha.",
+    "Redistribuição: +0,3 assistências com Anthony Edwards, Terrence Shannon Jr fora.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 22,
+      "jogos_com": 4,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Terrence Shannon Jr",
+      "jogos_sem": 5,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.27,
+       "fga": 0.75,
+       "fg3a": 0.95,
+       "fta": 0.4,
+       "m": 0.79
+      },
+      "ajustado": {
+       "mins": 0.51,
+       "fga": 0.3,
+       "fg3a": 0.38,
+       "fta": 0.16,
+       "m": 0.32
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.8
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.5,
+    "delta_fga": 0.3,
+    "delta_metrica": 0.32,
+    "projecao_original": 4.3,
+    "projecao_redistribuida": 4.6,
+    "minutos_original": 35.0,
+    "minutos_redistribuidos": 35.5,
+    "chance_original": 0.595,
+    "chance_redistribuida": 0.65,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Anthony Edwards, Terrence Shannon Jr fora: +0,5 min e +0,3 arremessos por jogo para ele (5 jogos sem na temporada, ajuste encolhido); projeção de assistências 4,3 → 4,6 (+0,3); chance na linha 60% → 65%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Jake LaRavia",
+   "pid": 1631222,
+   "time": "LAL",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 65.1,
+   "odd": "1,77",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 3,5 contra projeção 4,8 do motor (37% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: LAL favorito por 1,5 pontos no handicap; ritmo esperado acima da média da liga (100,3 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 4,8 com folga de 37% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Walker Kessler",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1631117
+    },
+    {
+     "jogador": "Jake LaRavia",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.6509999999999999,
+     "origem": "leitura",
+     "pid": 1631222
+    }
+   ],
+   "chance_independente": 0.4231,
+   "chance_conjunta": 0.4679,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6779999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    },
+    {
+     "jogador": "Jake LaRavia",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.6509999999999999,
+     "origem": "leitura",
+     "pid": 1631222
+    }
+   ],
+   "chance_independente": 0.4414,
+   "chance_conjunta": 0.4414,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Walker Kessler",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1631117
+    },
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6779999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    }
+   ],
+   "chance_independente": 0.4407,
+   "chance_conjunta": 0.4407,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6779999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    },
+    {
+     "jogador": "Jaden McDaniels",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.595,
+     "origem": "leitura",
+     "pid": 1630183
+    }
+   ],
+   "chance_independente": 0.4034,
+   "chance_conjunta": 0.4377,
+   "n_juntos": 92
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Walker Kessler",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1631117
+    },
+    {
+     "jogador": "Matisse Thybulle",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1629680
+    }
+   ],
+   "chance_independente": 0.3848,
+   "chance_conjunta": 0.4096,
+   "n_juntos": 25
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Matisse Thybulle",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1629680
+    },
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6779999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    }
+   ],
+   "chance_independente": 0.4014,
+   "chance_conjunta": 0.4014,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Jaden McDaniels",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.595,
+     "origem": "leitura",
+     "pid": 1630183
+    },
+    {
+     "jogador": "Jake LaRavia",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.6509999999999999,
+     "origem": "leitura",
+     "pid": 1631222
+    }
+   ],
+   "chance_independente": 0.3873,
+   "chance_conjunta": 0.3873,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Walker Kessler",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.65,
+     "origem": "motor",
+     "pid": 1631117
+    },
+    {
+     "jogador": "Jaden McDaniels",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.595,
+     "origem": "leitura",
+     "pid": 1630183
+    }
+   ],
+   "chance_independente": 0.3867,
+   "chance_conjunta": 0.3867,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Matisse Thybulle",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1629680
+    },
+    {
+     "jogador": "Jake LaRavia",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.6509999999999999,
+     "origem": "leitura",
+     "pid": 1631222
+    }
+   ],
+   "chance_independente": 0.3854,
+   "chance_conjunta": 0.3543,
+   "n_juntos": 24
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Matisse Thybulle",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1629680
+    },
+    {
+     "jogador": "Jaden McDaniels",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.595,
+     "origem": "leitura",
+     "pid": 1630183
+    }
+   ],
+   "chance_independente": 0.3522,
+   "chance_conjunta": 0.3522,
+   "n_juntos": 3
+  }
+ ]
+}
