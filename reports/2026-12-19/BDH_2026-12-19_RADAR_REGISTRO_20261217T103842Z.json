@@ -1,0 +1,651 @@
+{
+ "versao": "camadas-1 (2026-12-12)",
+ "camada": "radar",
+ "data_jogo": "2026-12-19",
+ "gerada_utc": "2026-12-17T10:38:42+00:00",
+ "pagina": "BDH_2026-12-19_RADAR_ENXUTO_20261217T103842Z.html",
+ "base_ate": "2026-12-16",
+ "linhas": null,
+ "jogos": 4,
+ "desfalques": [
+  {
+   "jogo": "POR @ CHA",
+   "jogador": "Vít Krejčí",
+   "time": "POR",
+   "status": "out",
+   "min_temporada": 10.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Left Ankle Fracture"
+  },
+  {
+   "jogo": "POR @ CHA",
+   "jogador": "Damian Lillard",
+   "time": "POR",
+   "status": "out",
+   "min_temporada": 29.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Right Calf Injury Management"
+  },
+  {
+   "jogo": "ORL @ ATL",
+   "jogador": "Jalen Johnson",
+   "time": "ATL",
+   "status": "out",
+   "min_temporada": 33.1,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Left Ankle Sprain"
+  },
+  {
+   "jogo": "ORL @ ATL",
+   "jogador": "CJ McCollum",
+   "time": "ATL",
+   "status": "out",
+   "min_temporada": 26.4,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Left Calf Strain"
+  },
+  {
+   "jogo": "ORL @ ATL",
+   "jogador": "Asa Newell",
+   "time": "ATL",
+   "status": "out",
+   "min_temporada": 11.0,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Left Great toe surgery"
+  },
+  {
+   "jogo": "LAL @ DEN",
+   "jogador": "Bryce Hopkins",
+   "time": "DEN",
+   "status": "out",
+   "min_temporada": 13.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "G League - Two-Way"
+  },
+  {
+   "jogo": "LAL @ DEN",
+   "jogador": "Spencer Jones",
+   "time": "DEN",
+   "status": "out",
+   "min_temporada": 17.7,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T10:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": "Injury/Illness - Left Thumb Sprain"
+  }
+ ],
+ "itens": [
+  {
+   "jogo": "por-cha",
+   "sigla": "POR@CHA",
+   "inicio_utc": "2026-12-19T23:00:00+00:00",
+   "jogador": "Jayson Kent",
+   "pid": 1643257,
+   "time": "POR",
+   "adv": "CHA",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.5,
+   "odd_min": 1.5,
+   "chance": 66.7,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 16.0,
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Reserva com 16 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 7 de 10 na direção.",
+    "Com Damian Lillard fora, o volume dele muda (+0,3 arremessos, +0,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): CHA é o 7º que menos cede em assistências.",
+    "Projeção 0,3 com folga de 40% para a linha.",
+    "Redistribuição: −0,1 assistências com Damian Lillard fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 6,
+      "jogos_com": 9,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.73,
+       "fga": 1.33,
+       "fg3a": 2.17,
+       "fta": 0.0,
+       "m": -0.28
+      },
+      "ajustado": {
+       "mins": 0.6,
+       "fga": 0.29,
+       "fg3a": 0.47,
+       "fta": 0.0,
+       "m": -0.06
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.6,
+    "delta_fga": 0.3,
+    "delta_metrica": -0.06,
+    "projecao_original": 0.3,
+    "projecao_redistribuida": 0.2,
+    "minutos_original": 16.0,
+    "minutos_redistribuidos": 16.6,
+    "chance_original": 0.667,
+    "chance_redistribuida": 0.68,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: +0,6 min e +0,3 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,3 → 0,2 (−0,1); chance na linha 67% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-cha",
+   "sigla": "POR@CHA",
+   "inicio_utc": "2026-12-19T23:00:00+00:00",
+   "jogador": "Branden Carlson",
+   "pid": 1642382,
+   "time": "POR",
+   "adv": "CHA",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.45,
+   "odd_min": 1.45,
+   "chance": 69.0,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 7.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 7 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 7 de 10 na direção.",
+    "Com Damian Lillard fora, o volume dele muda (+0,0 arremessos, −0,8 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CHA: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): CHA é o 7º que menos cede em assistências.",
+    "Projeção 0,4 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Redistribuição: +0,1 assistências com Damian Lillard fora."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Damian Lillard",
+      "jogos_sem": 6,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -3.77,
+       "fga": 0.0,
+       "fg3a": 0.33,
+       "fta": -0.5,
+       "m": 0.25
+      },
+      "ajustado": {
+       "mins": -0.82,
+       "fga": 0.0,
+       "fg3a": 0.07,
+       "fta": -0.11,
+       "m": 0.05
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.8,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.05,
+    "projecao_original": 0.4,
+    "projecao_redistribuida": 0.5,
+    "minutos_original": 7.0,
+    "minutos_redistribuidos": 6.2,
+    "chance_original": 0.69,
+    "chance_redistribuida": 0.69,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Damian Lillard fora: −0,8 min e +0,0 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,4 → 0,5 (+0,1); chance na linha 69% → 69%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "por-cha",
+   "sigla": "POR@CHA",
+   "inicio_utc": "2026-12-19T23:00:00+00:00",
+   "jogador": "Grayson Allen",
+   "pid": 1628960,
+   "time": "CHA",
+   "adv": "POR",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.64,
+   "odd_min": 1.64,
+   "chance": 61.1,
+   "v3": 3.1,
+   "med": 3.0,
+   "minutos": 29.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha de referência do motor 3,5 (proxy da linha da casa) contra projeção 3,1 do motor (11% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra POR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): POR é o 1º que menos cede em assistências.",
+    "Projeção 3,1 com folga de 11% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "orl-atl",
+   "sigla": "ORL@ATL",
+   "inicio_utc": "2026-12-20T00:00:00+00:00",
+   "jogador": "Jase Richardson",
+   "pid": 1642859,
+   "time": "ORL",
+   "adv": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.39,
+   "odd_min": 1.4,
+   "chance": 71.7,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 8.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 8 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 9 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra ATL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): ATL é o 9º que menos cede em bolas de 3.",
+    "Projeção 0,4 com folga de 20% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "orl-atl",
+   "sigla": "ORL@ATL",
+   "inicio_utc": "2026-12-20T00:00:00+00:00",
+   "jogador": "Jevon Carter",
+   "pid": 1628975,
+   "time": "ORL",
+   "adv": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.4,
+   "odd_min": 1.41,
+   "chance": 71.4,
+   "v3": 1.3,
+   "med": 1.0,
+   "minutos": 12.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 12 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,3 do motor (13% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra ATL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): ATL é o 9º que menos cede em bolas de 3.",
+    "Projeção 1,3 com folga de 13% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "orl-atl",
+   "sigla": "ORL@ATL",
+   "inicio_utc": "2026-12-20T00:00:00+00:00",
+   "jogador": "Corey Kispert",
+   "pid": 1630557,
+   "time": "ATL",
+   "adv": "ORL",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.52,
+   "odd_min": 1.53,
+   "chance": 65.6,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 18.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 18 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,0 do motor (33% de folga) e 8 de 10 na direção.",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+0,1 arremessos, +0,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra ORL: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 1,0 com folga de 33% para a linha.",
+    "Redistribuição: −0,1 assistências com CJ McCollum, Jalen Johnson fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.11,
+       "fga": 2.55,
+       "fg3a": 1.66,
+       "fta": 0.47,
+       "m": 0.47
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.47,
+       "fga": 0.25,
+       "fg3a": -0.25,
+       "fta": 0.0,
+       "m": -0.32
+      },
+      "ajustado": {
+       "mins": 0.19,
+       "fga": 0.1,
+       "fg3a": -0.1,
+       "fta": 0.0,
+       "m": -0.13
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.2,
+    "delta_fga": 0.1,
+    "delta_metrica": -0.13,
+    "projecao_original": 1.0,
+    "projecao_redistribuida": 0.9,
+    "minutos_original": 18.0,
+    "minutos_redistribuidos": 18.2,
+    "chance_original": 0.656,
+    "chance_redistribuida": 0.681,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,2 min e +0,1 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de assistências 1,0 → 0,9 (−0,1); chance na linha 66% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "chi-dal",
+   "sigla": "CHI@DAL",
+   "inicio_utc": "2026-12-20T01:00:00+00:00",
+   "jogador": "Daniel Gafford",
+   "pid": 1629655,
+   "time": "DAL",
+   "adv": "CHI",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.34,
+   "odd_min": 1.34,
+   "chance": 74.8,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 28.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 28 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CHI: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): CHI é o 8º que menos cede em bolas de 3.",
+    "Projeção 0,4 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 63% dos arremessos dele em zonas onde CHI cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "chi-dal",
+   "sigla": "CHI@DAL",
+   "inicio_utc": "2026-12-20T01:00:00+00:00",
+   "jogador": "Morez Johnson Jr.",
+   "pid": 1643516,
+   "time": "DAL",
+   "adv": "CHI",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.46,
+   "odd_min": 1.46,
+   "chance": 68.6,
+   "v3": 0.2,
+   "med": 0.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,2 do motor (60% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): CHI é o 8º que menos cede em bolas de 3.",
+    "Projeção 0,2 com folga de 60% para a linha."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 44% dos arremessos dele em zonas onde CHI cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "chi-dal",
+   "sigla": "CHI@DAL",
+   "inicio_utc": "2026-12-20T01:00:00+00:00",
+   "jogador": "Marcus Sasser",
+   "pid": 1631204,
+   "time": "DAL",
+   "adv": "CHI",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.32,
+   "odd_min": 1.32,
+   "chance": 75.9,
+   "v3": 1.2,
+   "med": 1.0,
+   "minutos": 7.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 7 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,2 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CHI: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 1,2 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): CHI é o 7º que mais cede em assistências."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lal-den",
+   "sigla": "LAL@DEN",
+   "inicio_utc": "2026-12-20T02:00:00+00:00",
+   "jogador": "Ryan Nembhard",
+   "pid": 1642948,
+   "time": "DEN",
+   "adv": "LAL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.55,
+   "odd_min": 1.56,
+   "chance": 64.5,
+   "v3": 1.1,
+   "med": 1.0,
+   "minutos": 15.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 15 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,1 do motor (27% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): LAL é o 8º que menos cede em rebotes.",
+    "Projeção 1,1 com folga de 27% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lal-den",
+   "sigla": "LAL@DEN",
+   "inicio_utc": "2026-12-20T02:00:00+00:00",
+   "jogador": "DeMar DeRozan",
+   "pid": 201942,
+   "time": "DEN",
+   "adv": "LAL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.66,
+   "odd_min": 1.67,
+   "chance": 60.1,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): LAL é o 8º que menos cede em rebotes.",
+    "Projeção 2,2 com folga de 12% para a linha."
+   ],
+   "contra": [
+    "Contra LAL: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lal-den",
+   "sigla": "LAL@DEN",
+   "inicio_utc": "2026-12-20T02:00:00+00:00",
+   "jogador": "Jake LaRavia",
+   "pid": 1631222,
+   "time": "LAL",
+   "adv": "DEN",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.75,
+   "odd_min": 1.76,
+   "chance": 57.1,
+   "v3": 0.9,
+   "med": 1.0,
+   "minutos": 26.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,9 do motor (80% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): DEN é o 5º que mais cede em bolas de 3.",
+    "Projeção 0,9 com folga de 80% para a linha."
+   ],
+   "contra": [
+    "Contra DEN: bateu em só 0 de 3 confrontos recentes."
+   ],
+   "redist": null
+  }
+ ]
+}
