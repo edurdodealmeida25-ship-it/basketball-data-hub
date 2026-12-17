@@ -1,0 +1,352 @@
+target_date,tipo,jogo,jogador,mk,lado,linha,origem,forca,pontos,chance,chance_indep,real,bateu
+2026-12-16,aposta,cle-orl,Meleek Thomas,pts,Under,12.5,motor,moderada,2.5,0.628,,8.0,True
+2026-12-16,aposta,cle-orl,Jalen Suggs,ast,Under,5.5,leitura,moderada,2.5,0.701,,7.0,False
+2026-12-16,aposta,cle-orl,Jalen Suggs,pts,Under,14.5,leitura,moderada,2.5,0.664,,11.0,True
+2026-12-16,aposta,cle-orl,Tristan da Silva,reb,Under,4.5,leitura,moderada,2.5,0.6509999999999999,,1.0,True
+2026-12-16,aposta,gsw-ind,Andrew Nembhard,pts,Under,15.5,motor,forte,5.5,0.655,,8.0,True
+2026-12-16,aposta,gsw-ind,Pascal Siakam,fg3m,Over,1.5,leitura,moderada,3.0,0.531,,1.0,False
+2026-12-16,aposta,gsw-ind,Charles Bassey,pts,Over,7.5,leitura,moderada,2.5,0.672,,4.0,False
+2026-12-16,aposta,gsw-ind,Brandon Williams,pts,Over,8.5,leitura,moderada,2.5,0.67,,11.0,True
+2026-12-16,aposta,lac-cha,Naz Reid,reb,Over,7.5,motor,forte,4.0,0.5870000000000001,,6.0,False
+2026-12-16,aposta,lac-cha,Moussa Diabaté,pts,Over,8.5,motor,forte,5.5,0.61,,10.0,True
+2026-12-16,aposta,lac-cha,Brook Lopez,pts,Under,14.5,motor,forte,4.5,0.6629999999999999,,7.0,True
+2026-12-16,aposta,lac-cha,Brandon Miller,ast,Under,3.5,leitura,moderada,2.5,0.647,,6.0,False
+2026-12-16,aposta,lac-cha,Coby White,reb,Under,3.5,leitura,moderada,2.5,0.636,,5.0,False
+2026-12-16,aposta,lac-cha,Moussa Diabaté,ast,Over,1.5,leitura,moderada,2.0,0.6659999999999999,,0.0,False
+2026-12-16,aposta,phx-det,Devin Booker,ast,Under,5.5,motor,forte,5.5,0.644,,4.0,True
+2026-12-16,aposta,phx-det,Daniss Jenkins,pts,Over,12.5,motor,forte,4.0,0.662,,14.0,True
+2026-12-16,aposta,phx-det,Daniss Jenkins,fg3m,Over,1.5,motor,moderada,3.0,0.665,,2.0,True
+2026-12-16,aposta,phx-det,John Collins,reb,Under,5.5,motor,forte,5.0,0.65,,5.0,True
+2026-12-16,aposta,phx-det,Jordan Goodwin,fg3m,Under,1.5,motor,moderada,2.5,0.565,,2.0,False
+2026-12-16,aposta,phx-det,Isaiah Joe,ast,Over,2.5,leitura,moderada,3.0,0.713,,,
+2026-12-16,aposta,phx-det,Kevin Huerter,fg3m,Under,1.5,leitura,moderada,3.0,0.623,,1.0,True
+2026-12-16,aposta,phx-det,Dejounte Murray,ast,Under,4.5,leitura,moderada,2.5,0.773,,1.0,True
+2026-12-16,aposta,was-bos,AJ Dybantsa,reb,Over,6.5,motor,moderada,3.5,0.621,,5.0,False
+2026-12-16,aposta,was-bos,Payton Pritchard,ast,Over,3.5,motor,moderada,4.5,0.634,,,
+2026-12-16,aposta,was-bos,Bilal Coulibaly,pts,Under,6.5,motor,moderada,2.5,0.612,,6.0,True
+2026-12-16,aposta,was-bos,Payton Pritchard,ast,Under,5.5,leitura,forte,4.0,0.687,,,
+2026-12-16,aposta,was-bos,Sam Hauser,reb,Under,3.5,leitura,moderada,2.5,0.685,,4.0,False
+2026-12-16,aposta,was-bos,Payton Pritchard,reb,Under,3.5,leitura,forte,4.0,0.67,,,
+2026-12-16,aposta,dal-bkn,Daniel Gafford,pts,Over,9.5,motor,moderada,3.5,0.653,,9.0,False
+2026-12-16,aposta,dal-bkn,Caleb Martin,pts,Over,4.5,motor,forte,4.5,0.636,,11.0,True
+2026-12-16,aposta,dal-bkn,Daniel Gafford,pts,Under,13.5,leitura,moderada,2.5,0.609,,9.0,True
+2026-12-16,aposta,dal-bkn,Noah Clowney,reb,Under,4.5,leitura,moderada,2.5,0.586,,3.0,True
+2026-12-16,aposta,dal-bkn,Mikel Brown Jr.,reb,Under,2.5,leitura,moderada,2.5,0.563,,2.0,True
+2026-12-16,aposta,sas-tor,Jakob Poeltl,pts,Over,9.5,motor,forte,4.5,0.669,,24.0,True
+2026-12-16,aposta,sas-tor,Keldon Johnson,reb,Under,4.5,motor,moderada,4.0,0.5539999999999999,,,
+2026-12-16,aposta,sas-tor,Dylan Harper,reb,Under,5.5,leitura,moderada,2.5,0.7290000000000001,,4.0,True
+2026-12-16,aposta,sas-tor,Dylan Harper,ast,Under,4.5,leitura,moderada,2.5,0.695,,7.0,False
+2026-12-16,aposta,sas-tor,Stephon Castle,fg3m,Over,1.5,leitura,moderada,2.5,0.664,,0.0,False
+2026-12-16,aposta,mia-mem,Cam Spencer,pts,Over,13.5,motor,forte,5.0,0.608,,20.0,True
+2026-12-16,aposta,mia-mem,Giannis Antetokounmpo,pts,Under,29.5,motor,moderada,3.5,0.649,,12.0,True
+2026-12-16,aposta,mia-mem,Giannis Antetokounmpo,ast,Over,4.5,motor,moderada,3.0,0.622,,3.0,False
+2026-12-16,aposta,mia-mem,Cedric Coward,pts,Over,16.5,motor,forte,4.0,0.62,,27.0,True
+2026-12-16,aposta,mia-mem,Cam Spencer,fg3m,Over,1.5,motor,forte,5.5,0.629,,3.0,True
+2026-12-16,aposta,mia-mem,Jerami Grant,fg3m,Over,1.5,leitura,moderada,3.5,0.419,,1.0,False
+2026-12-16,aposta,mia-mem,Jerami Grant,reb,Under,2.5,leitura,moderada,3.0,0.742,,0.0,True
+2026-12-16,aposta,mia-mem,Andrew Wiggins,fg3m,Under,1.5,leitura,moderada,2.0,0.6629999999999999,,1.0,True
+2026-12-16,aposta,nyk-nop,Saddiq Bey,pts,Under,15.5,motor,forte,5.0,0.67,,15.0,True
+2026-12-16,aposta,nyk-nop,Jeremiah Fears,pts,Under,17.5,motor,forte,4.0,0.6679999999999999,,12.0,True
+2026-12-16,aposta,nyk-nop,Mikal Bridges,pts,Over,11.5,motor,forte,5.0,0.6609999999999999,,5.0,False
+2026-12-16,aposta,nyk-nop,Mikal Bridges,fg3m,Over,1.5,motor,moderada,2.5,0.579,,1.0,False
+2026-12-16,aposta,nyk-nop,Landry Shamet,fg3m,Over,1.5,motor,moderada,3.0,0.6609999999999999,,4.0,True
+2026-12-16,aposta,nyk-nop,Yves Missi,reb,Over,5.5,leitura,moderada,2.0,0.722,,1.0,False
+2026-12-16,aposta,nyk-nop,Michael Porter Jr.,ast,Under,2.5,leitura,moderada,2.0,0.675,,1.0,True
+2026-12-16,aposta,nyk-nop,Zion Williamson,pts,Over,20.5,leitura,moderada,2.0,0.64,,28.0,True
+2026-12-16,aposta,sac-okc,Shai Gilgeous-Alexander,ast,Over,4.5,motor,forte,4.0,0.633,,5.0,True
+2026-12-16,aposta,sac-okc,Aday Mara,pts,Over,10.5,motor,forte,4.0,0.62,,21.0,True
+2026-12-16,aposta,sac-okc,Aday Mara,reb,Over,7.5,motor,moderada,3.0,0.6629999999999999,,8.0,True
+2026-12-16,aposta,sac-okc,Alex Caruso,pts,Over,7.5,motor,forte,4.0,0.648,,4.0,False
+2026-12-16,aposta,sac-okc,Darius Acuff Jr.,ast,Under,7.5,motor,forte,4.0,0.655,,7.0,True
+2026-12-16,aposta,sac-okc,Jared McCain,reb,Under,3.5,leitura,moderada,3.0,0.645,,1.0,True
+2026-12-16,aposta,sac-okc,Alex Caruso,reb,Under,4.5,leitura,moderada,2.5,0.637,,3.0,True
+2026-12-16,aposta,uta-chi,Jaxson Hayes,pts,Over,7.5,motor,forte,5.5,0.667,,2.0,False
+2026-12-16,aposta,uta-chi,Jalen Smith,ast,Over,1.5,leitura,moderada,2.5,0.698,,4.0,True
+2026-12-16,aposta,uta-chi,Isaac Okoro,fg3m,Under,1.5,leitura,moderada,2.5,0.691,,2.0,False
+2026-12-16,aposta,uta-chi,Ace Bailey,pts,Over,11.5,leitura,moderada,2.5,0.621,,14.0,True
+2026-12-16,aposta,mil-hou,Kyle Kuzma,ast,Under,2.5,leitura,moderada,3.5,0.638,,,
+2026-12-16,aposta,mil-hou,Nate Ament,pts,Under,8.5,leitura,moderada,2.5,0.574,,,
+2026-12-16,aposta,mil-hou,Ryan Rollins,pts,Under,13.5,leitura,moderada,2.5,0.532,,16.0,False
+2026-12-16,aposta,lal-min,Matisse Thybulle,fg3m,Under,1.5,motor,moderada,3.5,0.5920000000000001,,0.0,True
+2026-12-16,aposta,lal-min,Jonathan Kuminga,ast,Over,1.5,leitura,moderada,2.5,0.6940000000000001,,2.0,True
+2026-12-16,aposta,lal-min,Rudy Gobert,ast,Over,1.5,leitura,moderada,3.5,0.6779999999999999,,3.0,True
+2026-12-16,aposta,lal-min,Terrence Shannon Jr,pts,Over,12.5,leitura,moderada,2.5,0.603,,,
+2026-12-16,aposta,gsw-ind,Kelly Oubre Jr.,fg3m,Over,1.5,leitura,moderada,3.5,0.498,,8.0,True
+2026-12-16,aposta,gsw-ind,T.J. McConnell,pts,Under,8.5,leitura,moderada,3.0,0.521,,8.0,True
+2026-12-16,aposta,phx-det,Duncan Robinson,fg3m,Under,3.5,leitura,moderada,3.0,0.615,,3.0,True
+2026-12-16,aposta,was-bos,Alex Sarr,reb,Under,6.5,motor,forte,5.5,0.6679999999999999,,8.0,False
+2026-12-16,aposta,was-bos,Jayson Tatum,reb,Over,6.5,motor,forte,4.5,0.588,,7.0,True
+2026-12-16,aposta,was-bos,Alex Sarr,pts,Under,11.5,motor,forte,5.0,0.642,,5.0,True
+2026-12-16,aposta,was-bos,Paul George,pts,Under,19.5,leitura,moderada,3.0,0.62,,,
+2026-12-16,aposta,dal-bkn,Cooper Flagg,ast,Over,6.5,motor,moderada,6.0,0.631,,13.0,True
+2026-12-16,aposta,dal-bkn,Cooper Flagg,pts,Over,22.5,motor,moderada,5.0,0.659,,35.0,True
+2026-12-16,aposta,dal-bkn,Kyrie Irving,ast,Over,4.5,motor,forte,6.0,0.593,,4.0,False
+2026-12-16,aposta,dal-bkn,Santi Aldama,ast,Under,1.5,leitura,moderada,3.5,0.647,,0.0,True
+2026-12-16,aposta,dal-bkn,Santi Aldama,pts,Under,7.5,leitura,moderada,3.5,0.619,,10.0,False
+2026-12-16,aposta,dal-bkn,Zaccharie Risacher,fg3m,Under,1.5,leitura,moderada,3.0,0.6890000000000001,,1.0,True
+2026-12-16,aposta,sas-tor,Victor Wembanyama,fg3m,Over,1.5,leitura,moderada,3.5,0.652,,2.0,True
+2026-12-16,aposta,sas-tor,Devin Vassell,ast,Under,3.5,leitura,moderada,3.5,0.645,,3.0,True
+2026-12-16,aposta,sas-tor,Devin Vassell,fg3m,Over,1.5,leitura,moderada,3.5,0.601,,2.0,True
+2026-12-16,aposta,cle-orl,Desmond Bane,pts,Under,21.5,leitura,moderada,2.5,0.6890000000000001,,22.0,False
+2026-12-16,aposta,phx-det,John Collins,ast,Under,1.5,leitura,moderada,2.5,0.733,,2.0,False
+2026-12-16,aposta,was-bos,Payton Pritchard,pts,Under,16.5,leitura,forte,4.0,0.596,,,
+2026-12-16,aposta,sas-tor,Jakob Poeltl,ast,Over,1.5,leitura,moderada,3.0,0.589,,1.0,False
+2026-12-16,aposta,mia-mem,Isaiah Stewart,pts,Over,9.5,leitura,moderada,3.5,0.591,,11.0,True
+2026-12-16,aposta,nyk-nop,Saddiq Bey,ast,Over,1.5,leitura,moderada,2.0,0.667,,1.0,False
+2026-12-16,aposta,sac-okc,Isaiah Hartenstein,pts,Under,8.5,leitura,moderada,3.0,0.527,,,
+2026-12-16,aposta,sac-okc,Aday Mara,ast,Over,1.5,leitura,moderada,2.0,0.674,,2.0,True
+2026-12-16,aposta,uta-chi,Brice Sensabaugh,pts,Over,10.5,leitura,moderada,2.5,0.7170000000000001,,13.0,True
+2026-12-16,aposta,dal-bkn,Daniel Gafford,fg3m,Under,0.5,leitura,moderada,3.0,0.752,,0.0,True
+2026-12-16,aposta,sas-tor,Victor Wembanyama,pts,Over,30.5,leitura,moderada,3.5,0.672,,26.0,False
+2026-12-16,aposta,nyk-nop,Jalen Brunson,pts,Under,27.5,leitura,moderada,2.5,0.581,,25.0,True
+2026-12-16,aposta,sac-okc,De'Andre Hunter,ast,Over,1.5,leitura,moderada,2.0,0.655,,1.0,False
+2026-12-16,aposta,sac-okc,Ajay Mitchell,reb,Under,4.5,leitura,moderada,3.0,0.655,,3.0,True
+2026-12-16,aposta,mil-hou,Kevin Durant,pts,Over,19.5,motor,moderada,3.0,0.633,,21.0,True
+2026-12-16,aposta,mil-hou,Alperen Sengun,ast,Over,6.5,motor,forte,4.0,0.615,,5.0,False
+2026-12-16,aposta,mil-hou,Amen Thompson,reb,Over,6.5,motor,forte,4.0,0.595,,4.0,False
+2026-12-16,aposta,mil-hou,Brayden Burries,ast,Over,2.5,leitura,moderada,3.0,0.5479999999999999,,6.0,True
+2026-12-16,aposta,mil-hou,Kel'el Ware,pts,Under,13.5,leitura,moderada,3.0,0.527,,7.0,True
+2026-12-16,aposta,mil-hou,Ousmane Dieng,reb,Under,3.5,leitura,moderada,2.5,0.669,,5.0,False
+2026-12-16,aposta,lal-min,Walker Kessler,pts,Under,14.5,motor,forte,4.5,0.65,,7.0,True
+2026-12-16,aposta,lal-min,Jaden McDaniels,ast,Over,3.5,leitura,moderada,3.5,0.595,,4.0,True
+2026-12-16,aposta,lal-min,Quentin Grimes,ast,Over,1.5,leitura,moderada,2.5,0.815,,1.0,False
+2026-12-16,aposta,lal-min,Jake LaRavia,reb,Over,3.5,leitura,moderada,2.5,0.6509999999999999,,4.0,True
+2026-12-16,combinada,mia-mem,Cam Spencer + Jerami Grant,pts + reb,Over + Under,,motor + leitura,,,0.5726,0.4511,,True
+2026-12-16,combinada,mia-mem,Cam Spencer + Cam Spencer,pts + fg3m,Over + Over,,motor + motor,,,0.5574,0.3824,,True
+2026-12-16,combinada,mia-mem,Cedric Coward + Jerami Grant,pts + reb,Over + Under,,motor + leitura,,,0.4873,0.46,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Jerami Grant,pts + reb,Under + Under,,motor + leitura,,,0.4816,0.4816,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Jerami Grant,ast + reb,Over + Under,,motor + leitura,,,0.4615,0.4615,,False
+2026-12-16,combinada,mia-mem,Cam Spencer + Jerami Grant,fg3m + reb,Over + Under,,motor + leitura,,,0.4428,0.4667,,True
+2026-12-16,combinada,mia-mem,Isaiah Stewart + Jerami Grant,pts + reb,Over + Under,,leitura + leitura,,,0.4262,0.4385,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Cam Spencer,pts + fg3m,Under + Over,,motor + motor,,,0.4082,0.4082,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Cedric Coward,pts + pts,Under + Over,,motor + motor,,,0.4024,0.4024,,True
+2026-12-16,combinada,mia-mem,Cam Spencer + Isaiah Stewart,fg3m + pts,Over + Over,,motor + leitura,,,0.4016,0.3717,,True
+2026-12-16,combinada,mia-mem,Cam Spencer + Giannis Antetokounmpo,pts + pts,Over + Under,,motor + motor,,,0.3946,0.3946,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Cam Spencer,ast + fg3m,Over + Over,,motor + motor,,,0.3912,0.3912,,False
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Cedric Coward,ast + pts,Over + Over,,motor + motor,,,0.3856,0.3856,,False
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Isaiah Stewart,pts + pts,Under + Over,,motor + leitura,,,0.3836,0.3836,,True
+2026-12-16,combinada,mia-mem,Cam Spencer + Giannis Antetokounmpo,pts + ast,Over + Over,,motor + motor,,,0.3782,0.3782,,False
+2026-12-16,combinada,mia-mem,Cam Spencer + Isaiah Stewart,pts + pts,Over + Over,,motor + leitura,,,0.3734,0.3593,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Giannis Antetokounmpo,pts + ast,Under + Over,,motor + motor,,,0.3717,0.4037,,False
+2026-12-16,combinada,mia-mem,Cam Spencer + Cedric Coward,pts + pts,Over + Over,,motor + motor,,,0.3676,0.377,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Isaiah Stewart,ast + pts,Over + Over,,motor + leitura,,,0.3676,0.3676,,False
+2026-12-16,combinada,mia-mem,Cedric Coward + Isaiah Stewart,pts + pts,Over + Over,,motor + leitura,,,0.3536,0.3664,,True
+2026-12-16,combinada,mia-mem,Cedric Coward + Cam Spencer,pts + fg3m,Over + Over,,motor + motor,,,0.349,0.39,,True
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Jerami Grant,pts + fg3m,Under + Over,,motor + leitura,,,0.2719,0.2719,,False
+2026-12-16,combinada,mia-mem,Jerami Grant + Jerami Grant,fg3m + reb,Over + Under,,leitura + leitura,,,0.2699,0.3109,,False
+2026-12-16,combinada,mia-mem,Giannis Antetokounmpo + Jerami Grant,ast + fg3m,Over + Over,,motor + leitura,,,0.2606,0.2606,,False
+2026-12-16,combinada,mia-mem,Cam Spencer + Jerami Grant,fg3m + fg3m,Over + Over,,motor + leitura,,,0.25,0.2636,,False
+2026-12-16,combinada,mia-mem,Cam Spencer + Jerami Grant,pts + fg3m,Over + Over,,motor + leitura,,,0.245,0.2548,,False
+2026-12-16,combinada,mia-mem,Isaiah Stewart + Jerami Grant,pts + fg3m,Over + Over,,leitura + leitura,,,0.2277,0.2476,,False
+2026-12-16,combinada,mia-mem,Cedric Coward + Jerami Grant,pts + fg3m,Over + Over,,motor + leitura,,,0.2059,0.2598,,False
+2026-12-16,combinada,was-bos,Alex Sarr + Bilal Coulibaly,pts + pts,Under + Under,,motor + motor,,,0.4999,0.3929,,True
+2026-12-16,combinada,was-bos,Alex Sarr + Alex Sarr,reb + pts,Under + Under,,motor + motor,,,0.4955,0.4289,,False
+2026-12-16,combinada,was-bos,Payton Pritchard + Payton Pritchard,ast + reb,Under + Under,,leitura + leitura,,,0.482,0.4603,,
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,reb + ast,Under + Under,,motor + leitura,,,0.4589,0.4589,,
+2026-12-16,combinada,was-bos,Payton Pritchard + Payton Pritchard,ast + pts,Under + Under,,leitura + leitura,,,0.4518,0.4095,,
+2026-12-16,combinada,was-bos,Alex Sarr + Bilal Coulibaly,reb + pts,Under + Under,,motor + motor,,,0.4512,0.4088,,False
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,reb + reb,Under + Under,,motor + leitura,,,0.4476,0.4476,,
+2026-12-16,combinada,was-bos,Payton Pritchard + Payton Pritchard,reb + pts,Under + Under,,leitura + leitura,,,0.4456,0.3993,,
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,pts + ast,Under + Under,,motor + leitura,,,0.4411,0.4411,,
+2026-12-16,combinada,was-bos,Jayson Tatum + Payton Pritchard,reb + reb,Over + Under,,motor + leitura,,,0.4344,0.394,,
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,pts + reb,Under + Under,,motor + leitura,,,0.4301,0.4301,,
+2026-12-16,combinada,was-bos,AJ Dybantsa + Payton Pritchard,reb + ast,Over + Under,,motor + leitura,,,0.4266,0.4266,,
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,reb + ast,Under + Over,,motor + motor,,,0.4235,0.4235,,
+2026-12-16,combinada,was-bos,Bilal Coulibaly + Payton Pritchard,pts + ast,Under + Under,,motor + leitura,,,0.4204,0.4204,,
+2026-12-16,combinada,was-bos,AJ Dybantsa + Payton Pritchard,reb + reb,Over + Under,,motor + leitura,,,0.4161,0.4161,,
+2026-12-16,combinada,was-bos,Jayson Tatum + Payton Pritchard,reb + ast,Over + Under,,motor + leitura,,,0.4148,0.404,,
+2026-12-16,combinada,was-bos,Bilal Coulibaly + Payton Pritchard,pts + reb,Under + Under,,motor + leitura,,,0.41,0.41,,
+2026-12-16,combinada,was-bos,Payton Pritchard + Payton Pritchard,ast + reb,Over + Under,,motor + leitura,,,0.4094,0.4248,,
+2026-12-16,combinada,was-bos,Payton Pritchard + Alex Sarr,ast + pts,Over + Under,,motor + motor,,,0.407,0.407,,
+2026-12-16,combinada,was-bos,Alex Sarr + AJ Dybantsa,reb + reb,Under + Over,,motor + motor,,,0.4026,0.4148,,False
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,reb + pts,Under + Under,,motor + leitura,,,0.3981,0.3981,,
+2026-12-16,combinada,was-bos,AJ Dybantsa + Alex Sarr,reb + pts,Over + Under,,motor + motor,,,0.3975,0.3987,,False
+2026-12-16,combinada,was-bos,AJ Dybantsa + Payton Pritchard,reb + ast,Over + Over,,motor + motor,,,0.3937,0.3937,,
+2026-12-16,combinada,was-bos,Alex Sarr + Jayson Tatum,reb + reb,Under + Over,,motor + motor,,,0.3928,0.3928,,False
+2026-12-16,combinada,was-bos,Payton Pritchard + Bilal Coulibaly,ast + pts,Over + Under,,motor + motor,,,0.388,0.388,,
+2026-12-16,combinada,was-bos,Jayson Tatum + Payton Pritchard,reb + ast,Over + Over,,motor + motor,,,0.3845,0.3728,,
+2026-12-16,combinada,was-bos,Alex Sarr + Payton Pritchard,pts + pts,Under + Under,,motor + leitura,,,0.3826,0.3826,,
+2026-12-16,combinada,was-bos,Jayson Tatum + Alex Sarr,reb + pts,Over + Under,,motor + motor,,,0.3775,0.3775,,True
+2026-12-16,combinada,was-bos,Payton Pritchard + Payton Pritchard,ast + pts,Over + Under,,motor + leitura,,,0.3733,0.3779,,
+2026-12-16,combinada,was-bos,AJ Dybantsa + Bilal Coulibaly,reb + pts,Over + Under,,motor + motor,,,0.3712,0.3801,,False
+2026-12-16,combinada,was-bos,AJ Dybantsa + Payton Pritchard,reb + pts,Over + Under,,motor + leitura,,,0.3701,0.3701,,
+2026-12-16,combinada,was-bos,Jayson Tatum + AJ Dybantsa,reb + reb,Over + Over,,motor + motor,,,0.3651,0.3651,,False
+2026-12-16,combinada,was-bos,Bilal Coulibaly + Payton Pritchard,pts + pts,Under + Under,,motor + leitura,,,0.3648,0.3648,,
+2026-12-16,combinada,was-bos,Jayson Tatum + Bilal Coulibaly,reb + pts,Over + Under,,motor + motor,,,0.3599,0.3599,,True
+2026-12-16,combinada,was-bos,Jayson Tatum + Payton Pritchard,reb + pts,Over + Under,,motor + leitura,,,0.3418,0.3504,,
+2026-12-16,combinada,uta-chi,Brice Sensabaugh + Jalen Smith,pts + ast,Over + Over,,leitura + leitura,,,0.5005,0.5005,,True
+2026-12-16,combinada,uta-chi,Brice Sensabaugh + Isaac Okoro,pts + fg3m,Over + Under,,leitura + leitura,,,0.4954,0.4954,,False
+2026-12-16,combinada,uta-chi,Jalen Smith + Isaac Okoro,ast + fg3m,Over + Under,,leitura + leitura,,,0.4829,0.4823,,False
+2026-12-16,combinada,uta-chi,Jaxson Hayes + Jalen Smith,pts + ast,Over + Over,,motor + leitura,,,0.4656,0.4656,,False
+2026-12-16,combinada,uta-chi,Jaxson Hayes + Brice Sensabaugh,pts + pts,Over + Over,,motor + leitura,,,0.4642,0.4782,,False
+2026-12-16,combinada,uta-chi,Jaxson Hayes + Isaac Okoro,pts + fg3m,Over + Under,,motor + leitura,,,0.4609,0.4609,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Cooper Flagg,ast + pts,Over + Over,,motor + motor,,,0.5828,0.4158,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Caleb Martin,pts + pts,Over + Over,,motor + motor,,,0.5428,0.4191,,True
+2026-12-16,combinada,dal-bkn,Santi Aldama + Daniel Gafford,ast + fg3m,Under + Under,,leitura + leitura,,,0.5066,0.4865,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Caleb Martin,ast + pts,Over + Over,,motor + motor,,,0.4976,0.4013,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Daniel Gafford,pts + fg3m,Over + Under,,motor + leitura,,,0.4721,0.4956,,True
+2026-12-16,combinada,dal-bkn,Kyrie Irving + Daniel Gafford,ast + pts,Over + Over,,motor + motor,,,0.4674,0.3872,,False
+2026-12-16,combinada,dal-bkn,Daniel Gafford + Daniel Gafford,pts + fg3m,Over + Under,,motor + leitura,,,0.4668,0.4911,,False
+2026-12-16,combinada,dal-bkn,Caleb Martin + Santi Aldama,pts + pts,Over + Under,,motor + leitura,,,0.4632,0.3937,,False
+2026-12-16,combinada,dal-bkn,Santi Aldama + Santi Aldama,ast + pts,Under + Under,,leitura + leitura,,,0.4625,0.4005,,False
+2026-12-16,combinada,dal-bkn,Caleb Martin + Daniel Gafford,pts + fg3m,Over + Under,,motor + leitura,,,0.4531,0.4783,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Santi Aldama,ast + pts,Over + Under,,motor + leitura,,,0.4484,0.3906,,False
+2026-12-16,combinada,dal-bkn,Caleb Martin + Santi Aldama,pts + ast,Over + Under,,motor + leitura,,,0.4454,0.4115,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Kyrie Irving,pts + ast,Over + Over,,motor + motor,,,0.4416,0.3908,,False
+2026-12-16,combinada,dal-bkn,Santi Aldama + Daniel Gafford,pts + fg3m,Under + Under,,leitura + leitura,,,0.4381,0.4655,,False
+2026-12-16,combinada,dal-bkn,Daniel Gafford + Santi Aldama,pts + pts,Over + Under,,motor + leitura,,,0.4377,0.4042,,False
+2026-12-16,combinada,dal-bkn,Kyrie Irving + Caleb Martin,ast + pts,Over + Over,,motor + motor,,,0.4355,0.3771,,False
+2026-12-16,combinada,dal-bkn,Daniel Gafford + Santi Aldama,pts + ast,Over + Under,,motor + leitura,,,0.4346,0.4225,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Santi Aldama,pts + pts,Over + Under,,motor + leitura,,,0.4329,0.4079,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Daniel Gafford,ast + fg3m,Over + Under,,motor + leitura,,,0.4277,0.4745,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Santi Aldama,pts + ast,Over + Under,,motor + leitura,,,0.4247,0.4264,,True
+2026-12-16,combinada,dal-bkn,Kyrie Irving + Daniel Gafford,ast + fg3m,Over + Under,,motor + leitura,,,0.4213,0.4459,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Daniel Gafford,ast + pts,Over + Over,,motor + motor,,,0.4183,0.412,,False
+2026-12-16,combinada,dal-bkn,Kyrie Irving + Santi Aldama,ast + pts,Over + Under,,motor + leitura,,,0.4143,0.3671,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Santi Aldama,ast + ast,Over + Under,,motor + leitura,,,0.4067,0.4083,,True
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Daniel Gafford,pts + pts,Over + Over,,motor + motor,,,0.404,0.4303,,False
+2026-12-16,combinada,dal-bkn,Cooper Flagg + Kyrie Irving,ast + ast,Over + Over,,motor + motor,,,0.3997,0.3742,,False
+2026-12-16,combinada,dal-bkn,Daniel Gafford + Caleb Martin,pts + pts,Over + Over,,motor + motor,,,0.3836,0.4153,,False
+2026-12-16,combinada,dal-bkn,Kyrie Irving + Santi Aldama,ast + ast,Over + Under,,motor + leitura,,,0.3729,0.3837,,False
+2026-12-16,combinada,lac-cha,Brandon Miller + Moussa Diabaté,ast + ast,Under + Over,,leitura + leitura,,,0.4618,0.4309,,False
+2026-12-16,combinada,lac-cha,Coby White + Moussa Diabaté,reb + ast,Under + Over,,leitura + leitura,,,0.4471,0.4236,,False
+2026-12-16,combinada,lac-cha,Brook Lopez + Moussa Diabaté,pts + ast,Under + Over,,motor + leitura,,,0.4416,0.4416,,False
+2026-12-16,combinada,lac-cha,Brook Lopez + Brandon Miller,pts + ast,Under + Under,,motor + leitura,,,0.429,0.429,,False
+2026-12-16,combinada,lac-cha,Brook Lopez + Coby White,pts + reb,Under + Under,,motor + leitura,,,0.4217,0.4217,,False
+2026-12-16,combinada,lac-cha,Brandon Miller + Coby White,ast + reb,Under + Under,,leitura + leitura,,,0.421,0.4115,,False
+2026-12-16,combinada,lac-cha,Moussa Diabaté + Moussa Diabaté,pts + ast,Over + Over,,motor + leitura,,,0.4075,0.4063,,False
+2026-12-16,combinada,lac-cha,Moussa Diabaté + Brook Lopez,pts + pts,Over + Under,,motor + motor,,,0.4044,0.4044,,True
+2026-12-16,combinada,lac-cha,Moussa Diabaté + Brandon Miller,pts + ast,Over + Under,,motor + leitura,,,0.4031,0.3947,,False
+2026-12-16,combinada,lac-cha,Naz Reid + Brandon Miller,reb + ast,Over + Under,,motor + leitura,,,0.3923,0.3798,,False
+2026-12-16,combinada,lac-cha,Naz Reid + Moussa Diabaté,reb + ast,Over + Over,,motor + leitura,,,0.3918,0.3909,,False
+2026-12-16,combinada,lac-cha,Naz Reid + Brook Lopez,reb + pts,Over + Under,,motor + motor,,,0.3892,0.3892,,False
+2026-12-16,combinada,lac-cha,Moussa Diabaté + Coby White,pts + reb,Over + Under,,motor + leitura,,,0.3806,0.388,,False
+2026-12-16,combinada,lac-cha,Naz Reid + Moussa Diabaté,reb + pts,Over + Over,,motor + motor,,,0.3553,0.3581,,False
+2026-12-16,combinada,lac-cha,Naz Reid + Coby White,reb + reb,Over + Under,,motor + leitura,,,0.345,0.3733,,False
+2026-12-16,combinada,sas-tor,Victor Wembanyama + Victor Wembanyama,pts + fg3m,Over + Over,,leitura + leitura,,,0.635,0.4381,,False
+2026-12-16,combinada,sas-tor,Jakob Poeltl + Victor Wembanyama,pts + pts,Over + Over,,motor + leitura,,,0.4496,0.4496,,False
+2026-12-16,combinada,sas-tor,Jakob Poeltl + Victor Wembanyama,pts + fg3m,Over + Over,,motor + leitura,,,0.4362,0.4362,,True
+2026-12-16,combinada,sas-tor,Jakob Poeltl + Devin Vassell,pts + fg3m,Over + Over,,motor + leitura,,,0.4021,0.4021,,True
+2026-12-16,combinada,sas-tor,Victor Wembanyama + Devin Vassell,pts + fg3m,Over + Over,,leitura + leitura,,,0.3739,0.4039,,False
+2026-12-16,combinada,sas-tor,Victor Wembanyama + Devin Vassell,fg3m + fg3m,Over + Over,,leitura + leitura,,,0.3557,0.3919,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Aday Mara,pts + reb,Over + Over,,motor + motor,,,0.5325,0.4111,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Alex Caruso,pts + pts,Over + Over,,motor + motor,,,0.5293,0.4018,,False
+2026-12-16,combinada,sac-okc,Aday Mara + Ajay Mitchell,reb + reb,Over + Under,,motor + leitura,,,0.481,0.4343,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Alex Caruso,reb + pts,Over + Over,,motor + motor,,,0.4774,0.4296,,False
+2026-12-16,combinada,sac-okc,Aday Mara + Alex Caruso,reb + reb,Over + Under,,motor + leitura,,,0.4735,0.4223,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Ajay Mitchell,pts + reb,Over + Under,,motor + leitura,,,0.4611,0.4061,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Jared McCain,reb + reb,Over + Under,,motor + leitura,,,0.4531,0.4276,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Aday Mara,ast + reb,Over + Over,,motor + motor,,,0.4483,0.4197,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Aday Mara,ast + pts,Over + Over,,motor + motor,,,0.4415,0.3925,,True
+2026-12-16,combinada,sac-okc,Alex Caruso + Jared McCain,pts + reb,Over + Under,,motor + leitura,,,0.4365,0.418,,False
+2026-12-16,combinada,sac-okc,Darius Acuff Jr. + Aday Mara,ast + reb,Under + Over,,motor + motor,,,0.4343,0.4343,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Jared McCain,pts + reb,Over + Under,,motor + leitura,,,0.4307,0.3999,,True
+2026-12-16,combinada,sac-okc,Darius Acuff Jr. + Ajay Mitchell,ast + reb,Under + Under,,motor + leitura,,,0.429,0.429,,True
+2026-12-16,combinada,sac-okc,Ajay Mitchell + Alex Caruso,reb + reb,Under + Under,,leitura + leitura,,,0.4272,0.4172,,True
+2026-12-16,combinada,sac-okc,Darius Acuff Jr. + Alex Caruso,ast + pts,Under + Over,,motor + motor,,,0.4244,0.4244,,False
+2026-12-16,combinada,sac-okc,Darius Acuff Jr. + Jared McCain,ast + reb,Under + Under,,motor + leitura,,,0.4225,0.4225,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Alex Caruso,ast + pts,Over + Over,,motor + motor,,,0.4185,0.4102,,False
+2026-12-16,combinada,sac-okc,Darius Acuff Jr. + Alex Caruso,ast + reb,Under + Under,,motor + leitura,,,0.4172,0.4172,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Jared McCain,ast + reb,Over + Under,,motor + leitura,,,0.4157,0.4083,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Darius Acuff Jr.,ast + ast,Over + Under,,motor + motor,,,0.4146,0.4146,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Alex Caruso,ast + reb,Over + Under,,motor + leitura,,,0.4146,0.4032,,True
+2026-12-16,combinada,sac-okc,Jared McCain + Alex Caruso,reb + reb,Under + Under,,leitura + leitura,,,0.4142,0.4109,,True
+2026-12-16,combinada,sac-okc,Ajay Mitchell + Jared McCain,reb + reb,Under + Under,,leitura + leitura,,,0.4117,0.4225,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Darius Acuff Jr.,pts + ast,Over + Under,,motor + motor,,,0.4061,0.4061,,True
+2026-12-16,combinada,sac-okc,Shai Gilgeous-Alexander + Ajay Mitchell,ast + reb,Over + Under,,motor + leitura,,,0.4038,0.4146,,True
+2026-12-16,combinada,sac-okc,Aday Mara + Alex Caruso,pts + reb,Over + Under,,motor + leitura,,,0.4018,0.3949,,True
+2026-12-16,combinada,sac-okc,Alex Caruso + Alex Caruso,pts + reb,Over + Under,,motor + leitura,,,0.3973,0.4128,,False
+2026-12-16,combinada,sac-okc,Alex Caruso + Ajay Mitchell,pts + reb,Over + Under,,motor + leitura,,,0.3908,0.4244,,False
+2026-12-16,combinada,mil-hou,Kevin Durant + Ousmane Dieng,pts + reb,Over + Under,,motor + leitura,,,0.4235,0.4235,,False
+2026-12-16,combinada,mil-hou,Alperen Sengun + Ousmane Dieng,ast + reb,Over + Under,,motor + leitura,,,0.4114,0.4114,,False
+2026-12-16,combinada,mil-hou,Amen Thompson + Ousmane Dieng,reb + reb,Over + Under,,motor + leitura,,,0.3981,0.3981,,False
+2026-12-16,combinada,mil-hou,Kevin Durant + Alperen Sengun,pts + ast,Over + Over,,motor + motor,,,0.3903,0.3893,,False
+2026-12-16,combinada,mil-hou,Kevin Durant + Amen Thompson,pts + reb,Over + Over,,motor + motor,,,0.3881,0.3766,,False
+2026-12-16,combinada,mil-hou,Kel'el Ware + Ousmane Dieng,pts + reb,Under + Under,,leitura + leitura,,,0.378,0.3526,,False
+2026-12-16,combinada,mil-hou,Alperen Sengun + Amen Thompson,ast + reb,Over + Over,,motor + motor,,,0.3595,0.3659,,False
+2026-12-16,combinada,mil-hou,Brayden Burries + Ousmane Dieng,ast + reb,Over + Under,,leitura + leitura,,,0.3524,0.3666,,False
+2026-12-16,combinada,mil-hou,Kevin Durant + Brayden Burries,pts + ast,Over + Over,,motor + leitura,,,0.3469,0.3469,,True
+2026-12-16,combinada,mil-hou,Alperen Sengun + Brayden Burries,ast + ast,Over + Over,,motor + leitura,,,0.337,0.337,,False
+2026-12-16,combinada,mil-hou,Kevin Durant + Kel'el Ware,pts + pts,Over + Under,,motor + leitura,,,0.3336,0.3336,,True
+2026-12-16,combinada,mil-hou,Amen Thompson + Brayden Burries,reb + ast,Over + Over,,motor + leitura,,,0.3261,0.3261,,False
+2026-12-16,combinada,mil-hou,Alperen Sengun + Kel'el Ware,ast + pts,Over + Under,,motor + leitura,,,0.3241,0.3241,,False
+2026-12-16,combinada,mil-hou,Amen Thompson + Kel'el Ware,reb + pts,Over + Under,,motor + leitura,,,0.3136,0.3136,,False
+2026-12-16,combinada,mil-hou,Brayden Burries + Kel'el Ware,ast + pts,Over + Under,,leitura + leitura,,,0.3095,0.2888,,True
+2026-12-16,combinada,gsw-ind,Andrew Nembhard + T.J. McConnell,pts + pts,Under + Under,,motor + leitura,,,0.3766,0.3413,,True
+2026-12-16,combinada,gsw-ind,Andrew Nembhard + Pascal Siakam,pts + fg3m,Under + Over,,motor + leitura,,,0.3669,0.3478,,False
+2026-12-16,combinada,gsw-ind,Andrew Nembhard + Kelly Oubre Jr.,pts + fg3m,Under + Over,,motor + leitura,,,0.3577,0.3262,,True
+2026-12-16,combinada,gsw-ind,Kelly Oubre Jr. + Pascal Siakam,fg3m + fg3m,Over + Over,,leitura + leitura,,,0.2776,0.2644,,False
+2026-12-16,combinada,gsw-ind,Pascal Siakam + T.J. McConnell,fg3m + pts,Over + Under,,leitura + leitura,,,0.2696,0.2767,,False
+2026-12-16,combinada,gsw-ind,Kelly Oubre Jr. + T.J. McConnell,fg3m + pts,Over + Under,,leitura + leitura,,,0.2424,0.2595,,True
+2026-12-16,combinada,phx-det,Daniss Jenkins + Daniss Jenkins,pts + fg3m,Over + Over,,motor + motor,,,0.662,0.4402,,True
+2026-12-16,combinada,phx-det,Dejounte Murray + John Collins,ast + ast,Under + Under,,leitura + leitura,,,0.5666,0.5666,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + Dejounte Murray,fg3m + ast,Over + Under,,motor + leitura,,,0.514,0.514,,True
+2026-12-16,combinada,phx-det,Daniss Jenkins + Dejounte Murray,pts + ast,Over + Under,,motor + leitura,,,0.5117,0.5117,,True
+2026-12-16,combinada,phx-det,John Collins + John Collins,reb + ast,Under + Under,,motor + leitura,,,0.5043,0.4764,,False
+2026-12-16,combinada,phx-det,John Collins + Dejounte Murray,reb + ast,Under + Under,,motor + leitura,,,0.5025,0.5025,,True
+2026-12-16,combinada,phx-det,Devin Booker + Dejounte Murray,ast + ast,Under + Under,,motor + leitura,,,0.4978,0.4978,,True
+2026-12-16,combinada,phx-det,Duncan Robinson + Dejounte Murray,fg3m + ast,Under + Under,,leitura + leitura,,,0.4754,0.4754,,True
+2026-12-16,combinada,phx-det,Devin Booker + John Collins,ast + ast,Under + Under,,motor + leitura,,,0.4721,0.4721,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + John Collins,pts + ast,Over + Under,,motor + leitura,,,0.4541,0.4852,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + John Collins,fg3m + ast,Over + Under,,motor + leitura,,,0.4507,0.4874,,False
+2026-12-16,combinada,phx-det,Duncan Robinson + John Collins,fg3m + ast,Under + Under,,leitura + leitura,,,0.4485,0.4508,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + Duncan Robinson,fg3m + fg3m,Over + Under,,motor + leitura,,,0.4451,0.409,,True
+2026-12-16,combinada,phx-det,Daniss Jenkins + John Collins,pts + reb,Over + Under,,motor + motor,,,0.4412,0.4303,,True
+2026-12-16,combinada,phx-det,Jordan Goodwin + Dejounte Murray,fg3m + ast,Under + Under,,motor + leitura,,,0.4367,0.4367,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + John Collins,fg3m + reb,Over + Under,,motor + motor,,,0.4299,0.4323,,True
+2026-12-16,combinada,phx-det,John Collins + Duncan Robinson,reb + fg3m,Under + Under,,motor + leitura,,,0.4293,0.3997,,True
+2026-12-16,combinada,phx-det,Devin Booker + Daniss Jenkins,ast + fg3m,Under + Over,,motor + motor,,,0.4283,0.4283,,True
+2026-12-16,combinada,phx-det,Devin Booker + Daniss Jenkins,ast + pts,Under + Over,,motor + motor,,,0.4263,0.4263,,True
+2026-12-16,combinada,phx-det,Daniss Jenkins + Duncan Robinson,pts + fg3m,Over + Under,,motor + leitura,,,0.4226,0.4071,,True
+2026-12-16,combinada,phx-det,Devin Booker + John Collins,ast + reb,Under + Under,,motor + motor,,,0.4186,0.4186,,True
+2026-12-16,combinada,phx-det,Jordan Goodwin + John Collins,fg3m + ast,Under + Under,,motor + leitura,,,0.4141,0.4141,,False
+2026-12-16,combinada,phx-det,Devin Booker + Duncan Robinson,ast + fg3m,Under + Under,,motor + leitura,,,0.3961,0.3961,,True
+2026-12-16,combinada,phx-det,Daniss Jenkins + Jordan Goodwin,fg3m + fg3m,Over + Under,,motor + motor,,,0.3757,0.3757,,False
+2026-12-16,combinada,phx-det,Daniss Jenkins + Jordan Goodwin,pts + fg3m,Over + Under,,motor + motor,,,0.374,0.374,,False
+2026-12-16,combinada,phx-det,John Collins + Jordan Goodwin,reb + fg3m,Under + Under,,motor + motor,,,0.3672,0.3672,,False
+2026-12-16,combinada,phx-det,Devin Booker + Jordan Goodwin,ast + fg3m,Under + Under,,motor + motor,,,0.365,0.3639,,False
+2026-12-16,combinada,phx-det,Jordan Goodwin + Duncan Robinson,fg3m + fg3m,Under + Under,,motor + leitura,,,0.3475,0.3475,,False
+2026-12-16,combinada,lal-min,Walker Kessler + Jake LaRavia,pts + reb,Under + Over,,motor + leitura,,,0.4679,0.4231,,True
+2026-12-16,combinada,lal-min,Rudy Gobert + Jake LaRavia,ast + reb,Over + Over,,leitura + leitura,,,0.4414,0.4414,,True
+2026-12-16,combinada,lal-min,Walker Kessler + Rudy Gobert,pts + ast,Under + Over,,motor + leitura,,,0.4407,0.4407,,True
+2026-12-16,combinada,lal-min,Rudy Gobert + Jaden McDaniels,ast + ast,Over + Over,,leitura + leitura,,,0.4377,0.4034,,True
+2026-12-16,combinada,lal-min,Walker Kessler + Matisse Thybulle,pts + fg3m,Under + Under,,motor + motor,,,0.4096,0.3848,,True
+2026-12-16,combinada,lal-min,Matisse Thybulle + Rudy Gobert,fg3m + ast,Under + Over,,motor + leitura,,,0.4014,0.4014,,True
+2026-12-16,combinada,lal-min,Jaden McDaniels + Jake LaRavia,ast + reb,Over + Over,,leitura + leitura,,,0.3873,0.3873,,True
+2026-12-16,combinada,lal-min,Walker Kessler + Jaden McDaniels,pts + ast,Under + Over,,motor + leitura,,,0.3867,0.3867,,True
+2026-12-16,combinada,lal-min,Matisse Thybulle + Jake LaRavia,fg3m + reb,Under + Over,,motor + leitura,,,0.3543,0.3854,,True
+2026-12-16,combinada,lal-min,Matisse Thybulle + Jaden McDaniels,fg3m + ast,Under + Over,,motor + leitura,,,0.3522,0.3522,,True
+2026-12-16,combinada,cle-orl,Jalen Suggs + Desmond Bane,ast + pts,Under + Under,,leitura + leitura,,,0.5176,0.483,,False
+2026-12-16,combinada,cle-orl,Jalen Suggs + Jalen Suggs,ast + pts,Under + Under,,leitura + leitura,,,0.4787,0.4655,,False
+2026-12-16,combinada,cle-orl,Meleek Thomas + Jalen Suggs,pts + ast,Under + Under,,motor + leitura,,,0.4402,0.4402,,False
+2026-12-16,combinada,cle-orl,Desmond Bane + Jalen Suggs,pts + pts,Under + Under,,leitura + leitura,,,0.4384,0.4575,,False
+2026-12-16,combinada,cle-orl,Meleek Thomas + Desmond Bane,pts + pts,Under + Under,,motor + leitura,,,0.4327,0.4327,,False
+2026-12-16,combinada,cle-orl,Meleek Thomas + Jalen Suggs,pts + pts,Under + Under,,motor + leitura,,,0.417,0.417,,True
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Mikal Bridges,pts + fg3m,Over + Over,,motor + motor,,,0.5145,0.3827,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Yves Missi,pts + reb,Under + Over,,motor + leitura,,,0.4909,0.4837,,False
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Yves Missi,pts + reb,Under + Over,,motor + leitura,,,0.4894,0.4823,,False
+2026-12-16,combinada,nyk-nop,Yves Missi + Saddiq Bey,reb + ast,Over + Over,,leitura + leitura,,,0.4865,0.4816,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Yves Missi,pts + reb,Over + Over,,motor + leitura,,,0.4772,0.4772,,False
+2026-12-16,combinada,nyk-nop,Landry Shamet + Yves Missi,fg3m + reb,Over + Over,,motor + leitura,,,0.4772,0.4772,,False
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Saddiq Bey,pts + ast,Under + Over,,motor + leitura,,,0.4472,0.4456,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Mikal Bridges,pts + pts,Under + Over,,motor + motor,,,0.4429,0.4429,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Landry Shamet,pts + fg3m,Under + Over,,motor + motor,,,0.4429,0.4429,,True
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Mikal Bridges,pts + pts,Under + Over,,motor + motor,,,0.4415,0.4415,,False
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Landry Shamet,pts + fg3m,Under + Over,,motor + motor,,,0.4415,0.4415,,True
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Saddiq Bey,pts + ast,Over + Over,,motor + leitura,,,0.4409,0.4409,,False
+2026-12-16,combinada,nyk-nop,Landry Shamet + Saddiq Bey,fg3m + ast,Over + Over,,motor + leitura,,,0.4409,0.4409,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Jeremiah Fears,pts + pts,Under + Under,,motor + motor,,,0.4348,0.4476,,True
+2026-12-16,combinada,nyk-nop,Jalen Brunson + Yves Missi,pts + reb,Under + Over,,leitura + leitura,,,0.4195,0.4195,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Yves Missi,fg3m + reb,Over + Over,,motor + leitura,,,0.418,0.418,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Saddiq Bey,pts + ast,Under + Over,,motor + leitura,,,0.4134,0.4469,,False
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Jalen Brunson,pts + pts,Under + Under,,motor + leitura,,,0.3893,0.3893,,True
+2026-12-16,combinada,nyk-nop,Landry Shamet + Jalen Brunson,fg3m + pts,Over + Under,,motor + leitura,,,0.389,0.384,,True
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Jalen Brunson,pts + pts,Under + Under,,motor + leitura,,,0.3881,0.3881,,True
+2026-12-16,combinada,nyk-nop,Saddiq Bey + Mikal Bridges,pts + fg3m,Under + Over,,motor + motor,,,0.3879,0.3879,,False
+2026-12-16,combinada,nyk-nop,Jalen Brunson + Saddiq Bey,pts + ast,Under + Over,,leitura + leitura,,,0.3875,0.3875,,False
+2026-12-16,combinada,nyk-nop,Jeremiah Fears + Mikal Bridges,pts + fg3m,Under + Over,,motor + motor,,,0.3868,0.3868,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Saddiq Bey,fg3m + ast,Over + Over,,motor + leitura,,,0.3862,0.3862,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Landry Shamet,pts + fg3m,Over + Over,,motor + motor,,,0.3762,0.4369,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Jalen Brunson,pts + pts,Over + Under,,motor + leitura,,,0.374,0.384,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Landry Shamet,fg3m + fg3m,Over + Over,,motor + motor,,,0.3499,0.3827,,False
+2026-12-16,combinada,nyk-nop,Mikal Bridges + Jalen Brunson,fg3m + pts,Over + Under,,motor + leitura,,,0.3489,0.3364,,False

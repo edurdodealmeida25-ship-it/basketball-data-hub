@@ -87,3 +87,11 @@ target_date,hyp,reading,n,value
 2026-12-14,H14,0 seleção(ões) de alta em ambiente reduzido; 0 acerto(s),0,
 2026-12-14,H15,em 0 de 5 seleções o ambiente desviou no mesmo sentido do resultado,5,0.0
 2026-12-14,H16,2 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 1 acerto(s),2,0.5
+2026-12-16,H9,1 dessas com alta apoiada em mais minutos (função/rotação); 1 acerto(s),1,1.0
+2026-12-16,H10,"ambiente explica 13% do desvio absoluto (minutos 34%, participação 53%)",4,0.1260164077594878
+2026-12-16,H11,volume e conversão do time explicam 26% do desvio; participação (proxy) 57%,3,0.2553166546039213
+2026-12-16,H12,0 seleção(ões) com minutos (±10% ou mais) e produção em sentidos opostos,9,0.0
+2026-12-16,H13,"12 retorno(s) à rotação com ≥ 10 min (fora do jogo anterior e de ≥ 3 dos últimos 5): Jalen Duren (DET), Jarace Walker (IND), LJ Cryer (GSW), Thomas Bryant (CLE), Craig Porter Jr. (CLE), Trey Murphy III (BKN), RJ Barrett (TOR), Dailyn Swain (CHI), Isaiah Collier (UTA), Clint Capela (HOU), Gary Trent Jr. (MIL), Jaylen Clark (MIN); efeito nos companheiros no bloco 4",12,12.0
+2026-12-16,H14,4 seleção(ões) de alta em ambiente reduzido; 2 acerto(s),4,0.5
+2026-12-16,H15,em 0 de 9 seleções o ambiente desviou no mesmo sentido do resultado,9,0.0
+2026-12-16,H16,5 seleção(ões) de alta com L5 ≥ 15% acima da temporada; 3 acerto(s),5,0.6

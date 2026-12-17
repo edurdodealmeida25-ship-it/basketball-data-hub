@@ -1,0 +1,78 @@
+{
+ "versao": "banca-portatil-0.1",
+ "sem_filtro_1u": {
+  "n": 20,
+  "apostado_u": 20.0,
+  "lucro_u": -1.14,
+  "roi": -0.057,
+  "clv_medio": -0.03,
+  "n_clv": 15
+ },
+ "com_filtro_1u": {
+  "n": 4,
+  "apostado_u": 4.0,
+  "lucro_u": 1.73,
+  "roi": 0.433,
+  "clv_medio": -0.01,
+  "n_clv": 4
+ },
+ "com_filtro_stake": {
+  "n": 4,
+  "apostado_u": 5.0,
+  "lucro_u": 1.48,
+  "roi": 0.296,
+  "clv_medio": -0.01,
+  "n_clv": 4
+ },
+ "cortadas_por_motivo_1u": {
+  "mercado contra": {
+   "n": 9,
+   "apostado_u": 9.0,
+   "lucro_u": 2.2,
+   "roi": 0.244,
+   "clv_medio": -0.023,
+   "n_clv": 6
+  },
+  "limite do jogo": {
+   "n": 0,
+   "apostado_u": 0.0,
+   "lucro_u": 0.0,
+   "roi": null,
+   "clv_medio": null,
+   "n_clv": 0
+  },
+  "exposição correlacionada": {
+   "n": 0,
+   "apostado_u": 0.0,
+   "lucro_u": 0.0,
+   "roi": null,
+   "clv_medio": null,
+   "n_clv": 0
+  },
+  "sem valor contra a odd justa": {
+   "n": 5,
+   "apostado_u": 5.0,
+   "lucro_u": -3.07,
+   "roi": -0.615,
+   "clv_medio": -0.045,
+   "n_clv": 4
+  },
+  "limite do dia": {
+   "n": 0,
+   "apostado_u": 0.0,
+   "lucro_u": 0.0,
+   "roi": null,
+   "clv_medio": null,
+   "n_clv": 0
+  },
+  "sem valor nem pelo modelo": {
+   "n": 2,
+   "apostado_u": 2.0,
+   "lucro_u": -2.0,
+   "roi": -1.0,
+   "clv_medio": -0.088,
+   "n_clv": 1
+  }
+ },
+ "data": "2026-12-16"
+}
