@@ -1,0 +1,12 @@
+player_id,team_id,status,observed_at,source,matchup,player
+1643418,1610612747,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Carr, Cameron"
+1629029,1610612747,available,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Doncic, Luka"
+1629656,1610612747,available,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Grimes, Quentin"
+1642355,1610612747,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"James, Bronny"
+1642866,1610612750,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Beringer, Joan"
+1641740,1610612750,available,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Clark, Jaylen"
+1628978,1610612750,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"DiVincenzo, Donte"
+1630162,1610612750,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Edwards, Anthony"
+1630538,1610612750,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Hyland, Bones"
+1630545,1610612750,out,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Shannon Jr, Terrence"
+1642911,1610612750,available,2026-12-17T02:00:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_09_00PM.pdf,LAL@MIN,"Zikarsky, Rocco"
