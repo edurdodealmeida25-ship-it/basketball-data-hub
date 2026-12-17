@@ -78,7 +78,9 @@ if __name__=='__main__':
             if not d.get('next_cursor'):break
             params['cursor']=d['next_cursor']
         # Conference 17/12/2026: reserve remaining calls for missing totals.
-        conference=1797537600-3600 <= t < 1797537600
+        conference=(1797537600-3600 <= t < 1797537600 or
+                    (os.getenv("GITHUB_EVENT_NAME")=="workflow_dispatch" and
+                     1797537600-7800 <= t < 1797537600-6600))
         if conference:
             fixtures={str(e['event_id']):e for e in events
                       if e['league']=='UEFA Conference League' and int(e['start_time'])==1797537600}
