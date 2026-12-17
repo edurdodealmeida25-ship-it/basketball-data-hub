@@ -96,6 +96,8 @@ def conferir():
     if faltam:
         print(f"::warning::{faltam} pares atleta-jogo sem captura válida, incluindo {ausentes} jogos inteiros.")
     from agenda import resumo
+    from agenda import previa_resumo
+    msg+="\n\n"+previa_resumo(agora)
     msg+="\n\n"+resumo(recentes,agora)
     print(msg)
     Path('resultado/minutos.md').write_text('## Risco de minutos · janela de retenção de 90 dias\n'+msg+'\n')

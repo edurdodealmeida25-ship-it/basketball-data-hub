@@ -14,3 +14,15 @@ class Agenda(unittest.TestCase):
         self.assertEqual(teste([r.assign(generated_at_utc=t)]),teste([]))
         self.assertEqual(teste([r.assign(game_id='b')]),teste([]))
         self.assertEqual(teste([],t),(0,0,[],0))
+
+    def test_previa(self):
+        from agenda import comparar_previa
+        t=pd.Timestamp('2026-12-19T01:00Z')
+        p=pd.DataFrame(dict(game_id=['a','b'],start_utc=t))
+        s=pd.DataFrame(dict(game_id=['a'],mode=['T60'],due_utc=t-pd.Timedelta(hours=1)))
+        def medir(x,agora=t+pd.Timedelta(hours=1)):
+            return comparar_previa(p,x,t-pd.Timedelta(days=1),agora)
+        self.assertEqual(medir(s,t),(0,[],[]))
+        self.assertEqual(medir(s),(4,[('a','T30'),('b','T60'),('b','T30')],[]))
+        self.assertEqual(medir(s.assign(due_utc=t)),(2,[('b','T60'),('b','T30')],['a']))
+        self.assertEqual(len(medir(s.iloc[:0])[1]),4)
