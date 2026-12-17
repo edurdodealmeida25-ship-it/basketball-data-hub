@@ -1,0 +1,24 @@
+name: BDH - preços futebol
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-full
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /fut_price.py
+      - run: python3 fut_price.py
+        env:
+          ODDS_API_NET_KEY: ${{ secrets.ODDS_API_NET_KEY }}
+          NBA_RECEIVER_PUBLIC: '947ba30b058fe36b6a51f2a4c22c69bd61e9ad84b76efbc01f1b95b4eeb25410'
+          GH_TOKEN: ${{ github.token }}
