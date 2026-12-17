@@ -1,6 +1,9 @@
 name: BDH - preços futebol
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '55 7,12,17,19 * * *'
+      timezone: America/Sao_Paulo
 permissions:
   contents: write
 concurrency:

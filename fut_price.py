@@ -41,7 +41,7 @@ def ledger(final=False):
         if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
             print('Budget or UTC rollover guard')
             raise SystemExit(0)
-        if any(r[2]=='FUT_PRICE' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<90 for r in rows):
+        if any(r[2]=='FUT_PRICE' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<1200 for r in rows):
             print('Recent batch')
             raise SystemExit(0)
         rows.append([stamp,run,'FUT_PRICE','reserved',limit,0,0,0])
@@ -84,17 +84,12 @@ if __name__=='__main__':
             d=get('events/'+eid+'/odds/snapshot',price_fields='all',bookmakers='betano,bet365,pinnacle')
             if not d['complete']:continue
             rows=[]
-            kinds=set()
             for i in d['items']:
                 if i['period']!='full time' or i.get('is_available') is not True or i['bookmaker'] in (d.get('stale_bookmakers') or []):continue
                 require(str(i['event_id'])==eid)
                 if i.get('line') is None:continue
-                kinds.add((i['bet_type'],i['metric'],i.get('side')))
                 if 'total' in i['bet_type'] or 'over' in i['bet_type']:
                     rows.append([i.get(k) for k in ('bookmaker','bet_type','metric','side','line','selection_name','selection_key','odds')])
-            if not games:
-                print('Tipos',sorted(map(str,kinds))[:40])
-                print('Estrutura',[r[1:4]+[str(r[5])[:24],str(r[6])[:40]] for r in rows[:2]])
             if rows:games.append(dict(event={k:e[k] for k in ('event_id','league','start_time','home_team','away_team')},rows=rows,at=now().isoformat()))
         print('Jogos',len(games),'consultas',calls)
         if games:
