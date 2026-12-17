@@ -1,0 +1,40 @@
+{
+ "mode": "T30",
+ "target_date": "2026-12-17",
+ "generated_at_utc": "2026-12-17T23:18:27.113827+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "393ce204cb0bdb05b96f9706b6948d9552e138a4",
+ "projection_run_id": "20261217T231825Z_2cd5646e",
+ "rec_dir": "records/prospective/2026-12-17/20261217T231747Z",
+ "games_in_calendar": 3,
+ "games_selected": 2,
+ "reports": [
+  {
+   "game_id": "espn:401910130",
+   "matchup": "POR@IND",
+   "start_utc": "2026-12-18T00:00:00+00:00",
+   "start_sp": "2026-12-17 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-17_POR-IND_espn401910130_T30_20261217T231827Z.html",
+   "sha256": "9b1e275710414b7662c64504ba7f8dffdc39f5114bd74797f9610fe6c6f2a54a",
+   "players": 27,
+   "generated_at_utc": "2026-12-17T23:18:27.423855+00:00",
+   "minutes_before_tip": 41.5
+  },
+  {
+   "game_id": "espn:401910131",
+   "matchup": "DAL@PHI",
+   "start_utc": "2026-12-18T00:00:00+00:00",
+   "start_sp": "2026-12-17 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-17_DAL-PHI_espn401910131_T30_20261217T231827Z.html",
+   "sha256": "9887f1cdf4695f0b4bf369c5e08c07be1500ba960c642400f725056d462a8db9",
+   "players": 26,
+   "generated_at_utc": "2026-12-17T23:18:27.728984+00:00",
+   "minutes_before_tip": 41.5
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-17 18:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/50181234623"
+}
