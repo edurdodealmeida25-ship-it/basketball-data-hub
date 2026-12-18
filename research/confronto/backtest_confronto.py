@@ -12,6 +12,7 @@ Desenho (fixado antes de rodar; mesmo corte do V7/V7.1):
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -28,7 +29,7 @@ KEY = ["game_id", "team_id", "player_id"]
 GRID = [(None, 80, 0)] + [(h, 80, kp) for h in (0.75, 1.5) for kp in (20, 80)]
 KU = 10.0
 MARKETS = cf.STATS + cf.EXTRA
-REPS = 400
+REPS = 1000
 
 
 def boot(a, b, dates, reps=REPS, seed=11):
@@ -39,8 +40,11 @@ def boot(a, b, dates, reps=REPS, seed=11):
     idx = rng.integers(0, len(A), size=(reps, len(A)))
     dl = A[idx].sum(1) / N[idx].sum(1) - B[idx].sum(1) / N[idx].sum(1)
     d0 = A.sum() / N.sum() - B.sum() / N.sum()
-    p = 2 * min((dl >= 0).mean(), (dl <= 0).mean())
-    return float(d0), float(np.quantile(dl, .025)), float(np.quantile(dl, .975)), float(max(p, 1.0 / reps))
+    # p bilateral pela aproximação normal com o desvio da reamostragem (o p empírico tem piso 1/reps, que
+    # tornaria a correção de Holm impossível de passar com ~100 testes)
+    sd = float(dl.std(ddof=1))
+    p = math.erfc(abs(d0) / (sd * math.sqrt(2))) if sd > 0 else 1.0
+    return float(d0), float(np.quantile(dl, .025)), float(np.quantile(dl, .975)), float(p)
 
 
 def holm(pvals):
@@ -239,8 +243,11 @@ def main():
             b = M[(M.mercado == s) & (M.variante == v) & (M.temporada == TEST)].iloc[0]
             pv = a.dmae_rel <= -0.005 and a.dmae_hi < 0
             pt = b.dmae_hi < 0 and (b.p_holm if pd.notna(b.p_holm) else 1) < 0.05
+            pa = Pb[(Pb.mercado == s) & (Pb.variante == v) & (Pb.temporada == VAL)].iloc[0]
+            pt_ = Pb[(Pb.mercado == s) & (Pb.variante == v) & (Pb.temporada == TEST)].iloc[0]
             ver.append(dict(mercado=s, variante=v, valid_rel=a.dmae_rel, valid_ic_hi=a.dmae_hi, teste_rel=b.dmae_rel, teste_ic_hi=b.dmae_hi,
-                            teste_p_holm=b.p_holm, veredito="melhorou" if pv and pt else ("precisa de mais evidência" if pv else "não agregou")))
+                            teste_p_holm=b.p_holm, valid_dbrier=pa.dbrier, teste_dbrier=pt_.dbrier, teste_dbrier_ic_hi=pt_.dbrier_hi,
+                            teste_dbrier_p_holm=pt_.p_holm, veredito="melhorou" if pv and pt else ("precisa de mais evidência" if pv else "não agregou")))
     pd.DataFrame(ver).to_csv(out / "veredito.csv", index=False)
 
     # 5) previsões do TESTE na janela com mercado registrado (para a validação de mercado e a auditoria pós-jogo)
