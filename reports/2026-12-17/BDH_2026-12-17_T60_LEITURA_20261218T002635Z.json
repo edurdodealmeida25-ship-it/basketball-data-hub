@@ -1,0 +1,885 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-18T00:26:59+00:00",
+ "pagina": "BDH_2026-12-17_T60_ENXUTO_20261218T002635Z.html",
+ "itens": [
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Nickeil Alexander-Walker",
+   "pid": 1629638,
+   "time": "ATL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 23.5,
+   "origem": "motor",
+   "chance": 64.1,
+   "odd": "1,57",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 17,8 pontos por jogo, contra 20,3 na temporada — origem: volume; FGA 16,4 → 14,2, FTA 4,4 → 5,2, TS% 55% → 54%.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+1,5 arremessos, +0,2 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 19,7 com folga de 16% para a linha."
+   ],
+   "contra": [
+    "Contra DEN: bateu em só 1 de 3 confrontos recentes.",
+    "Concessão coletiva: DEN é o 9º que mais cede em pontos.",
+    "Redistribuição: +2,6 pontos com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.35,
+       "fga": -1.27,
+       "fg3a": -2.27,
+       "fta": -0.16,
+       "m": -2.45
+      },
+      "ajustado": {
+       "mins": -0.0,
+       "fga": -0.0,
+       "fg3a": -0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.48,
+       "fga": 3.64,
+       "fg3a": 3.74,
+       "fta": -0.73,
+       "m": 6.51
+      },
+      "ajustado": {
+       "mins": 0.19,
+       "fga": 1.46,
+       "fg3a": 1.5,
+       "fta": -0.29,
+       "m": 2.6
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.2,
+    "delta_fga": 1.5,
+    "delta_metrica": 2.6,
+    "projecao_original": 19.7,
+    "projecao_redistribuida": 22.3,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.2,
+    "chance_original": 0.641,
+    "chance_redistribuida": 0.509,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,2 min e +1,5 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de pontos 19,7 → 22,3 (+2,6); chance na linha 64% → 51%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Onyeka Okongwu",
+   "pid": 1630168,
+   "time": "ATL",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 66.6,
+   "odd": "1,51",
+   "forca": "fraca",
+   "pontos": 1.5,
+   "tese": [
+    "Titular com 30 min projetados; nas últimas 5 atuações faz 6,2 rebotes por jogo, contra 7,9 na temporada — origem: volume; rebotes por 36 min 9,2 → 7,5, % dos rebotes do time 17% → 14%.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+0,1 arremessos, +0,3 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra DEN: bateu em 3 de 3 confrontos recentes."
+   ],
+   "contra": [
+    "Redistribuição: +1,1 rebotes com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.88,
+       "fga": 0.76,
+       "fg3a": 1.73,
+       "fta": -0.61,
+       "m": -0.6
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.77,
+       "fga": 0.15,
+       "fg3a": -0.61,
+       "fta": 0.11,
+       "m": 2.82
+      },
+      "ajustado": {
+       "mins": 0.31,
+       "fga": 0.06,
+       "fg3a": -0.24,
+       "fta": 0.04,
+       "m": 1.13
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": 0.1,
+    "delta_metrica": 1.13,
+    "projecao_original": 7.7,
+    "projecao_redistribuida": 8.8,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 30.3,
+    "chance_original": 0.666,
+    "chance_redistribuida": 0.534,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,3 min e +0,1 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de rebotes 7,7 → 8,8 (+1,1); chance na linha 67% → 53%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Kingston Flemings",
+   "pid": 1643412,
+   "time": "ATL",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 55.8,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 7,8 assistências por jogo, contra 5,0 na temporada, em 31 min (temporada 25) — origem: combinada (minutos + taxa por minuto); minutos 25 → 31, assistências por 36 min 7,4 → 9,1, FG% dos companheiros 45% → 45%.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: DEN é o 2º que mais cede em assistências.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Projeção 5,6 colada na linha 5,5 (folga 2%)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 9,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.05,
+       "fga": 1.61,
+       "fg3a": 0.03,
+       "fta": 1.31,
+       "m": 2.25
+      },
+      "ajustado": {
+       "mins": 0.45,
+       "fga": 0.1,
+       "fg3a": 0.0,
+       "fta": 0.08,
+       "m": 0.14
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.1
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.17,
+       "fga": 3.67,
+       "fg3a": 0.28,
+       "fta": -0.94,
+       "m": 0.33
+      },
+      "ajustado": {
+       "mins": 1.07,
+       "fga": 1.24,
+       "fg3a": 0.09,
+       "fta": -0.32,
+       "m": 0.11
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.5,
+    "delta_fga": 1.3,
+    "delta_metrica": 0.25,
+    "projecao_original": 5.6,
+    "projecao_redistribuida": 5.8,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 30.5,
+    "chance_original": 0.558,
+    "chance_redistribuida": 0.594,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +1,5 min e +1,3 arremessos por jogo para ele (9 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 5,6 → 5,8 (+0,2); chance na linha 56% → 59%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Dyson Daniels",
+   "pid": 1630700,
+   "time": "ATL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 11.5,
+   "origem": "leitura",
+   "chance": 64.0,
+   "odd": "1,87",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 11,5 contra projeção 9,1 do motor (21% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 9,1 com folga de 21% para a linha.",
+    "Zonas (proxy ESPN): 40% dos arremessos dele em zonas onde DEN restringe."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.12,
+       "fga": -0.9,
+       "fg3a": 0.97,
+       "fta": 0.08,
+       "m": -0.32
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": -0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.12,
+       "fga": 1.11,
+       "fg3a": -0.17,
+       "fta": -0.51,
+       "m": -1.02
+      },
+      "ajustado": {
+       "mins": 0.05,
+       "fga": 0.44,
+       "fg3a": -0.07,
+       "fta": -0.2,
+       "m": -0.41
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.1,
+    "delta_fga": 0.4,
+    "delta_metrica": -0.41,
+    "projecao_original": 9.1,
+    "projecao_redistribuida": 8.7,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 33.0,
+    "chance_original": 0.64,
+    "chance_redistribuida": 0.666,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,1 min e +0,4 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de pontos 9,1 → 8,7 (−0,4); chance na linha 64% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Trevon Brazile",
+   "pid": 1642350,
+   "time": "DEN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "leitura",
+   "chance": 83.1,
+   "odd": "1,74",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 18 min projetados; linha principal das casas 6,5 contra projeção 3,9 do motor (40% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 3,9 com folga de 40% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "atl-den",
+   "sigla": "ATL@DEN",
+   "jogador": "Dyson Daniels",
+   "pid": 1630700,
+   "time": "ATL",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 7.5,
+   "origem": "leitura",
+   "chance": 75.9,
+   "odd": "1,70",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 7,5 contra projeção 5,9 do motor (21% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: DEN favorito por 4,5 pontos no handicap; ritmo esperado acima da média da liga (101,4 posses).",
+    "Com CJ McCollum, Jalen Johnson fora, o volume dele muda (+0,4 arremessos, +0,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 5,9 com folga de 21% para a linha."
+   ],
+   "contra": [
+    "Redistribuição: +1,4 assistências com CJ McCollum, Jalen Johnson fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "CJ McCollum",
+      "jogos_sem": 11,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.12,
+       "fga": -0.9,
+       "fg3a": 0.97,
+       "fta": 0.08,
+       "m": 0.34
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": -0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     },
+     {
+      "jogador": "Jalen Johnson",
+      "jogos_sem": 4,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.12,
+       "fga": 1.11,
+       "fg3a": -0.17,
+       "fta": -0.51,
+       "m": 3.61
+      },
+      "ajustado": {
+       "mins": 0.05,
+       "fga": 0.44,
+       "fg3a": -0.07,
+       "fta": -0.2,
+       "m": 1.44
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.1,
+    "delta_fga": 0.4,
+    "delta_metrica": 1.44,
+    "projecao_original": 5.9,
+    "projecao_redistribuida": 7.3,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 33.0,
+    "chance_original": 0.759,
+    "chance_redistribuida": 0.579,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com CJ McCollum, Jalen Johnson fora: +0,1 min e +0,4 arremessos por jogo para ele (11 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de assistências 5,9 → 7,3 (+1,4); chance na linha 76% → 58%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Trevon Brazile",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.831,
+     "origem": "leitura",
+     "pid": 1642350
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.759,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.6307,
+   "chance_conjunta": 0.6307,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Trevon Brazile",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.831,
+     "origem": "leitura",
+     "pid": 1642350
+    }
+   ],
+   "chance_independente": 0.5534,
+   "chance_conjunta": 0.5534,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.759,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.5055,
+   "chance_conjunta": 0.5375,
+   "n_juntos": 95
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Trevon Brazile",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.831,
+     "origem": "leitura",
+     "pid": 1642350
+    }
+   ],
+   "chance_independente": 0.5327,
+   "chance_conjunta": 0.5327,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 11.5,
+     "chance": 0.64,
+     "origem": "leitura",
+     "pid": 1630700
+    },
+    {
+     "jogador": "Trevon Brazile",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.831,
+     "origem": "leitura",
+     "pid": 1642350
+    }
+   ],
+   "chance_independente": 0.5318,
+   "chance_conjunta": 0.5318,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.759,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.4865,
+   "chance_conjunta": 0.5224,
+   "n_juntos": 98
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 11.5,
+     "chance": 0.64,
+     "origem": "leitura",
+     "pid": 1630700
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.759,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.4858,
+   "chance_conjunta": 0.4922,
+   "n_juntos": 101
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    },
+    {
+     "jogador": "Trevon Brazile",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.831,
+     "origem": "leitura",
+     "pid": 1642350
+    }
+   ],
+   "chance_independente": 0.4637,
+   "chance_conjunta": 0.4637,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 11.5,
+     "chance": 0.64,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.4102,
+   "chance_conjunta": 0.4443,
+   "n_juntos": 98
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    }
+   ],
+   "chance_independente": 0.4269,
+   "chance_conjunta": 0.4182,
+   "n_juntos": 96
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3716,
+   "chance_conjunta": 0.4084,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Onyeka Okongwu",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.6659999999999999,
+     "origem": "motor",
+     "pid": 1630168
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 11.5,
+     "chance": 0.64,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.4262,
+   "chance_conjunta": 0.4068,
+   "n_juntos": 95
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 7.5,
+     "chance": 0.759,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.4235,
+   "chance_conjunta": 0.3845,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Nickeil Alexander-Walker",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 23.5,
+     "chance": 0.6409999999999999,
+     "origem": "motor",
+     "pid": 1629638
+    },
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    }
+   ],
+   "chance_independente": 0.3577,
+   "chance_conjunta": 0.3348,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "atl-den",
+   "pernas": [
+    {
+     "jogador": "Kingston Flemings",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.5579999999999999,
+     "origem": "motor",
+     "pid": 1643412
+    },
+    {
+     "jogador": "Dyson Daniels",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 11.5,
+     "chance": 0.64,
+     "origem": "leitura",
+     "pid": 1630700
+    }
+   ],
+   "chance_independente": 0.3571,
+   "chance_conjunta": 0.3343,
+   "n_juntos": 21
+  }
+ ]
+}
