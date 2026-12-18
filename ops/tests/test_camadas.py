@@ -35,13 +35,13 @@ def _base(n=40):
     return pd.DataFrame(rows)
 
 
-def _rec(tmp, with_out=True):
+def _rec(tmp, with_out=True, escala=3, v3_min=34.0):
     rec = tmp / "rec"
     rec.mkdir()
     pd.DataFrame([dict(game_id="espn:9", home_team_id=B, away_team_id=A, start_utc="2026-12-14T00:30:00+00:00", fixture_source="ESPN")]).to_csv(rec / "fixtures.csv", index=False)
     rows = []
     for pid, tid, oid, v3 in ((STAR, A, B, 29.0), (MATE, A, B, 12.0), (OPP1, B, A, 15.0)):
-        r = dict(game_id="espn:9", player_id=pid, team_id=tid, opp_team_id=oid, status="unverified", v3_min=34.0, record_type="prospective_shadow")
+        r = dict(game_id="espn:9", player_id=pid, team_id=tid, opp_team_id=oid, status="unverified", v3_min=v3_min, record_type="prospective_shadow")
         for m, v in (("pts", v3), ("reb", 5.0), ("ast", 4.0), ("fg3m", 2.0)):
             r.update({f"v3_{m}": v, f"dec_med_{m}": v, f"p10_{m}": v - 6, f"p90_{m}": v + 6})
         rows.append(r)
@@ -52,21 +52,21 @@ def _rec(tmp, with_out=True):
     lines = (np.arange(0, 61) + 0.5).tolist()
     dist = []
     for pid, v3 in ((STAR, 29.0), (MATE, 12.0), (OPP1, 15.0)):
-        po = [float(1 / (1 + np.exp((L - v3) / 3))) for L in lines]
+        po = [float(1 / (1 + np.exp((L - v3) / escala))) for L in lines]
         dist.append(dict(game_id="espn:9", player_id=pid, metric="pts", method="empirica_por_faixa", lines=json.dumps(lines), p_over=json.dumps(po), matches_record=True))
     pd.DataFrame(dist).to_csv(tmp / "dist.csv", index=False)
     return rec
 
 
-def _raw(tmp):
+def _raw(tmp, over=(1.83, 1.80), linha="25.5"):
     def am(dec):
         return f"+{round((dec - 1) * 100)}" if dec >= 2 else f"-{round(100 / (dec - 1))}"
     ev = dict(eventID="e1", status=dict(startsAt="2026-12-14T00:30:00Z"), teams=dict(home=dict(names=dict(short="BOS")), away=dict(names=dict(short="ATL"))),
               players={"P1": dict(name="Estrela Um")},
               odds={"o1": dict(betTypeID="ou", periodID="game", statID="points", sideID="over", statEntityID="P1", opposingOddID="u1",
-                               bookOverUnder="25.5", bookOdds=am(1.80), byBookmaker=dict(fanduel=dict(overUnder="25.5", odds=am(1.83)), draftkings=dict(overUnder="25.5", odds=am(1.80)))),
+                               bookOverUnder=linha, bookOdds=am(over[1]), byBookmaker=dict(fanduel=dict(overUnder=linha, odds=am(over[0])), draftkings=dict(overUnder=linha, odds=am(over[1])))),
                     "u1": dict(betTypeID="ou", periodID="game", statID="points", sideID="under", statEntityID="P1", opposingOddID="o1",
-                               bookOverUnder="25.5", bookOdds=am(1.95), byBookmaker=dict(fanduel=dict(overUnder="25.5", odds=am(1.95)), draftkings=dict(overUnder="25.5", odds=am(1.98)))),
+                               bookOverUnder=linha, bookOdds=am(1.95), byBookmaker=dict(fanduel=dict(overUnder=linha, odds=am(1.95)), draftkings=dict(overUnder=linha, odds=am(1.98)))),
                     "points-home-game-sp-home": dict(bookSpread="-6.5")})
     f = tmp / "raw.json"
     f.write_text(json.dumps(dict(fetched_at_utc="2026-12-12T10:33:00+00:00", data=[ev])))
@@ -101,14 +101,61 @@ def test_radar_sem_odd_da_casa_e_sem_oficial(tmp_path):
 
 
 def test_previa_com_linha_da_casa(tmp_path):
-    rec = _rec(tmp_path)
+    rec = _rec(tmp_path, escala=6)   # chance ~64% em 25,5: odd mínima ~1,56, a casa paga 1,83
     page, regf, D = CM.gerar("previa", DATE, rec, tmp_path / "dist.csv", None, None, tmp_path / "out", raw=str(_raw(tmp_path)),
                              now=NOW, names=NAMES, p=_base())
     assert page.name.startswith(f"BDH_{DATE}_PREVIA_ENXUTO_")
     pk = next(pk for g in D["games"] for pk in g["picks"] if pk["n"] == "Estrela Um" and pk["m"] == "pts")
     assert pk["origem"] == "previa" and pk["linha_fonte"] == "casa" and pk["line"] == 25.5
     assert pk["odd_casa"] == 1.83 and pk["casa"] == "fanduel"
+    assert pk["odd_min"] >= 1.50 and pk["odd_casa"] >= pk["odd_min"]
+    assert "1,50" in D["meta"]["camadas"]["nota"]
     assert "Handicap" in D["games"][0]["head"]["godds"]
+
+
+def _picks_previa(tmp_path, **kw):
+    raw = kw.pop("raw", "padrao")
+    rec = _rec(tmp_path, **kw)
+    raw = str(_raw(tmp_path)) if raw == "padrao" else raw
+    _, regf, D = CM.gerar("previa", DATE, rec, tmp_path / "dist.csv", None, None, tmp_path / "out", raw=raw, now=NOW, names=NAMES, p=_base())
+    return [pk for g in D["games"] for pk in g["picks"] if pk["n"] == "Estrela Um" and pk["m"] == "pts"], json.loads(regf.read_text())
+
+
+def test_previa_corta_odd_minima_abaixo_de_150(tmp_path):
+    # escala 3: chance ~76% em 25,5, odd mínima ~1,32 (passava pelo piso antigo de 1,30; o radar segue com ele)
+    assert _picks_previa(tmp_path, escala=3)[0] == []
+
+
+def test_previa_corta_casa_abaixo_da_odd_minima(tmp_path):
+    rec = _rec(tmp_path, escala=6)
+    raw = _raw(tmp_path, over=(1.52, 1.50))   # a casa paga 1,52, abaixo da odd mínima ~1,56 do motor
+    _, regf, D = CM.gerar("previa", DATE, rec, tmp_path / "dist.csv", None, None, tmp_path / "out", raw=str(raw), now=NOW, names=NAMES, p=_base())
+    assert not [pk for g in D["games"] for pk in g["picks"] if pk["n"] == "Estrela Um" and pk["m"] == "pts"]
+
+
+def test_previa_sem_linha_da_casa_nao_tem_candidata(tmp_path):
+    # consulta sem a linha do jogador: na prévia não entra a linha de referência do motor
+    picks, reg = _picks_previa(tmp_path, escala=6, raw=None)
+    assert picks == [] and reg["itens"] == []
+
+
+def test_previa_corta_menos_de_20_minutos(tmp_path):
+    assert _picks_previa(tmp_path, escala=6, v3_min=18.0)[0] == []
+
+
+def test_previa_corta_minutos_ausentes(tmp_path):
+    assert _picks_previa(tmp_path, escala=6, v3_min=float("nan"))[0] == []
+
+
+def test_previa_aceita_20_minutos(tmp_path):
+    assert _picks_previa(tmp_path, escala=6, v3_min=20.0)[0]
+
+
+def test_radar_segue_sem_odd_e_com_piso_antigo(tmp_path):
+    rec = _rec(tmp_path, escala=3, v3_min=18.0)
+    _, _, D = CM.gerar("radar", DATE, rec, tmp_path / "dist.csv", None, None, tmp_path / "out", now=NOW, names=NAMES, p=_base())
+    pk = next(pk for g in D["games"] for pk in g["picks"] if pk["n"] == "Estrela Um" and pk["m"] == "pts")
+    assert pk["odd_casa"] is None and pk["odd_min"] < 1.50
 
 
 def test_boletim_da_data_e_desfalque_conhecido(tmp_path):

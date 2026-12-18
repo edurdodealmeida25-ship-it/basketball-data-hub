@@ -1,5 +1,5 @@
 {
-  "versao": "camadas-1 (2026-12-12)",
+  "versao": "camadas-2 (2026-12-18)",
   "nota": "Radar (D+2) e prévia (D+1) para o site FDH (pedido do Eduardo de 12/12). Limiares registrados antes da primeira edição; não mudam com os mesmos dados. Nada aqui altera V3, V7.1, chances oficiais, seleções, banca, stakes ou a múltipla oficial. Candidatas não são seleção oficial.",
   "camadas": {"radar": 2, "previa": 1},
   "linha_referencia": {
@@ -12,6 +12,7 @@
     "mpg_min_mostrar": 10,
     "regra": "Boletim oficial da própria data, quando já existe (último antes do início). Sem ele: jogadores FORA no último boletim publicado para o time ficam fora (desfalque conhecido); dúvidas antigas não contam."
   },
+  "previa_filtro": {"nota": "Só na prévia D+1 (Eduardo, 18/12): candidata só com linha da casa, a casa pagando pelo menos 1,50 e a odd mínima do motor na mesma linha e lado, odd mínima do motor de pelo menos 1,50 e 20 min projetados ou mais. O radar D+2 segue sem odds.", "odd_min_piso": 1.50, "minutos_min": 20, "exige_linha_da_casa": true},
   "previa_odds": {"consultas_max_por_dia": 1, "reserva_mensal_objetos": 150, "idade_max_horas": 30},
   "auditoria": {"folga_manteve": 0.0}
 }

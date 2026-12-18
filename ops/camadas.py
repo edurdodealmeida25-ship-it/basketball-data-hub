@@ -4,7 +4,9 @@ Cada dia mostra só o que pode mostrar com honestidade:
   radar  D+2: jogos, projeções de minutos e estatísticas (V3 e V7.1 congelados), desfalques conhecidos e candidatas pela leitura
               esportiva (força moderada ou forte). Sem odds: odd e odd_min vêm da linha de referência do motor; a odd da casa fica null.
   prévia D+1: o mesmo, com o boletim da data quando já existe e a linha da casa onde já existir (no máximo 1 consulta por dia,
-              dentro do orçamento da SportsGameOdds). Sem linha, a odd da casa fica null e a candidata continua pela leitura.
+              dentro do orçamento da SportsGameOdds). Desde 18/12 (Eduardo, camadas-2) a candidata da prévia só fica com linha da
+              casa, com a casa pagando pelo menos 1,50 e a odd mínima do motor na mesma linha e lado, odd mínima do motor de pelo
+              menos 1,50 e 20 min projetados ou mais (ops/camadas.json, previa_filtro). Sem linha da casa, não há candidata.
   decisão D0: a edição de hoje, sem mudança (só ganha meta.camada = "decisao").
 
 Radar e prévia NÃO têm seleção oficial, banca, stakes nem múltipla. Candidatas levam origem "radar" ou "previa".
@@ -317,6 +319,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
     fx2["start_utc"] = pd.to_datetime(fx2.start_utc, utc=True)
     search = MD.search_data(proj, dist, nm, abbr, fx2)
     C = CFG["candidatas"]
+    F = CFG["previa_filtro"] if camada == "previa" else None   # regra de 18/12: só a prévia (o radar D+2 não tem odds)
+    piso_motor = max(C["odd_motor_min"], F["odd_min_piso"]) if F else C["odd_motor_min"]
     order = ["fraca", "moderada", "forte"]
     franks = {m: defense_rank(ctx.p, season, m, LT.COMP[m]) for m in C["metricas"]}
     gen = now.astimezone(SP)
@@ -352,7 +356,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                 html = MD.game_odds_html(ev, A, H, fetched) or ""
                 godds = re.sub(r"<[^>]+>", "", html)
         ctx_txt = [f"{ROT[camada]} {DN[camada]}: projeções do motor congelado com a base até a véspera de hoje; "
-                   + ("linhas das casas onde já existem (consulta única do dia)." if camada == "previa" else "sem odds (nenhuma consulta)."),
+                   + ("linhas das casas onde já existem (consulta única do dia); candidata só onde a casa paga 1,50 e a odd mínima do motor, com 20 min ou mais."
+                      if camada == "previa" else "sem odds (nenhuma consulta)."),
                    "Descanso e sequência de jogos são calculados sem os jogos que acontecem antes desta data; o D0 confirma."]
         G = dict(id=f"{A.lower()}-{H.lower()}", away=A, home=H, tip=g.start_utc.tz_convert(SP).strftime("%Hh%M"),
                  head=dict(teams=teams_, godds=godds, h2h=team_h2h(tt, a, h, abbr), absences=absences, ctx=ctx_txt),
@@ -363,6 +368,9 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
             tid, oid = ctx.ab2id.get(s["t"]), ctx.ab2id.get(s["o"])
             pid = ctx.pid(s["n"], s["t"])
             if not pid or status.get(pid) in ("out", "doubtful"):
+                continue
+            mn = s.get("mn")
+            if F and not (mn is not None and mn >= F["minutos_min"]):   # prévia: 20 min projetados ou mais (sem minutos ou NaN, fora)
                 continue
             hist = ctx.pc[ctx.pc.player_id == pid].sort_values("game_date")
             if len(hist) < CFG["linha_referencia"]["min_jogos_temporada"]:
@@ -386,6 +394,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                         L = float(o.groupby("line").book.nunique().sort_values().index[-1])
                         fonte = "casa"
                 if L is None:
+                    if F and F["exige_linha_da_casa"]:   # prévia: sem linha da casa, sem candidata
+                        continue
                     L = ref_line(hist[comp].sum(axis=1), vals)
                 side = "Over" if v3 > L else "Under"
                 folga = abs(v3 - L) / max(L, 0.5)
@@ -396,13 +406,15 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
                     continue
                 po = LT.interp_over(mv.get("lad"), L)
                 ch = None if po is None else (po if side == "Over" else 1 - po)
-                if not ch or ch < C["chance_min"] or 1 / ch < C["odd_motor_min"]:   # odd ≥ 1,30 como a regra A1 (corta linhas que a casa não oferece, ex.: Under 0,5 de quem não arremessa)
+                if not ch or ch < C["chance_min"] or 1 / ch < piso_motor:   # radar: odd ≥ 1,30 como a regra A1; prévia: 1,50 (18/12)
                     continue
                 if fonte == "casa":
                     ob = o[(o.line == L) & (o.side == side)]
                     if len(ob):
                         best = ob.sort_values("odd").iloc[-1]
                         odd_casa, casa, coleta = round(float(best.odd), 2), str(best.book), str(best.fetched)
+                if F and (odd_casa is None or odd_casa < max(F["odd_min_piso"], float(np.ceil(100 / ch) / 100))):
+                    continue   # prévia: a casa precisa pagar 1,50 e a odd mínima do motor na mesma linha e lado
                 opp = [abbr.get(int(x), "") for x in rec10.opp_team_id]
                 hh = ctx.p[(ctx.p.player_id == pid) & (ctx.p.opp_team_id == oid) & (ctx.p.mins > 0)].sort_values("game_date").tail(3)
                 h2h = [[float(v), f"{d:%m/%y}", bool((v > L) if side == "Over" else (v < L))] for v, d in zip(hh[comp].sum(axis=1), hh.game_date)][::-1]
@@ -447,7 +459,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
              meta=dict(date=br(date), gen=gen.strftime("%Hh%M"), kind=kind, camada=camada, data_jogo=date, aviso=AVISO,
                        camadas=dict(versao=CFG["versao"], gerada_utc=now.isoformat(timespec="seconds"), base_ate=str(ctx.p.game_date.max().date()),
                                     linhas=("consulta única do dia: " + Path(raw).name) if raw else "nenhuma",
-                                    nota="Candidatas pela leitura esportiva (moderada ou forte). Sem seleção oficial, banca, stakes ou múltipla.")),
+                                    nota="Candidatas pela leitura esportiva (moderada ou forte). Sem seleção oficial, banca, stakes ou múltipla."
+                                         + (" Prévia: só com linha da casa pagando 1,50 e a odd mínima do motor, odd mínima de 1,50 e 20 min ou mais." if F else ""))),
              desfalques=desf)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
