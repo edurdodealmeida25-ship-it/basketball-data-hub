@@ -115,6 +115,36 @@ def previa_job(records, date, now, inflight=frozenset(), tentativas=0):
     return dict(mode="PREVIA", window_min=0), dict(game_id="previa", matchup=f"prévia {d1}", mode="PREVIA", due_utc=now.isoformat(), status="DISPATCHED")
 
 
+HORA_MIN = 55   # boletim de hora em hora para o painel do site (Eduardo, 17/12): no máximo um disparo a cada 55 min
+
+
+def hora_job(fx, records, date, now, sla_path):
+    """Dispara o passo leve bdh-hora.yml (só o boletim oficial de lesões) uma vez por hora, depois da edição da manhã e
+    enquanto houver jogo do dia ainda por começar. As edições completas (T-60/T-30/T-15) seguem no próprio ritmo."""
+    if not glob.glob(f"{records}/reports/{date}/*_PRELIMINAR_INDICE_*.html"):
+        return None
+    st = pd.to_datetime(fx.start_utc, utc=True)
+    if not ((fx.state == "pre") & (st > now)).any():
+        return None
+    if os.path.exists(sla_path):
+        old = pd.read_csv(sla_path)
+        if "checked_at_utc" in old.columns:
+            old = old[(old["mode"] == "HORA") & old.status.astype(str).str.startswith("DISPATCHED")]
+            age = (now - pd.to_datetime(old.checked_at_utc, utc=True, format="ISO8601")).dt.total_seconds() / 60
+            if ((age >= 0) & (age < HORA_MIN)).any():
+                return None
+    return dict(game_id="hora", matchup=f"boletim de hora em hora {date}", mode="HORA", due_utc=now.isoformat(), status="DISPATCHED")
+
+
+def dispatch_hora():
+    """Fora do GitHub Actions (testes, uso local) não dispara nada."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("BDH_HORA_DISPATCH", "1") == "0":
+        return False
+    import subprocess
+    r = subprocess.run(["gh", "workflow", "run", "bdh-hora.yml", "--ref", "bdh/game-reports"], check=False)
+    return r.returncode == 0
+
+
 INFLIGHT_MIN = 15   # uma geração leva ~3–5 min; dentro deste prazo o mesmo jogo/modo não é disparado de novo
 
 
@@ -154,6 +184,10 @@ def main():
     if pj:
         jobs.append(pj)
         sla.append(ps)
+    hj = hora_job(fx, z.records, str(day), now, path)
+    if hj and dispatch_hora():
+        print(f"DISPARADO HORA {now.strftime('%H:%MZ')}")
+        sla.append(hj)
     json.dump(jobs, open(z.jobs_out, "w"))
     os.makedirs(f"{z.records}/ops/{day}", exist_ok=True)
     if os.path.exists(path):   # MISSED registrado uma única vez por jogo/modo
