@@ -369,7 +369,8 @@ def gerar(camada, date, rec_dir, dist_csv, players, teams, out_dir, records=None
             pid = ctx.pid(s["n"], s["t"])
             if not pid or status.get(pid) in ("out", "doubtful"):
                 continue
-            if F and (s.get("mn") or 0) < F["minutos_min"]:   # prévia: 20 min projetados ou mais
+            mn = s.get("mn")
+            if F and not (mn is not None and mn >= F["minutos_min"]):   # prévia: 20 min projetados ou mais (sem minutos ou NaN, fora)
                 continue
             hist = ctx.pc[ctx.pc.player_id == pid].sort_values("game_date")
             if len(hist) < CFG["linha_referencia"]["min_jogos_temporada"]:

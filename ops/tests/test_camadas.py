@@ -136,11 +136,15 @@ def test_previa_corta_casa_abaixo_da_odd_minima(tmp_path):
 def test_previa_sem_linha_da_casa_nao_tem_candidata(tmp_path):
     # consulta sem a linha do jogador: na prévia não entra a linha de referência do motor
     picks, reg = _picks_previa(tmp_path, escala=6, raw=None)
-    assert picks == [] and all(x["linha_fonte"] == "casa" for x in reg["itens"])
+    assert picks == [] and reg["itens"] == []
 
 
 def test_previa_corta_menos_de_20_minutos(tmp_path):
     assert _picks_previa(tmp_path, escala=6, v3_min=18.0)[0] == []
+
+
+def test_previa_corta_minutos_ausentes(tmp_path):
+    assert _picks_previa(tmp_path, escala=6, v3_min=float("nan"))[0] == []
 
 
 def test_previa_aceita_20_minutos(tmp_path):
