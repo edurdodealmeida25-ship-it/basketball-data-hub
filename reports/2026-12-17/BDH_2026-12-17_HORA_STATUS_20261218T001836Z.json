@@ -1,0 +1,108 @@
+{
+ "formato": "bdh-hora/1",
+ "target": "2026-12-17",
+ "coletado_utc": "2026-12-18T00:18:36.569629+00:00",
+ "boletim_utc": "2026-12-18T00:15:00+00:00",
+ "fonte": "boletim oficial de lesões da NBA",
+ "run": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/50191059257",
+ "jogadores": [
+  {
+   "pid": 203468,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "McCollum, CJ",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1627739,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Dunn, Kris",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1627884,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Jones Jr., Derrick",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1629060,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Hachimura, Rui",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1630552,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Johnson, Jalen",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1631243,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Gueye, Mouhamed",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1641715,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Whitmore, Cam",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1641747,
+   "tid": 1610612743,
+   "status": "available",
+   "player": "Holmes II, DaRon",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1642461,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Jones, Spencer",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1642854,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Newell, Asa",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1643539,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Veesaar, Henri",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  },
+  {
+   "pid": 1643624,
+   "tid": 1610612743,
+   "status": "available",
+   "player": "Hopkins, Bryce",
+   "matchup": "ATL@DEN",
+   "observado_utc": "2026-12-18T00:15:00+00:00"
+  }
+ ],
+ "times_sem_boletim": [],
+ "jogos_com_boletim": 1
+}
