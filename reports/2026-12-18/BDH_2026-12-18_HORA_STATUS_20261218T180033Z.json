@@ -1,0 +1,1036 @@
+{
+ "formato": "bdh-hora/1",
+ "target": "2026-12-18",
+ "coletado_utc": "2026-12-18T18:00:33.845241+00:00",
+ "boletim_utc": "2026-12-18T18:00:00+00:00",
+ "fonte": "boletim oficial de lesões da NBA",
+ "run": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/50355503132",
+ "jogadores": [
+  {
+   "pid": 1628368,
+   "tid": 1610612759,
+   "status": "out",
+   "player": "Fox, De'Aaron",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629640,
+   "tid": 1610612759,
+   "status": "out",
+   "player": "Johnson, Keldon",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641809,
+   "tid": 1610612741,
+   "status": "out",
+   "player": "Peterson, Drew",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642855,
+   "tid": 1610612741,
+   "status": "probable",
+   "player": "Essengue, Noa",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643410,
+   "tid": 1610612741,
+   "status": "out",
+   "player": "Wilson, Caleb",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643517,
+   "tid": 1610612741,
+   "status": "out",
+   "player": "Swain, Dailyn",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643519,
+   "tid": 1610612759,
+   "status": "out",
+   "player": "Quaintance, Jayden",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643576,
+   "tid": 1610612759,
+   "status": "out",
+   "player": "Brown, Maliq",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643591,
+   "tid": 1610612741,
+   "status": "out",
+   "player": "Awaka, Tobe",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643637,
+   "tid": 1610612741,
+   "status": "out",
+   "player": "Sellers, Jaylin",
+   "matchup": "CHI@SAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1627752,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Prince, Taurean",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629750,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Green, Javonte",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630194,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Reed, Paul",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630198,
+   "tid": 1610612765,
+   "status": "questionable",
+   "player": "Joe, Isaiah",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630595,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Cunningham, Cade",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631215,
+   "tid": 1610612739,
+   "status": "out",
+   "player": "Diop, Khalifa",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641772,
+   "tid": 1610612739,
+   "status": "out",
+   "player": "Tomlin, Nae'Qwan",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642391,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Onyenso, Ugonna",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642403,
+   "tid": 1610612765,
+   "status": "out",
+   "player": "Jones, Isaac",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643640,
+   "tid": 1610612739,
+   "status": "out",
+   "player": "Udeh Jr., Ernest",
+   "matchup": "CLE@DET",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 201939,
+   "tid": 1610612744,
+   "status": "questionable",
+   "player": "Curry, Stephen",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 202695,
+   "tid": 1610612761,
+   "status": "out",
+   "player": "Leonard, Kawhi",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 202710,
+   "tid": 1610612744,
+   "status": "out",
+   "player": "Butler III, Jimmy",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203110,
+   "tid": 1610612744,
+   "status": "out",
+   "player": "Green, Draymond",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 204001,
+   "tid": 1610612744,
+   "status": "out",
+   "player": "Porzingis, Kristaps",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629001,
+   "tid": 1610612744,
+   "status": "questionable",
+   "player": "Melton, De'Anthony",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630541,
+   "tid": 1610612744,
+   "status": "out",
+   "player": "Moody, Moses",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630567,
+   "tid": 1610612761,
+   "status": "out",
+   "player": "Barnes, Scottie",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631218,
+   "tid": 1610612761,
+   "status": "out",
+   "player": "Jackson-Davis, Trayce",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641755,
+   "tid": 1610612761,
+   "status": "out",
+   "player": "McCullar Jr., Kevin",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642419,
+   "tid": 1610612761,
+   "status": "questionable",
+   "player": "Battle, Jamison",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642867,
+   "tid": 1610612761,
+   "status": "questionable",
+   "player": "Murray-Boyles, Collin",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643558,
+   "tid": 1610612761,
+   "status": "out",
+   "player": "Bradley, Jaden",
+   "matchup": "GSW@TOR",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203500,
+   "tid": 1610612745,
+   "status": "questionable",
+   "player": "Adams, Steven",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629660,
+   "tid": 1610612763,
+   "status": "out",
+   "player": "Jerome, Ty",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641713,
+   "tid": 1610612763,
+   "status": "out",
+   "player": "Jackson, GG",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641763,
+   "tid": 1610612745,
+   "status": "out",
+   "player": "Phillips, Julian",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642366,
+   "tid": 1610612763,
+   "status": "doubtful",
+   "player": "Post, Quinten",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643409,
+   "tid": 1610612763,
+   "status": "out",
+   "player": "Boozer, Cameron",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643510,
+   "tid": 1610612763,
+   "status": "out",
+   "player": "Lopez, Karim",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643570,
+   "tid": 1610612745,
+   "status": "out",
+   "player": "Thornton, Bruce",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643595,
+   "tid": 1610612745,
+   "status": "out",
+   "player": "Copeland, Quadir",
+   "matchup": "HOU@MEM",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203078,
+   "tid": 1610612746,
+   "status": "out",
+   "player": "Beal, Bradley",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203932,
+   "tid": 1610612746,
+   "status": "out",
+   "player": "Gordon, Aaron",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203952,
+   "tid": 1610612748,
+   "status": "out",
+   "player": "Wiggins, Andrew",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630192,
+   "tid": 1610612746,
+   "status": "out",
+   "player": "Nnaji, Zeke",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630558,
+   "tid": 1610612748,
+   "status": "doubtful",
+   "player": "Mitchell, Davion",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641757,
+   "tid": 1610612746,
+   "status": "out",
+   "player": "Miller, Jordan",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641796,
+   "tid": 1610612748,
+   "status": "available",
+   "player": "Larsson, Pelle",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642352,
+   "tid": 1610612748,
+   "status": "out",
+   "player": "Johnson, Keshad",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642884,
+   "tid": 1610612748,
+   "status": "out",
+   "player": "Goldin, Vladislav",
+   "matchup": "LAC@MIA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1628978,
+   "tid": 1610612750,
+   "status": "out",
+   "player": "DiVincenzo, Donte",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629029,
+   "tid": 1610612747,
+   "status": "questionable",
+   "player": "Doncic, Luka",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629656,
+   "tid": 1610612747,
+   "status": "available",
+   "player": "Grimes, Quentin",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630162,
+   "tid": 1610612750,
+   "status": "out",
+   "player": "Edwards, Anthony",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630228,
+   "tid": 1610612750,
+   "status": "available",
+   "player": "Kuminga, Jonathan",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630538,
+   "tid": 1610612750,
+   "status": "available",
+   "player": "Hyland, Bones",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630545,
+   "tid": 1610612750,
+   "status": "out",
+   "player": "Shannon Jr, Terrence",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642355,
+   "tid": 1610612747,
+   "status": "out",
+   "player": "James, Bronny",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642866,
+   "tid": 1610612750,
+   "status": "out",
+   "player": "Beringer, Joan",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642912,
+   "tid": 1610612750,
+   "status": "out",
+   "player": "Evans, Isaiah",
+   "matchup": "LAL@MIN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 203903,
+   "tid": 1610612752,
+   "status": "out",
+   "player": "Clarkson, Jordan",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630540,
+   "tid": 1610612752,
+   "status": "out",
+   "player": "McBride, Miles",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630551,
+   "tid": 1610612764,
+   "status": "out",
+   "player": "Champagnie, Justin",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641774,
+   "tid": 1610612764,
+   "status": "out",
+   "player": "Vukcevic, Tristan",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642259,
+   "tid": 1610612764,
+   "status": "questionable",
+   "player": "Sarr, Alex",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642364,
+   "tid": 1610612764,
+   "status": "out",
+   "player": "Watkins, Jamir",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642885,
+   "tid": 1610612752,
+   "status": "out",
+   "player": "Diawara, Mohamed",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643590,
+   "tid": 1610612764,
+   "status": "out",
+   "player": "Okpara, Felix",
+   "matchup": "NYK@WAS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1627936,
+   "tid": 1610612760,
+   "status": "out",
+   "player": "Caruso, Alex",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629632,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "White, Coby",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631096,
+   "tid": 1610612760,
+   "status": "out",
+   "player": "Holmgren, Chet",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631114,
+   "tid": 1610612760,
+   "status": "out",
+   "player": "Williams, Jalen",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641717,
+   "tid": 1610612760,
+   "status": "out",
+   "player": "Wallace, Cason",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641790,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "Hall, PJ",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642369,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "Ajayi, Michael",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642850,
+   "tid": 1610612760,
+   "status": "out",
+   "player": "Sorber, Thomas",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642851,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "Knueppel, Kon",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642862,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "McNeeley, Liam",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643419,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "Steinbach, Hannes",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643573,
+   "tid": 1610612766,
+   "status": "out",
+   "player": "Boswell, Kylan",
+   "matchup": "OKC@CHA",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1628371,
+   "tid": 1610612753,
+   "status": "out",
+   "player": "Isaac, Jonathan",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1628976,
+   "tid": 1610612753,
+   "status": "questionable",
+   "player": "Carter Jr., Wendell",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629021,
+   "tid": 1610612751,
+   "status": "available",
+   "player": "Wagner, Moritz",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629048,
+   "tid": 1610612753,
+   "status": "available",
+   "player": "Bitadze, Goga",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630532,
+   "tid": 1610612753,
+   "status": "out",
+   "player": "Wagner, Franz",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631094,
+   "tid": 1610612753,
+   "status": "out",
+   "player": "Banchero, Paolo",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642849,
+   "tid": 1610612751,
+   "status": "out",
+   "player": "Traore, Nolan",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642856,
+   "tid": 1610612751,
+   "status": "questionable",
+   "player": "Demin, Egor",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642869,
+   "tid": 1610612753,
+   "status": "out",
+   "player": "Penda, Noah",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642879,
+   "tid": 1610612751,
+   "status": "out",
+   "player": "Saraf, Ben",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642962,
+   "tid": 1610612751,
+   "status": "out",
+   "player": "Powell, Drake",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643052,
+   "tid": 1610612751,
+   "status": "out",
+   "player": "Johnson, Chaney",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643538,
+   "tid": 1610612751,
+   "status": "out",
+   "player": "Jefferson, Joshua",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643593,
+   "tid": 1610612753,
+   "status": "out",
+   "player": "Nelson, Izaiyah",
+   "matchup": "ORL@BKN",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1626167,
+   "tid": 1610612749,
+   "status": "out",
+   "player": "Turner, Myles",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1628379,
+   "tid": 1610612756,
+   "status": "questionable",
+   "player": "Kennard, Luke",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1628398,
+   "tid": 1610612749,
+   "status": "probable",
+   "player": "Kuzma, Kyle",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1629639,
+   "tid": 1610612749,
+   "status": "questionable",
+   "player": "Herro, Tyler",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631109,
+   "tid": 1610612756,
+   "status": "out",
+   "player": "Williams, Mark",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631170,
+   "tid": 1610612749,
+   "status": "out",
+   "player": "Jaquez Jr., Jaime",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631221,
+   "tid": 1610612756,
+   "status": "out",
+   "player": "Gillespie, Collin",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642504,
+   "tid": 1610612749,
+   "status": "out",
+   "player": "Ryan, Cormac",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642880,
+   "tid": 1610612749,
+   "status": "out",
+   "player": "Jones, Kam",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642881,
+   "tid": 1610612749,
+   "status": "out",
+   "player": "Markovic, Bogoljub",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643417,
+   "tid": 1610612749,
+   "status": "doubtful",
+   "player": "Ament, Nate",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643520,
+   "tid": 1610612756,
+   "status": "out",
+   "player": "Peat, Koa",
+   "matchup": "PHX@MIL",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1627732,
+   "tid": 1610612758,
+   "status": "out",
+   "player": "Simmons, Ben",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631097,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Mathurin, Bennedict",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631099,
+   "tid": 1610612758,
+   "status": "out",
+   "player": "Murray, Keegan",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631121,
+   "tid": 1610612740,
+   "status": "questionable",
+   "player": "McGowens, Bryce",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631255,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Matkovic, Karlo",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642284,
+   "tid": 1610612758,
+   "status": "out",
+   "player": "Karaban, Alex",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642358,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Johnson, AJ",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642367,
+   "tid": 1610612758,
+   "status": "out",
+   "player": "Mogbo, Jonathan",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642882,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Reese, Julian",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642951,
+   "tid": 1610612758,
+   "status": "out",
+   "player": "Pedulla, Sean",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643555,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Pierre Jr., Jaron",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643738,
+   "tid": 1610612740,
+   "status": "out",
+   "player": "Dia, Malik",
+   "matchup": "SAC@NOP",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630182,
+   "tid": 1610612762,
+   "status": "out",
+   "player": "Green, Josh",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1630202,
+   "tid": 1610612738,
+   "status": "questionable",
+   "player": "Pritchard, Payton",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631127,
+   "tid": 1610612762,
+   "status": "out",
+   "player": "Ingram, Harrison",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1631248,
+   "tid": 1610612738,
+   "status": "questionable",
+   "player": "Scheierman, Baylor",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641723,
+   "tid": 1610612762,
+   "status": "out",
+   "player": "Bufkin, Kobe",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1641759,
+   "tid": 1610612738,
+   "status": "out",
+   "player": "Mitchell, Dillon",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642269,
+   "tid": 1610612738,
+   "status": "out",
+   "player": "Carter, Devin",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1642873,
+   "tid": 1610612738,
+   "status": "out",
+   "player": "Williams, Amari",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  },
+  {
+   "pid": 1643408,
+   "tid": 1610612762,
+   "status": "out",
+   "player": "Peterson, Darryn",
+   "matchup": "UTA@BOS",
+   "observado_utc": "2026-12-18T18:00:00+00:00"
+  }
+ ],
+ "times_sem_boletim": [],
+ "jogos_com_boletim": 12
+}
