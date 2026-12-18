@@ -246,7 +246,7 @@ def main():
         regra = (B.odd >= REGRA["odd_min"]) & (B.odd >= 1 / p) & B.nv.notna() & (p > B.nv + REGRA["folga"])
         ev = p * B.odd - 1
         for nome, mask in (("regra do painel", regra), ("valor esperado > 5%, odd ≥ 1,50", (ev > .05) & (B.odd >= 1.5)),
-                           ("lado do modelo na linha principal", B.nv.notna() & (p > .5))):
+                           ("lado do modelo na linha principal", B.nv.notna() & np.isclose(B.line, B.linha_principal.astype(float)) & (p > .5))):
             d = B[mask & B.ret.notna()].copy()
             d["ev"] = ev[mask & B.ret.notna()]
             d = d.sort_values("ev").groupby(["event", "key", "metric"]).tail(1)     # uma entrada por jogador e mercado

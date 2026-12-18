@@ -153,6 +153,9 @@ def main():
     base = M[(M.variante == "V0_motor_atual") & M.mercado.isin(["pts", "reb", "ast", "fg3m"])][["temporada", "mercado", "mae", "vies", "n"]]
     L.append("\nMAE do motor atual (réplica) para referência: " + "; ".join(f"{r.mercado} {r.temporada} {num(r.mae, 3)}" for r in base.itertuples()) + ".\n")
     L.append("Vereditos: " + ", ".join(f"{k} {v}" for k, v in V.veredito.value_counts().items()) + ".\n")
+    L.append("Atenção: a primeira rodada do TESTE usou p empírico da reamostragem (400 réplicas) e deu 0 \"melhorou\" e 10 \"precisa de mais evidência\". "
+             "Depois de ver esse resultado, o p passou para a aproximação normal (1000 réplicas), porque o p empírico tem piso que impede qualquer item de passar no Holm com 96 testes. "
+             "O único \"melhorou\" (fg3a, V5_completo, p de Holm 0,048) só aparece com o método novo. Trate como indício, não como confirmação.\n")
     for f, title in (("calibracao_vs_casa.csv", "## 2. Probabilidade contra o mercado sem margem (consenso das casas americanas)\n"),):
         C = pd.read_csv(mk / f)
         L.append(title)

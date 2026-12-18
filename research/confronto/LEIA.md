@@ -31,7 +31,7 @@ Um conjunto de variantes do motor que incorporam o adversário da próxima parti
 | V2t_defesa_inteira | idem, mas com a defesa inteira (sem perfil); controle |
 | V3m_transfer_mult | efeito em unidades reais, multiplicativo (taxa neutra × fator) |
 | V3a_transfer_adit | efeito aditivo em unidades (resíduo médio cedido) |
-| V3r_transfer_reg | multiplicativo com encolhimento extra |
+| V3r_transfer_reg | taxa neutra e taxa neutra × (fator − 1) como termos separados; o ridge decide o peso do fator em vez de multiplicar direto |
 | V4_contexto | V3m + modelo de minutos por contexto |
 | V5_completo | tudo junto |
 
@@ -45,7 +45,9 @@ A abordagem hierárquica é o próprio encolhimento perfil → time → liga. Os
 - Separação temporal:
   - DESENV: 2023-24 e 2024-25;
   - VALID: 2025-26, onde se escolhe;
-  - TESTE: 2026-27, refeito com DESENV+VALID e olhado uma vez.
+  - TESTE: 2026-27, refeito com DESENV+VALID.
+
+O TESTE foi olhado duas vezes. Na primeira, o p vinha da reamostragem empírica (400 réplicas) e nada passou. Depois disso, o p passou para a aproximação normal (1000 réplicas). Essa troca foi feita depois de ver o TESTE, então o resultado da segunda rodada é um indício, não uma confirmação limpa.
 
 ## Régua de promoção
 
@@ -53,7 +55,7 @@ A abordagem hierárquica é o próprio encolhimento perfil → time → liga. Os
 - ganho ≥ 0,5% do MAE do motor atual, com IC 95% < 0 na VALID;
 - confirmado no TESTE com IC < 0 e p de Holm < 0,05.
 
-A família tem 96 comparações (8 variantes × 12 mercados). Os IC vêm de reamostragem por datas (1000 réplicas). O p usa a aproximação normal do desvio da reamostragem.
+A família tem 96 comparações (8 variantes × 12 mercados). Os IC vêm de reamostragem por datas (1000 réplicas). O p usa a aproximação normal do desvio da reamostragem. A troca para esse método aconteceu depois da primeira olhada no TESTE (ver acima).
 
 O intervalo de previsão (faixa p10–p90 de um jogo) é medido pela cobertura em `out/cobertura.csv`. Ele é diferente do IC da média e da sensibilidade, que não são usados como faixa.
 
@@ -61,7 +63,7 @@ O intervalo de previsão (faixa p10–p90 de um jogo) é medido pela cobertura e
 
 Detalhe completo em `out_mercado/RELATORIO.md`.
 
-- **Média (MAE):** as variantes com adversário ganham de 0,2% a 0,5% na VALID, quase sempre abaixo da régua. No TESTE o ganho é menor e não é significativo. Vereditos: 86 "não agregou", 9 "precisa de mais evidência" e 1 "melhorou". O único é fg3a (tentativas de 3) no V5_completo: −0,84% na VALID, −0,72% no TESTE, Holm p = 0,048. O Brier também melhora (p de Holm 0,0018).
+- **Média (MAE):** as variantes com adversário ganham de 0,2% a 0,5% na VALID, quase sempre abaixo da régua. No TESTE o ganho é menor e não é significativo. Vereditos: 86 "não agregou", 9 "precisa de mais evidência" e 1 "melhorou". O único é fg3a (tentativas de 3) no V5_completo: −0,84% na VALID, −0,72% no TESTE, Holm p = 0,048. O Brier também melhora (p de Holm 0,0018). Com o p empírico da primeira rodada, nenhum item passa; por isso o fg3a fica como indício.
 - **Só normalização (V1):** efeito ~0.
 - **Minutos por contexto:** piores que os minutos do V3 (+0,4% na VALID, +1,0% no TESTE, significativo). Não promover.
 - **Contra o mercado sem margem (consenso SGO, 4.851 linhas, 16 dias):** todas as variantes têm Brier pior que a casa, em cerca de +0,006 no geral, com IC que exclui 0. A regressão casa + modelo não acrescenta informação (peso do modelo ~0,1).
@@ -102,8 +104,8 @@ O backtest roda no GitHub Actions (`.github/workflows/bdh-confronto.yml`), porqu
 Com `out/` presente e os ODDS_RAW / ODDSBR_RAW extraídos localmente:
 
 ```
-python research/confronto/mercado_confronto.py --pred research/confronto/out/previsoes_janela.csv.gz --market <pasta das odds> --out research/confronto/out_mercado --names research/confronto/dados/nomes_jogadores.csv
-python research/confronto/posjogo_confronto.py --pred research/confronto/out/previsoes_janela.csv.gz --out research/confronto/out_mercado
+python research/confronto/mercado_confronto.py --pred research/confronto/out --market <pasta das odds> --out research/confronto/out_mercado --names research/confronto/dados/nomes_jogadores.csv
+python research/confronto/posjogo_confronto.py --pred research/confronto/out --out research/confronto/out_mercado
 python research/confronto/relatorio_confronto.py --bt research/confronto/out --mkt research/confronto/out_mercado --pj research/confronto/out_mercado --names research/confronto/dados/nomes_jogadores.csv --out research/confronto/out_mercado
 python -m pytest -q research/confronto
 ```

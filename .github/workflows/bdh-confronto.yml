@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   confronto:
+    if: github.ref == 'refs/heads/claude/motor-confronto'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

@@ -22,6 +22,8 @@ MAE do motor atual (réplica) para referência: pts 2025-26 4,634; reb 2025-26 1
 
 Vereditos: não agregou 86, precisa de mais evidência 9, melhorou 1.
 
+Atenção: a primeira rodada do TESTE usou p empírico da reamostragem (400 réplicas) e deu 0 "melhorou" e 10 "precisa de mais evidência". Depois de ver esse resultado, o p passou para a aproximação normal (1000 réplicas), porque o p empírico tem piso que impede qualquer item de passar no Holm com 96 testes. O único "melhorou" (fg3a, V5_completo, p de Holm 0,048) só aparece com o método novo. Trate como indício, não como confirmação.
+
 ## 2. Probabilidade contra o mercado sem margem (consenso das casas americanas)
 
 Brier na linha principal do consenso, última coleta antes do jogo. Positivo = o modelo erra mais que a casa. A coluna “combinação” mede se o modelo acrescenta algo ao mercado (regressão logística casa + modelo, deixando um dia de fora).
