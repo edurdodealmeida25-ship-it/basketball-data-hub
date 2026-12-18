@@ -8,6 +8,12 @@ Regras do projeto: `README.md` (e `docs/README.md` / `docs/MOTOR_BDH.md` quando 
 3. `reviewer`, sempre um subagente novo, confere o commit, lê o diff, faz teste de mutação numa cópia e aponta bugs, testes faltando e segredos expostos antes de cada PR. Não edita.
 Agentes em `.claude/agents/`.
 
+## Modelos
+- `Explore` (buscas que só leem: mapear o repo, achar onde algo é usado, listar o que o diff mudou): `haiku`.
+  Substitui o Explore padrão neste repositório.
+- `planner` e `builder`: o mesmo modelo da conversa (`inherit`).
+- `reviewer`: `opus` com esforço alto, porque é a última barreira antes do PR.
+
 ## Testes
 Os comandos ficam em `.claude/testes.txt` (um por linha; cada branch lista os seus). No main:
 - `python -m unittest -q test_nba_batch`
