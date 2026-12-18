@@ -1,0 +1,2159 @@
+{
+ "versao": "camadas-2 (2026-12-18)",
+ "camada": "radar",
+ "data_jogo": "2026-12-20",
+ "gerada_utc": "2026-12-18T10:27:39+00:00",
+ "pagina": "BDH_2026-12-20_RADAR_ENXUTO_20261218T102739Z.html",
+ "base_ate": "2026-12-17",
+ "linhas": null,
+ "jogos": 10,
+ "desfalques": [
+  {
+   "jogo": "WAS @ BKN",
+   "jogador": "Justin Champagnie",
+   "time": "WAS",
+   "status": "out",
+   "min_temporada": 18.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Foot Surgery"
+  },
+  {
+   "jogo": "WAS @ BKN",
+   "jogador": "Chaney Johnson",
+   "time": "BKN",
+   "status": "out",
+   "min_temporada": 13.8,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "G League - Two-Way"
+  },
+  {
+   "jogo": "WAS @ BKN",
+   "jogador": "Nolan Traore",
+   "time": "BKN",
+   "status": "out",
+   "min_temporada": 22.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "HOU @ TOR",
+   "jogador": "Scottie Barnes",
+   "time": "TOR",
+   "status": "out",
+   "min_temporada": 34.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Knee Contusion / Bone Bruise"
+  },
+  {
+   "jogo": "HOU @ TOR",
+   "jogador": "Kawhi Leonard",
+   "time": "TOR",
+   "status": "out",
+   "min_temporada": 25.8,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Knee Surgery"
+  },
+  {
+   "jogo": "PHX @ MEM",
+   "jogador": "Collin Gillespie",
+   "time": "PHX",
+   "status": "out",
+   "min_temporada": 25.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Ankle Sprain"
+  },
+  {
+   "jogo": "PHX @ MEM",
+   "jogador": "Cameron Boozer",
+   "time": "MEM",
+   "status": "out",
+   "min_temporada": 30.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Medial Ankle Sprain"
+  },
+  {
+   "jogo": "PHX @ MEM",
+   "jogador": "GG Jackson",
+   "time": "MEM",
+   "status": "out",
+   "min_temporada": 15.0,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left 5th Metatarsal Fracture"
+  },
+  {
+   "jogo": "PHX @ MEM",
+   "jogador": "Ty Jerome",
+   "time": "MEM",
+   "status": "out",
+   "min_temporada": 29.2,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "UTA @ CLE",
+   "jogador": "Josh Green",
+   "time": "UTA",
+   "status": "out",
+   "min_temporada": 19.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Ankle Sprain"
+  },
+  {
+   "jogo": "UTA @ CLE",
+   "jogador": "Darryn Peterson",
+   "time": "UTA",
+   "status": "out",
+   "min_temporada": 30.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Adductor Strain"
+  },
+  {
+   "jogo": "SAC @ MIA",
+   "jogador": "Jonathan Mogbo",
+   "time": "SAC",
+   "status": "out",
+   "min_temporada": 14.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "G League - Two-Way"
+  },
+  {
+   "jogo": "SAC @ MIA",
+   "jogador": "Keegan Murray",
+   "time": "SAC",
+   "status": "out",
+   "min_temporada": 30.7,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Ankle Injury Management"
+  },
+  {
+   "jogo": "OKC @ ATL",
+   "jogador": "Alex Caruso",
+   "time": "OKC",
+   "status": "out",
+   "min_temporada": 21.5,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Ankle Sprain"
+  },
+  {
+   "jogo": "OKC @ ATL",
+   "jogador": "Chet Holmgren",
+   "time": "OKC",
+   "status": "out",
+   "min_temporada": 29.9,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Knee/ Injury Recovery"
+  },
+  {
+   "jogo": "OKC @ ATL",
+   "jogador": "Cason Wallace",
+   "time": "OKC",
+   "status": "out",
+   "min_temporada": 16.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Shoulder Surgery"
+  },
+  {
+   "jogo": "OKC @ ATL",
+   "jogador": "Jalen Williams",
+   "time": "OKC",
+   "status": "out",
+   "min_temporada": 31.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Ankle Surgery"
+  },
+  {
+   "jogo": "SAS @ NOP",
+   "jogador": "De'Aaron Fox",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 29.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "SAS @ NOP",
+   "jogador": "Keldon Johnson",
+   "time": "SAS",
+   "status": "out",
+   "min_temporada": 23.3,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Hamstring Strain"
+  },
+  {
+   "jogo": "SAS @ NOP",
+   "jogador": "Bennedict Mathurin",
+   "time": "NOP",
+   "status": "out",
+   "min_temporada": 14.6,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Plantar Fasciitis"
+  },
+  {
+   "jogo": "SAS @ NOP",
+   "jogador": "Karlo Matković",
+   "time": "NOP",
+   "status": "out",
+   "min_temporada": 16.0,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Achilles Tendinitis"
+  },
+  {
+   "jogo": "SAS @ NOP",
+   "jogador": "Jaron Pierre Jr.",
+   "time": "NOP",
+   "status": "out",
+   "min_temporada": 14.2,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "G League - Two-Way"
+  },
+  {
+   "jogo": "DET @ BOS",
+   "jogador": "Cade Cunningham",
+   "time": "DET",
+   "status": "out",
+   "min_temporada": 34.8,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right Knee Tendinopathy"
+  },
+  {
+   "jogo": "GSW @ MIL",
+   "jogador": "Jaime Jaquez Jr.",
+   "time": "MIL",
+   "status": "out",
+   "min_temporada": 27.7,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Left Ankle Inflammation"
+  },
+  {
+   "jogo": "GSW @ MIL",
+   "jogador": "Myles Turner",
+   "time": "MIL",
+   "status": "out",
+   "min_temporada": 26.2,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-18T10:15:00+00:00",
+   "jogo_do_boletim": "2026-12-18",
+   "motivo": "Injury/Illness - Right MCL Sprain"
+  },
+  {
+   "jogo": "IND @ LAC",
+   "jogador": "Tyrese Haliburton",
+   "time": "IND",
+   "status": "out",
+   "min_temporada": 26.7,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T23:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": null
+  },
+  {
+   "jogo": "IND @ LAC",
+   "jogador": "Quenton Jackson",
+   "time": "IND",
+   "status": "out",
+   "min_temporada": 21.0,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T23:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": null
+  },
+  {
+   "jogo": "IND @ LAC",
+   "jogador": "Ben Sheppard",
+   "time": "IND",
+   "status": "out",
+   "min_temporada": 12.2,
+   "origem": "último boletim (desfalque conhecido)",
+   "boletim_utc": "2026-12-17T23:30:00+00:00",
+   "jogo_do_boletim": "2026-12-17",
+   "motivo": null
+  }
+ ],
+ "itens": [
+  {
+   "jogo": "was-bkn",
+   "sigla": "WAS@BKN",
+   "inicio_utc": "2026-12-20T20:00:00+00:00",
+   "jogador": "Bub Carrington",
+   "pid": 1642267,
+   "time": "WAS",
+   "adv": "BKN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.57,
+   "odd_min": 1.58,
+   "chance": 63.6,
+   "v3": 1.3,
+   "med": 1.0,
+   "minutos": 12.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 12 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,3 do motor (13% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): BKN é o 4º que menos cede em rebotes.",
+    "Projeção 1,3 com folga de 13% para a linha."
+   ],
+   "contra": [
+    "Contra BKN: bateu em só 0 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "was-bkn",
+   "sigla": "WAS@BKN",
+   "inicio_utc": "2026-12-20T20:00:00+00:00",
+   "jogador": "Tre Mann",
+   "pid": 1630544,
+   "time": "WAS",
+   "adv": "BKN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.66,
+   "odd_min": 1.66,
+   "chance": 60.4,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 4.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 4 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): BKN é o 4º que menos cede em rebotes.",
+    "Projeção 0,4 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Contra BKN: bateu em só 0 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "was-bkn",
+   "sigla": "WAS@BKN",
+   "inicio_utc": "2026-12-20T20:00:00+00:00",
+   "jogador": "Josh Minott",
+   "pid": 1631169,
+   "time": "BKN",
+   "adv": "WAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.73,
+   "odd_min": 1.74,
+   "chance": 57.8,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 5.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 5 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 7 de 10 na direção.",
+    "Com Nolan Traore fora, o volume dele muda (−0,4 arremessos, −0,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 0,4 com folga de 20% para a linha.",
+    "Redistribuição: −0,1 bolas de 3 com Nolan Traore fora."
+   ],
+   "contra": [
+    "Contra WAS: bateu em só 0 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): WAS é o 9º que mais cede em bolas de 3."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Nolan Traore",
+      "jogos_sem": 6,
+      "jogos_com": 9,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.25,
+       "fga": -1.89,
+       "fg3a": -1.11,
+       "fta": -0.44,
+       "m": -0.22
+      },
+      "ajustado": {
+       "mins": -0.27,
+       "fga": -0.41,
+       "fg3a": -0.24,
+       "fta": -0.1,
+       "m": -0.05
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.3,
+    "delta_fga": -0.4,
+    "delta_metrica": -0.05,
+    "projecao_original": 0.4,
+    "projecao_redistribuida": 0.4,
+    "minutos_original": 5.0,
+    "minutos_redistribuidos": 4.7,
+    "chance_original": 0.578,
+    "chance_redistribuida": 0.592,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Nolan Traore fora: −0,3 min e −0,4 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 0,4 → 0,4 (−0,1); chance na linha 58% → 59%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "hou-tor",
+   "sigla": "HOU@TOR",
+   "inicio_utc": "2026-12-20T20:30:00+00:00",
+   "jogador": "Clint Capela",
+   "pid": 203991,
+   "time": "HOU",
+   "adv": "TOR",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 4.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.45,
+   "odd_min": 1.46,
+   "chance": 68.8,
+   "v3": 3.9,
+   "med": 3.0,
+   "minutos": 10.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 10 min projetados; linha de referência do motor 4,5 (proxy da linha da casa) contra projeção 3,9 do motor (13% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra TOR: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): TOR é o 6º que menos cede em rebotes.",
+    "Projeção 3,9 com folga de 13% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "hou-tor",
+   "sigla": "HOU@TOR",
+   "inicio_utc": "2026-12-20T20:30:00+00:00",
+   "jogador": "Jamison Battle",
+   "pid": 1642419,
+   "time": "TOR",
+   "adv": "HOU",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.58,
+   "odd_min": 1.59,
+   "chance": 63.2,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 24.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção.",
+    "Com Kawhi Leonard, Scottie Barnes fora, o volume dele muda (+1,8 arremessos, +4,5 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra HOU: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): HOU é o 5º que menos cede em bolas de 3.",
+    "Projeção 2,2 com folga de 12% para a linha."
+   ],
+   "contra": [
+    "Redistribuição: +0,6 bolas de 3 com Kawhi Leonard, Scottie Barnes fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 23,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 9.14,
+       "fga": 3.73,
+       "fg3a": 2.25,
+       "fta": 0.11,
+       "m": 1.16
+      },
+      "ajustado": {
+       "mins": 4.49,
+       "fga": 1.83,
+       "fg3a": 1.1,
+       "fta": 0.05,
+       "m": 0.57
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 4.5,
+    "delta_fga": 1.8,
+    "delta_metrica": 0.57,
+    "projecao_original": 2.2,
+    "projecao_redistribuida": 2.8,
+    "minutos_original": 24.0,
+    "minutos_redistribuidos": 28.5,
+    "chance_original": 0.632,
+    "chance_redistribuida": 0.492,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: +4,5 min e +1,8 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,2 → 2,8 (+0,6); chance na linha 63% → 49%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "hou-tor",
+   "sigla": "HOU@TOR",
+   "inicio_utc": "2026-12-20T20:30:00+00:00",
+   "jogador": "Steven Adams",
+   "pid": 203500,
+   "time": "HOU",
+   "adv": "TOR",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.4,
+   "odd_min": 1.41,
+   "chance": 71.3,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 13.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 13 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,0 do motor (33% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): TOR é o 4º que menos cede em assistências.",
+    "Projeção 1,0 com folga de 33% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "phx-mem",
+   "sigla": "PHX@MEM",
+   "inicio_utc": "2026-12-20T21:00:00+00:00",
+   "jogador": "Taylor Hendricks",
+   "pid": 1641707,
+   "time": "MEM",
+   "adv": "PHX",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.37,
+   "odd_min": 1.38,
+   "chance": 72.8,
+   "v3": 0.9,
+   "med": 1.0,
+   "minutos": 19.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 19 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 0,9 do motor (40% de folga) e 7 de 10 na direção.",
+    "Com Ty Jerome, Cameron Boozer fora, o volume dele muda (+0,8 arremessos, +0,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra PHX: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,9 com folga de 40% para a linha.",
+    "Redistribuição: −0,2 bolas de 3 com Ty Jerome, Cameron Boozer fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Ty Jerome",
+      "jogos_sem": 9,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.52,
+       "fga": 2.11,
+       "fg3a": -0.16,
+       "fta": 0.44,
+       "m": -0.59
+      },
+      "ajustado": {
+       "mins": 0.59,
+       "fga": 0.81,
+       "fg3a": -0.06,
+       "fta": 0.17,
+       "m": -0.23
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Cameron Boozer",
+      "jogos_sem": 12,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.84,
+       "fga": 1.93,
+       "fg3a": 1.77,
+       "fta": -0.43,
+       "m": 0.18
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": -0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.706,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.6,
+    "delta_fga": 0.8,
+    "delta_metrica": -0.23,
+    "projecao_original": 0.9,
+    "projecao_redistribuida": 0.7,
+    "minutos_original": 19.0,
+    "minutos_redistribuidos": 19.6,
+    "chance_original": 0.728,
+    "chance_redistribuida": 0.766,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Ty Jerome, Cameron Boozer fora: +0,6 min e +0,8 arremessos por jogo para ele (9 jogos sem; 12 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 0,9 → 0,7 (−0,2); chance na linha 73% → 77%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "phx-mem",
+   "sigla": "PHX@MEM",
+   "inicio_utc": "2026-12-20T21:00:00+00:00",
+   "jogador": "Oso Ighodaro",
+   "pid": 1642345,
+   "time": "PHX",
+   "adv": "MEM",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.5,
+   "odd_min": 1.5,
+   "chance": 66.8,
+   "v3": 3.0,
+   "med": 3.0,
+   "minutos": 22.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 22 min projetados; linha de referência do motor 3,5 (proxy da linha da casa) contra projeção 3,0 do motor (14% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MEM: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): MEM é o 5º que menos cede em assistências.",
+    "Projeção 3,0 com folga de 14% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Collin Gillespie",
+      "jogos_sem": 1,
+      "jogos_com": 23,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Collin Gillespie fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "phx-mem",
+   "sigla": "PHX@MEM",
+   "inicio_utc": "2026-12-20T21:00:00+00:00",
+   "jogador": "Dillon Brooks",
+   "pid": 1628415,
+   "time": "PHX",
+   "adv": "MEM",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.68,
+   "odd_min": 1.69,
+   "chance": 59.5,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 32.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 32 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MEM: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): MEM é o 5º que menos cede em assistências.",
+    "Projeção 2,2 com folga de 12% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Collin Gillespie",
+      "jogos_sem": 1,
+      "jogos_com": 25,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Collin Gillespie fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "uta-cle",
+   "sigla": "UTA@CLE",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Sam Merrill",
+   "pid": 1630241,
+   "time": "CLE",
+   "adv": "UTA",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.6,
+   "odd_min": 1.61,
+   "chance": 62.4,
+   "v3": 2.0,
+   "med": 2.0,
+   "minutos": 26.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,0 do motor (20% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): UTA é o 10º que menos cede em assistências.",
+    "Projeção 2,0 com folga de 20% para a linha."
+   ],
+   "contra": [
+    "Contra UTA: bateu em só 0 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "uta-cle",
+   "sigla": "UTA@CLE",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Peyton Watson",
+   "pid": 1631212,
+   "time": "CLE",
+   "adv": "UTA",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.61,
+   "odd_min": 1.61,
+   "chance": 62.2,
+   "v3": 1.2,
+   "med": 1.0,
+   "minutos": 25.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,2 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra UTA: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 1,2 com folga de 20% para a linha.",
+    "Zonas (proxy ESPN): 58% dos arremessos dele em zonas onde UTA restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "uta-cle",
+   "sigla": "UTA@CLE",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Josh Okogie",
+   "pid": 1629006,
+   "time": "UTA",
+   "adv": "CLE",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.36,
+   "odd_min": 1.36,
+   "chance": 73.7,
+   "v3": 1.1,
+   "med": 1.0,
+   "minutos": 12.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 12 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,1 do motor (27% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CLE: bateu em 2 de 2 confrontos recentes.",
+    "Projeção 1,1 com folga de 27% para a linha."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): CLE é o 5º que mais cede em assistências."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Darryn Peterson",
+      "jogos_sem": 1,
+      "jogos_com": 26,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Darryn Peterson fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "sac-mia",
+   "sigla": "SAC@MIA",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Precious Achiuwa",
+   "pid": 1630173,
+   "time": "SAC",
+   "adv": "MIA",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.46,
+   "odd_min": 1.46,
+   "chance": 68.5,
+   "v3": 1.1,
+   "med": 1.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,1 do motor (27% de folga) e 7 de 10 na direção.",
+    "Com Keegan Murray fora, o volume dele muda (+1,4 arremessos, +3,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MIA: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 1,1 com folga de 27% para a linha.",
+    "Redistribuição: −0,2 assistências com Keegan Murray fora."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): MIA é o 6º que mais cede em assistências."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 8,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.33,
+       "fga": 2.48,
+       "fg3a": 0.21,
+       "fta": -1.07,
+       "m": -0.34
+      },
+      "ajustado": {
+       "mins": 2.95,
+       "fga": 1.37,
+       "fg3a": 0.12,
+       "fta": -0.59,
+       "m": -0.19
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 1.4,
+    "delta_metrica": -0.19,
+    "projecao_original": 1.1,
+    "projecao_redistribuida": 0.9,
+    "minutos_original": 21.0,
+    "minutos_redistribuidos": 23.9,
+    "chance_original": 0.685,
+    "chance_redistribuida": 0.719,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: +3,0 min e +1,4 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de assistências 1,1 → 0,9 (−0,2); chance na linha 68% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sac-mia",
+   "sigla": "SAC@MIA",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Malik Monk",
+   "pid": 1628370,
+   "time": "SAC",
+   "adv": "MIA",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.57,
+   "odd_min": 1.58,
+   "chance": 63.5,
+   "v3": 1.2,
+   "med": 1.0,
+   "minutos": 16.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 16 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,2 do motor (20% de folga) e 7 de 10 na direção.",
+    "Com Keegan Murray fora, o volume dele muda (+0,7 arremessos, −0,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 1,2 com folga de 20% para a linha.",
+    "Redistribuição: −0,2 rebotes com Keegan Murray fora."
+   ],
+   "contra": [
+    "Contra MIA: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 8,
+      "jogos_com": 13,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.43,
+       "fga": 1.22,
+       "fg3a": 0.39,
+       "fta": -0.35,
+       "m": -0.38
+      },
+      "ajustado": {
+       "mins": -0.24,
+       "fga": 0.68,
+       "fg3a": 0.22,
+       "fta": -0.19,
+       "m": -0.21
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.2,
+    "delta_fga": 0.7,
+    "delta_metrica": -0.21,
+    "projecao_original": 1.2,
+    "projecao_redistribuida": 1.0,
+    "minutos_original": 16.0,
+    "minutos_redistribuidos": 15.8,
+    "chance_original": 0.635,
+    "chance_redistribuida": 0.669,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: −0,2 min e +0,7 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de rebotes 1,2 → 1,0 (−0,2); chance na linha 64% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sac-mia",
+   "sigla": "SAC@MIA",
+   "inicio_utc": "2026-12-20T23:00:00+00:00",
+   "jogador": "Precious Achiuwa",
+   "pid": 1630173,
+   "time": "SAC",
+   "adv": "MIA",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.31,
+   "odd_min": 1.32,
+   "chance": 76.3,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 21.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra MIA: bateu em 3 de 3 confrontos recentes.",
+    "Projeção 0,3 com folga de 40% para a linha."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): MIA é o 3º que mais cede em bolas de 3.",
+    "Zonas (proxy ESPN): 52% dos arremessos dele em zonas onde MIA cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 8,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.33,
+       "fga": 2.48,
+       "fg3a": 0.21,
+       "fta": -1.07,
+       "m": -0.04
+      },
+      "ajustado": {
+       "mins": 2.95,
+       "fga": 1.37,
+       "fg3a": 0.12,
+       "fta": -0.59,
+       "m": -0.02
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 1.4,
+    "delta_metrica": -0.02,
+    "projecao_original": 0.3,
+    "projecao_redistribuida": 0.3,
+    "minutos_original": 21.0,
+    "minutos_redistribuidos": 23.9,
+    "chance_original": 0.763,
+    "chance_redistribuida": 0.767,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: +3,0 min e +1,4 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 0,3 → 0,3 (−0,0); chance na linha 76% → 77%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "okc-atl",
+   "sigla": "OKC@ATL",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Jared McCain",
+   "pid": 1642272,
+   "time": "OKC",
+   "adv": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.75,
+   "odd_min": 1.75,
+   "chance": 57.2,
+   "v3": 2.3,
+   "med": 2.0,
+   "minutos": 30.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 30 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,3 do motor (8% de folga) e 8 de 10 na direção.",
+    "Com Alex Caruso, Chet Holmgren, Jalen Williams fora, o volume dele muda (+0,9 arremessos, +0,8 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra ATL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): ATL é o 9º que menos cede em bolas de 3.",
+    "Redistribuição: −0,7 bolas de 3 com Alex Caruso, Chet Holmgren, Jalen Williams fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Alex Caruso",
+      "jogos_sem": 6,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.72,
+       "fga": 2.1,
+       "fg3a": -0.13,
+       "fta": 0.17,
+       "m": -1.65
+      },
+      "ajustado": {
+       "mins": 0.75,
+       "fga": 0.92,
+       "fg3a": -0.06,
+       "fta": 0.07,
+       "m": -0.72
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Chet Holmgren",
+      "jogos_sem": 23,
+      "jogos_com": 3,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Jalen Williams",
+      "jogos_sem": 23,
+      "jogos_com": 3,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.8,
+    "delta_fga": 0.9,
+    "delta_metrica": -0.72,
+    "projecao_original": 2.3,
+    "projecao_redistribuida": 1.6,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 30.8,
+    "chance_original": 0.572,
+    "chance_redistribuida": 0.708,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Alex Caruso, Chet Holmgren, Jalen Williams fora: +0,8 min e +0,9 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,3 → 1,6 (−0,7); chance na linha 57% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "okc-atl",
+   "sigla": "OKC@ATL",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Jalen Johnson",
+   "pid": 1630552,
+   "time": "ATL",
+   "adv": "OKC",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.42,
+   "odd_min": 1.43,
+   "chance": 70.3,
+   "v3": 0.9,
+   "med": 1.0,
+   "minutos": 29.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 0,9 do motor (40% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra OKC: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 0,9 com folga de 40% para a linha.",
+    "Zonas (proxy ESPN): 69% dos arremessos dele em zonas onde OKC restringe."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): OKC é o 2º que mais cede em bolas de 3."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "okc-atl",
+   "sigla": "OKC@ATL",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Nique Clifford",
+   "pid": 1642363,
+   "time": "OKC",
+   "adv": "ATL",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.46,
+   "odd_min": 1.46,
+   "chance": 68.5,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 13.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 13 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva do adversário (temporada): ATL é o 9º que menos cede em bolas de 3.",
+    "Projeção 0,3 com folga de 40% para a linha."
+   ],
+   "contra": [
+    "Contra ATL: bateu em só 0 de 3 confrontos recentes."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Alex Caruso",
+      "jogos_sem": 3,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.17,
+       "fga": 1.08,
+       "fg3a": 0.5,
+       "fta": 0.17,
+       "m": 0.0
+      },
+      "ajustado": {
+       "mins": 0.31,
+       "fga": 0.28,
+       "fg3a": 0.13,
+       "fta": 0.04,
+       "m": 0.0
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     },
+     {
+      "jogador": "Chet Holmgren",
+      "jogos_sem": 15,
+      "jogos_com": 0,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Jalen Williams",
+      "jogos_sem": 15,
+      "jogos_com": 0,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.3,
+    "delta_fga": 0.3,
+    "delta_metrica": 0.0,
+    "projecao_original": 0.3,
+    "projecao_redistribuida": 0.3,
+    "minutos_original": 13.0,
+    "minutos_redistribuidos": 13.3,
+    "chance_original": 0.685,
+    "chance_redistribuida": 0.685,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Alex Caruso, Chet Holmgren, Jalen Williams fora: +0,3 min e +0,3 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 0,3 → 0,3 (+0,0); chance na linha 68% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sas-nop",
+   "sigla": "SAS@NOP",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Harrison Barnes",
+   "pid": 203084,
+   "time": "SAS",
+   "adv": "NOP",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.61,
+   "odd_min": 1.62,
+   "chance": 62.0,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 14.0,
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Reserva com 14 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 1,0 do motor (100% de folga) e 8 de 10 na direção.",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (−0,1 arremessos, +1,4 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra NOP: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): NOP é o 9º que mais cede em assistências.",
+    "Projeção 1,0 com folga de 100% para a linha.",
+    "Redistribuição: +0,1 assistências com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Minutos de reserva (14 projetados): volume instável."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 6,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.68,
+       "fga": -0.06,
+       "fg3a": -0.41,
+       "fta": -0.75,
+       "m": 0.43
+      },
+      "ajustado": {
+       "mins": 1.0,
+       "fga": -0.02,
+       "fg3a": -0.11,
+       "fta": -0.21,
+       "m": 0.12
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.5
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.65,
+       "fga": -0.24,
+       "fg3a": -0.17,
+       "fta": -0.65,
+       "m": -0.2
+      },
+      "ajustado": {
+       "mins": 0.43,
+       "fga": -0.06,
+       "fg3a": -0.04,
+       "fta": -0.17,
+       "m": -0.05
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.4,
+    "delta_fga": -0.1,
+    "delta_metrica": 0.07,
+    "projecao_original": 1.0,
+    "projecao_redistribuida": 1.1,
+    "minutos_original": 14.0,
+    "minutos_redistribuidos": 15.4,
+    "chance_original": 0.62,
+    "chance_redistribuida": 0.62,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +1,4 min e −0,1 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 1,0 → 1,1 (+0,1); chance na linha 62% → 62%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sas-nop",
+   "sigla": "SAS@NOP",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Derik Queen",
+   "pid": 1642852,
+   "time": "NOP",
+   "adv": "SAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.47,
+   "odd_min": 1.47,
+   "chance": 68.1,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 22.0,
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Reserva com 22 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra SAS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): SAS é o 6º que menos cede em bolas de 3.",
+    "Projeção 0,4 com folga de 20% para a linha.",
+    "Zonas (proxy ESPN): 91% dos arremessos dele em zonas onde SAS restringe."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "sas-nop",
+   "sigla": "SAS@NOP",
+   "inicio_utc": "2026-12-21T00:00:00+00:00",
+   "jogador": "Tarris Reed Jr.",
+   "pid": 1643542,
+   "time": "SAS",
+   "adv": "NOP",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.41,
+   "odd_min": 1.41,
+   "chance": 71.0,
+   "v3": 0.2,
+   "med": 0.0,
+   "minutos": 12.0,
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 12 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,2 do motor (60% de folga) e 8 de 10 na direção.",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (+1,0 arremessos, +3,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 0,2 com folga de 60% para a linha.",
+    "Redistribuição: −0,1 assistências com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): NOP é o 9º que mais cede em assistências."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 4,
+      "jogos_com": 13,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 7.25,
+       "fga": 1.54,
+       "fg3a": -0.08,
+       "fta": 1.69,
+       "m": 0.02
+      },
+      "ajustado": {
+       "mins": 1.93,
+       "fga": 0.41,
+       "fg3a": -0.02,
+       "fta": 0.45,
+       "m": 0.01
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 6.46,
+       "fga": 2.24,
+       "fg3a": -0.07,
+       "fta": -0.05,
+       "m": -0.29
+      },
+      "ajustado": {
+       "mins": 1.7,
+       "fga": 0.59,
+       "fg3a": -0.02,
+       "fta": -0.01,
+       "m": -0.07
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.6,
+    "delta_fga": 1.0,
+    "delta_metrica": -0.06,
+    "projecao_original": 0.2,
+    "projecao_redistribuida": 0.1,
+    "minutos_original": 12.0,
+    "minutos_redistribuidos": 15.6,
+    "chance_original": 0.71,
+    "chance_redistribuida": 0.722,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +3,6 min e +1,0 arremessos por jogo para ele (4 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,2 → 0,1 (−0,1); chance na linha 71% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-bos",
+   "sigla": "DET@BOS",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Paul Reed",
+   "pid": 1630194,
+   "time": "DET",
+   "adv": "BOS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.45,
+   "odd_min": 1.45,
+   "chance": 69.1,
+   "v3": 2.0,
+   "med": 2.0,
+   "minutos": 23.0,
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Reserva com 23 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,0 do motor (20% de folga) e 7 de 10 na direção.",
+    "Com Cade Cunningham fora, o volume dele muda (−0,1 arremessos, −1,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra BOS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): BOS é o 6º que menos cede em assistências.",
+    "Projeção 2,0 com folga de 20% para a linha.",
+    "Redistribuição: −0,2 assistências com Cade Cunningham fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 6,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -4.61,
+       "fga": -0.5,
+       "fg3a": 0.17,
+       "fta": -0.07,
+       "m": -0.83
+      },
+      "ajustado": {
+       "mins": -1.01,
+       "fga": -0.11,
+       "fg3a": 0.04,
+       "fta": -0.01,
+       "m": -0.18
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.0,
+    "delta_fga": -0.1,
+    "delta_metrica": -0.18,
+    "projecao_original": 2.0,
+    "projecao_redistribuida": 1.8,
+    "minutos_original": 23.0,
+    "minutos_redistribuidos": 22.0,
+    "chance_original": 0.691,
+    "chance_redistribuida": 0.718,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: −1,0 min e −0,1 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de assistências 2,0 → 1,8 (−0,2); chance na linha 69% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "det-bos",
+   "sigla": "DET@BOS",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Neemias Queta",
+   "pid": 1629674,
+   "time": "BOS",
+   "adv": "DET",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.31,
+   "odd_min": 1.31,
+   "chance": 76.5,
+   "v3": 0.3,
+   "med": 0.0,
+   "minutos": 26.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,3 do motor (40% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra DET: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): DET é o 1º que menos cede em bolas de 3.",
+    "Projeção 0,3 com folga de 40% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "det-bos",
+   "sigla": "DET@BOS",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Javonte Green",
+   "pid": 1629750,
+   "time": "DET",
+   "adv": "BOS",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.45,
+   "odd_min": 1.46,
+   "chance": 68.8,
+   "v3": 0.4,
+   "med": 0.0,
+   "minutos": 15.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 15 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,4 do motor (20% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra BOS: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): BOS é o 6º que menos cede em assistências.",
+    "Projeção 0,4 com folga de 20% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 7,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.03,
+       "fga": 2.75,
+       "fg3a": 0.61,
+       "fta": -0.95,
+       "m": -0.18
+      },
+      "ajustado": {
+       "mins": 0.36,
+       "fga": 0.48,
+       "fg3a": 0.11,
+       "fta": -0.17,
+       "m": -0.03
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.3
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.4,
+    "delta_fga": 0.5,
+    "delta_metrica": -0.03,
+    "projecao_original": 0.4,
+    "projecao_redistribuida": 0.4,
+    "minutos_original": 15.0,
+    "minutos_redistribuidos": 15.4,
+    "chance_original": 0.688,
+    "chance_redistribuida": 0.694,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: +0,4 min e +0,5 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de assistências 0,4 → 0,4 (−0,0); chance na linha 69% → 69%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "gsw-mil",
+   "sigla": "GSW@MIL",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Kyle Kuzma",
+   "pid": 1628398,
+   "time": "MIL",
+   "adv": "GSW",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.56,
+   "odd_min": 1.57,
+   "chance": 63.9,
+   "v3": 2.2,
+   "med": 2.0,
+   "minutos": 26.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha de referência do motor 2,5 (proxy da linha da casa) contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção.",
+    "Com Myles Turner, Jaime Jaquez Jr. fora, o volume dele muda (−0,3 arremessos, −1,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra GSW: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 2,2 com folga de 12% para a linha.",
+    "Redistribuição: −0,2 assistências com Myles Turner, Jaime Jaquez Jr. fora."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): GSW é o 4º que mais cede em assistências."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 5,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -3.86,
+       "fga": -0.87,
+       "fg3a": -0.84,
+       "fta": 0.84,
+       "m": -0.64
+      },
+      "ajustado": {
+       "mins": -1.16,
+       "fga": -0.26,
+       "fg3a": -0.25,
+       "fta": 0.25,
+       "m": -0.19
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 1,
+      "jogos_com": 22,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.2,
+    "delta_fga": -0.3,
+    "delta_metrica": -0.19,
+    "projecao_original": 2.2,
+    "projecao_redistribuida": 2.0,
+    "minutos_original": 26.0,
+    "minutos_redistribuidos": 24.8,
+    "chance_original": 0.639,
+    "chance_redistribuida": 0.672,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: −1,2 min e −0,3 arremessos por jogo para ele (5 jogos sem na temporada, ajuste encolhido); projeção de assistências 2,2 → 2,0 (−0,2); chance na linha 64% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "gsw-mil",
+   "sigla": "GSW@MIL",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Gary Payton II",
+   "pid": 1627780,
+   "time": "GSW",
+   "adv": "MIL",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.6,
+   "odd_min": 1.6,
+   "chance": 62.6,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 14.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 14 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 1,0 do motor (100% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra MIL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva do adversário (temporada): MIL é o 3º que mais cede em assistências.",
+    "Projeção 1,0 com folga de 100% para a linha."
+   ],
+   "contra": [
+    "Minutos de reserva (14 projetados): volume instável."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "gsw-mil",
+   "sigla": "GSW@MIL",
+   "inicio_utc": "2026-12-21T01:00:00+00:00",
+   "jogador": "Tyler Herro",
+   "pid": 1629639,
+   "time": "MIL",
+   "adv": "GSW",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.42,
+   "odd_min": 1.42,
+   "chance": 70.6,
+   "v3": 3.0,
+   "med": 2.0,
+   "minutos": 31.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 31 min projetados; linha de referência do motor 3,5 (proxy da linha da casa) contra projeção 3,0 do motor (14% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra GSW: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 3,0 com folga de 14% para a linha."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 9,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.58,
+       "fga": -0.92,
+       "fg3a": 0.09,
+       "fta": -1.54,
+       "m": 0.23
+      },
+      "ajustado": {
+       "mins": 0.11,
+       "fga": -0.18,
+       "fg3a": 0.02,
+       "fta": -0.3,
+       "m": 0.04
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 3,
+      "jogos_com": 23,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -2.84,
+       "fga": -2.57,
+       "fg3a": -0.81,
+       "fta": -2.39,
+       "m": -0.71
+      },
+      "ajustado": {
+       "mins": -0.75,
+       "fga": -0.67,
+       "fg3a": -0.21,
+       "fta": -0.63,
+       "m": -0.19
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.6,
+    "delta_fga": -0.9,
+    "delta_metrica": -0.15,
+    "projecao_original": 3.0,
+    "projecao_redistribuida": 2.9,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 30.4,
+    "chance_original": 0.706,
+    "chance_redistribuida": 0.727,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: −0,6 min e −0,9 arremessos por jogo para ele (9 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 3,0 → 2,9 (−0,1); chance na linha 71% → 73%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "ind-lac",
+   "sigla": "IND@LAC",
+   "inicio_utc": "2026-12-21T03:00:00+00:00",
+   "jogador": "Aaron Nesmith",
+   "pid": 1630174,
+   "time": "IND",
+   "adv": "LAC",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.78,
+   "odd_min": 1.78,
+   "chance": 56.3,
+   "v3": 1.9,
+   "med": 2.0,
+   "minutos": 31.0,
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 31 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,9 do motor (27% de folga) e 7 de 10 na direção.",
+    "Com Tyrese Haliburton, Quenton Jackson fora, o volume dele muda (+0,9 arremessos, +2,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra LAC: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 1,9 com folga de 27% para a linha.",
+    "Redistribuição: +0,3 bolas de 3 com Tyrese Haliburton, Quenton Jackson fora."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Tyrese Haliburton",
+      "jogos_sem": 17,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 4.18,
+       "fga": 1.44,
+       "fg3a": -0.25,
+       "fta": 1.71,
+       "m": -0.35
+      },
+      "ajustado": {
+       "mins": 1.29,
+       "fga": 0.44,
+       "fg3a": -0.08,
+       "fta": 0.53,
+       "m": -0.11
+      },
+      "encolhimento": 0.773,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Quenton Jackson",
+      "jogos_sem": 6,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.66,
+       "fga": 2.17,
+       "fg3a": 1.0,
+       "fta": 1.06,
+       "m": 1.89
+      },
+      "ajustado": {
+       "mins": 0.8,
+       "fga": 0.47,
+       "fg3a": 0.22,
+       "fta": 0.23,
+       "m": 0.41
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.1,
+    "delta_fga": 0.9,
+    "delta_metrica": 0.3,
+    "projecao_original": 1.9,
+    "projecao_redistribuida": 2.2,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 33.1,
+    "chance_original": 0.563,
+    "chance_redistribuida": 0.645,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Tyrese Haliburton, Quenton Jackson fora: +2,1 min e +0,9 arremessos por jogo para ele (17 jogos sem; 6 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 1,9 → 2,2 (+0,3); chance na linha 56% → 65%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "ind-lac",
+   "sigla": "IND@LAC",
+   "inicio_utc": "2026-12-21T03:00:00+00:00",
+   "jogador": "Derrick Jones Jr.",
+   "pid": 1627884,
+   "time": "LAC",
+   "adv": "IND",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.41,
+   "odd_min": 1.42,
+   "chance": 70.7,
+   "v3": 1.0,
+   "med": 1.0,
+   "minutos": 27.0,
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 27 min projetados; linha de referência do motor 1,5 (proxy da linha da casa) contra projeção 1,0 do motor (33% de folga) e 7 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra IND: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 1,0 com folga de 33% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "ind-lac",
+   "sigla": "IND@LAC",
+   "inicio_utc": "2026-12-21T03:00:00+00:00",
+   "jogador": "Baba Miller",
+   "pid": 1642394,
+   "time": "LAC",
+   "adv": "IND",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 0.5,
+   "linha_fonte": "referencia_motor",
+   "odd_casa": null,
+   "casa": null,
+   "odd_motor": 1.3,
+   "odd_min": 1.31,
+   "chance": 76.8,
+   "v3": 0.2,
+   "med": 0.0,
+   "minutos": 10.0,
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 10 min projetados; linha de referência do motor 0,5 (proxy da linha da casa) contra projeção 0,2 do motor (60% de folga) e 8 de 10 na direção."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 0,2 com folga de 60% para a linha."
+   ],
+   "contra": [
+    "Concessão coletiva do adversário (temporada): IND é o 7º que mais cede em bolas de 3."
+   ],
+   "redist": null
+  }
+ ]
+}
