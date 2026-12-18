@@ -1,0 +1,13 @@
+player_id,team_id,status,observed_at,source,matchup,player
+1631243,1610612737,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Gueye, Mouhamed"
+1630552,1610612737,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Johnson, Jalen"
+203468,1610612737,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"McCollum, CJ"
+1642854,1610612737,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Newell, Asa"
+1643539,1610612737,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Veesaar, Henri"
+1627739,1610612743,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Dunn, Kris"
+1629060,1610612743,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Hachimura, Rui"
+1641747,1610612743,available,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Holmes II, DaRon"
+1643624,1610612743,available,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Hopkins, Bryce"
+1627884,1610612743,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Jones Jr., Derrick"
+1642461,1610612743,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Jones, Spencer"
+1641715,1610612743,out,2026-12-18T01:30:00+00:00,https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_08_30PM.pdf,ATL@DEN,"Whitmore, Cam"
