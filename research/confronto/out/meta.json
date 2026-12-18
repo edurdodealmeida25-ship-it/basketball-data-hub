@@ -1,0 +1,44 @@
+{
+  "desenv": [
+    "2023-24",
+    "2024-25"
+  ],
+  "valid": "2025-26",
+  "teste": "2026-27",
+  "fator_escolhido": {
+    "h": 1.5,
+    "kt": 80,
+    "kp": 80
+  },
+  "ku": 10.0,
+  "base_ultima_data": "2026-12-17",
+  "linhas": 88148,
+  "elegiveis": 67314,
+  "janela_inicio": "2026-11-29",
+  "janela_linhas": 2147,
+  "escada": "0.5,1.5,... (pts/combos/fga até 59.5; demais até 24.5)",
+  "pbar": {
+    "tsa": 9.417500849774415,
+    "fga": 8.490525700648224,
+    "fg3a": 3.4999552388098314,
+    "fta": 2.153254496514761,
+    "reb": 4.162073595157767,
+    "oreb": 1.0280424376296606,
+    "ast": 2.5338742258188613,
+    "stl": 0.7250568098342262,
+    "blk": 0.5210361571088357,
+    "pps": 11.485920300042531,
+    "fg3p": 1.5711604636464014
+  },
+  "variantes": {
+    "V0_motor_atual": "V3 + decomposição crua (réplica do V7.1)",
+    "V1_normalizacao": "V3 + decomposição com histórico normalizado pelos adversários; próximo adversário neutro",
+    "V2_perfil": "V3 + decomposição crua + efeito do próximo adversário por perfil (coeficiente livre)",
+    "V2t_defesa_inteira": "igual ao V2, mas com a defesa inteira (sem perfil): referência da concessão agregada já testada",
+    "V3m_transfer_mult": "V3 + normalizada × fator do próximo adversário (transferência integral, multiplicativa)",
+    "V3a_transfer_adit": "V3 + normalizada + resíduo em unidades dos semelhantes contra a defesa (aditiva)",
+    "V3r_transfer_reg": "V3 + normalizada + normalizada × (fator − 1) com coeficiente regularizado",
+    "V4_contexto": "V3m com minutos ajustados por contexto (back-to-back, desnível esperado, mando)",
+    "V5_completo": "V3 + decomposição crua + normalizada × fator × minutos de contexto (ajuste conjunto)"
+  }
+}
