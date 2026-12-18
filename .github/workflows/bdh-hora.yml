@@ -1,0 +1,51 @@
+name: BDH boletim de hora em hora
+# Passo leve para o painel de props do site FDH (pedido de Eduardo, 17/12/2026): entre as edições completas, grava só o
+# status oficial de cada jogador (boletim de lesões da NBA). Não roda motor, projeção nem relatório; leva 1 a 2 min.
+# Quem dispara é o agendador (ops/scheduler.py, função hora_job): no máximo uma vez a cada 55 min, depois da edição da manhã
+# e enquanto houver jogo do dia por começar. Grava, só por acréscimo, reports/<d>/BDH_<d>_HORA_STATUS_<stamp>Z.json em
+# bdh/prospective-records; boletim igual ao último não gera arquivo. Repositório público: minutos do Actions sem custo.
+on:
+  workflow_dispatch:
+  push:   # só registra o workflow (o GitHub exige um evento para aceitar workflow_dispatch fora da main)
+    branches: [bdh/game-reports]
+    paths: ['.github/workflows/bdh-hora.yml', 'ops/hora.py']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-hora
+  cancel-in-progress: false
+env:
+  ENGINE_SHA: c75efdd48414a22fd63c6e7685ee2c2e0086739a   # mesmo motor congelado de bdh-game-reports.yml (só os dois scripts do boletim)
+jobs:
+  hora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.ENGINE_SHA }}
+          sparse-checkout: |
+            scripts/collect_injury_report.py
+            scripts/injury_to_status.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: ops_src
+          sparse-checkout: ops
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q pandas requests pdfplumber
+      - name: Boletim oficial de lesões → status por jogador
+        run: |
+          TARGET=$(TZ=America/New_York date +%F)
+          echo "TARGET=$TARGET" >> "$GITHUB_ENV"
+          python scripts/collect_injury_report.py --out data/injury_reports
+          python scripts/injury_to_status.py --reports data/injury_reports --date "$TARGET" --out status.csv | tee status.log
+          python ops_src/ops/hora.py montar --status status.csv --resumo status.log --target "$TARGET" --out hora.json \
+            --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Gravar (só se o boletim mudou)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python ops_src/ops/hora.py gravar --arquivo hora.json --owner "${{ github.repository_owner }}"
