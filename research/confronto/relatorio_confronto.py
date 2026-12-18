@@ -25,12 +25,25 @@ def pct(x, d=2):
     return "—" if pd.isna(x) else f"{x * 100:+.{d}f}%".replace(".", ",")
 
 
+def taxa(x, d=1):
+    return "—" if pd.isna(x) else f"{x * 100:.{d}f}%".replace(".", ",")
+
+
+def ic(s_):
+    return str(s_).replace(".", ",").replace(", +", "; +").replace(", -", "; -")
+
+
+def ic_pct(s_):
+    a, b = (float(v) for v in str(s_).strip("[]").split(","))
+    return f"[{a * 100:+.1f}%; {b * 100:+.1f}%]".replace(".", ",")
+
+
 def num(x, d=1):
     return "—" if pd.isna(x) else f"{x:.{d}f}".replace(".", ",")
 
 
 def classe(r, ver):
-    """Classificação do item 11, regra fixa (documentada em docs/CONFRONTO.md)."""
+    """Classificação do item 11, regra fixa (documentada em research/confronto/LEIA.md)."""
     if r.prior_games < 15 or r.obs_defesa < 40:
         return "dados insuficientes"
     if not r.passa_V3m:
@@ -52,11 +65,17 @@ def exemplos(B, P, ver, dias):
             continue
         ev = b.p_V3m * b.odd - 1
         b["ev"] = ev
-        b["ok3"] = (b.odd >= 1.5) & (ev > 0)
-        b["ok0"] = (b.odd >= 1.5) & (b.p_V0 * b.odd - 1 > 0)
+        # mesma regra do painel: odd ≥ 1,50, odd ≥ odd mínima do modelo e chance > casa sem margem + 12 p.p.
+        b["ok3"] = (b.odd >= 1.5) & (ev >= 0) & b.nv.notna() & (b.p_V3m > b.nv + 0.12)
+        b["ok0"] = (b.odd >= 1.5) & (b.p_V0 * b.odd - 1 >= 0) & b.nv.notna() & (b.p_V0 > b.nv + 0.12)
         for (event, key), g in b.groupby(["event", "key"]):
             r0 = g.iloc[0]
             best = g[g.ok3].sort_values("ev").tail(1)
+            if best.empty:                                       # sem sinal: mostra a linha principal, lado do modelo
+                mm = g[(g.line == g.linha_principal) & g.nv.notna()]
+                best_show = mm.assign(pp=mm.p_V3m).sort_values("pp").tail(1)
+            else:
+                best_show = best
             best0 = g[g.ok0].assign(ev0=g.p_V0 * g.odd - 1).sort_values("ev0").tail(1)
             pr = P.iloc[int(r0.row)]
             main = g[g.line == g.linha_principal]
@@ -67,8 +86,8 @@ def exemplos(B, P, ver, dias):
                        mu_V5=pr[f"{m}_V5"], p10=pr[f"{m}_V3m_p10"], p90=pr[f"{m}_V3m_p90"], real=pr[m],
                        linha_principal=r0.linha_principal, nv_over=main.nv_over.iloc[0] if len(main) else np.nan,
                        passa_V3m=len(best) > 0, passa_V0=len(best0) > 0, side_V0=best0.side.iloc[0] if len(best0) else None)
-            if len(best):
-                x = best.iloc[0]
+            if len(best_show):
+                x = best_show.iloc[0]
                 rec.update(side=x.side, line=x.line, odd=x.odd, p=x.p_V3m, p_V0=x.p_V0, nv=x.nv, ev=x.ev, win=x.win, min_antes=x.min_antes)
             else:
                 rec.update(side=None, line=np.nan, odd=np.nan, p=np.nan, p_V0=np.nan, nv=np.nan, ev=np.nan, win=np.nan, min_antes=np.nan)
@@ -118,7 +137,7 @@ def main():
     ver = {(r.mercado, r.variante): r.veredito for r in V.itertuples()}
     L = ["# Confronto jogador × defesa: relatório comparativo (sombra)\n",
          f"Base até {meta['base_ultima_data']} · DESENV {', '.join(meta['desenv'])} · VALID {meta['valid']} · TESTE {meta['teste']} · "
-         f"{meta['elegiveis']:,} linhas elegíveis · núcleo de perfil escolhido na VALID: h={meta['fator_escolhido']['h']}, kp={meta['fator_escolhido']['kp']}.\n".replace(",", "."),
+         f"{format(meta['elegiveis'], ',').replace(',', '.')} linhas elegíveis · núcleo de perfil escolhido na VALID: h = {num(meta['fator_escolhido']['h'], 2)}, kp = {meta['fator_escolhido']['kp']}.\n",
          "Régua (a mesma das rodadas anteriores): ganho ≥ 0,5% do erro absoluto médio do motor atual com IC 95% < 0 na VALID, confirmado no TESTE "
          "com IC < 0 e p de Holm < 0,05 na família de 96 comparações. IC por reamostragem de datas.\n",
          "## 1. Erro da média (MAE) contra o motor atual\n", "Variação relativa do MAE (negativo = erra menos). VALID / TESTE.\n"]
@@ -142,28 +161,28 @@ def main():
         L.append("| Mercado | n | Brier casa | Δ oficial (V0) | Δ sombra (V3m) | Combinação − casa (V3m) | Peso do modelo |")
         L.append("|---|---|---|---|---|---|---|")
         for r in C.itertuples():
-            L.append(f"| {r.mercado} | {r.n} | {num(r.brier_casa, 4)} | {num(r.d_V0_vs_casa, 4)} {r.d_V0_ic90} | {num(r.d_V3m_vs_casa, 4)} {r.d_V3m_ic90} | "
-                     f"{num(r.combo_V3m_menos_casa, 5)} {r.combo_V3m_ic90} | {num(r.peso_modelo_V3m, 2)} |")
+            L.append(f"| {r.mercado} | {r.n} | {num(r.brier_casa, 4)} | {num(r.d_V0_vs_casa, 4)} {ic(r.d_V0_ic90)} | {num(r.d_V3m_vs_casa, 4)} {ic(r.d_V3m_ic90)} | "
+                     f"{num(r.combo_V3m_menos_casa, 5)} {ic(r.combo_V3m_ic90)} | {num(r.peso_modelo_V3m, 2)} |")
     R = pd.read_csv(mk / "betano_retorno.csv")
     L.append("\n## 3. Retorno com as odds reais da Betano (12 a 17/12)\n")
     L.append("Uma entrada por jogador e mercado (a de maior valor esperado). Regra do painel: odd ≥ 1,50, odd ≥ odd mínima do motor e chance > casa sem margem + 12 p.p. IC 90% por reamostragem de datas.\n")
     L.append("| Variante | Critério | n | Acerto | Chance média | Odd média | Retorno por unidade |"); L.append("|---|---|---|---|---|---|---|")
     for r in R.itertuples():
-        L.append(f"| {r.variante} | {r.criterio} | {r.n} | {pct(r.acerto, 1)} | {pct(r.chance_media, 1)} | {num(r.odd_media, 2)} | {pct(r.retorno_por_unidade, 1)} {r.ic90} |")
+        L.append(f"| {r.variante} | {r.criterio} | {r.n} | {taxa(r.acerto)} | {taxa(r.chance_media)} | {num(r.odd_media, 2)} | {pct(r.retorno_por_unidade, 1)} {ic_pct(r.ic90)} |")
     O = pd.read_csv(mk / "reacao_forma_recente.csv")
     L.append("\n## 4. O mercado exagera a forma recente?\n")
     L.append("Forma = (média dos últimos 10 − média da temporada) ÷ média da temporada. Inclinações por regressão; IC 90% por datas. "
              "“Linha segue a forma” > 0 quer dizer que a casa move a linha com a forma. “Real − linha” < 0 seria exagero da casa (quem está quente fica abaixo da linha).\n")
     L.append("| Mercado | n | Linha segue a forma | Real − linha | Real − oficial (V0) | Real − sombra (V3m) |"); L.append("|---|---|---|---|---|---|")
     for r in O.itertuples():
-        L.append(f"| {r.mercado} | {r.n} | {num(r.linha_segue_forma, 2)} {r.linha_segue_forma_ic90} | {num(r.real_menos_linha, 2)} {r.real_menos_linha_ic90} | "
-                 f"{num(r.real_menos_V0, 2)} {r.real_menos_V0_ic90} | {num(r.real_menos_V3m, 2)} {r.real_menos_V3m_ic90} |")
+        L.append(f"| {r.mercado} | {r.n} | {num(r.linha_segue_forma, 2)} {ic(r.linha_segue_forma_ic90)} | {num(r.real_menos_linha, 2)} {ic(r.real_menos_linha_ic90)} | "
+                 f"{num(r.real_menos_V0, 2)} {ic(r.real_menos_V0_ic90)} | {num(r.real_menos_V3m, 2)} {ic(r.real_menos_V3m_ic90)} |")
     PF = pd.read_csv(pj / "posjogo_fator.csv"); hip = json.loads((pj / "posjogo_hipoteses.json").read_text())
     L.append("\n## 5. Pós-jogo: o efeito do adversário se confirmou?\n")
     L.append("Inclinação entre o fator previsto (antes do jogo) e o volume realizado contra o adversário, relativo ao volume neutro do jogador. 1 = confirmou na escala prevista; 0 = nada.\n")
     L.append("| Mercado | Componente | n | Desvio do fator | Inclinação (perfil) | Inclinação (defesa inteira) |"); L.append("|---|---|---|---|---|---|")
     for r in PF.itertuples():
-        L.append(f"| {r.mercado} | {r.componente} | {r.n} | {pct(r.desvio_fator, 1)} | {num(r.inclinacao_perfil, 2)} {r.ic90_perfil} | {num(r.inclinacao_defesa_inteira, 2)} {r.ic90_defesa} |")
+        L.append(f"| {r.mercado} | {r.componente} | {r.n} | {taxa(r.desvio_fator)} | {num(r.inclinacao_perfil, 2)} {ic(r.ic90_perfil)} | {num(r.inclinacao_defesa_inteira, 2)} {ic(r.ic90_defesa)} |")
     L.append("\nHipóteses geradas (não aplicadas):\n" + "\n".join(f"- {h}" for h in hip) + "\n")
     B = pd.read_csv(mk / "betano_casado.csv.gz", dtype={"game_id": str, "event": str}, parse_dates=["game_date"])
     B["start"] = pd.to_datetime(B.start, utc=True)

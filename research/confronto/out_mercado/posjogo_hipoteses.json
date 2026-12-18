@@ -1,0 +1,10 @@
+[
+ "pts: o fator do adversário (tsa) se confirmou na escala prevista (inclinação 0.99, IC90 [+0.51, +1.48]), mas varia pouco entre adversários (desvio 2.9%).",
+ "fg3m: o fator do adversário (fg3a) se confirmou na escala prevista (inclinação 0.77, IC90 [+0.33, +1.20]), mas varia pouco entre adversários (desvio 5.3%).",
+ "reb: o fator do adversário (reb) se confirmou na escala prevista (inclinação 0.71, IC90 [+0.30, +1.03]), mas varia pouco entre adversários (desvio 4.1%).",
+ "ast: sem evidência firme de que o fator do adversário (ast) antecipe o volume real nesta janela (inclinação 0.48, IC90 [+0.00, +0.99]).",
+ "ast: a maior fonte dos erros fora da faixa 10–90 é volume (173 de 184 casos).",
+ "fg3m: a maior fonte dos erros fora da faixa 10–90 é eficiencia (76 de 137 casos).",
+ "pts: a maior fonte dos erros fora da faixa 10–90 é eficiencia (229 de 420 casos).",
+ "reb: a maior fonte dos erros fora da faixa 10–90 é volume (230 de 268 casos)."
+]
