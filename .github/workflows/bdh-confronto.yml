@@ -1,0 +1,37 @@
+name: BDH pesquisa confronto (jogador × defesa, em sombra)
+# Só pesquisa: roda na branch claude/motor-confronto e grava em research/confronto/out.
+# Não toca na operação, no motor oficial (c75efdd), nos registros nem em /mnt/project-files/bdh-sim.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/motor-confronto]
+    paths: ['research/confronto/*.py', '.github/workflows/bdh-confronto.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bdh-confronto
+  cancel-in-progress: true
+jobs:
+  confronto:
+    if: github.ref == 'refs/heads/claude/motor-confronto'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt pytest
+      - name: Testes (base sintética, inclui vazamento de futuro)
+        run: python -m pytest -q research/confronto
+      - run: python scripts/normalize_cloud.py > /dev/null
+      - name: Backtest fora da amostra (DESENV 23-24/24-25, VALID 25-26, TESTE 26-27)
+        run: |
+          python -W ignore research/confronto/backtest_confronto.py --players data/processed/players_regular.parquet \
+            --teams data/processed/teams_regular.parquet --out research/confronto/out --window-start 2026-11-29
+          python -c "import pandas as pd;p=pd.read_parquet('data/processed/players_regular.parquet');print(sorted(p.columns))" > research/confronto/out/colunas_base.txt
+          sha256sum research/confronto/out/* > research/confronto/out/SHA256SUMS
+      - name: Grava resultado na branch de pesquisa
+        run: |
+          git config user.name "bdh-research"; git config user.email "bdh-research@users.noreply.github.com"
+          git add -f research/confronto/out
+          git commit -m "Confronto: resultado do backtest [skip ci]" && git pull --rebase origin claude/motor-confronto && git push origin HEAD:claude/motor-confronto
