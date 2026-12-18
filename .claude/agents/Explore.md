@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Leitor rápido do BDH. Use para as buscas que só leem: mapear o repositório, achar onde uma função ou arquivo é usado, listar o que um commit ou diff mudou. Devolve o que achou, com arquivo e linha; não julga se a mudança está certa (isso é do reviewer) e não edita nada.
+description: Leitor rápido do BDH. Use para as buscas que só leem, como mapear o repositório, achar onde uma função ou arquivo é usado, listar o que um commit ou diff mudou. Devolve o que achou, com arquivo e linha; não julga se a mudança está certa (isso é do reviewer) e não edita nada.
 tools: Read, Grep, Glob, Bash
 model: haiku
 ---
