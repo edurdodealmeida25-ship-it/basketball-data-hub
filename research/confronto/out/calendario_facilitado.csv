@@ -1,73 +1,73 @@
 temporada,mercado,variante,terco,residuo_medio,n
-2025-26,pts,V0_motor_atual,adversários fortes,0.2117039802266992,7046
-2025-26,pts,V0_motor_atual,adversários fracos,-0.16283472874527005,7045
-2025-26,pts,V0_motor_atual,médios,-0.06955189312714556,7045
-2025-26,pts,V1_normalizacao,adversários fortes,0.15493085835164574,7046
-2025-26,pts,V1_normalizacao,adversários fracos,-0.09873259053113326,7045
-2025-26,pts,V1_normalizacao,médios,-0.06032018211383181,7045
-2025-26,pts,V3m_transfer_mult,adversários fortes,0.13236365421112287,7046
-2025-26,pts,V3m_transfer_mult,adversários fracos,-0.1088099958234867,7045
-2025-26,pts,V3m_transfer_mult,médios,-0.06288479735743571,7045
-2025-26,reb,V0_motor_atual,adversários fortes,0.048988392306836145,7045
-2025-26,reb,V0_motor_atual,adversários fracos,-0.03514146979878882,7045
-2025-26,reb,V0_motor_atual,médios,-0.033931693949574966,7045
-2025-26,reb,V1_normalizacao,adversários fortes,0.02880255579826519,7045
-2025-26,reb,V1_normalizacao,adversários fracos,0.022900962602107687,7045
-2025-26,reb,V1_normalizacao,médios,-0.008471264271688952,7045
-2025-26,reb,V3m_transfer_mult,adversários fortes,0.007665810220036165,7045
-2025-26,reb,V3m_transfer_mult,adversários fracos,0.009081712665699484,7045
-2025-26,reb,V3m_transfer_mult,médios,-0.031769987922202814,7045
-2025-26,ast,V0_motor_atual,adversários fortes,0.0050955763900756654,7037
-2025-26,ast,V0_motor_atual,adversários fracos,-0.01535823429985394,7037
-2025-26,ast,V0_motor_atual,médios,-0.05084493409559622,7037
-2025-26,ast,V1_normalizacao,adversários fortes,-0.045797704254153776,7037
-2025-26,ast,V1_normalizacao,adversários fracos,0.011337545837354645,7037
-2025-26,ast,V1_normalizacao,médios,-0.060023928579550426,7037
-2025-26,ast,V3m_transfer_mult,adversários fortes,-0.028802857676590105,7037
-2025-26,ast,V3m_transfer_mult,adversários fracos,0.02212425471511029,7037
-2025-26,ast,V3m_transfer_mult,médios,-0.04576993885374494,7037
-2025-26,fg3m,V0_motor_atual,adversários fortes,-0.008649090830102422,6759
-2025-26,fg3m,V0_motor_atual,adversários fracos,-0.04858701744554334,6759
-2025-26,fg3m,V0_motor_atual,médios,0.01809164715130205,6759
-2025-26,fg3m,V1_normalizacao,adversários fortes,-0.028691556385472793,6759
-2025-26,fg3m,V1_normalizacao,adversários fracos,-0.037534530347006476,6759
-2025-26,fg3m,V1_normalizacao,médios,0.01509378089617826,6759
-2025-26,fg3m,V3m_transfer_mult,adversários fortes,-0.020636222751945075,6759
-2025-26,fg3m,V3m_transfer_mult,adversários fracos,-0.027569754498142068,6759
-2025-26,fg3m,V3m_transfer_mult,médios,0.02532308598351018,6759
-2026-27,pts,V0_motor_atual,adversários fortes,-0.12802709560451594,1449
-2026-27,pts,V0_motor_atual,adversários fracos,-0.2866410013897726,1449
-2026-27,pts,V0_motor_atual,médios,0.08394417148118405,1448
-2026-27,pts,V1_normalizacao,adversários fortes,-0.23345697267630203,1449
-2026-27,pts,V1_normalizacao,adversários fracos,-0.25245443921187155,1449
-2026-27,pts,V1_normalizacao,médios,0.06389406161238018,1448
-2026-27,pts,V3m_transfer_mult,adversários fortes,-0.1619396704011697,1449
-2026-27,pts,V3m_transfer_mult,adversários fracos,-0.19033118012833286,1449
-2026-27,pts,V3m_transfer_mult,médios,0.1322603676879375,1448
-2026-27,reb,V0_motor_atual,adversários fortes,-0.12026713945673123,1449
-2026-27,reb,V0_motor_atual,adversários fracos,-0.07756031266967704,1449
-2026-27,reb,V0_motor_atual,médios,-0.01652536335686995,1448
-2026-27,reb,V1_normalizacao,adversários fortes,-0.1670582699090451,1449
-2026-27,reb,V1_normalizacao,adversários fracos,-0.0457326658607183,1449
-2026-27,reb,V1_normalizacao,médios,-0.023221894007755445,1448
-2026-27,reb,V3m_transfer_mult,adversários fortes,-0.13945369593245402,1449
-2026-27,reb,V3m_transfer_mult,adversários fracos,-0.022338210547800844,1449
-2026-27,reb,V3m_transfer_mult,médios,-0.005179894189429499,1448
-2026-27,ast,V0_motor_atual,adversários fortes,0.036241483335430834,1445
-2026-27,ast,V0_motor_atual,adversários fracos,-0.08812865176963891,1444
-2026-27,ast,V0_motor_atual,médios,-0.07250414740619787,1444
-2026-27,ast,V1_normalizacao,adversários fortes,-0.031955492819717386,1445
+2025-26,pts,V0_motor_atual,adversários fortes,0.21170398022669581,7046
+2025-26,pts,V0_motor_atual,adversários fracos,-0.16283472874527066,7045
+2025-26,pts,V0_motor_atual,médios,-0.06955189312715299,7045
+2025-26,pts,V1_normalizacao,adversários fortes,0.15493085835164727,7046
+2025-26,pts,V1_normalizacao,adversários fracos,-0.09873259053114194,7045
+2025-26,pts,V1_normalizacao,médios,-0.060320182113844364,7045
+2025-26,pts,V3m_transfer_mult,adversários fortes,0.13236365421112356,7046
+2025-26,pts,V3m_transfer_mult,adversários fracos,-0.10880999582348795,7045
+2025-26,pts,V3m_transfer_mult,médios,-0.06288479735743759,7045
+2025-26,reb,V0_motor_atual,adversários fortes,0.04898839230683578,7045
+2025-26,reb,V0_motor_atual,adversários fracos,-0.03514146979878934,7045
+2025-26,reb,V0_motor_atual,médios,-0.033931693949573474,7045
+2025-26,reb,V1_normalizacao,adversários fortes,0.028802555798265628,7045
+2025-26,reb,V1_normalizacao,adversários fracos,0.022900962602106917,7045
+2025-26,reb,V1_normalizacao,médios,-0.008471264271689571,7045
+2025-26,reb,V3m_transfer_mult,adversários fortes,0.007665810220037197,7045
+2025-26,reb,V3m_transfer_mult,adversários fracos,0.009081712665698785,7045
+2025-26,reb,V3m_transfer_mult,médios,-0.031769987922203556,7045
+2025-26,ast,V0_motor_atual,adversários fortes,0.005095576390074903,7037
+2025-26,ast,V0_motor_atual,adversários fracos,-0.015358234299853661,7037
+2025-26,ast,V0_motor_atual,médios,-0.05084493409559873,7037
+2025-26,ast,V1_normalizacao,adversários fortes,-0.04579770425415327,7037
+2025-26,ast,V1_normalizacao,adversários fracos,0.011337545837355061,7037
+2025-26,ast,V1_normalizacao,médios,-0.060023928579550065,7037
+2025-26,ast,V3m_transfer_mult,adversários fortes,-0.02880285767658978,7037
+2025-26,ast,V3m_transfer_mult,adversários fracos,0.02212425471510984,7037
+2025-26,ast,V3m_transfer_mult,médios,-0.04576993885374523,7037
+2025-26,fg3m,V0_motor_atual,adversários fortes,-0.008649090830102337,6759
+2025-26,fg3m,V0_motor_atual,adversários fracos,-0.048587017445543564,6759
+2025-26,fg3m,V0_motor_atual,médios,0.018091647151302265,6759
+2025-26,fg3m,V1_normalizacao,adversários fortes,-0.02869155638547295,6759
+2025-26,fg3m,V1_normalizacao,adversários fracos,-0.0375345303470063,6759
+2025-26,fg3m,V1_normalizacao,médios,0.0150937808961781,6759
+2025-26,fg3m,V3m_transfer_mult,adversários fortes,-0.020636222751945203,6759
+2025-26,fg3m,V3m_transfer_mult,adversários fracos,-0.027569754498141894,6759
+2025-26,fg3m,V3m_transfer_mult,médios,0.025323085983510227,6759
+2026-27,pts,V0_motor_atual,adversários fortes,-0.1280270956045197,1449
+2026-27,pts,V0_motor_atual,adversários fracos,-0.28664100138977505,1449
+2026-27,pts,V0_motor_atual,médios,0.08394417148118462,1448
+2026-27,pts,V1_normalizacao,adversários fortes,-0.23345697267632298,1449
+2026-27,pts,V1_normalizacao,adversários fracos,-0.25245443921187755,1449
+2026-27,pts,V1_normalizacao,médios,0.06389406161238055,1448
+2026-27,pts,V3m_transfer_mult,adversários fortes,-0.1619396704011705,1449
+2026-27,pts,V3m_transfer_mult,adversários fracos,-0.19033118012833358,1449
+2026-27,pts,V3m_transfer_mult,médios,0.13226036768793814,1448
+2026-27,reb,V0_motor_atual,adversários fortes,-0.12026713945673179,1449
+2026-27,reb,V0_motor_atual,adversários fracos,-0.07756031266967722,1449
+2026-27,reb,V0_motor_atual,médios,-0.01652536335686956,1448
+2026-27,reb,V1_normalizacao,adversários fortes,-0.16705826990904696,1449
+2026-27,reb,V1_normalizacao,adversários fracos,-0.045732665860717586,1449
+2026-27,reb,V1_normalizacao,médios,-0.023221894007755362,1448
+2026-27,reb,V3m_transfer_mult,adversários fortes,-0.13945369593245463,1449
+2026-27,reb,V3m_transfer_mult,adversários fracos,-0.02233821054780004,1449
+2026-27,reb,V3m_transfer_mult,médios,-0.005179894189429107,1448
+2026-27,ast,V0_motor_atual,adversários fortes,0.03624148333543051,1445
+2026-27,ast,V0_motor_atual,adversários fracos,-0.08812865176963987,1444
+2026-27,ast,V0_motor_atual,médios,-0.07250414740619729,1444
+2026-27,ast,V1_normalizacao,adversários fortes,-0.03195549281972379,1445
 2026-27,ast,V1_normalizacao,adversários fracos,-0.07281672431509331,1444
-2026-27,ast,V1_normalizacao,médios,-0.09577971321795584,1444
-2026-27,ast,V3m_transfer_mult,adversários fortes,0.005117640814722791,1445
-2026-27,ast,V3m_transfer_mult,adversários fracos,-0.057823687764666294,1444
-2026-27,ast,V3m_transfer_mult,médios,-0.07104524899574487,1444
-2026-27,fg3m,V0_motor_atual,adversários fortes,0.054309866376888914,1383
+2026-27,ast,V1_normalizacao,médios,-0.09577971321795717,1444
+2026-27,ast,V3m_transfer_mult,adversários fortes,0.0051176408147204575,1445
+2026-27,ast,V3m_transfer_mult,adversários fracos,-0.05782368776466528,1444
+2026-27,ast,V3m_transfer_mult,médios,-0.07104524899574442,1444
+2026-27,fg3m,V0_motor_atual,adversários fortes,0.054309866376889025,1383
 2026-27,fg3m,V0_motor_atual,adversários fracos,-0.044973454409886274,1383
-2026-27,fg3m,V0_motor_atual,médios,-0.0042598095191039185,1383
-2026-27,fg3m,V1_normalizacao,adversários fortes,0.04770435379689656,1383
-2026-27,fg3m,V1_normalizacao,adversários fracos,-0.027567742227497097,1383
-2026-27,fg3m,V1_normalizacao,médios,0.002552768441838638,1383
-2026-27,fg3m,V3m_transfer_mult,adversários fortes,0.03196862470276627,1383
-2026-27,fg3m,V3m_transfer_mult,adversários fracos,-0.024415260641500635,1383
-2026-27,fg3m,V3m_transfer_mult,médios,-0.004659781863614023,1383
+2026-27,fg3m,V0_motor_atual,médios,-0.004259809519103827,1383
+2026-27,fg3m,V1_normalizacao,adversários fortes,0.04770435379689607,1383
+2026-27,fg3m,V1_normalizacao,adversários fracos,-0.02756774222749707,1383
+2026-27,fg3m,V1_normalizacao,médios,0.0025527684418387357,1383
+2026-27,fg3m,V3m_transfer_mult,adversários fortes,0.031968624702766506,1383
+2026-27,fg3m,V3m_transfer_mult,adversários fracos,-0.024415260641500645,1383
+2026-27,fg3m,V3m_transfer_mult,médios,-0.004659781863614077,1383
