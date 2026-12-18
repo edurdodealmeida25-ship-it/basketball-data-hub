@@ -1,0 +1,52 @@
+{
+ "mode": "T60",
+ "target_date": "2026-12-18",
+ "generated_at_utc": "2026-12-18T22:23:51.195045+00:00",
+ "engine_sha": "c75efdd48414a22fd63c6e7685ee2c2e0086739a",
+ "ops_sha": "169e85d23031c163b6c9d7b9204e7d9c87cbbcba",
+ "projection_run_id": "20261218T222349Z_38ef37c0",
+ "rec_dir": "records/prospective/2026-12-18/20261218T222308Z",
+ "games_in_calendar": 12,
+ "games_selected": 3,
+ "reports": [
+  {
+   "game_id": "espn:401910133",
+   "matchup": "OKC@CHA",
+   "start_utc": "2026-12-19T00:00:00+00:00",
+   "start_sp": "2026-12-18 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-18_OKC-CHA_espn401910133_T60_20261218T222351Z.html",
+   "sha256": "9cfad994621865571530be11a1ac47bbb71ed4f74fccda778982230972f37622",
+   "players": 26,
+   "generated_at_utc": "2026-12-18T22:23:51.422416+00:00",
+   "minutes_before_tip": 96.1
+  },
+  {
+   "game_id": "espn:401910135",
+   "matchup": "NYK@WAS",
+   "start_utc": "2026-12-19T00:00:00+00:00",
+   "start_sp": "2026-12-18 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-18_NYK-WAS_espn401910135_T60_20261218T222351Z.html",
+   "sha256": "fd744c3d2c3a80eb4d970dafad55468d7e21cddfff3ad4a7188e71ac3d7873d1",
+   "players": 26,
+   "generated_at_utc": "2026-12-18T22:23:51.649203+00:00",
+   "minutes_before_tip": 96.1
+  },
+  {
+   "game_id": "espn:401910139",
+   "matchup": "GSW@TOR",
+   "start_utc": "2026-12-19T00:00:00+00:00",
+   "start_sp": "2026-12-18 21:00",
+   "t60_due_sp": "20:00",
+   "file": "BDH_2026-12-18_GSW-TOR_espn401910139_T60_20261218T222351Z.html",
+   "sha256": "1f0238b069d32dd2b9700ddc0b97899d089d1553660427fab9166255d277491b",
+   "players": 28,
+   "generated_at_utc": "2026-12-18T22:23:51.899000+00:00",
+   "minutes_before_tip": 96.1
+  }
+ ],
+ "failures": [],
+ "injury_report": "2026-12-18 17:15",
+ "run_url": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/50400699945"
+}
