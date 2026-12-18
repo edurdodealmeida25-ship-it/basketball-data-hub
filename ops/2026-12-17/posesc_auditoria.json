@@ -1,0 +1,179 @@
+{
+ "minutos": {
+  "n": 57,
+  "erro_antes": 5.341,
+  "erro_completo": 5.134,
+  "erro_sem_e1": 4.98,
+  "vies_antes": -1.003,
+  "vies_completo": -0.22,
+  "vies_sem_e1": -0.021
+ },
+ "projecao": {
+  "ast": {
+   "n": 57,
+   "erro_antes": 1.446,
+   "erro_completo": 1.4,
+   "erro_sem_e1": 1.419
+  },
+  "fg3m": {
+   "n": 57,
+   "erro_antes": 0.993,
+   "erro_completo": 0.983,
+   "erro_sem_e1": 0.969
+  },
+  "pts": {
+   "n": 57,
+   "erro_antes": 5.144,
+   "erro_completo": 4.888,
+   "erro_sem_e1": 4.8
+  },
+  "reb": {
+   "n": 57,
+   "erro_antes": 2.1,
+   "erro_completo": 2.13,
+   "erro_sem_e1": 2.105
+  }
+ },
+ "calibracao": {
+  "enfraquece": {
+   "n": 1,
+   "acertos": 1,
+   "taxa": 1.0,
+   "chance_mostrada": 0.666,
+   "chance_antes": 0.696,
+   "brier_mostrada": 0.1116,
+   "brier_antes": 0.0924
+  },
+  "inverte": {
+   "n": 1,
+   "acertos": 1,
+   "taxa": 1.0,
+   "chance_mostrada": 0.415,
+   "chance_antes": 0.543,
+   "brier_mostrada": 0.3422,
+   "brier_antes": 0.2088
+  },
+  "nova": {
+   "n": 18,
+   "acertos": 11,
+   "taxa": 0.611,
+   "chance_mostrada": 0.688,
+   "chance_antes": 0.583,
+   "brier_mostrada": 0.2516,
+   "brier_antes": 0.2437
+  },
+  "reforça": {
+   "n": 10,
+   "acertos": 3,
+   "taxa": 0.3,
+   "chance_mostrada": 0.675,
+   "chance_antes": 0.611,
+   "brier_mostrada": 0.3293,
+   "brier_antes": 0.2989
+  },
+  "saiu": {
+   "n": 3,
+   "acertos": 0,
+   "taxa": 0.0,
+   "chance_mostrada": 0.553,
+   "chance_antes": 0.744,
+   "brier_mostrada": 0.3064,
+   "brier_antes": 0.5592
+  }
+ },
+ "nota": "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo.",
+ "acumulado": {
+  "minutos": {
+   "n": 327,
+   "erro_antes": 4.885,
+   "erro_completo": 4.92,
+   "erro_sem_e1": 4.895,
+   "vies_antes": 0.414,
+   "vies_completo": 0.89,
+   "vies_sem_e1": 1.002
+  },
+  "projecao": {
+   "ast": {
+    "n": 327,
+    "erro_antes": 1.331,
+    "erro_completo": 1.368,
+    "erro_sem_e1": 1.372
+   },
+   "fg3m": {
+    "n": 327,
+    "erro_antes": 0.832,
+    "erro_completo": 0.862,
+    "erro_sem_e1": 0.86
+   },
+   "pts": {
+    "n": 327,
+    "erro_antes": 4.465,
+    "erro_completo": 4.451,
+    "erro_sem_e1": 4.428
+   },
+   "reb": {
+    "n": 327,
+    "erro_antes": 1.913,
+    "erro_completo": 1.897,
+    "erro_sem_e1": 1.896
+   }
+  },
+  "calibracao": {
+   "enfraquece": {
+    "n": 7,
+    "acertos": 4,
+    "taxa": 0.571,
+    "chance_mostrada": 0.625,
+    "chance_antes": 0.69,
+    "brier_mostrada": 0.257,
+    "brier_antes": 0.2612
+   },
+   "inverte": {
+    "n": 4,
+    "acertos": 3,
+    "taxa": 0.75,
+    "chance_mostrada": 0.342,
+    "chance_antes": 0.592,
+    "brier_mostrada": 0.3171,
+    "brier_antes": 0.2546
+   },
+   "neutro": {
+    "n": 13,
+    "acertos": 7,
+    "taxa": 0.538,
+    "chance_mostrada": 0.656,
+    "chance_antes": 0.656,
+    "brier_mostrada": 0.2643,
+    "brier_antes": 0.2703
+   },
+   "nova": {
+    "n": 98,
+    "acertos": 55,
+    "taxa": 0.561,
+    "chance_mostrada": 0.672,
+    "chance_antes": 0.549,
+    "brier_mostrada": 0.2615,
+    "brier_antes": 0.2469
+   },
+   "reforça": {
+    "n": 45,
+    "acertos": 30,
+    "taxa": 0.667,
+    "chance_mostrada": 0.694,
+    "chance_antes": 0.626,
+    "brier_mostrada": 0.1989,
+    "brier_antes": 0.2109
+   },
+   "saiu": {
+    "n": 15,
+    "acertos": 7,
+    "taxa": 0.467,
+    "chance_mostrada": 0.583,
+    "chance_antes": 0.642,
+    "brier_mostrada": 0.2542,
+    "brier_antes": 0.296
+   }
+  },
+  "nota": "Só informação e auditoria (Eduardo 12/12): seleção oficial, banca e stakes seguem a pré-escalação. Poucas rodadas = descritivo."
+ }
+}

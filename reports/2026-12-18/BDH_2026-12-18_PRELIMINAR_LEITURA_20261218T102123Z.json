@@ -1,0 +1,6432 @@
+{
+ "versao": "leitura-1 (2026-12-11)",
+ "gerada_utc": "2026-12-18T10:22:55+00:00",
+ "pagina": "BDH_2026-12-18_PRELIMINAR_ENXUTO_20261218T102123Z.html",
+ "itens": [
+  {
+   "jogo": "gsw-tor",
+   "sigla": "GSW@TOR",
+   "jogador": "Immanuel Quickley",
+   "pid": 1630193,
+   "time": "TOR",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 6.5,
+   "origem": "motor",
+   "chance": 58.5,
+   "odd": "1,71",
+   "forca": "moderada",
+   "pontos": 5.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 8,0 assistências por jogo, contra 7,3 na temporada — origem: volume; assistências por 36 min 8,1 → 9,0, FG% dos companheiros 47% → 47%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,1 posses).",
+    "Com Kawhi Leonard, Scottie Barnes fora, o volume dele muda (+1,3 arremessos, −1,0 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra GSW: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: GSW é o 4º que mais cede em assistências.",
+    "Projeção 7,7 com folga de 18% para a linha.",
+    "Contra defesas parecidas: 4 de 5 na direção da aposta."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jamison Battle (20 min/j), Collin Murray-Boyles (23 min/j).",
+    "Redistribuição: −1,0 assistências com Kawhi Leonard, Scottie Barnes fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 21,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -2.6,
+       "fga": 3.45,
+       "fg3a": 0.9,
+       "fta": 2.8,
+       "m": -2.6
+      },
+      "ajustado": {
+       "mins": -0.97,
+       "fga": 1.29,
+       "fg3a": 0.34,
+       "fta": 1.05,
+       "m": -0.97
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.0,
+    "delta_fga": 1.3,
+    "delta_metrica": -0.97,
+    "projecao_original": 7.7,
+    "projecao_redistribuida": 6.7,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 31.0,
+    "chance_original": 0.585,
+    "chance_redistribuida": 0.461,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: −1,0 min e +1,3 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de assistências 7,7 → 6,7 (−1,0); chance na linha 58% → 46%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "gsw-tor",
+   "sigla": "GSW@TOR",
+   "jogador": "Ja'Kobe Walter",
+   "pid": 1642266,
+   "time": "TOR",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 13.5,
+   "origem": "motor",
+   "chance": 63.2,
+   "odd": "1,59",
+   "forca": "moderada",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 31 min projetados; nas últimas 5 atuações faz 9,0 pontos por jogo, contra 11,1 na temporada — origem: volume; FGA 9,3 → 7,4, FTA 2,5 → 3,2, TS% 53% → 51%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 10,7 com folga de 21% para a linha.",
+    "Contra defesas parecidas: 4 de 5 na direção da aposta.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jamison Battle (20 min/j), Collin Murray-Boyles (23 min/j).",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Zonas (proxy ESPN): 41% dos arremessos dele em zonas onde GSW cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 24,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 6,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.1,
+       "fga": 2.63,
+       "fg3a": 0.9,
+       "fta": -0.65,
+       "m": 0.28
+      },
+      "ajustado": {
+       "mins": 0.05,
+       "fga": 1.29,
+       "fg3a": 0.44,
+       "fta": -0.32,
+       "m": 0.14
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.1,
+    "delta_fga": 1.3,
+    "delta_metrica": 0.14,
+    "projecao_original": 10.7,
+    "projecao_redistribuida": 10.8,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.1,
+    "chance_original": 0.632,
+    "chance_redistribuida": 0.624,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: +0,1 min e +1,3 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de pontos 10,7 → 10,8 (+0,1); chance na linha 63% → 62%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "gsw-tor",
+   "sigla": "GSW@TOR",
+   "jogador": "RJ Barrett",
+   "pid": 1629628,
+   "time": "TOR",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 22.5,
+   "origem": "leitura",
+   "chance": 66.7,
+   "odd": "1,92",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 22,5 contra projeção 19,7 do motor (12% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,1 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 19,7 com folga de 12% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jamison Battle (20 min/j), Collin Murray-Boyles (23 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 15,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 4,
+      "jogos_com": 13,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.77,
+       "fga": 4.35,
+       "fg3a": -0.48,
+       "fta": 0.85,
+       "m": 2.79
+      },
+      "ajustado": {
+       "mins": 0.74,
+       "fga": 1.16,
+       "fg3a": -0.13,
+       "fta": 0.23,
+       "m": 0.74
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.6
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.7,
+    "delta_fga": 1.2,
+    "delta_metrica": 0.74,
+    "projecao_original": 19.7,
+    "projecao_redistribuida": 20.4,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.7,
+    "chance_original": 0.667,
+    "chance_redistribuida": 0.634,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: +0,7 min e +1,2 arremessos por jogo para ele (4 jogos sem na temporada, ajuste encolhido); projeção de pontos 19,7 → 20,4 (+0,7); chance na linha 67% → 63%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "gsw-tor",
+   "sigla": "GSW@TOR",
+   "jogador": "Allen Graves",
+   "pid": 1643512,
+   "time": "TOR",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "leitura",
+   "chance": 63.0,
+   "odd": "2,02",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 23 min projetados; linha principal das casas 8,5 contra projeção 6,6 do motor (22% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,1 posses).",
+    "Com Kawhi Leonard, Scottie Barnes fora, o volume dele muda (+1,3 arremessos, +1,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 6,6 com folga de 22% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jamison Battle (20 min/j), Collin Murray-Boyles (23 min/j).",
+    "Redistribuição: +1,7 pontos com Kawhi Leonard, Scottie Barnes fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Zonas (proxy ESPN): 47% dos arremessos dele em zonas onde GSW cede."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 24,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 6,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.48,
+       "fga": 2.67,
+       "fg3a": 0.72,
+       "fta": -0.57,
+       "m": 3.38
+      },
+      "ajustado": {
+       "mins": 1.22,
+       "fga": 1.31,
+       "fg3a": 0.35,
+       "fta": -0.28,
+       "m": 1.66
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.2,
+    "delta_fga": 1.3,
+    "delta_metrica": 1.66,
+    "projecao_original": 6.6,
+    "projecao_redistribuida": 8.3,
+    "minutos_original": 23.0,
+    "minutos_redistribuidos": 24.2,
+    "chance_original": 0.63,
+    "chance_redistribuida": 0.504,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: +1,2 min e +1,3 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de pontos 6,6 → 8,3 (+1,7); chance na linha 63% → 50%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "gsw-tor",
+   "sigla": "GSW@TOR",
+   "jogador": "Immanuel Quickley",
+   "pid": 1630193,
+   "time": "TOR",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 18.5,
+   "origem": "leitura",
+   "chance": 62.6,
+   "odd": "1,94",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 18,5 contra projeção 15,8 do motor (15% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,1 posses).",
+    "Com Kawhi Leonard, Scottie Barnes fora, o volume dele muda (+1,3 arremessos, −1,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 15,8 com folga de 15% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jamison Battle (20 min/j), Collin Murray-Boyles (23 min/j).",
+    "Redistribuição: +1,6 pontos com Kawhi Leonard, Scottie Barnes fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Kawhi Leonard",
+      "jogos_sem": 21,
+      "jogos_com": 2,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Scottie Barnes",
+      "jogos_sem": 3,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -2.6,
+       "fga": 3.45,
+       "fg3a": 0.9,
+       "fta": 2.8,
+       "m": 4.33
+      },
+      "ajustado": {
+       "mins": -0.97,
+       "fga": 1.29,
+       "fg3a": 0.34,
+       "fta": 1.05,
+       "m": 1.62
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.0,
+    "delta_fga": 1.3,
+    "delta_metrica": 1.62,
+    "projecao_original": 15.8,
+    "projecao_redistribuida": 17.4,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 31.0,
+    "chance_original": 0.626,
+    "chance_redistribuida": 0.542,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Kawhi Leonard, Scottie Barnes fora: −1,0 min e +1,3 arremessos por jogo para ele (3 jogos sem na temporada, ajuste encolhido); projeção de pontos 15,8 → 17,4 (+1,6); chance na linha 63% → 54%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "Jalen Brunson",
+   "pid": 1628973,
+   "time": "NYK",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "motor",
+   "chance": 59.2,
+   "odd": "1,70",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 37 min projetados; nas últimas 5 atuações faz 1,6 cestas de 3 por jogo, contra 2,4 na temporada, em 37 min (temporada 35) — origem: combinada (volume por minuto + eficiência); minutos 35 → 37, 3PA 6,9 → 5,8, 3PA por minuto 0,195 → 0,156, 3P% 36% → 28%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra WAS: bateu em 2 de 3 confrontos recentes."
+   ],
+   "contra": [
+    "Concessão coletiva: WAS é o 10º que mais cede em bolas de 3.",
+    "Zonas (proxy ESPN): 45% dos arremessos dele em zonas onde WAS cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "Kyshawn George",
+   "pid": 1642273,
+   "time": "WAS",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 17.5,
+   "origem": "motor",
+   "chance": 64.4,
+   "odd": "1,56",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 12,4 pontos por jogo, contra 17,0 na temporada — origem: volume; FGA 13,5 → 11,0, FTA 2,6 → 2,2, TS% 58% → 52%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra NYK: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: NYK é o 8º que menos cede em pontos.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "OG Anunoby",
+   "pid": 1628384,
+   "time": "NYK",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 4.5,
+   "origem": "motor",
+   "chance": 66.1,
+   "odd": "1,52",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 7,2 rebotes por jogo, contra 5,8 na temporada — origem: volume; rebotes por 36 min 6,2 → 8,0, % dos rebotes do time 13% → 17%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Concessão coletiva: WAS é o 1º que mais cede em rebotes.",
+    "Projeção 6,1 com folga de 36% para a linha."
+   ],
+   "contra": [
+    "Contra WAS: bateu em só 1 de 3 confrontos recentes.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "OG Anunoby",
+   "pid": 1628384,
+   "time": "NYK",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "motor",
+   "chance": 66.3,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 3,4 cestas de 3 por jogo, contra 2,2 na temporada — origem: combinada (volume por minuto + eficiência); 3PA 6,5 → 8,4, 3PA por minuto 0,195 → 0,258, 3P% 34% → 40%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra WAS: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: WAS é o 10º que mais cede em bolas de 3.",
+    "Projeção 2,4 com folga de 60% para a linha.",
+    "Contra defesas parecidas: 5 de 6 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "Alex Sarr",
+   "pid": 1642259,
+   "time": "WAS",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 70.1,
+   "odd": "1,44",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha principal das casas 1,5 contra projeção 1,1 do motor (27% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,1 com folga de 27% para a linha."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "Landry Shamet",
+   "pid": 1629013,
+   "time": "NYK",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "leitura",
+   "chance": 58.6,
+   "odd": "1,84",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 31 min projetados; linha principal das casas 10,5 contra projeção 12,3 do motor (17% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 12,3 com folga de 17% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "nyk-was",
+   "sigla": "NYK@WAS",
+   "jogador": "AJ Dybantsa",
+   "pid": 1643407,
+   "time": "WAS",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 57.9,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Titular com 34 min projetados; linha principal das casas 2,5 contra projeção 3,2 do motor (28% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (95,1 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 3,2 com folga de 28% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Grayson Allen",
+   "pid": 1628960,
+   "time": "CHA",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 15.5,
+   "origem": "motor",
+   "chance": 66.8,
+   "odd": "1,50",
+   "forca": "moderada",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 12,2 pontos por jogo, contra 13,9 na temporada, em 30 min (temporada 28) — origem: não explicada; minutos 28 → 30, FGA 9,2 → 8,4, FTA 3,1 → 3,6, TS% 66% → 61%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Coby White fora, o volume dele muda (+0,3 arremessos, −0,4 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra OKC: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: OKC é o 9º que menos cede em pontos.",
+    "Projeção 13,3 com folga de 14% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Redistribuição: +1,3 pontos com Coby White fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Coby White",
+      "jogos_sem": 7,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.73,
+       "fga": 0.5,
+       "fg3a": 0.86,
+       "fta": 0.5,
+       "m": 2.29
+      },
+      "ajustado": {
+       "mins": -0.43,
+       "fga": 0.29,
+       "fg3a": 0.5,
+       "fta": 0.29,
+       "m": 1.33
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.4,
+    "delta_fga": 0.3,
+    "delta_metrica": 1.33,
+    "projecao_original": 13.3,
+    "projecao_redistribuida": 14.6,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 28.6,
+    "chance_original": 0.668,
+    "chance_redistribuida": 0.591,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Coby White fora: −0,4 min e +0,3 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de pontos 13,3 → 14,6 (+1,3); chance na linha 67% → 59%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Isaiah Hartenstein",
+   "pid": 1628392,
+   "time": "OKC",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 64.0,
+   "odd": "1,57",
+   "forca": "moderada",
+   "pontos": 4.0,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 5,6 pontos por jogo, contra 7,8 na temporada, em 30 min (temporada 27) — origem: combinada (volume por minuto + eficiência); minutos 27 → 30, FGA 6,5 → 6,0, FTA 1,3 → 0,4, TS% 55% → 45%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 7,6 com folga de 28% para a linha.",
+    "Contra defesas parecidas: 3 de 4 na direção da aposta.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Contra CHA: bateu em só 0 de 3 confrontos recentes.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Alex Caruso",
+      "jogos_sem": 6,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.06,
+       "fga": 0.67,
+       "fg3a": 0.22,
+       "fta": 1.39,
+       "m": 0.72
+      },
+      "ajustado": {
+       "mins": 0.02,
+       "fga": 0.25,
+       "fg3a": 0.08,
+       "fta": 0.53,
+       "m": 0.28
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.7
+     },
+     {
+      "jogador": "Chet Holmgren",
+      "jogos_sem": 21,
+      "jogos_com": 3,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Jalen Williams",
+      "jogos_sem": 21,
+      "jogos_com": 3,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.2,
+    "delta_metrica": 0.28,
+    "projecao_original": 7.6,
+    "projecao_redistribuida": 7.9,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 29.0,
+    "chance_original": 0.64,
+    "chance_redistribuida": 0.624,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Alex Caruso, Chet Holmgren, Jalen Williams fora: +0,0 min e +0,2 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de pontos 7,6 → 7,9 (+0,3); chance na linha 64% → 62%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Dennis Schröder",
+   "pid": 203471,
+   "time": "CHA",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 8.5,
+   "origem": "motor",
+   "chance": 61.8,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 5.0,
+   "tese": [
+    "Reserva com 20 min projetados; nas últimas 5 atuações faz 5,6 pontos por jogo, contra 8,6 na temporada, em 17 min (temporada 25) — origem: minutos; minutos 25 → 17, FGA 7,9 → 4,4, FTA 2,7 → 2,8, TS% 47% → 50%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Coby White fora, o volume dele muda (+2,8 arremessos, +5,9 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Concessão coletiva: OKC é o 9º que menos cede em pontos.",
+    "Projeção 7,6 com folga de 11% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo.",
+    "Zonas (proxy ESPN): 48% dos arremessos dele em zonas onde OKC restringe."
+   ],
+   "contra": [
+    "Contra OKC: bateu em só 1 de 3 confrontos recentes.",
+    "Redistribuição: +2,6 pontos com Coby White fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Coby White",
+      "jogos_sem": 7,
+      "jogos_com": 7,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 14.53,
+       "fga": 6.86,
+       "fg3a": 2.71,
+       "fta": 0.29,
+       "m": 6.29
+      },
+      "ajustado": {
+       "mins": 5.93,
+       "fga": 2.8,
+       "fg3a": 1.11,
+       "fta": 0.12,
+       "m": 2.57
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 5.9,
+    "delta_fga": 2.8,
+    "delta_metrica": 2.57,
+    "projecao_original": 7.6,
+    "projecao_redistribuida": 10.2,
+    "minutos_original": 20.0,
+    "minutos_redistribuidos": 25.9,
+    "chance_original": 0.618,
+    "chance_redistribuida": 0.433,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Coby White fora: +5,9 min e +2,8 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de pontos 7,6 → 10,2 (+2,6); chance na linha 62% → 43%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Sion James",
+   "pid": 1642883,
+   "time": "CHA",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "motor",
+   "chance": 61.3,
+   "odd": "1,64",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 12 min projetados; nas últimas 5 atuações faz 1,4 pontos por jogo, contra 4,5 na temporada, em 9 min (temporada 22) — origem: minutos; minutos 22 → 9, FGA 4,9 → 2,0, FTA 0,6 → 0,0, TS% 43% → 35%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Coby White fora, o volume dele muda (+0,8 arremessos, +2,1 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: OKC é o 9º que menos cede em pontos.",
+    "Redistribuição: −0,7 pontos com Coby White fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Projeção 3,8 colada na linha 3,5 (folga -9%)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Coby White",
+      "jogos_sem": 7,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.64,
+       "fga": 1.3,
+       "fg3a": 2.05,
+       "fta": -0.1,
+       "m": -1.12
+      },
+      "ajustado": {
+       "mins": 2.12,
+       "fga": 0.76,
+       "fg3a": 1.19,
+       "fta": -0.06,
+       "m": -0.65
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.1,
+    "delta_fga": 0.8,
+    "delta_metrica": -0.65,
+    "projecao_original": 3.8,
+    "projecao_redistribuida": 3.1,
+    "minutos_original": 12.0,
+    "minutos_redistribuidos": 14.1,
+    "chance_original": 0.613,
+    "chance_redistribuida": 0.677,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Coby White fora: +2,1 min e +0,8 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de pontos 3,8 → 3,1 (−0,7); chance na linha 61% → 68%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Grayson Allen",
+   "pid": 1628960,
+   "time": "CHA",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 61.1,
+   "odd": "1,63",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 29 min projetados; linha principal das casas 3,5 contra projeção 3,1 do motor (11% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Coby White fora, o volume dele muda (+0,3 arremessos, −0,4 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 3,1 com folga de 11% para a linha.",
+    "Redistribuição: −0,2 assistências com Coby White fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Coby White",
+      "jogos_sem": 7,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.73,
+       "fga": 0.5,
+       "fg3a": 0.86,
+       "fta": 0.5,
+       "m": -0.36
+      },
+      "ajustado": {
+       "mins": -0.43,
+       "fga": 0.29,
+       "fg3a": 0.5,
+       "fta": 0.29,
+       "m": -0.21
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 1.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.4,
+    "delta_fga": 0.3,
+    "delta_metrica": -0.21,
+    "projecao_original": 3.1,
+    "projecao_redistribuida": 2.9,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 28.6,
+    "chance_original": 0.611,
+    "chance_redistribuida": 0.644,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Coby White fora: −0,4 min e +0,3 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de assistências 3,1 → 2,9 (−0,2); chance na linha 61% → 64%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Bennett Stirtz",
+   "pid": 1642892,
+   "time": "OKC",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 56.8,
+   "odd": "1,95",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 22 min projetados; linha principal das casas 1,5 contra projeção 2,1 do motor (40% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Alex Caruso, Chet Holmgren, Jalen Williams fora, o volume dele muda (+0,7 arremessos, +2,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Redistribuição: +0,5 bolas de 3 com Alex Caruso, Chet Holmgren, Jalen Williams fora.",
+    "Zonas (proxy ESPN): 46% dos arremessos dele em zonas onde CHA cede."
+   ],
+   "contra": [
+    "Minutos de reserva (22 projetados): volume instável."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Alex Caruso",
+      "jogos_sem": 6,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.28,
+       "fga": 1.57,
+       "fg3a": 1.88,
+       "fta": -0.13,
+       "m": 1.13
+      },
+      "ajustado": {
+       "mins": 2.3,
+       "fga": 0.68,
+       "fg3a": 0.82,
+       "fta": -0.06,
+       "m": 0.49
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Chet Holmgren",
+      "jogos_sem": 23,
+      "jogos_com": 3,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Jalen Williams",
+      "jogos_sem": 23,
+      "jogos_com": 3,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 2.3,
+    "delta_fga": 0.7,
+    "delta_metrica": 0.49,
+    "projecao_original": 2.1,
+    "projecao_redistribuida": 2.6,
+    "minutos_original": 22.0,
+    "minutos_redistribuidos": 24.3,
+    "chance_original": 0.568,
+    "chance_redistribuida": 0.701,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Alex Caruso, Chet Holmgren, Jalen Williams fora: +2,3 min e +0,7 arremessos por jogo para ele (6 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,1 → 2,6 (+0,5); chance na linha 57% → 70%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "okc-cha",
+   "sigla": "OKC@CHA",
+   "jogador": "Aday Mara",
+   "pid": 1643530,
+   "time": "OKC",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 7.5,
+   "origem": "leitura",
+   "chance": 66.5,
+   "odd": "1,73",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Rotação principal com 27 min projetados; linha principal das casas 7,5 contra projeção 8,9 do motor (19% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (92,8 posses).",
+    "Com Alex Caruso, Chet Holmgren, Jalen Williams fora, o volume dele muda (+0,3 arremessos, +0,4 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 8,9 com folga de 19% para a linha.",
+    "Redistribuição: +0,6 rebotes com Alex Caruso, Chet Holmgren, Jalen Williams fora."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Alex Caruso",
+      "jogos_sem": 4,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.06,
+       "fga": 0.78,
+       "fg3a": -0.06,
+       "fta": -2.43,
+       "m": 1.6
+      },
+      "ajustado": {
+       "mins": 0.43,
+       "fga": 0.31,
+       "fg3a": -0.02,
+       "fta": -0.97,
+       "m": 0.64
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.9
+     },
+     {
+      "jogador": "Chet Holmgren",
+      "jogos_sem": 18,
+      "jogos_com": 3,
+      "mensuravel": false
+     },
+     {
+      "jogador": "Jalen Williams",
+      "jogos_sem": 18,
+      "jogos_com": 3,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.4,
+    "delta_fga": 0.3,
+    "delta_metrica": 0.64,
+    "projecao_original": 8.9,
+    "projecao_redistribuida": 9.5,
+    "minutos_original": 27.0,
+    "minutos_redistribuidos": 27.4,
+    "chance_original": 0.665,
+    "chance_redistribuida": 0.73,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Alex Caruso, Chet Holmgren, Jalen Williams fora: +0,4 min e +0,3 arremessos por jogo para ele (4 jogos sem na temporada, ajuste encolhido); projeção de rebotes 8,9 → 9,5 (+0,6); chance na linha 66% → 73%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cle-det",
+   "sigla": "CLE@DET",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "time": "DET",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 66.4,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 14,8 pontos por jogo, contra 12,3 na temporada — origem: volume; FGA 9,0 → 10,4, FTA 2,3 → 2,8, TS% 62% → 64%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra CLE: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: CLE é o 4º que mais cede em pontos.",
+    "Projeção 13,3 com folga de 27% para a linha."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Paul Reed (25 min/j), Isaiah Joe (26 min/j).",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 11,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.8,
+       "fga": 1.26,
+       "fg3a": 1.88,
+       "fta": 1.9,
+       "m": 4.44
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.0,
+    "projecao_original": 13.3,
+    "projecao_redistribuida": 13.3,
+    "minutos_original": 26.0,
+    "minutos_redistribuidos": 26.0,
+    "chance_original": 0.664,
+    "chance_redistribuida": 0.664,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: +0,0 min e +0,0 arremessos por jogo para ele (11 jogos sem na temporada, ajuste encolhido); projeção de pontos 13,3 → 13,3 (+0,0); chance na linha 66% → 66%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cle-det",
+   "sigla": "CLE@DET",
+   "jogador": "John Collins",
+   "pid": 1628381,
+   "time": "DET",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 63.3,
+   "odd": "1,59",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Rotação principal com 26 min projetados; nas últimas 5 atuações faz 4,4 rebotes por jogo, contra 5,2 na temporada — origem: volume; rebotes por 36 min 7,3 → 6,0, % dos rebotes do time 13% → 12%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Contra CLE: bateu em 2 de 3 confrontos recentes.",
+    "Projeção 4,9 com folga de 11% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Paul Reed (25 min/j), Isaiah Joe (26 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 11,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.8,
+       "fga": 1.26,
+       "fg3a": 1.88,
+       "fta": 1.9,
+       "m": -1.03
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.0,
+    "projecao_original": 4.9,
+    "projecao_redistribuida": 4.9,
+    "minutos_original": 26.0,
+    "minutos_redistribuidos": 26.0,
+    "chance_original": 0.633,
+    "chance_redistribuida": 0.633,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: +0,0 min e +0,0 arremessos por jogo para ele (11 jogos sem na temporada, ajuste encolhido); projeção de rebotes 4,9 → 4,9 (+0,0); chance na linha 63% → 63%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cle-det",
+   "sigla": "CLE@DET",
+   "jogador": "Isaiah Joe",
+   "pid": 1630198,
+   "time": "DET",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 71.3,
+   "odd": "1,64",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 31 min projetados; linha principal das casas 2,5 contra projeção 3,5 do motor (40% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,5 posses).",
+    "Com Cade Cunningham fora, o volume dele muda (+0,2 arremessos, +0,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 3,5 com folga de 40% para a linha.",
+    "Redistribuição: +0,2 assistências com Cade Cunningham fora."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim.",
+    "Colega em dúvida muda a distribuição de minutos: Paul Reed (25 min/j).",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 10,
+      "jogos_com": 5,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.99,
+       "fga": 3.5,
+       "fg3a": 2.8,
+       "fta": -0.3,
+       "m": 2.7
+      },
+      "ajustado": {
+       "mins": 0.87,
+       "fga": 0.23,
+       "fg3a": 0.19,
+       "fta": -0.02,
+       "m": 0.18
+      },
+      "encolhimento": 0.667,
+      "fracao_recente": 0.1
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 0.2,
+    "delta_metrica": 0.18,
+    "projecao_original": 3.5,
+    "projecao_redistribuida": 3.7,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.9,
+    "chance_original": 0.713,
+    "chance_redistribuida": 0.742,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: +0,9 min e +0,2 arremessos por jogo para ele (10 jogos sem na temporada, ajuste encolhido); projeção de assistências 3,5 → 3,7 (+0,2); chance na linha 71% → 74%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cle-det",
+   "sigla": "CLE@DET",
+   "jogador": "Isaiah Joe",
+   "pid": 1630198,
+   "time": "DET",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 61.9,
+   "odd": "1,65",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 31 min projetados; linha principal das casas 2,5 contra projeção 3,0 do motor (20% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,5 posses).",
+    "Com Cade Cunningham fora, o volume dele muda (+0,2 arremessos, +0,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 3,0 com folga de 20% para a linha.",
+    "Redistribuição: +0,1 bolas de 3 com Cade Cunningham fora."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim.",
+    "Colega em dúvida muda a distribuição de minutos: Paul Reed (25 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 10,
+      "jogos_com": 5,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.99,
+       "fga": 3.5,
+       "fg3a": 2.8,
+       "fta": -0.3,
+       "m": 2.2
+      },
+      "ajustado": {
+       "mins": 0.87,
+       "fga": 0.23,
+       "fg3a": 0.19,
+       "fta": -0.02,
+       "m": 0.15
+      },
+      "encolhimento": 0.667,
+      "fracao_recente": 0.1
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 0.2,
+    "delta_metrica": 0.15,
+    "projecao_original": 3.0,
+    "projecao_redistribuida": 3.1,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 31.9,
+    "chance_original": 0.619,
+    "chance_redistribuida": 0.649,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: +0,9 min e +0,2 arremessos por jogo para ele (10 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 3,0 → 3,1 (+0,1); chance na linha 62% → 65%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "cle-det",
+   "sigla": "CLE@DET",
+   "jogador": "Duncan Robinson",
+   "pid": 1629130,
+   "time": "DET",
+   "mk": "fg3m",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 61.8,
+   "odd": "1,62",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 30 min projetados; linha principal das casas 3,5 contra projeção 3,0 do motor (14% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,5 posses).",
+    "Com Cade Cunningham fora, o volume dele muda (−0,2 arremessos, −0,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 3,0 com folga de 14% para a linha.",
+    "Redistribuição: −0,3 bolas de 3 com Cade Cunningham fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Paul Reed (25 min/j), Isaiah Joe (26 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Cade Cunningham",
+      "jogos_sem": 7,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.62,
+       "fga": -1.1,
+       "fg3a": -1.37,
+       "fta": -0.01,
+       "m": -1.92
+      },
+      "ajustado": {
+       "mins": -0.28,
+       "fga": -0.19,
+       "fg3a": -0.24,
+       "fta": -0.0,
+       "m": -0.34
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.3
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.3,
+    "delta_fga": -0.2,
+    "delta_metrica": -0.34,
+    "projecao_original": 3.0,
+    "projecao_redistribuida": 2.7,
+    "minutos_original": 30.0,
+    "minutos_redistribuidos": 29.7,
+    "chance_original": 0.618,
+    "chance_redistribuida": 0.673,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Cade Cunningham fora: −0,3 min e −0,2 arremessos por jogo para ele (7 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 3,0 → 2,7 (−0,3); chance na linha 62% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "orl-bkn",
+   "sigla": "ORL@BKN",
+   "jogador": "Desmond Bane",
+   "pid": 1630217,
+   "time": "ORL",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 50.3,
+   "odd": "2,00",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 3,5 contra projeção 4,4 do motor (26% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (94,1 posses).",
+    "Com Franz Wagner, Paolo Banchero fora, o volume dele muda (−0,4 arremessos, −1,1 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 4,4 com folga de 26% para a linha.",
+    "Redistribuição: +0,3 bolas de 3 com Franz Wagner, Paolo Banchero fora.",
+    "Zonas (proxy ESPN): 54% dos arremessos dele em zonas onde BKN cede."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Franz Wagner",
+      "jogos_sem": 2,
+      "jogos_com": 22,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -4.75,
+       "fga": -1.82,
+       "fg3a": -0.14,
+       "fta": -0.68,
+       "m": 1.36
+      },
+      "ajustado": {
+       "mins": -1.09,
+       "fga": -0.42,
+       "fg3a": -0.03,
+       "fta": -0.16,
+       "m": 0.31
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Paolo Banchero",
+      "jogos_sem": 22,
+      "jogos_com": 2,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.1,
+    "delta_fga": -0.4,
+    "delta_metrica": 0.31,
+    "projecao_original": 4.4,
+    "projecao_redistribuida": 4.7,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 31.9,
+    "chance_original": 0.503,
+    "chance_redistribuida": 0.563,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Franz Wagner, Paolo Banchero fora: −1,1 min e −0,4 arremessos por jogo para ele (2 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 4,4 → 4,7 (+0,3); chance na linha 50% → 56%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "orl-bkn",
+   "sigla": "ORL@BKN",
+   "jogador": "Egor Dëmin",
+   "pid": 1642856,
+   "time": "BKN",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 68.6,
+   "odd": "1,59",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 2,5 contra projeção 1,8 do motor (28% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (94,1 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 1,8 com folga de 28% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Nolan Traore",
+      "jogos_sem": 12,
+      "jogos_com": 8,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -3.04,
+       "fga": -0.54,
+       "fg3a": -0.67,
+       "fta": 1.33,
+       "m": -0.83
+      },
+      "ajustado": {
+       "mins": -0.0,
+       "fga": -0.0,
+       "fg3a": -0.0,
+       "fta": 0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.706,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.0,
+    "projecao_original": 1.8,
+    "projecao_redistribuida": 1.8,
+    "minutos_original": 21.0,
+    "minutos_redistribuidos": 21.0,
+    "chance_original": 0.686,
+    "chance_redistribuida": 0.686,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Nolan Traore fora: +0,0 min e +0,0 arremessos por jogo para ele (12 jogos sem na temporada, ajuste encolhido); projeção de rebotes 1,8 → 1,8 (+0,0); chance na linha 69% → 69%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "orl-bkn",
+   "sigla": "ORL@BKN",
+   "jogador": "Goga Bitadze",
+   "pid": 1629048,
+   "time": "ORL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 9.5,
+   "origem": "leitura",
+   "chance": 65.0,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 9,5 contra projeção 6,3 do motor (34% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (94,1 posses).",
+    "Com Franz Wagner, Paolo Banchero fora, o volume dele muda (+1,3 arremessos, +3,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 6,3 com folga de 34% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Redistribuição: +1,8 pontos com Franz Wagner, Paolo Banchero fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Franz Wagner",
+      "jogos_sem": 2,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 12.9,
+       "fga": 5.71,
+       "fg3a": -0.1,
+       "fta": 0.57,
+       "m": 7.64
+      },
+      "ajustado": {
+       "mins": 2.95,
+       "fga": 1.31,
+       "fg3a": -0.02,
+       "fta": 0.13,
+       "m": 1.75
+      },
+      "encolhimento": 0.286,
+      "fracao_recente": 0.8
+     },
+     {
+      "jogador": "Paolo Banchero",
+      "jogos_sem": 21,
+      "jogos_com": 2,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 1.3,
+    "delta_metrica": 1.75,
+    "projecao_original": 6.3,
+    "projecao_redistribuida": 8.1,
+    "minutos_original": 26.0,
+    "minutos_redistribuidos": 28.9,
+    "chance_original": 0.65,
+    "chance_redistribuida": 0.52,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Franz Wagner, Paolo Banchero fora: +3,0 min e +1,3 arremessos por jogo para ele (2 jogos sem na temporada, ajuste encolhido); projeção de pontos 6,3 → 8,1 (+1,8); chance na linha 65% → 52%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "uta-bos",
+   "sigla": "UTA@BOS",
+   "jogador": "Derrick White",
+   "pid": 1628401,
+   "time": "BOS",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "origem": "motor",
+   "chance": 61.6,
+   "odd": "1,63",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 18,2 pontos por jogo, contra 13,6 na temporada — origem: combinada (volume por minuto + eficiência); FGA 11,8 → 13,6, FTA 1,9 → 3,6, TS% 54% → 60%.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,0 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 14,5 com folga de 16% para a linha."
+   ],
+   "contra": [
+    "Contra UTA: bateu em só 1 de 3 confrontos recentes.",
+    "Colega em dúvida muda a distribuição de minutos: Payton Pritchard (28 min/j)."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "uta-bos",
+   "sigla": "UTA@BOS",
+   "jogador": "Jaxson Hayes",
+   "pid": 1629637,
+   "time": "UTA",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "motor",
+   "chance": 63.5,
+   "odd": "1,58",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 21 min projetados; nas últimas 5 atuações faz 5,0 rebotes por jogo, contra 6,3 na temporada — origem: volume; rebotes por 36 min 9,8 → 8,4, % dos rebotes do time 15% → 12%.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,0 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Contra BOS: bateu em 2 de 3 confrontos recentes.",
+    "Contra defesas parecidas: 5 de 7 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Darryn Peterson",
+      "jogos_sem": 1,
+      "jogos_com": 23,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Darryn Peterson fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "uta-bos",
+   "sigla": "UTA@BOS",
+   "jogador": "Mitchell Robinson",
+   "pid": 1629011,
+   "time": "BOS",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "leitura",
+   "chance": 61.1,
+   "odd": "1,77",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 6,5 contra projeção 5,4 do motor (17% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 5,4 com folga de 17% para a linha.",
+    "Zonas (proxy ESPN): 92% dos arremessos dele em zonas onde UTA restringe."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Payton Pritchard (28 min/j)."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "uta-bos",
+   "sigla": "UTA@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "time": "BOS",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 0.5,
+   "origem": "leitura",
+   "chance": 75.7,
+   "odd": "1,47",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha principal das casas 0,5 contra projeção 1,4 do motor (180% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,4 com folga de 180% para a linha."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Payton Pritchard (28 min/j)."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "uta-bos",
+   "sigla": "UTA@BOS",
+   "jogador": "Sam Hauser",
+   "pid": 1630573,
+   "time": "BOS",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 5.5,
+   "origem": "leitura",
+   "chance": 72.2,
+   "odd": "1,80",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha principal das casas 5,5 contra projeção 8,7 do motor (58% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado na média da média da liga (100,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 8,7 com folga de 58% para a linha."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Payton Pritchard (28 min/j)."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "chi-sas",
+   "sigla": "CHI@SAS",
+   "jogador": "Josh Giddey",
+   "pid": 1630581,
+   "time": "CHI",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 61.6,
+   "odd": "1,63",
+   "forca": "forte",
+   "pontos": 5.0,
+   "tese": [
+    "Rotação principal com 29 min projetados; nas últimas 5 atuações faz 7,2 rebotes por jogo, contra 6,5 na temporada — origem: volume; rebotes por 36 min 8,1 → 9,2, % dos rebotes do time 15% → 16%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra SAS: bateu em 2 de 3 confrontos recentes.",
+    "Concessão relativa: SAS é o 10º que mais cede em rebotes.",
+    "Projeção 6,9 com folga de 25% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Caleb Wilson",
+      "jogos_sem": 14,
+      "jogos_com": 10,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.62,
+       "fga": 0.99,
+       "fg3a": 0.79,
+       "fta": -0.5,
+       "m": 3.19
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": -0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.737,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.0,
+    "projecao_original": 6.9,
+    "projecao_redistribuida": 6.9,
+    "minutos_original": 29.0,
+    "minutos_redistribuidos": 29.0,
+    "chance_original": 0.616,
+    "chance_redistribuida": 0.616,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Caleb Wilson fora: +0,0 min e +0,0 arremessos por jogo para ele (14 jogos sem na temporada, ajuste encolhido); projeção de rebotes 6,9 → 6,9 (+0,0); chance na linha 62% → 62%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "chi-sas",
+   "sigla": "CHI@SAS",
+   "jogador": "Victor Wembanyama",
+   "pid": 1641705,
+   "time": "SAS",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 64.1,
+   "odd": "1,56",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 32 min projetados; linha principal das casas 1,5 contra projeção 2,3 do motor (53% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses).",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (+3,2 arremessos, +0,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 2,3 com folga de 53% para a linha.",
+    "Redistribuição: +0,1 bolas de 3 com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Zonas (proxy ESPN): 51% dos arremessos dele em zonas onde CHI restringe."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 5,
+      "jogos_com": 21,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.28,
+       "fga": 5.46,
+       "fg3a": 1.61,
+       "fta": -0.9,
+       "m": 0.5
+      },
+      "ajustado": {
+       "mins": 0.68,
+       "fga": 1.64,
+       "fg3a": 0.48,
+       "fta": -0.27,
+       "m": 0.15
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 23,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.84,
+       "fga": 5.81,
+       "fg3a": -0.57,
+       "fta": -0.29,
+       "m": -0.22
+      },
+      "ajustado": {
+       "mins": 0.22,
+       "fga": 1.53,
+       "fg3a": -0.15,
+       "fta": -0.08,
+       "m": -0.06
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.9,
+    "delta_fga": 3.2,
+    "delta_metrica": 0.09,
+    "projecao_original": 2.3,
+    "projecao_redistribuida": 2.4,
+    "minutos_original": 32.0,
+    "minutos_redistribuidos": 32.9,
+    "chance_original": 0.641,
+    "chance_redistribuida": 0.662,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +0,9 min e +3,2 arremessos por jogo para ele (5 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,3 → 2,4 (+0,1); chance na linha 64% → 66%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "chi-sas",
+   "sigla": "CHI@SAS",
+   "jogador": "Devin Vassell",
+   "pid": 1630170,
+   "time": "SAS",
+   "mk": "fg3m",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 57.9,
+   "odd": "1,55",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 1,5 contra projeção 2,0 do motor (33% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses).",
+    "Com De'Aaron Fox, Keldon Johnson fora, o volume dele muda (+0,7 arremessos, +1,9 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,0 com folga de 33% para a linha.",
+    "Redistribuição: +0,2 bolas de 3 com De'Aaron Fox, Keldon Johnson fora."
+   ],
+   "contra": [
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor.",
+    "Zonas (proxy ESPN): 62% dos arremessos dele em zonas onde CHI restringe."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "De'Aaron Fox",
+      "jogos_sem": 6,
+      "jogos_com": 20,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 3.59,
+       "fga": 2.48,
+       "fg3a": 0.18,
+       "fta": 0.13,
+       "m": 0.42
+      },
+      "ajustado": {
+       "mins": 1.18,
+       "fga": 0.81,
+       "fg3a": 0.06,
+       "fta": 0.04,
+       "m": 0.14
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Keldon Johnson",
+      "jogos_sem": 3,
+      "jogos_com": 23,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.65,
+       "fga": -0.29,
+       "fg3a": -0.59,
+       "fta": 1.25,
+       "m": 0.17
+      },
+      "ajustado": {
+       "mins": 0.7,
+       "fga": -0.08,
+       "fg3a": -0.16,
+       "fta": 0.33,
+       "m": 0.05
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 1.9,
+    "delta_fga": 0.7,
+    "delta_metrica": 0.19,
+    "projecao_original": 2.0,
+    "projecao_redistribuida": 2.2,
+    "minutos_original": 33.0,
+    "minutos_redistribuidos": 34.9,
+    "chance_original": 0.579,
+    "chance_redistribuida": 0.63,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com De'Aaron Fox, Keldon Johnson fora: +1,9 min e +0,7 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de bolas de 3 2,0 → 2,2 (+0,2); chance na linha 58% → 63%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "chi-sas",
+   "sigla": "CHI@SAS",
+   "jogador": "Jalen Smith",
+   "pid": 1630188,
+   "time": "CHI",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 71.3,
+   "odd": "1,56",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha principal das casas 1,5 contra projeção 2,7 do motor (80% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,5 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,7 com folga de 80% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Caleb Wilson",
+      "jogos_sem": 13,
+      "jogos_com": 10,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.54,
+       "fga": 0.8,
+       "fg3a": 1.18,
+       "fta": 0.02,
+       "m": 1.02
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.722,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.0,
+    "delta_metrica": 0.0,
+    "projecao_original": 2.7,
+    "projecao_redistribuida": 2.7,
+    "minutos_original": 25.0,
+    "minutos_redistribuidos": 25.0,
+    "chance_original": 0.713,
+    "chance_redistribuida": 0.713,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Caleb Wilson fora: +0,0 min e +0,0 arremessos por jogo para ele (13 jogos sem na temporada, ajuste encolhido); projeção de assistências 2,7 → 2,7 (+0,0); chance na linha 71% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "hou-mem",
+   "sigla": "HOU@MEM",
+   "jogador": "Kevin Durant",
+   "pid": 201142,
+   "time": "HOU",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 5.5,
+   "origem": "motor",
+   "chance": 66.2,
+   "odd": "1,52",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 33 min projetados; nas últimas 5 atuações faz 3,4 rebotes por jogo, contra 5,0 na temporada — origem: volume; rebotes por 36 min 5,4 → 3,6, % dos rebotes do time 11% → 7%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,3 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: MEM é o 5º que menos cede em rebotes.",
+    "Projeção 4,7 com folga de 15% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Contra MEM: bateu em só 1 de 3 confrontos recentes."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "hou-mem",
+   "sigla": "HOU@MEM",
+   "jogador": "Jerami Grant",
+   "pid": 203924,
+   "time": "MEM",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 76.4,
+   "odd": "1,53",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Reserva com 20 min projetados; linha principal das casas 2,5 contra projeção 1,5 do motor (40% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,3 posses).",
+    "Com Ty Jerome, Cameron Boozer fora, o volume dele muda (+0,2 arremessos, −1,3 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 1,5 com folga de 40% para a linha.",
+    "Redistribuição: −0,4 rebotes com Ty Jerome, Cameron Boozer fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Ty Jerome",
+      "jogos_sem": 7,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -4.44,
+       "fga": -0.61,
+       "fg3a": 0.09,
+       "fta": 0.95,
+       "m": -1.09
+      },
+      "ajustado": {
+       "mins": -1.04,
+       "fga": -0.14,
+       "fg3a": 0.02,
+       "fta": 0.22,
+       "m": -0.25
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Cameron Boozer",
+      "jogos_sem": 3,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -1.05,
+       "fga": 1.27,
+       "fg3a": 1.27,
+       "fta": 1.67,
+       "m": -0.4
+      },
+      "ajustado": {
+       "mins": -0.27,
+       "fga": 0.33,
+       "fg3a": 0.33,
+       "fta": 0.44,
+       "m": -0.11
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.3,
+    "delta_fga": 0.2,
+    "delta_metrica": -0.36,
+    "projecao_original": 1.5,
+    "projecao_redistribuida": 1.1,
+    "minutos_original": 20.0,
+    "minutos_redistribuidos": 18.7,
+    "chance_original": 0.764,
+    "chance_redistribuida": 0.8,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Ty Jerome, Cameron Boozer fora: −1,3 min e +0,2 arremessos por jogo para ele (7 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de rebotes 1,5 → 1,1 (−0,4); chance na linha 76% → 80%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "hou-mem",
+   "sigla": "HOU@MEM",
+   "jogador": "Isaiah Stewart",
+   "pid": 1630191,
+   "time": "MEM",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 9.5,
+   "origem": "leitura",
+   "chance": 59.0,
+   "odd": "1,86",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 20 min projetados; linha principal das casas 9,5 contra projeção 10,7 do motor (13% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,3 posses).",
+    "Com Ty Jerome, Cameron Boozer fora, o volume dele muda (+0,4 arremessos, +0,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 10,7 com folga de 13% para a linha.",
+    "Redistribuição: +0,9 pontos com Ty Jerome, Cameron Boozer fora."
+   ],
+   "contra": [
+    "Minutos de reserva (20 projetados): volume instável.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Ty Jerome",
+      "jogos_sem": 7,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.02,
+       "fga": 1.24,
+       "fg3a": -0.18,
+       "fta": 0.89,
+       "m": 2.63
+      },
+      "ajustado": {
+       "mins": 0.01,
+       "fga": 0.43,
+       "fg3a": -0.06,
+       "fta": 0.31,
+       "m": 0.92
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Cameron Boozer",
+      "jogos_sem": 11,
+      "jogos_com": 11,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.52,
+       "fga": 1.27,
+       "fg3a": 0.45,
+       "fta": 0.64,
+       "m": 0.0
+      },
+      "ajustado": {
+       "mins": 0.0,
+       "fga": 0.0,
+       "fg3a": 0.0,
+       "fta": 0.0,
+       "m": 0.0
+      },
+      "encolhimento": 0.688,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.0,
+    "delta_fga": 0.4,
+    "delta_metrica": 0.92,
+    "projecao_original": 10.7,
+    "projecao_redistribuida": 11.6,
+    "minutos_original": 20.0,
+    "minutos_redistribuidos": 20.0,
+    "chance_original": 0.59,
+    "chance_redistribuida": 0.656,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Ty Jerome, Cameron Boozer fora: +0,0 min e +0,4 arremessos por jogo para ele (7 jogos sem; 11 jogos sem na temporada, ajuste encolhido); projeção de pontos 10,7 → 11,6 (+0,9); chance na linha 59% → 66%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "hou-mem",
+   "sigla": "HOU@MEM",
+   "jogador": "Zach Edey",
+   "pid": 1641744,
+   "time": "MEM",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 10.5,
+   "origem": "leitura",
+   "chance": 60.1,
+   "odd": "1,84",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 22 min projetados; linha principal das casas 10,5 contra projeção 9,1 do motor (13% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (96,3 posses).",
+    "Com Ty Jerome, Cameron Boozer fora, o volume dele muda (+0,8 arremessos, +0,7 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 9,1 com folga de 13% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Redistribuição: +1,2 pontos com Ty Jerome, Cameron Boozer fora.",
+    "Com a redistribuição a chance cairia abaixo do corte ou do valor."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Ty Jerome",
+      "jogos_sem": 7,
+      "jogos_com": 15,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 1.93,
+       "fga": 2.43,
+       "fg3a": -0.07,
+       "fta": -0.12,
+       "m": 3.34
+      },
+      "ajustado": {
+       "mins": 0.68,
+       "fga": 0.85,
+       "fg3a": -0.02,
+       "fta": -0.04,
+       "m": 1.17
+      },
+      "encolhimento": 0.583,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Cameron Boozer",
+      "jogos_sem": 10,
+      "jogos_com": 12,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.26,
+       "fga": -0.87,
+       "fg3a": -0.08,
+       "fta": -0.23,
+       "m": -0.67
+      },
+      "ajustado": {
+       "mins": -0.0,
+       "fga": -0.0,
+       "fg3a": -0.0,
+       "fta": -0.0,
+       "m": -0.0
+      },
+      "encolhimento": 0.667,
+      "fracao_recente": 0.0
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.7,
+    "delta_fga": 0.8,
+    "delta_metrica": 1.17,
+    "projecao_original": 9.1,
+    "projecao_redistribuida": 10.3,
+    "minutos_original": 22.0,
+    "minutos_redistribuidos": 22.7,
+    "chance_original": 0.601,
+    "chance_redistribuida": 0.534,
+    "mudaria_selecao": true,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Ty Jerome, Cameron Boozer fora: +0,7 min e +0,8 arremessos por jogo para ele (7 jogos sem; 10 jogos sem na temporada, ajuste encolhido); projeção de pontos 9,1 → 10,3 (+1,2); chance na linha 60% → 53%. Seleção oficial inalterada (motor congelado): com o ajuste ela perderia o corte ou o valor."
+   }
+  },
+  {
+   "jogo": "lac-mia",
+   "sigla": "LAC@MIA",
+   "jogador": "Brook Lopez",
+   "pid": 201572,
+   "time": "LAC",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 14.5,
+   "origem": "motor",
+   "chance": 66.9,
+   "odd": "1,50",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; nas últimas 5 atuações faz 8,2 pontos por jogo, contra 12,9 na temporada — origem: combinada (volume por minuto + eficiência); FGA 9,6 → 8,0, FTA 2,4 → 2,4, TS% 61% → 45%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,0 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 11,6 com folga de 20% para a linha.",
+    "Contra defesas parecidas: 6 de 8 na direção da aposta."
+   ],
+   "contra": [
+    "Contra MIA: bateu em só 1 de 3 confrontos recentes.",
+    "Ritmo esperado acima da média: mais posses no jogo.",
+    "Zonas (proxy ESPN): 64% dos arremessos dele em zonas onde MIA cede."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lac-mia",
+   "sigla": "LAC@MIA",
+   "jogador": "Klay Thompson",
+   "pid": 202691,
+   "time": "MIA",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 58.4,
+   "odd": "1,59",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 24 min projetados; linha principal das casas 1,5 contra projeção 2,1 do motor (40% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,1 com folga de 40% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "lac-mia",
+   "sigla": "LAC@MIA",
+   "jogador": "Kobe Sanders",
+   "pid": 1642920,
+   "time": "LAC",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 81.1,
+   "odd": "1,67",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 16 min projetados; linha principal das casas 2,5 contra projeção 1,4 do motor (44% de folga) e 10 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Projeção 1,4 com folga de 44% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lac-mia",
+   "sigla": "LAC@MIA",
+   "jogador": "Kobe Sanders",
+   "pid": 1642920,
+   "time": "LAC",
+   "mk": "reb",
+   "lado": "Under",
+   "linha": 3.5,
+   "origem": "leitura",
+   "chance": 78.6,
+   "odd": "1,69",
+   "forca": "moderada",
+   "pontos": 2.0,
+   "tese": [
+    "Reserva com 16 min projetados; linha principal das casas 3,5 contra projeção 2,2 do motor (37% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (101,0 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 2,2 com folga de 37% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Sandro Mamukelashvili",
+   "pid": 1630572,
+   "time": "LAL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 64.2,
+   "odd": "1,56",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Reserva com 19 min projetados; nas últimas 5 atuações faz 7,2 pontos por jogo, contra 8,5 na temporada, em 18 min (temporada 21) — origem: não explicada; minutos 21 → 18, FGA 7,3 → 6,8, FTA 1,3 → 0,6, TS% 54% → 51%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,6 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Concessão coletiva: MIN é o 2º que menos cede em pontos.",
+    "Projeção 8,0 com folga de 24% para a linha."
+   ],
+   "contra": [
+    "Contra MIN: bateu em só 1 de 3 confrontos recentes.",
+    "Colega em dúvida muda a distribuição de minutos: Luka Dončić (36 min/j).",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": null
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Bones Hyland",
+   "pid": 1630538,
+   "time": "MIN",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 12.5,
+   "origem": "leitura",
+   "chance": 72.8,
+   "odd": "1,97",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha principal das casas 12,5 contra projeção 15,6 do motor (25% de folga) e 9 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,6 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 9 das últimas 10.",
+    "Projeção 15,6 com folga de 25% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim.",
+    "Colega em dúvida muda a distribuição de minutos: Jonathan Kuminga (32 min/j), Terrence Shannon Jr (25 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 23,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Anthony Edwards fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Jonathan Kuminga",
+   "pid": 1630228,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 68.9,
+   "odd": "1,55",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 33 min projetados; linha principal das casas 1,5 contra projeção 2,5 do motor (67% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,6 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,5 com folga de 67% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim.",
+    "Colega em dúvida muda a distribuição de minutos: Terrence Shannon Jr (25 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 23,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Anthony Edwards fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "lal-min",
+   "sigla": "LAL@MIN",
+   "jogador": "Rudy Gobert",
+   "pid": 203497,
+   "time": "MIN",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 66.8,
+   "odd": "2,11",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Titular com 30 min projetados; linha principal das casas 1,5 contra projeção 2,4 do motor (60% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (100,6 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 2,4 com folga de 60% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Jonathan Kuminga (32 min/j), Terrence Shannon Jr (25 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Anthony Edwards",
+      "jogos_sem": 22,
+      "jogos_com": 4,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Anthony Edwards fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Devin Booker",
+   "pid": 1626164,
+   "time": "PHX",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 22.5,
+   "origem": "motor",
+   "chance": 65.6,
+   "odd": "1,53",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 36 min projetados; nas últimas 5 atuações faz 29,0 pontos por jogo, contra 25,4 na temporada — origem: volume; FGA 18,3 → 19,6, FTA 7,2 → 10,6, TS% 59% → 60%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MIL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: MIL é o 1º que mais cede em pontos.",
+    "Projeção 26,2 com folga de 16% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo.",
+    "Zonas (proxy ESPN): 44% dos arremessos dele em zonas onde MIL restringe."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Collin Gillespie",
+      "jogos_sem": 1,
+      "jogos_com": 25,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Collin Gillespie fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Dillon Brooks",
+   "pid": 1628415,
+   "time": "PHX",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 15.5,
+   "origem": "motor",
+   "chance": 66.3,
+   "odd": "1,51",
+   "forca": "forte",
+   "pontos": 4.5,
+   "tese": [
+    "Titular com 32 min projetados; nas últimas 5 atuações faz 27,4 pontos por jogo, contra 17,8 na temporada, em 33 min (temporada 30) — origem: não explicada; minutos 30 → 33, FGA 14,0 → 19,4, FTA 2,6 → 4,4, TS% 59% → 64%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 7 das últimas 10.",
+    "Contra MIL: bateu em 2 de 3 confrontos recentes.",
+    "Concessão coletiva: MIL é o 1º que mais cede em pontos.",
+    "Projeção 19,8 com folga de 28% para a linha."
+   ],
+   "contra": [
+    "Ritmo esperado abaixo da média: menos posses no jogo.",
+    "Zonas (proxy ESPN): 46% dos arremessos dele em zonas onde MIL restringe."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Collin Gillespie",
+      "jogos_sem": 1,
+      "jogos_com": 25,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": false,
+    "texto": "Redistribuição: Collin Gillespie fora, mas a temporada tem poucos jogos sem ele(s) com este jogador em quadra; efeito não mensurável. Projeção sem ajuste."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Brayden Burries",
+   "pid": 1643415,
+   "time": "MIL",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 10.5,
+   "origem": "motor",
+   "chance": 65.9,
+   "odd": "1,52",
+   "forca": "forte",
+   "pontos": 4.0,
+   "tese": [
+    "Rotação principal com 25 min projetados; nas últimas 5 atuações faz 14,6 pontos por jogo, contra 12,2 na temporada — origem: volume; FGA 9,5 → 12,6, FTA 3,1 → 2,6, TS% 56% → 53%.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses).",
+    "Com Myles Turner, Jaime Jaquez Jr. fora, o volume dele muda (+1,2 arremessos, +0,6 min)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Concessão coletiva: PHX é o 8º que mais cede em pontos.",
+    "Projeção 13,4 com folga de 28% para a linha.",
+    "Redistribuição: +1,4 pontos com Myles Turner, Jaime Jaquez Jr. fora."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Tyler Herro (32 min/j).",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 9,
+      "jogos_com": 19,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -0.42,
+       "fga": 1.18,
+       "fg3a": -0.62,
+       "fta": -1.19,
+       "m": 0.34
+      },
+      "ajustado": {
+       "mins": -0.08,
+       "fga": 0.23,
+       "fg3a": -0.12,
+       "fta": -0.23,
+       "m": 0.07
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 4,
+      "jogos_com": 24,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 2.66,
+       "fga": 3.46,
+       "fg3a": -0.17,
+       "fta": 1.29,
+       "m": 5.0
+      },
+      "ajustado": {
+       "mins": 0.71,
+       "fga": 0.92,
+       "fg3a": -0.04,
+       "fta": 0.34,
+       "m": 1.33
+      },
+      "encolhimento": 0.444,
+      "fracao_recente": 0.6
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 0.6,
+    "delta_fga": 1.2,
+    "delta_metrica": 1.4,
+    "projecao_original": 13.4,
+    "projecao_redistribuida": 14.8,
+    "minutos_original": 25.0,
+    "minutos_redistribuidos": 25.6,
+    "chance_original": 0.659,
+    "chance_redistribuida": 0.712,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: +0,6 min e +1,2 arremessos por jogo para ele (9 jogos sem; 4 jogos sem na temporada, ajuste encolhido); projeção de pontos 13,4 → 14,8 (+1,4); chance na linha 66% → 71%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Kyle Kuzma",
+   "pid": 1628398,
+   "time": "MIL",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 63.9,
+   "odd": "1,63",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 2,5 contra projeção 2,2 do motor (12% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses).",
+    "Com Myles Turner, Jaime Jaquez Jr. fora, o volume dele muda (−0,3 arremessos, −1,2 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,2 com folga de 12% para a linha.",
+    "Redistribuição: −0,2 assistências com Myles Turner, Jaime Jaquez Jr. fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Ele aparece como provável no boletim.",
+    "Colega em dúvida muda a distribuição de minutos: Tyler Herro (32 min/j)."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 5,
+      "jogos_com": 18,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -3.86,
+       "fga": -0.87,
+       "fg3a": -0.84,
+       "fta": 0.84,
+       "m": -0.64
+      },
+      "ajustado": {
+       "mins": -1.16,
+       "fga": -0.26,
+       "fg3a": -0.25,
+       "fta": 0.25,
+       "m": -0.19
+      },
+      "encolhimento": 0.5,
+      "fracao_recente": 0.6
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 1,
+      "jogos_com": 22,
+      "mensuravel": false
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -1.2,
+    "delta_fga": -0.3,
+    "delta_metrica": -0.19,
+    "projecao_original": 2.2,
+    "projecao_redistribuida": 2.0,
+    "minutos_original": 26.0,
+    "minutos_redistribuidos": 24.8,
+    "chance_original": 0.639,
+    "chance_redistribuida": 0.672,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: −1,2 min e −0,3 arremessos por jogo para ele (5 jogos sem na temporada, ajuste encolhido); projeção de assistências 2,2 → 2,0 (−0,2); chance na linha 64% → 67%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Tyler Herro",
+   "pid": 1629639,
+   "time": "MIL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 22.5,
+   "origem": "leitura",
+   "chance": 62.5,
+   "odd": "1,91",
+   "forca": "moderada",
+   "pontos": 3.5,
+   "tese": [
+    "Titular com 31 min projetados; linha principal das casas 22,5 contra projeção 20,2 do motor (10% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses).",
+    "Com Myles Turner, Jaime Jaquez Jr. fora, o volume dele muda (−0,9 arremessos, −0,6 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 20,2 com folga de 10% para a linha.",
+    "Redistribuição: −2,7 pontos com Myles Turner, Jaime Jaquez Jr. fora.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Ele está como questionável no boletim."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 9,
+      "jogos_com": 17,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 0.58,
+       "fga": -0.92,
+       "fg3a": 0.09,
+       "fta": -1.54,
+       "m": -3.28
+      },
+      "ajustado": {
+       "mins": 0.11,
+       "fga": -0.18,
+       "fg3a": 0.02,
+       "fta": -0.3,
+       "m": -0.63
+      },
+      "encolhimento": 0.643,
+      "fracao_recente": 0.3
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 3,
+      "jogos_com": 23,
+      "mensuravel": true,
+      "bruto": {
+       "mins": -2.84,
+       "fga": -2.57,
+       "fg3a": -0.81,
+       "fta": -2.39,
+       "m": -7.83
+      },
+      "ajustado": {
+       "mins": -0.75,
+       "fga": -0.67,
+       "fg3a": -0.21,
+       "fta": -0.63,
+       "m": -2.05
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": -0.6,
+    "delta_fga": -0.9,
+    "delta_metrica": -2.68,
+    "projecao_original": 20.2,
+    "projecao_redistribuida": 17.5,
+    "minutos_original": 31.0,
+    "minutos_redistribuidos": 30.4,
+    "chance_original": 0.625,
+    "chance_redistribuida": 0.716,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: −0,6 min e −0,9 arremessos por jogo para ele (9 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de pontos 20,2 → 17,5 (−2,7); chance na linha 62% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "phx-mil",
+   "sigla": "PHX@MIL",
+   "jogador": "Caris LeVert",
+   "pid": 1627747,
+   "time": "MIL",
+   "mk": "pts",
+   "lado": "Under",
+   "linha": 6.5,
+   "origem": "leitura",
+   "chance": 80.8,
+   "odd": "2,02",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Reserva com 14 min projetados; linha principal das casas 6,5 contra projeção 2,6 do motor (60% de folga) e 10 de 10 na direção.",
+    "Roteiro provável: ritmo esperado abaixo da média da liga (97,3 posses).",
+    "Com Myles Turner, Jaime Jaquez Jr. fora, o volume dele muda (+0,6 arremessos, +4,7 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 10 das últimas 10.",
+    "Projeção 2,6 com folga de 60% para a linha.",
+    "Ritmo esperado abaixo da média: menos posses no jogo."
+   ],
+   "contra": [
+    "Colega em dúvida muda a distribuição de minutos: Tyler Herro (32 min/j).",
+    "Redistribuição: +0,8 pontos com Myles Turner, Jaime Jaquez Jr. fora."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Myles Turner",
+      "jogos_sem": 6,
+      "jogos_com": 5,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.67,
+       "fga": 0.1,
+       "fg3a": 0.03,
+       "fta": 0.97,
+       "m": 0.43
+      },
+      "ajustado": {
+       "mins": 1.24,
+       "fga": 0.02,
+       "fg3a": 0.01,
+       "fta": 0.21,
+       "m": 0.09
+      },
+      "encolhimento": 0.545,
+      "fracao_recente": 0.4
+     },
+     {
+      "jogador": "Jaime Jaquez Jr.",
+      "jogos_sem": 3,
+      "jogos_com": 8,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 13.25,
+       "fga": 2.12,
+       "fg3a": 1.17,
+       "fta": 1.75,
+       "m": 2.79
+      },
+      "ajustado": {
+       "mins": 3.48,
+       "fga": 0.56,
+       "fg3a": 0.31,
+       "fta": 0.46,
+       "m": 0.73
+      },
+      "encolhimento": 0.375,
+      "fracao_recente": 0.7
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 4.7,
+    "delta_fga": 0.6,
+    "delta_metrica": 0.82,
+    "projecao_original": 2.6,
+    "projecao_redistribuida": 3.4,
+    "minutos_original": 14.0,
+    "minutos_redistribuidos": 18.7,
+    "chance_original": 0.808,
+    "chance_redistribuida": 0.755,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Myles Turner, Jaime Jaquez Jr. fora: +4,7 min e +0,6 arremessos por jogo para ele (6 jogos sem; 3 jogos sem na temporada, ajuste encolhido); projeção de pontos 2,6 → 3,4 (+0,8); chance na linha 81% → 75%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sac-nop",
+   "sigla": "SAC@NOP",
+   "jogador": "Zion Williamson",
+   "pid": 1629627,
+   "time": "NOP",
+   "mk": "pts",
+   "lado": "Over",
+   "linha": 20.5,
+   "origem": "motor",
+   "chance": 66.2,
+   "odd": "1,52",
+   "forca": "forte",
+   "pontos": 5.5,
+   "tese": [
+    "Titular com 35 min projetados; nas últimas 5 atuações faz 27,0 pontos por jogo, contra 23,4 na temporada — origem: volume; FGA 14,4 → 16,8, FTA 7,6 → 9,0, TS% 66% → 65%.",
+    "Roteiro provável: ritmo esperado acima da média da liga (102,5 posses)."
+   ],
+   "fatores": [
+    "Sustentação moderada na classificação do motor.",
+    "Bateu a linha em 9 das últimas 10.",
+    "Contra SAC: bateu em 3 de 3 confrontos recentes.",
+    "Concessão coletiva: SAC é o 3º que mais cede em pontos.",
+    "Projeção 24,4 com folga de 19% para a linha.",
+    "Contra defesas parecidas: 4 de 4 na direção da aposta."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "sac-nop",
+   "sigla": "SAC@NOP",
+   "jogador": "Precious Achiuwa",
+   "pid": 1630173,
+   "time": "SAC",
+   "mk": "ast",
+   "lado": "Under",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 68.5,
+   "odd": "1,47",
+   "forca": "moderada",
+   "pontos": 3.0,
+   "tese": [
+    "Reserva com 21 min projetados; linha principal das casas 1,5 contra projeção 1,1 do motor (27% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (102,5 posses).",
+    "Com Keegan Murray fora, o volume dele muda (+1,4 arremessos, +3,0 min)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 1,1 com folga de 27% para a linha.",
+    "Redistribuição: −0,2 assistências com Keegan Murray fora."
+   ],
+   "contra": [
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "redist": {
+    "fora": [
+     {
+      "jogador": "Keegan Murray",
+      "jogos_sem": 8,
+      "jogos_com": 14,
+      "mensuravel": true,
+      "bruto": {
+       "mins": 5.33,
+       "fga": 2.48,
+       "fg3a": 0.21,
+       "fta": -1.07,
+       "m": -0.34
+      },
+      "ajustado": {
+       "mins": 2.95,
+       "fga": 1.37,
+       "fg3a": 0.12,
+       "fta": -0.59,
+       "m": -0.19
+      },
+      "encolhimento": 0.615,
+      "fracao_recente": 0.9
+     }
+    ],
+    "metodo": "média sem × com o companheiro na temporada, encolhida por n_sem/(n_sem+5) e aplicada só na fração da janela recente (últimos 10 jogos dele) em que o companheiro jogou; com mais de um fora, soma dos efeitos individuais (pode superestimar). Descritivo, não causal.",
+    "mensuravel": true,
+    "delta_min": 3.0,
+    "delta_fga": 1.4,
+    "delta_metrica": -0.19,
+    "projecao_original": 1.1,
+    "projecao_redistribuida": 0.9,
+    "minutos_original": 21.0,
+    "minutos_redistribuidos": 23.9,
+    "chance_original": 0.685,
+    "chance_redistribuida": 0.719,
+    "mudaria_selecao": false,
+    "selecao_oficial": "inalterada (motor congelado)",
+    "chance_metodo": "escada de chances do motor deslocada pelo delta da métrica (interpolação linear entre linhas; aproximação)",
+    "texto": "Redistribuição com Keegan Murray fora: +3,0 min e +1,4 arremessos por jogo para ele (8 jogos sem na temporada, ajuste encolhido); projeção de assistências 1,1 → 0,9 (−0,2); chance na linha 68% → 72%. Seleção oficial inalterada (motor congelado)."
+   }
+  },
+  {
+   "jogo": "sac-nop",
+   "sigla": "SAC@NOP",
+   "jogador": "Saddiq Bey",
+   "pid": 1630180,
+   "time": "NOP",
+   "mk": "ast",
+   "lado": "Over",
+   "linha": 1.5,
+   "origem": "leitura",
+   "chance": 64.2,
+   "odd": "1,64",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 26 min projetados; linha principal das casas 1,5 contra projeção 2,5 do motor (67% de folga) e 7 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (102,5 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 7 das últimas 10.",
+    "Projeção 2,5 com folga de 67% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  },
+  {
+   "jogo": "sac-nop",
+   "sigla": "SAC@NOP",
+   "jogador": "Herbert Jones",
+   "pid": 1630529,
+   "time": "NOP",
+   "mk": "reb",
+   "lado": "Over",
+   "linha": 2.5,
+   "origem": "leitura",
+   "chance": 53.6,
+   "odd": "1,95",
+   "forca": "moderada",
+   "pontos": 2.5,
+   "tese": [
+    "Rotação principal com 25 min projetados; linha principal das casas 2,5 contra projeção 3,0 do motor (20% de folga) e 8 de 10 na direção.",
+    "Roteiro provável: ritmo esperado acima da média da liga (102,5 posses)."
+   ],
+   "fatores": [
+    "Bateu a linha em 8 das últimas 10.",
+    "Projeção 3,0 com folga de 20% para a linha.",
+    "Ritmo esperado acima da média: mais posses no jogo."
+   ],
+   "contra": [],
+   "redist": null
+  }
+ ],
+ "combinadas": [
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Allen Graves",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.63,
+     "origem": "leitura",
+     "pid": 1643512
+    },
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 18.5,
+     "chance": 0.626,
+     "origem": "leitura",
+     "pid": 1630193
+    }
+   ],
+   "chance_independente": 0.3944,
+   "chance_conjunta": 0.4185,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Ja'Kobe Walter",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.632,
+     "origem": "motor",
+     "pid": 1642266
+    },
+    {
+     "jogador": "Allen Graves",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.63,
+     "origem": "leitura",
+     "pid": 1643512
+    }
+   ],
+   "chance_independente": 0.3982,
+   "chance_conjunta": 0.4126,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "RJ Barrett",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.667,
+     "origem": "leitura",
+     "pid": 1629628
+    },
+    {
+     "jogador": "Allen Graves",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.63,
+     "origem": "leitura",
+     "pid": 1643512
+    }
+   ],
+   "chance_independente": 0.4202,
+   "chance_conjunta": 0.4095,
+   "n_juntos": 17
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Ja'Kobe Walter",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.632,
+     "origem": "motor",
+     "pid": 1642266
+    },
+    {
+     "jogador": "RJ Barrett",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.667,
+     "origem": "leitura",
+     "pid": 1629628
+    }
+   ],
+   "chance_independente": 0.4215,
+   "chance_conjunta": 0.4088,
+   "n_juntos": 70
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "RJ Barrett",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.667,
+     "origem": "leitura",
+     "pid": 1629628
+    },
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 18.5,
+     "chance": 0.626,
+     "origem": "leitura",
+     "pid": 1630193
+    }
+   ],
+   "chance_independente": 0.4175,
+   "chance_conjunta": 0.4008,
+   "n_juntos": 64
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Ja'Kobe Walter",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.632,
+     "origem": "motor",
+     "pid": 1642266
+    },
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 18.5,
+     "chance": 0.626,
+     "origem": "leitura",
+     "pid": 1630193
+    }
+   ],
+   "chance_independente": 0.3956,
+   "chance_conjunta": 0.389,
+   "n_juntos": 85
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.585,
+     "origem": "motor",
+     "pid": 1630193
+    },
+    {
+     "jogador": "Allen Graves",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.63,
+     "origem": "leitura",
+     "pid": 1643512
+    }
+   ],
+   "chance_independente": 0.3685,
+   "chance_conjunta": 0.3766,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.585,
+     "origem": "motor",
+     "pid": 1630193
+    },
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 18.5,
+     "chance": 0.626,
+     "origem": "leitura",
+     "pid": 1630193
+    }
+   ],
+   "chance_independente": 0.3662,
+   "chance_conjunta": 0.3715,
+   "n_juntos": 93
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.585,
+     "origem": "motor",
+     "pid": 1630193
+    },
+    {
+     "jogador": "Ja'Kobe Walter",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 13.5,
+     "chance": 0.632,
+     "origem": "motor",
+     "pid": 1642266
+    }
+   ],
+   "chance_independente": 0.3697,
+   "chance_conjunta": 0.3678,
+   "n_juntos": 85
+  },
+  {
+   "jogo": "gsw-tor",
+   "pernas": [
+    {
+     "jogador": "Immanuel Quickley",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 6.5,
+     "chance": 0.585,
+     "origem": "motor",
+     "pid": 1630193
+    },
+    {
+     "jogador": "RJ Barrett",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.667,
+     "origem": "leitura",
+     "pid": 1629628
+    }
+   ],
+   "chance_independente": 0.3902,
+   "chance_conjunta": 0.3531,
+   "n_juntos": 64
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    }
+   ],
+   "chance_independente": 0.4648,
+   "chance_conjunta": 0.4648,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    }
+   ],
+   "chance_independente": 0.4634,
+   "chance_conjunta": 0.4634,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    }
+   ],
+   "chance_independente": 0.4382,
+   "chance_conjunta": 0.4595,
+   "n_juntos": 88
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    },
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    }
+   ],
+   "chance_independente": 0.4514,
+   "chance_conjunta": 0.443,
+   "n_juntos": 58
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    },
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    }
+   ],
+   "chance_independente": 0.427,
+   "chance_conjunta": 0.427,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    },
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    }
+   ],
+   "chance_independente": 0.4257,
+   "chance_conjunta": 0.4257,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.4059,
+   "chance_conjunta": 0.4181,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    }
+   ],
+   "chance_independente": 0.415,
+   "chance_conjunta": 0.415,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Alex Sarr",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.701,
+     "origem": "leitura",
+     "pid": 1642259
+    },
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    }
+   ],
+   "chance_independente": 0.4108,
+   "chance_conjunta": 0.4108,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    }
+   ],
+   "chance_independente": 0.3885,
+   "chance_conjunta": 0.4074,
+   "n_juntos": 65
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    }
+   ],
+   "chance_independente": 0.3873,
+   "chance_conjunta": 0.4071,
+   "n_juntos": 65
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    }
+   ],
+   "chance_independente": 0.3913,
+   "chance_conjunta": 0.4057,
+   "n_juntos": 83
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    }
+   ],
+   "chance_independente": 0.3925,
+   "chance_conjunta": 0.387,
+   "n_juntos": 83
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.3839,
+   "chance_conjunta": 0.3839,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "OG Anunoby",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 4.5,
+     "chance": 0.6609999999999999,
+     "origem": "motor",
+     "pid": 1628384
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.3827,
+   "chance_conjunta": 0.3827,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    }
+   ],
+   "chance_independente": 0.3812,
+   "chance_conjunta": 0.3812,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    },
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    }
+   ],
+   "chance_independente": 0.3774,
+   "chance_conjunta": 0.3774,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    }
+   ],
+   "chance_independente": 0.3469,
+   "chance_conjunta": 0.3762,
+   "n_juntos": 72
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Kyshawn George",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 17.5,
+     "chance": 0.644,
+     "origem": "motor",
+     "pid": 1642273
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.3729,
+   "chance_conjunta": 0.3634,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Jalen Brunson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.5920000000000001,
+     "origem": "motor",
+     "pid": 1628973
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.3428,
+   "chance_conjunta": 0.3428,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "nyk-was",
+   "pernas": [
+    {
+     "jogador": "Landry Shamet",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.586,
+     "origem": "leitura",
+     "pid": 1629013
+    },
+    {
+     "jogador": "AJ Dybantsa",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1643407
+    }
+   ],
+   "chance_independente": 0.3393,
+   "chance_conjunta": 0.3393,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    }
+   ],
+   "chance_independente": 0.4081,
+   "chance_conjunta": 0.4667,
+   "n_juntos": 72
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.4256,
+   "chance_conjunta": 0.4546,
+   "n_juntos": 19
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.4442,
+   "chance_conjunta": 0.4442,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    }
+   ],
+   "chance_independente": 0.4128,
+   "chance_conjunta": 0.4423,
+   "n_juntos": 15
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    }
+   ],
+   "chance_independente": 0.4275,
+   "chance_conjunta": 0.4275,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.3777,
+   "chance_conjunta": 0.4186,
+   "n_juntos": 21
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.411,
+   "chance_conjunta": 0.411,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    },
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    }
+   ],
+   "chance_independente": 0.3776,
+   "chance_conjunta": 0.41,
+   "n_juntos": 15
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.4076,
+   "chance_conjunta": 0.4076,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Aday Mara",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 7.5,
+     "chance": 0.665,
+     "origem": "leitura",
+     "pid": 1643530
+    }
+   ],
+   "chance_independente": 0.4063,
+   "chance_conjunta": 0.4063,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    },
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    }
+   ],
+   "chance_independente": 0.3635,
+   "chance_conjunta": 0.3978,
+   "n_juntos": 24
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    },
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    }
+   ],
+   "chance_independente": 0.3955,
+   "chance_conjunta": 0.3955,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    }
+   ],
+   "chance_independente": 0.4095,
+   "chance_conjunta": 0.3952,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    },
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    }
+   ],
+   "chance_independente": 0.3923,
+   "chance_conjunta": 0.3923,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Isaiah Hartenstein",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.64,
+     "origem": "motor",
+     "pid": 1628392
+    },
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    }
+   ],
+   "chance_independente": 0.391,
+   "chance_conjunta": 0.391,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 15.5,
+     "chance": 0.6679999999999999,
+     "origem": "motor",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    }
+   ],
+   "chance_independente": 0.3794,
+   "chance_conjunta": 0.3794,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    },
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    }
+   ],
+   "chance_independente": 0.351,
+   "chance_conjunta": 0.351,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    },
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    }
+   ],
+   "chance_independente": 0.3482,
+   "chance_conjunta": 0.3482,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    },
+    {
+     "jogador": "Bennett Stirtz",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.568,
+     "origem": "leitura",
+     "pid": 1642892
+    }
+   ],
+   "chance_independente": 0.347,
+   "chance_conjunta": 0.347,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Dennis Schröder",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 8.5,
+     "chance": 0.618,
+     "origem": "motor",
+     "pid": 203471
+    },
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    }
+   ],
+   "chance_independente": 0.3788,
+   "chance_conjunta": 0.343,
+   "n_juntos": 15
+  },
+  {
+   "jogo": "okc-cha",
+   "pernas": [
+    {
+     "jogador": "Sion James",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.613,
+     "origem": "motor",
+     "pid": 1642883
+    },
+    {
+     "jogador": "Grayson Allen",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1628960
+    }
+   ],
+   "chance_independente": 0.3745,
+   "chance_conjunta": 0.3353,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.619,
+     "origem": "leitura",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.4413,
+   "chance_conjunta": 0.619,
+   "n_juntos": 86
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Duncan Robinson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.618,
+     "origem": "leitura",
+     "pid": 1629130
+    }
+   ],
+   "chance_independente": 0.4406,
+   "chance_conjunta": 0.5036,
+   "n_juntos": 10
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.664,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.4734,
+   "chance_conjunta": 0.471,
+   "n_juntos": 18
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.633,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.4513,
+   "chance_conjunta": 0.4574,
+   "n_juntos": 18
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.619,
+     "origem": "leitura",
+     "pid": 1630198
+    },
+    {
+     "jogador": "Duncan Robinson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.618,
+     "origem": "leitura",
+     "pid": 1629130
+    }
+   ],
+   "chance_independente": 0.3825,
+   "chance_conjunta": 0.4372,
+   "n_juntos": 10
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.633,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.619,
+     "origem": "leitura",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.3918,
+   "chance_conjunta": 0.4289,
+   "n_juntos": 18
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.633,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Duncan Robinson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.618,
+     "origem": "leitura",
+     "pid": 1629130
+    }
+   ],
+   "chance_independente": 0.3912,
+   "chance_conjunta": 0.4213,
+   "n_juntos": 20
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.664,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Isaiah Joe",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.619,
+     "origem": "leitura",
+     "pid": 1630198
+    }
+   ],
+   "chance_independente": 0.411,
+   "chance_conjunta": 0.4185,
+   "n_juntos": 18
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.664,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "John Collins",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.633,
+     "origem": "motor",
+     "pid": 1628381
+    }
+   ],
+   "chance_independente": 0.4203,
+   "chance_conjunta": 0.3953,
+   "n_juntos": 95
+  },
+  {
+   "jogo": "cle-det",
+   "pernas": [
+    {
+     "jogador": "John Collins",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.664,
+     "origem": "motor",
+     "pid": 1628381
+    },
+    {
+     "jogador": "Duncan Robinson",
+     "mk": "fg3m",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.618,
+     "origem": "leitura",
+     "pid": 1629130
+    }
+   ],
+   "chance_independente": 0.4104,
+   "chance_conjunta": 0.363,
+   "n_juntos": 20
+  },
+  {
+   "jogo": "orl-bkn",
+   "pernas": [
+    {
+     "jogador": "Egor Dëmin",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.6859999999999999,
+     "origem": "leitura",
+     "pid": 1642856
+    },
+    {
+     "jogador": "Goga Bitadze",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 9.5,
+     "chance": 0.65,
+     "origem": "leitura",
+     "pid": 1629048
+    }
+   ],
+   "chance_independente": 0.4459,
+   "chance_conjunta": 0.4459,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "orl-bkn",
+   "pernas": [
+    {
+     "jogador": "Desmond Bane",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.503,
+     "origem": "leitura",
+     "pid": 1630217
+    },
+    {
+     "jogador": "Egor Dëmin",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.6859999999999999,
+     "origem": "leitura",
+     "pid": 1642856
+    }
+   ],
+   "chance_independente": 0.3451,
+   "chance_conjunta": 0.3451,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "orl-bkn",
+   "pernas": [
+    {
+     "jogador": "Desmond Bane",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 3.5,
+     "chance": 0.503,
+     "origem": "leitura",
+     "pid": 1630217
+    },
+    {
+     "jogador": "Goga Bitadze",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 9.5,
+     "chance": 0.65,
+     "origem": "leitura",
+     "pid": 1629048
+    }
+   ],
+   "chance_independente": 0.327,
+   "chance_conjunta": 0.3395,
+   "n_juntos": 86
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Sam Hauser",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 0.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630573
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.722,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.5466,
+   "chance_conjunta": 0.5428,
+   "n_juntos": 105
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Jaxson Hayes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.635,
+     "origem": "motor",
+     "pid": 1629637
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 0.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4807,
+   "chance_conjunta": 0.4807,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Jaxson Hayes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.635,
+     "origem": "motor",
+     "pid": 1629637
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.722,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4585,
+   "chance_conjunta": 0.4585,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Derrick White",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1628401
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 0.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4663,
+   "chance_conjunta": 0.4581,
+   "n_juntos": 99
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Mitchell Robinson",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1629011
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 0.5,
+     "chance": 0.757,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4625,
+   "chance_conjunta": 0.4442,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Mitchell Robinson",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1629011
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.722,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4411,
+   "chance_conjunta": 0.4394,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Derrick White",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1628401
+    },
+    {
+     "jogador": "Sam Hauser",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.722,
+     "origem": "leitura",
+     "pid": 1630573
+    }
+   ],
+   "chance_independente": 0.4448,
+   "chance_conjunta": 0.4333,
+   "n_juntos": 99
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Derrick White",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1628401
+    },
+    {
+     "jogador": "Jaxson Hayes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.635,
+     "origem": "motor",
+     "pid": 1629637
+    }
+   ],
+   "chance_independente": 0.3912,
+   "chance_conjunta": 0.3912,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Derrick White",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1628401
+    },
+    {
+     "jogador": "Mitchell Robinson",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1629011
+    }
+   ],
+   "chance_independente": 0.3764,
+   "chance_conjunta": 0.3895,
+   "n_juntos": 22
+  },
+  {
+   "jogo": "uta-bos",
+   "pernas": [
+    {
+     "jogador": "Jaxson Hayes",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.635,
+     "origem": "motor",
+     "pid": 1629637
+    },
+    {
+     "jogador": "Mitchell Robinson",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.611,
+     "origem": "leitura",
+     "pid": 1629011
+    }
+   ],
+   "chance_independente": 0.388,
+   "chance_conjunta": 0.388,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Victor Wembanyama",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6409999999999999,
+     "origem": "leitura",
+     "pid": 1641705
+    },
+    {
+     "jogador": "Jalen Smith",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630188
+    }
+   ],
+   "chance_independente": 0.457,
+   "chance_conjunta": 0.457,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Josh Giddey",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1630581
+    },
+    {
+     "jogador": "Jalen Smith",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630188
+    }
+   ],
+   "chance_independente": 0.4392,
+   "chance_conjunta": 0.4332,
+   "n_juntos": 60
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Devin Vassell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1630170
+    },
+    {
+     "jogador": "Jalen Smith",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.713,
+     "origem": "leitura",
+     "pid": 1630188
+    }
+   ],
+   "chance_independente": 0.4128,
+   "chance_conjunta": 0.4128,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Josh Giddey",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1630581
+    },
+    {
+     "jogador": "Victor Wembanyama",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6409999999999999,
+     "origem": "leitura",
+     "pid": 1641705
+    }
+   ],
+   "chance_independente": 0.3949,
+   "chance_conjunta": 0.3949,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Josh Giddey",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 5.5,
+     "chance": 0.616,
+     "origem": "motor",
+     "pid": 1630581
+    },
+    {
+     "jogador": "Devin Vassell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1630170
+    }
+   ],
+   "chance_independente": 0.3567,
+   "chance_conjunta": 0.3567,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "chi-sas",
+   "pernas": [
+    {
+     "jogador": "Victor Wembanyama",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6409999999999999,
+     "origem": "leitura",
+     "pid": 1641705
+    },
+    {
+     "jogador": "Devin Vassell",
+     "mk": "fg3m",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.579,
+     "origem": "leitura",
+     "pid": 1630170
+    }
+   ],
+   "chance_independente": 0.3711,
+   "chance_conjunta": 0.3402,
+   "n_juntos": 75
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Kevin Durant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 201142
+    },
+    {
+     "jogador": "Jerami Grant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.764,
+     "origem": "leitura",
+     "pid": 203924
+    }
+   ],
+   "chance_independente": 0.5058,
+   "chance_conjunta": 0.5058,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Jerami Grant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.764,
+     "origem": "leitura",
+     "pid": 203924
+    },
+    {
+     "jogador": "Isaiah Stewart",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 9.5,
+     "chance": 0.59,
+     "origem": "leitura",
+     "pid": 1630191
+    }
+   ],
+   "chance_independente": 0.4508,
+   "chance_conjunta": 0.4456,
+   "n_juntos": 14
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Jerami Grant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.764,
+     "origem": "leitura",
+     "pid": 203924
+    },
+    {
+     "jogador": "Zach Edey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.601,
+     "origem": "leitura",
+     "pid": 1641744
+    }
+   ],
+   "chance_independente": 0.4592,
+   "chance_conjunta": 0.42,
+   "n_juntos": 16
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Kevin Durant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 201142
+    },
+    {
+     "jogador": "Zach Edey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.601,
+     "origem": "leitura",
+     "pid": 1641744
+    }
+   ],
+   "chance_independente": 0.3979,
+   "chance_conjunta": 0.3979,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Kevin Durant",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 5.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 201142
+    },
+    {
+     "jogador": "Isaiah Stewart",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 9.5,
+     "chance": 0.59,
+     "origem": "leitura",
+     "pid": 1630191
+    }
+   ],
+   "chance_independente": 0.3906,
+   "chance_conjunta": 0.3906,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "hou-mem",
+   "pernas": [
+    {
+     "jogador": "Isaiah Stewart",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 9.5,
+     "chance": 0.59,
+     "origem": "leitura",
+     "pid": 1630191
+    },
+    {
+     "jogador": "Zach Edey",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.601,
+     "origem": "leitura",
+     "pid": 1641744
+    }
+   ],
+   "chance_independente": 0.3546,
+   "chance_conjunta": 0.3522,
+   "n_juntos": 16
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.8109999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    },
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.7859999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    }
+   ],
+   "chance_independente": 0.6374,
+   "chance_conjunta": 0.6888,
+   "n_juntos": 92
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Brook Lopez",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.669,
+     "origem": "motor",
+     "pid": 201572
+    },
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.8109999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    }
+   ],
+   "chance_independente": 0.5426,
+   "chance_conjunta": 0.5454,
+   "n_juntos": 85
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Brook Lopez",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.669,
+     "origem": "motor",
+     "pid": 201572
+    },
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.7859999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    }
+   ],
+   "chance_independente": 0.5258,
+   "chance_conjunta": 0.5195,
+   "n_juntos": 85
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Klay Thompson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.584,
+     "origem": "leitura",
+     "pid": 202691
+    },
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.8109999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    }
+   ],
+   "chance_independente": 0.4736,
+   "chance_conjunta": 0.4736,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Klay Thompson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.584,
+     "origem": "leitura",
+     "pid": 202691
+    },
+    {
+     "jogador": "Kobe Sanders",
+     "mk": "reb",
+     "lado": "Under",
+     "linha": 3.5,
+     "chance": 0.7859999999999999,
+     "origem": "leitura",
+     "pid": 1642920
+    }
+   ],
+   "chance_independente": 0.459,
+   "chance_conjunta": 0.459,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "lac-mia",
+   "pernas": [
+    {
+     "jogador": "Brook Lopez",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 14.5,
+     "chance": 0.669,
+     "origem": "motor",
+     "pid": 201572
+    },
+    {
+     "jogador": "Klay Thompson",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.584,
+     "origem": "leitura",
+     "pid": 202691
+    }
+   ],
+   "chance_independente": 0.3907,
+   "chance_conjunta": 0.3907,
+   "n_juntos": 4
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Bones Hyland",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 1630538
+    },
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6679999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    }
+   ],
+   "chance_independente": 0.4863,
+   "chance_conjunta": 0.5937,
+   "n_juntos": 92
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Bones Hyland",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 1630538
+    },
+    {
+     "jogador": "Jonathan Kuminga",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6890000000000001,
+     "origem": "leitura",
+     "pid": 1630228
+    }
+   ],
+   "chance_independente": 0.5016,
+   "chance_conjunta": 0.5106,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.642,
+     "origem": "motor",
+     "pid": 1630572
+    },
+    {
+     "jogador": "Bones Hyland",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 12.5,
+     "chance": 0.728,
+     "origem": "leitura",
+     "pid": 1630538
+    }
+   ],
+   "chance_independente": 0.4674,
+   "chance_conjunta": 0.4674,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.642,
+     "origem": "motor",
+     "pid": 1630572
+    },
+    {
+     "jogador": "Jonathan Kuminga",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6890000000000001,
+     "origem": "leitura",
+     "pid": 1630228
+    }
+   ],
+   "chance_independente": 0.4423,
+   "chance_conjunta": 0.4423,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Jonathan Kuminga",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6890000000000001,
+     "origem": "leitura",
+     "pid": 1630228
+    },
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6679999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    }
+   ],
+   "chance_independente": 0.4603,
+   "chance_conjunta": 0.4302,
+   "n_juntos": 25
+  },
+  {
+   "jogo": "lal-min",
+   "pernas": [
+    {
+     "jogador": "Sandro Mamukelashvili",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 10.5,
+     "chance": 0.642,
+     "origem": "motor",
+     "pid": 1630572
+    },
+    {
+     "jogador": "Rudy Gobert",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.6679999999999999,
+     "origem": "leitura",
+     "pid": 203497
+    }
+   ],
+   "chance_independente": 0.4289,
+   "chance_conjunta": 0.4289,
+   "n_juntos": 3
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Dillon Brooks",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 15.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628415
+    },
+    {
+     "jogador": "Caris LeVert",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.8079999999999999,
+     "origem": "leitura",
+     "pid": 1627747
+    }
+   ],
+   "chance_independente": 0.5357,
+   "chance_conjunta": 0.5357,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Devin Booker",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 22.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1626164
+    },
+    {
+     "jogador": "Caris LeVert",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.8079999999999999,
+     "origem": "leitura",
+     "pid": 1627747
+    }
+   ],
+   "chance_independente": 0.53,
+   "chance_conjunta": 0.53,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Brayden Burries",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.659,
+     "origem": "motor",
+     "pid": 1643415
+    },
+    {
+     "jogador": "Caris LeVert",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.8079999999999999,
+     "origem": "leitura",
+     "pid": 1627747
+    }
+   ],
+   "chance_independente": 0.5325,
+   "chance_conjunta": 0.5254,
+   "n_juntos": 11
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Tyler Herro",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.625,
+     "origem": "leitura",
+     "pid": 1629639
+    },
+    {
+     "jogador": "Caris LeVert",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.8079999999999999,
+     "origem": "leitura",
+     "pid": 1627747
+    }
+   ],
+   "chance_independente": 0.505,
+   "chance_conjunta": 0.4983,
+   "n_juntos": 11
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Kyle Kuzma",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.639,
+     "origem": "leitura",
+     "pid": 1628398
+    },
+    {
+     "jogador": "Caris LeVert",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 6.5,
+     "chance": 0.8079999999999999,
+     "origem": "leitura",
+     "pid": 1627747
+    }
+   ],
+   "chance_independente": 0.5163,
+   "chance_conjunta": 0.4979,
+   "n_juntos": 10
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Brayden Burries",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.659,
+     "origem": "motor",
+     "pid": 1643415
+    },
+    {
+     "jogador": "Tyler Herro",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.625,
+     "origem": "leitura",
+     "pid": 1629639
+    }
+   ],
+   "chance_independente": 0.4119,
+   "chance_conjunta": 0.4385,
+   "n_juntos": 26
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Dillon Brooks",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 15.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628415
+    },
+    {
+     "jogador": "Brayden Burries",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.659,
+     "origem": "motor",
+     "pid": 1643415
+    }
+   ],
+   "chance_independente": 0.4369,
+   "chance_conjunta": 0.4369,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Kyle Kuzma",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.639,
+     "origem": "leitura",
+     "pid": 1628398
+    },
+    {
+     "jogador": "Tyler Herro",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.625,
+     "origem": "leitura",
+     "pid": 1629639
+    }
+   ],
+   "chance_independente": 0.3994,
+   "chance_conjunta": 0.4357,
+   "n_juntos": 24
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Devin Booker",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 22.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1626164
+    },
+    {
+     "jogador": "Brayden Burries",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.659,
+     "origem": "motor",
+     "pid": 1643415
+    }
+   ],
+   "chance_independente": 0.4323,
+   "chance_conjunta": 0.4323,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Brayden Burries",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 10.5,
+     "chance": 0.659,
+     "origem": "motor",
+     "pid": 1643415
+    },
+    {
+     "jogador": "Kyle Kuzma",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.639,
+     "origem": "leitura",
+     "pid": 1628398
+    }
+   ],
+   "chance_independente": 0.4211,
+   "chance_conjunta": 0.4313,
+   "n_juntos": 23
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Dillon Brooks",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 15.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628415
+    },
+    {
+     "jogador": "Kyle Kuzma",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.639,
+     "origem": "leitura",
+     "pid": 1628398
+    }
+   ],
+   "chance_independente": 0.4237,
+   "chance_conjunta": 0.4237,
+   "n_juntos": 0
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Devin Booker",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 22.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1626164
+    },
+    {
+     "jogador": "Kyle Kuzma",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 2.5,
+     "chance": 0.639,
+     "origem": "leitura",
+     "pid": 1628398
+    }
+   ],
+   "chance_independente": 0.4192,
+   "chance_conjunta": 0.4192,
+   "n_juntos": 2
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Dillon Brooks",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 15.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628415
+    },
+    {
+     "jogador": "Tyler Herro",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.625,
+     "origem": "leitura",
+     "pid": 1629639
+    }
+   ],
+   "chance_independente": 0.4144,
+   "chance_conjunta": 0.4144,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Devin Booker",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 22.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1626164
+    },
+    {
+     "jogador": "Tyler Herro",
+     "mk": "pts",
+     "lado": "Under",
+     "linha": 22.5,
+     "chance": 0.625,
+     "origem": "leitura",
+     "pid": 1629639
+    }
+   ],
+   "chance_independente": 0.41,
+   "chance_conjunta": 0.41,
+   "n_juntos": 1
+  },
+  {
+   "jogo": "phx-mil",
+   "pernas": [
+    {
+     "jogador": "Devin Booker",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 22.5,
+     "chance": 0.6559999999999999,
+     "origem": "motor",
+     "pid": 1626164
+    },
+    {
+     "jogador": "Dillon Brooks",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 15.5,
+     "chance": 0.6629999999999999,
+     "origem": "motor",
+     "pid": 1628415
+    }
+   ],
+   "chance_independente": 0.4349,
+   "chance_conjunta": 0.3956,
+   "n_juntos": 68
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Precious Achiuwa",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.685,
+     "origem": "leitura",
+     "pid": 1630173
+    }
+   ],
+   "chance_independente": 0.4535,
+   "chance_conjunta": 0.4535,
+   "n_juntos": 6
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Precious Achiuwa",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.685,
+     "origem": "leitura",
+     "pid": 1630173
+    },
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.642,
+     "origem": "leitura",
+     "pid": 1630180
+    }
+   ],
+   "chance_independente": 0.4398,
+   "chance_conjunta": 0.4398,
+   "n_juntos": 6
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.642,
+     "origem": "leitura",
+     "pid": 1630180
+    }
+   ],
+   "chance_independente": 0.425,
+   "chance_conjunta": 0.4322,
+   "n_juntos": 81
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Zion Williamson",
+     "mk": "pts",
+     "lado": "Over",
+     "linha": 20.5,
+     "chance": 0.662,
+     "origem": "motor",
+     "pid": 1629627
+    },
+    {
+     "jogador": "Herbert Jones",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.536,
+     "origem": "leitura",
+     "pid": 1630529
+    }
+   ],
+   "chance_independente": 0.3548,
+   "chance_conjunta": 0.3722,
+   "n_juntos": 67
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Precious Achiuwa",
+     "mk": "ast",
+     "lado": "Under",
+     "linha": 1.5,
+     "chance": 0.685,
+     "origem": "leitura",
+     "pid": 1630173
+    },
+    {
+     "jogador": "Herbert Jones",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.536,
+     "origem": "leitura",
+     "pid": 1630529
+    }
+   ],
+   "chance_independente": 0.3672,
+   "chance_conjunta": 0.3672,
+   "n_juntos": 5
+  },
+  {
+   "jogo": "sac-nop",
+   "pernas": [
+    {
+     "jogador": "Saddiq Bey",
+     "mk": "ast",
+     "lado": "Over",
+     "linha": 1.5,
+     "chance": 0.642,
+     "origem": "leitura",
+     "pid": 1630180
+    },
+    {
+     "jogador": "Herbert Jones",
+     "mk": "reb",
+     "lado": "Over",
+     "linha": 2.5,
+     "chance": 0.536,
+     "origem": "leitura",
+     "pid": 1630529
+    }
+   ],
+   "chance_independente": 0.3441,
+   "chance_conjunta": 0.3492,
+   "n_juntos": 80
+  }
+ ]
+}

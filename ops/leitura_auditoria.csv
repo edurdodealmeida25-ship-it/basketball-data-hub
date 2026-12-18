@@ -350,3 +350,55 @@ target_date,tipo,jogo,jogador,mk,lado,linha,origem,forca,pontos,chance,chance_in
 2026-12-16,combinada,nyk-nop,Mikal Bridges + Jalen Brunson,pts + pts,Over + Under,,motor + leitura,,,0.374,0.384,,False
 2026-12-16,combinada,nyk-nop,Mikal Bridges + Landry Shamet,fg3m + fg3m,Over + Over,,motor + motor,,,0.3499,0.3827,,False
 2026-12-16,combinada,nyk-nop,Mikal Bridges + Jalen Brunson,fg3m + pts,Over + Under,,motor + leitura,,,0.3489,0.3364,,False
+2026-12-17,aposta,dal-phi,Naji Marshall,ast,Under,3.5,leitura,moderada,2.5,0.767,,1.0,True
+2026-12-17,aposta,dal-phi,Zaccharie Risacher,ast,Under,1.5,leitura,moderada,3.5,0.696,,1.0,True
+2026-12-17,aposta,dal-phi,Naji Marshall,reb,Under,2.5,leitura,moderada,3.5,0.634,,4.0,False
+2026-12-17,aposta,por-ind,Andrew Nembhard,pts,Under,14.5,motor,forte,4.5,0.636,,10.0,True
+2026-12-17,aposta,por-ind,Scoot Henderson,pts,Over,10.5,motor,forte,5.0,0.6659999999999999,,6.0,False
+2026-12-17,aposta,por-ind,Scoot Henderson,fg3m,Over,1.5,motor,forte,5.5,0.581,,2.0,True
+2026-12-17,aposta,por-ind,Scoot Henderson,reb,Over,2.5,leitura,moderada,3.5,0.575,,1.0,False
+2026-12-17,aposta,por-ind,Sidy Cissoko,fg3m,Under,1.5,leitura,moderada,3.0,0.607,,2.0,False
+2026-12-17,aposta,por-ind,Kelly Oubre Jr.,pts,Over,12.5,leitura,moderada,2.5,0.594,,9.0,False
+2026-12-17,aposta,atl-den,Nickeil Alexander-Walker,pts,Under,23.5,motor,moderada,3.0,0.6409999999999999,,32.0,False
+2026-12-17,aposta,atl-den,Onyeka Okongwu,reb,Under,8.5,motor,fraca,1.5,0.6659999999999999,,8.0,True
+2026-12-17,aposta,atl-den,Kingston Flemings,ast,Over,5.5,motor,moderada,2.5,0.5579999999999999,,3.0,False
+2026-12-17,aposta,atl-den,Trevon Brazile,reb,Under,6.5,leitura,moderada,2.0,0.831,,9.0,False
+2026-12-17,aposta,atl-den,Dyson Daniels,ast,Under,7.5,leitura,moderada,2.0,0.759,,8.0,False
+2026-12-17,aposta,atl-den,Kingston Flemings,ast,Under,7.5,leitura,moderada,2.0,0.708,,3.0,True
+2026-12-17,aposta,dal-phi,Santi Aldama,reb,Under,3.5,leitura,moderada,3.5,0.622,,9.0,False
+2026-12-17,aposta,por-ind,Kelly Oubre Jr.,pts,Over,13.5,leitura,moderada,3.5,0.534,,9.0,False
+2026-12-17,aposta,por-ind,Sidy Cissoko,reb,Over,3.5,leitura,moderada,3.5,0.5429999999999999,,4.0,True
+2026-12-17,aposta,atl-den,Dyson Daniels,pts,Under,11.5,leitura,moderada,2.5,0.64,,12.0,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Scoot Henderson,pts + fg3m,Over + Over,,motor + motor,,,0.5064,0.3869,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Scoot Henderson,pts + reb,Over + Over,,motor + leitura,,,0.4495,0.3829,,False
+2026-12-17,combinada,por-ind,Andrew Nembhard + Scoot Henderson,pts + pts,Under + Over,,motor + motor,,,0.4236,0.4236,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Scoot Henderson,fg3m + reb,Over + Over,,motor + leitura,,,0.3844,0.3341,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Sidy Cissoko,pts + reb,Over + Over,,motor + leitura,,,0.3805,0.3616,,False
+2026-12-17,combinada,por-ind,Andrew Nembhard + Kelly Oubre Jr.,pts + pts,Under + Over,,motor + leitura,,,0.3722,0.3396,,False
+2026-12-17,combinada,por-ind,Andrew Nembhard + Scoot Henderson,pts + fg3m,Under + Over,,motor + motor,,,0.3695,0.3695,,True
+2026-12-17,combinada,por-ind,Andrew Nembhard + Scoot Henderson,pts + reb,Under + Over,,motor + leitura,,,0.3657,0.3657,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Kelly Oubre Jr.,pts + pts,Over + Over,,motor + leitura,,,0.3556,0.3556,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Sidy Cissoko,fg3m + reb,Over + Over,,motor + leitura,,,0.3457,0.3155,,True
+2026-12-17,combinada,por-ind,Andrew Nembhard + Sidy Cissoko,pts + reb,Under + Over,,motor + leitura,,,0.3453,0.3453,,True
+2026-12-17,combinada,por-ind,Scoot Henderson + Sidy Cissoko,reb + reb,Over + Over,,leitura + leitura,,,0.3383,0.3122,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Kelly Oubre Jr.,fg3m + pts,Over + Over,,motor + leitura,,,0.3103,0.3103,,False
+2026-12-17,combinada,por-ind,Scoot Henderson + Kelly Oubre Jr.,reb + pts,Over + Over,,leitura + leitura,,,0.307,0.307,,False
+2026-12-17,combinada,por-ind,Sidy Cissoko + Kelly Oubre Jr.,reb + pts,Over + Over,,leitura + leitura,,,0.29,0.29,,False
+2026-12-17,combinada,atl-den,Trevon Brazile + Dyson Daniels,reb + ast,Under + Under,,leitura + leitura,,,0.6307,0.6307,,False
+2026-12-17,combinada,atl-den,Onyeka Okongwu + Trevon Brazile,reb + reb,Under + Under,,motor + leitura,,,0.5534,0.5534,,False
+2026-12-17,combinada,atl-den,Onyeka Okongwu + Dyson Daniels,reb + ast,Under + Under,,motor + leitura,,,0.5375,0.5055,,False
+2026-12-17,combinada,atl-den,Nickeil Alexander-Walker + Trevon Brazile,pts + reb,Under + Under,,motor + leitura,,,0.5327,0.5327,,False
+2026-12-17,combinada,atl-den,Dyson Daniels + Trevon Brazile,pts + reb,Under + Under,,leitura + leitura,,,0.5318,0.5318,,False
+2026-12-17,combinada,atl-den,Nickeil Alexander-Walker + Dyson Daniels,pts + ast,Under + Under,,motor + leitura,,,0.5224,0.4865,,False
+2026-12-17,combinada,atl-den,Dyson Daniels + Dyson Daniels,pts + ast,Under + Under,,leitura + leitura,,,0.4922,0.4858,,False
+2026-12-17,combinada,atl-den,Kingston Flemings + Trevon Brazile,ast + reb,Over + Under,,motor + leitura,,,0.4637,0.4637,,False
+2026-12-17,combinada,atl-den,Nickeil Alexander-Walker + Dyson Daniels,pts + pts,Under + Under,,motor + leitura,,,0.4443,0.4102,,False
+2026-12-17,combinada,atl-den,Nickeil Alexander-Walker + Onyeka Okongwu,pts + reb,Under + Under,,motor + motor,,,0.4182,0.4269,,False
+2026-12-17,combinada,atl-den,Onyeka Okongwu + Kingston Flemings,reb + ast,Under + Over,,motor + motor,,,0.4084,0.3716,,False
+2026-12-17,combinada,atl-den,Onyeka Okongwu + Dyson Daniels,reb + pts,Under + Under,,motor + leitura,,,0.4068,0.4262,,False
+2026-12-17,combinada,atl-den,Kingston Flemings + Dyson Daniels,ast + ast,Over + Under,,motor + leitura,,,0.3845,0.4235,,False
+2026-12-17,combinada,atl-den,Nickeil Alexander-Walker + Kingston Flemings,pts + ast,Under + Over,,motor + motor,,,0.3348,0.3577,,False
+2026-12-17,combinada,atl-den,Kingston Flemings + Dyson Daniels,ast + pts,Over + Under,,motor + leitura,,,0.3343,0.3571,,False
+2026-12-17,combinada,dal-phi,Zaccharie Risacher + Santi Aldama,ast + reb,Under + Under,,leitura + leitura,,,0.4558,0.4329,,False
+2026-12-17,combinada,dal-phi,Zaccharie Risacher + Naji Marshall,ast + reb,Under + Under,,leitura + leitura,,,0.4298,0.4413,,False
+2026-12-17,combinada,dal-phi,Naji Marshall + Santi Aldama,reb + reb,Under + Under,,leitura + leitura,,,0.3757,0.3943,,False
