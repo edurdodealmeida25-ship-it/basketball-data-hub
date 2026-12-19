@@ -1,0 +1,217 @@
+{
+ "formato": "bdh-hora/1",
+ "target": "2026-12-19",
+ "coletado_utc": "2026-12-19T10:40:39.821245+00:00",
+ "boletim_utc": "2026-12-19T10:30:00+00:00",
+ "fonte": "boletim oficial de lesões da NBA",
+ "run": "https://github.com/edurdodealmeida25-ship-it/basketball-data-hub/actions/runs/50477400108",
+ "jogadores": [
+  {
+   "pid": 202681,
+   "tid": 1610612742,
+   "status": "out",
+   "player": "Irving, Kyrie",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1628997,
+   "tid": 1610612742,
+   "status": "available",
+   "player": "Martin, Caleb",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1629023,
+   "tid": 1610612742,
+   "status": "out",
+   "player": "Washington, P.J.",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1641724,
+   "tid": 1610612742,
+   "status": "out",
+   "player": "Howard, Jett",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1641726,
+   "tid": 1610612742,
+   "status": "out",
+   "player": "Lively II, Dereck",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1641844,
+   "tid": 1610612742,
+   "status": "doubtful",
+   "player": "Biberovic, Tarik",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1643547,
+   "tid": 1610612742,
+   "status": "questionable",
+   "player": "de Larrea, Sergio",
+   "matchup": "CHI@DAL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1627739,
+   "tid": 1610612743,
+   "status": "questionable",
+   "player": "Dunn, Kris",
+   "matchup": "LAL@DEN",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1627884,
+   "tid": 1610612743,
+   "status": "questionable",
+   "player": "Jones Jr., Derrick",
+   "matchup": "LAL@DEN",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1629060,
+   "tid": 1610612743,
+   "status": "questionable",
+   "player": "Hachimura, Rui",
+   "matchup": "LAL@DEN",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1641715,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Whitmore, Cam",
+   "matchup": "LAL@DEN",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1642350,
+   "tid": 1610612743,
+   "status": "out",
+   "player": "Brazile, Trevon",
+   "matchup": "LAL@DEN",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 203468,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "McCollum, CJ",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1630552,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Johnson, Jalen",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1630598,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Wiggins, Aaron",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1631243,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Gueye, Mouhamed",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1642854,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Newell, Asa",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1643539,
+   "tid": 1610612737,
+   "status": "out",
+   "player": "Veesaar, Henri",
+   "matchup": "ORL@ATL",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 201950,
+   "tid": 1610612757,
+   "status": "questionable",
+   "player": "Holiday, Jrue",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 203081,
+   "tid": 1610612757,
+   "status": "out",
+   "player": "Lillard, Damian",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1630249,
+   "tid": 1610612757,
+   "status": "out",
+   "player": "Krejci, Vit",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1631101,
+   "tid": 1610612757,
+   "status": "out",
+   "player": "Sharpe, Shaedon",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1642905,
+   "tid": 1610612757,
+   "status": "questionable",
+   "player": "Yang, Hansen",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1642910,
+   "tid": 1610612757,
+   "status": "out",
+   "player": "Tonje, John",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  },
+  {
+   "pid": 1642959,
+   "tid": 1610612757,
+   "status": "out",
+   "player": "Youngblood, Chris",
+   "matchup": "POR@CHA",
+   "observado_utc": "2026-12-19T10:30:00+00:00"
+  }
+ ],
+ "times_sem_boletim": [
+  "Charlotte Hornets",
+  "Chicago Bulls",
+  "Los Angeles Lakers",
+  "Orlando Magic"
+ ],
+ "jogos_com_boletim": 4
+}
