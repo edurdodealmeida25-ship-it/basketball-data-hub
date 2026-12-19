@@ -62,7 +62,7 @@ def update_usage(final):
             if not any(v[1]==r[1] for v in rows):rows.append(r)
         day,month=[sum(int(r[4]) for r in rows if dt.datetime.fromisoformat(r[0])>=cut) for cut in (start.replace(hour=0,minute=0,second=0,microsecond=0),start-dt.timedelta(days=30))]
         print('Usage',day,month,flush=True)
-        if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=40):
+        if day+limit>500 or month+limit>39900 or (start.hour==23 and start.minute>=55):
             print('Budget or UTC rollover guard')
             raise SystemExit(0)
         if any(r[2]=='NBA_FULL' and (start-dt.datetime.fromisoformat(r[0])).total_seconds()<1200 for r in rows):

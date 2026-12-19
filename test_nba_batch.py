@@ -31,6 +31,18 @@ class Batch(unittest.TestCase):
     def test_recheck_budget(self):
         with self.race(480),self.assertRaises(SystemExit):m.ledger()
         self.assertEqual(self.saved,[None])
+    def test_trava_da_virada(self):
+        for minuto, barra in ((50, False), (55, True)):
+            self.saved.clear()
+            with patch.object(m, 'start', dt.datetime(2026, 12, 16, 23, minuto, tzinfo=dt.timezone.utc)), self.race(5):
+                if barra:
+                    with self.assertRaises(SystemExit):
+                        m.ledger()
+                else:
+                    m.ledger()
+                    self.assertEqual(self.saved[-1][-1][1], '123')
+            self.rows = self.rows[:1]
+
     def test_settle(self):
         self.rows.append(f'{self.start.isoformat()},123,NBA_FULL,reserved,55,0,0,0')
         with self.race(5):m.ledger(True)
