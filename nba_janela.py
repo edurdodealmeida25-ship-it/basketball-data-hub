@@ -4,9 +4,10 @@ O cron do GitHub é "melhor esforço" e pula horários (em 18/12 nenhuma captura
 Brasília). O laço do agendador (bdh-scheduler.yml, de 5 em 5 min) chama este script a cada volta: ele diz se é hora de
 disparar o lote completo (nba-full.yml) para algum horário de início do dia.
 
-Janela: de 80 a 55 min antes de cada horário distinto de início. A captura da odds-api.net vale 90 min no painel do
-site, então uma captura nessa janela cobre o jogo até o início. Não dispara se já houver, desde o começo da janela,
-lote NBA_FULL fechado com eventos ou reservado (em curso) no registro de uso (ops/oddsbr_usage.csv).
+Janela: de 80 a 65 min antes de cada horário distinto de início. A captura da odds-api.net vale 90 min no painel do
+site, então uma captura nessa janela chega ao painel mais de 1 h antes e vale até o início. Não dispara se já houver,
+desde o começo da janela, lote NBA_FULL fechado sem falha e com eventos, ou reservado há menos de 20 min (em curso),
+no registro de uso (ops/oddsbr_usage.csv).
 Uso: python3 nba_janela.py --records <checkout de bdh/prospective-records>   (imprime DISPARAR <início> ou nada)
 """
 import argparse
@@ -15,7 +16,8 @@ import datetime as dt
 from pathlib import Path
 
 ANTES_MAX = dt.timedelta(minutes=80)
-ANTES_MIN = dt.timedelta(minutes=55)
+ANTES_MIN = dt.timedelta(minutes=65)
+RESERVA_VIVA = dt.timedelta(minutes=20)   # reserva mais velha que isso é lote que caiu (cancelado ou estourado)
 
 
 def inicios(records, agora):
@@ -39,8 +41,8 @@ def lotes(records):
         return [r for r in csv.reader(fh)][1:]
 
 
-def coberto(rows, desde):
-    """Há lote NBA_FULL útil desde `desde`? Fechado com eventos ('full', eventos > 0) ou reservado (em curso)."""
+def coberto(rows, desde, agora=None):
+    """Há lote NBA_FULL útil desde `desde`? Fechado sem falha e com eventos, ou reservado há menos de 20 min."""
     for r in rows:
         try:
             quando = dt.datetime.fromisoformat(r[0])
@@ -48,7 +50,9 @@ def coberto(rows, desde):
             continue
         if len(r) < 8 or r[2] != 'NBA_FULL' or quando < desde:
             continue
-        if r[3] == 'reserved' or (r[3] == 'full' and int(r[6] or 0) > 0):
+        if r[3] == 'reserved' and (agora is None or agora - quando < RESERVA_VIVA):
+            return True
+        if r[3] == 'full' and int(r[6] or 0) > 0 and r[7] == '0':
             return True
     return False
 
@@ -56,7 +60,7 @@ def coberto(rows, desde):
 def decidir(inicios_utc, rows, agora):
     """Primeiro horário de início cuja janela está aberta e ainda sem lote; None se nada a fazer."""
     for s in inicios_utc:
-        if s - ANTES_MAX <= agora <= s - ANTES_MIN and not coberto(rows, s - ANTES_MAX - dt.timedelta(minutes=5)):
+        if s - ANTES_MAX <= agora <= s - ANTES_MIN and not coberto(rows, s - ANTES_MAX - dt.timedelta(minutes=5), agora):
             return s
     return None
 
