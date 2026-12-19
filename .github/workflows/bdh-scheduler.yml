@@ -31,6 +31,13 @@ jobs:
         with:
           ref: bdh/prospective-records
           path: records
+      - uses: actions/checkout@v4   # só o nba_janela.py do main: captura de odds antes de cada horário de jogo
+        with:
+          ref: main
+          path: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /nba_janela.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -59,6 +66,11 @@ jobs:
             else
               echo "::warning::agendador falhou nesta volta; tento de novo em 5 min"
             fi
+            # odds da NBA de 80 a 55 min antes de cada horário de início (Eduardo, 19/12): não depende do cron do GitHub
+            ALVO=$(python3 main/nba_janela.py --records records 2>&1) || { echo "::warning::nba_janela falhou: $ALVO"; ALVO=""; }
+            case "$ALVO" in
+              DISPARAR*) gh workflow run nba-full.yml --ref main && echo "CAPTURA ${ALVO#DISPARAR } $(date -u +%H:%MZ)" ;;
+            esac
             [ "$(date +%s)" -ge "$END" ] && break
             sleep 300
           done
