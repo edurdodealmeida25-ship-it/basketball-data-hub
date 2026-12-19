@@ -251,3 +251,61 @@ target_date,jogo,jogador,mk,lado,linha,odd,dec_banca,min_prev,min_real,valor,res
 2026-12-17,atl-den,Dyson Daniels,pts,Under,11.5,"1,83",,33.0,35.4,12.0,perdeu,funcao,titular contra o previsto
 2026-12-17,atl-den,Trevon Brazile,reb,Under,6.5,"1,74",cortada,18.0,30.2,9.0,perdeu,funcao,titular contra o previsto; 30.2 min de 18.0
 2026-12-17,atl-den,Dyson Daniels,ast,Under,7.5,"1,70",,33.0,35.4,8.0,perdeu,funcao,titular contra o previsto
+2026-12-18,gsw-tor,Immanuel Quickley,ast,Over,6.5,"1,71",condicional,32.0,37.8,6.0,perdeu,volume,volume por minuto -29% contra a temporada
+2026-12-18,gsw-tor,Ja'Kobe Walter,pts,Under,13.5,"1,59",cortada,31.0,34.3,16.0,perdeu,eficiencia,aproveitamento +23% contra a temporada
+2026-12-18,gsw-tor,RJ Barrett,pts,Under,22.5,"1,92",,32.0,38.6,19.0,ganhou,,
+2026-12-18,gsw-tor,Allen Graves,pts,Under,8.5,"2,02",,23.0,26.9,12.0,perdeu,volume,volume por minuto +51% contra a temporada
+2026-12-18,gsw-tor,Immanuel Quickley,pts,Under,18.5,"1,94",,32.0,37.8,30.0,perdeu,minutos,37.8 min de 32.0 previstos
+2026-12-18,nyk-was,Jalen Brunson,fg3m,Under,2.5,"1,70",cortada,37.0,36.9,2.0,ganhou,,
+2026-12-18,nyk-was,Kyshawn George,pts,Under,17.5,"1,56",condicional,33.0,34.0,18.0,perdeu,variacao_natural,"minutos, volume e aproveitamento dentro do normal"
+2026-12-18,nyk-was,OG Anunoby,reb,Over,4.5,"1,52",condicional,33.0,32.9,2.0,perdeu,volume,volume por minuto -65% contra a temporada
+2026-12-18,nyk-was,OG Anunoby,fg3m,Over,1.5,"1,51",cortada,33.0,32.9,1.0,perdeu,volume,volume por minuto -53% contra a temporada
+2026-12-18,nyk-was,Alex Sarr,fg3m,Under,1.5,"1,44",,25.0,28.5,3.0,perdeu,volume,volume por minuto +37% contra a temporada
+2026-12-18,nyk-was,Landry Shamet,pts,Over,10.5,"1,84",,31.0,,,anulada,,
+2026-12-18,nyk-was,AJ Dybantsa,ast,Over,2.5,"1,62",,34.0,35.8,2.0,perdeu,volume,volume por minuto -36% contra a temporada
+2026-12-18,okc-cha,Grayson Allen,pts,Under,15.5,"1,50",condicional,29.0,35.5,28.0,perdeu,minutos,35.5 min de 29.0 previstos
+2026-12-18,okc-cha,Isaiah Hartenstein,pts,Under,10.5,"1,57",condicional,29.0,29.7,11.0,perdeu,eficiencia,aproveitamento +66% contra a temporada
+2026-12-18,okc-cha,Dennis Schröder,pts,Under,8.5,"1,62",cortada,20.0,22.7,6.0,ganhou,,
+2026-12-18,okc-cha,Sion James,pts,Under,3.5,"1,64",condicional,12.0,14.2,4.0,perdeu,volume,volume por minuto +78% contra a temporada
+2026-12-18,okc-cha,Grayson Allen,ast,Under,3.5,"1,63",,29.0,35.5,4.0,perdeu,minutos,35.5 min de 29.0 previstos
+2026-12-18,okc-cha,Bennett Stirtz,fg3m,Over,1.5,"1,95",,22.0,25.6,1.0,perdeu,eficiencia,aproveitamento -68% contra a temporada
+2026-12-18,okc-cha,Aday Mara,reb,Over,7.5,"1,73",,27.0,26.2,4.0,perdeu,volume,volume por minuto -55% contra a temporada
+2026-12-18,cle-det,John Collins,pts,Over,10.5,"1,51",condicional,26.0,29.7,13.0,ganhou,,
+2026-12-18,cle-det,John Collins,reb,Under,5.5,"1,59",cortada,26.0,29.7,13.0,perdeu,volume,volume por minuto +116% contra a temporada
+2026-12-18,cle-det,Isaiah Joe,ast,Over,2.5,"1,64",,31.0,30.7,3.0,ganhou,,
+2026-12-18,cle-det,Isaiah Joe,fg3m,Over,2.5,"1,65",,31.0,30.7,3.0,ganhou,,
+2026-12-18,cle-det,Duncan Robinson,fg3m,Under,3.5,"1,62",,30.0,29.5,3.0,ganhou,,
+2026-12-18,orl-bkn,Desmond Bane,fg3m,Over,3.5,"2,00",,33.0,36.9,2.0,perdeu,volume,volume por minuto -23% contra a temporada
+2026-12-18,orl-bkn,Egor Dëmin,reb,Under,2.5,"1,59",,21.0,,,anulada,,
+2026-12-18,orl-bkn,Goga Bitadze,pts,Under,9.5,"1,80",,26.0,34.1,11.0,perdeu,desfalque_inesperado,Wendell Carter Jr. não jogou; 34.1 min de 26.0
+2026-12-18,uta-bos,Derrick White,pts,Over,12.5,"1,63",condicional,32.0,27.1,11.0,perdeu,minutos,27.1 min de 32.0 previstos
+2026-12-18,uta-bos,Jaxson Hayes,reb,Under,6.5,"1,58",condicional,21.0,18.3,5.0,ganhou,,
+2026-12-18,uta-bos,Mitchell Robinson,pts,Under,6.5,"1,77",,21.0,18.2,4.0,ganhou,,
+2026-12-18,uta-bos,Sam Hauser,ast,Over,0.5,"1,47",,24.0,24.1,1.0,ganhou,,
+2026-12-18,uta-bos,Sam Hauser,pts,Over,5.5,"1,80",,24.0,24.1,14.0,ganhou,,
+2026-12-18,chi-sas,Josh Giddey,reb,Over,5.5,"1,63",cortada,29.0,33.1,10.0,ganhou,,
+2026-12-18,chi-sas,Victor Wembanyama,fg3m,Over,1.5,"1,56",,32.0,33.9,3.0,ganhou,,
+2026-12-18,chi-sas,Devin Vassell,fg3m,Over,1.5,"1,55",,33.0,34.8,0.0,perdeu,volume,volume por minuto -13% contra a temporada
+2026-12-18,chi-sas,Jalen Smith,ast,Over,1.5,"1,56",,25.0,28.0,0.0,perdeu,volume,volume por minuto -100% contra a temporada
+2026-12-18,hou-mem,Kevin Durant,reb,Under,5.5,"1,52",cortada,33.0,29.0,1.0,ganhou,,
+2026-12-18,hou-mem,Jerami Grant,reb,Under,2.5,"1,53",,20.0,20.6,1.0,ganhou,,
+2026-12-18,hou-mem,Isaiah Stewart,pts,Over,9.5,"1,86",,20.0,20.8,3.0,perdeu,volume,volume por minuto -38% contra a temporada
+2026-12-18,hou-mem,Zach Edey,pts,Under,10.5,"1,84",,22.0,19.4,9.0,ganhou,,
+2026-12-18,lac-mia,Brook Lopez,pts,Under,14.5,"1,50",cortada,24.0,17.6,9.0,ganhou,,
+2026-12-18,lac-mia,Klay Thompson,reb,Over,1.5,"1,59",,24.0,27.2,4.0,ganhou,,
+2026-12-18,lac-mia,Kobe Sanders,ast,Under,2.5,"1,67",aprovada,16.0,26.2,0.0,ganhou,,
+2026-12-18,lac-mia,Kobe Sanders,reb,Under,3.5,"1,69",,16.0,26.2,2.0,ganhou,,
+2026-12-18,lal-min,Sandro Mamukelashvili,pts,Under,10.5,"1,56",cortada,19.0,9.4,0.0,ganhou,,
+2026-12-18,lal-min,Bones Hyland,pts,Over,12.5,"1,97",,25.0,18.9,8.0,perdeu,minutos,18.9 min de 25.0 previstos
+2026-12-18,lal-min,Jonathan Kuminga,ast,Over,1.5,"1,55",,33.0,37.2,1.0,perdeu,volume,volume por minuto -67% contra a temporada
+2026-12-18,lal-min,Rudy Gobert,ast,Over,1.5,"2,11",,30.0,39.5,1.0,perdeu,volume,volume por minuto -64% contra a temporada
+2026-12-18,phx-mil,Devin Booker,pts,Over,22.5,"1,53",cortada,36.0,36.1,34.0,ganhou,,
+2026-12-18,phx-mil,Dillon Brooks,pts,Over,15.5,"1,51",cortada,32.0,8.3,6.0,perdeu,lesao,saiu cedo: 8.3 min de 32.0 previstos
+2026-12-18,phx-mil,Brayden Burries,pts,Over,10.5,"1,52",cortada,25.0,37.7,16.0,ganhou,,
+2026-12-18,phx-mil,Kyle Kuzma,ast,Under,2.5,"1,63",,26.0,33.7,5.0,perdeu,minutos,33.7 min de 26.0 previstos
+2026-12-18,phx-mil,Tyler Herro,pts,Under,22.5,"1,91",,31.0,,,anulada,,
+2026-12-18,phx-mil,Caris LeVert,pts,Under,6.5,"2,02",,14.0,,,anulada,,
+2026-12-18,sac-nop,Zion Williamson,pts,Over,20.5,"1,52",cortada,35.0,35.6,20.0,perdeu,eficiencia,aproveitamento -25% contra a temporada
+2026-12-18,sac-nop,Precious Achiuwa,ast,Under,1.5,"1,47",,21.0,36.6,2.0,perdeu,minutos,36.6 min de 21.0 previstos
+2026-12-18,sac-nop,Saddiq Bey,ast,Over,1.5,"1,64",,26.0,23.4,2.0,ganhou,,
+2026-12-18,sac-nop,Herbert Jones,reb,Over,2.5,"1,95",,25.0,21.7,0.0,perdeu,volume,volume por minuto -100% contra a temporada
