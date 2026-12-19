@@ -58,5 +58,17 @@ class Janela(unittest.TestCase):
             self.assertEqual(len(J.lotes(d)), 1)
 
 
+
+class Agenda(unittest.TestCase):
+    def test_capturas_reduzidas(self):
+        # Eduardo, 19/12/2026: "Reduzir". Só 1 cron de manhã; sem captura a cada edição do motor.
+        y = (Path(__file__).resolve().parent / '.github' / 'workflows' / 'nba-full.yml').read_text(encoding='utf-8')
+        on = y.split('\njobs:', 1)[0]
+        self.assertNotIn('workflow_run:', on)
+        self.assertEqual(on.count('- cron:'), 1)
+        self.assertIn("- cron: '20 14 * * *'", on)
+        self.assertIn('workflow_dispatch:', on)   # o laço (nba_janela) dispara por aqui
+
+
 if __name__ == '__main__':
     unittest.main()

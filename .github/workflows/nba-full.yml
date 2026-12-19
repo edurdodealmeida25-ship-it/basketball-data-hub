@@ -6,14 +6,13 @@ on:
         description: Verificar chave sem consultar odds
         type: boolean
         default: false
-  workflow_run:
-    workflows: ['BDH game reports']
-    branches: [bdh/game-reports]
-    types: [completed]
+  # Menos capturas (Eduardo, 19/12/2026: "Reduzir"; cada lote novo avisa o site e dispara uma publicação).
+  # Ficam: 1 captura de manhã (11h20 de Brasília, só Betano, para o painel do dia) e 1 por horário de início,
+  # de 80 a 65 min antes (nba_janela.py, pelo laço do agendador e pelo relógio do Cloudflare).
+  # Saíram: o cron de 30 em 30 min e a captura depois de cada edição do motor (workflow_run do BDH game reports).
+  # As capturas T-60/T-30/T-15 e a da manhã que alimentam o CLV são do BDH game reports e não mudam.
   schedule:
-    # Brasília 09h20–02h50. Sem partidas futuras, sai antes de reservar.
-    - cron: '20,50 12-22,0-5 * * *'
-    - cron: '14,36 23 * * *'  # preservar bloqueio da virada UTC
+    - cron: '20 14 * * *'
 permissions:
   contents: write
 concurrency:
