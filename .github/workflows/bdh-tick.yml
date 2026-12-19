@@ -1,5 +1,5 @@
 name: BDH relógio (uma volta)
-# Disparado de 5 em 5 min pelo Worker "bdh-relogio" do Cloudflare (Eduardo, 19/12/2026): o cron do GitHub pula horários,
+# Disparado de 15 em 15 min pelo Worker "bdh-relogio" do Cloudflare (Eduardo, 19/12/2026): o cron do GitHub pula horários,
 # o do Cloudflare não. Cada disparo faz UMA volta do agendador (bdh_volta.sh): edições do motor vencidas, captura de odds
 # de 80 a 65 min antes de cada horário de jogo e aviso ao site quando sai edição nova do motor.
 # Mesmo grupo de concorrência do laço (bdh-scheduler.yml): a volta substitui o laço em curso, então os dois nunca rodam
