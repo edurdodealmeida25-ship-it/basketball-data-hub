@@ -1,0 +1,178 @@
+{
+ "previa": {
+  "candidatas": 36,
+  "resolvidas": 27,
+  "acertos": 15,
+  "chance_media": 0.669,
+  "manteve_na_decisao": {
+   "n": 9,
+   "de": 36
+  },
+  "projecao_manteve": {
+   "n": 36,
+   "de": 36
+  },
+  "acerto_se_manteve": {
+   "False": {
+    "n": 19,
+    "acertos": 11,
+    "taxa": 0.579
+   },
+   "True": {
+    "n": 8,
+    "acertos": 4,
+    "taxa": 0.5
+   }
+  },
+  "acerto_por_forca": {
+   "forte": {
+    "n": 5,
+    "acertos": 3,
+    "taxa": 0.6
+   },
+   "moderada": {
+    "n": 22,
+    "acertos": 12,
+    "taxa": 0.545
+   }
+  },
+  "linha_casa_d0": {
+   "n": 0,
+   "dif_media": null,
+   "dif_abs_media": null
+  }
+ },
+ "radar": {
+  "candidatas": 36,
+  "resolvidas": 28,
+  "acertos": 11,
+  "chance_media": 0.664,
+  "manteve_na_decisao": {
+   "n": 3,
+   "de": 36
+  },
+  "projecao_manteve": {
+   "n": 35,
+   "de": 36
+  },
+  "acerto_se_manteve": {
+   "False": {
+    "n": 25,
+    "acertos": 11,
+    "taxa": 0.44
+   },
+   "True": {
+    "n": 3,
+    "acertos": 0,
+    "taxa": 0.0
+   }
+  },
+  "acerto_por_forca": {
+   "forte": {
+    "n": 4,
+    "acertos": 2,
+    "taxa": 0.5
+   },
+   "moderada": {
+    "n": 24,
+    "acertos": 9,
+    "taxa": 0.375
+   }
+  },
+  "linha_casa_d0": {
+   "n": 0,
+   "dif_media": null,
+   "dif_abs_media": null
+  }
+ },
+ "nota": "Planejamento antecipado: descritivo até várias rodadas; não valida nem refuta. Candidatas não são seleção oficial.",
+ "acumulado": {
+  "previa": {
+   "candidatas": 84,
+   "resolvidas": 69,
+   "acertos": 43,
+   "chance_media": 0.67,
+   "manteve_na_decisao": {
+    "n": 17,
+    "de": 84
+   },
+   "projecao_manteve": {
+    "n": 84,
+    "de": 84
+   },
+   "acerto_se_manteve": {
+    "False": {
+     "n": 55,
+     "acertos": 36,
+     "taxa": 0.655
+    },
+    "True": {
+     "n": 14,
+     "acertos": 7,
+     "taxa": 0.5
+    }
+   },
+   "acerto_por_forca": {
+    "forte": {
+     "n": 14,
+     "acertos": 7,
+     "taxa": 0.5
+    },
+    "moderada": {
+     "n": 55,
+     "acertos": 36,
+     "taxa": 0.655
+    }
+   },
+   "linha_casa_d0": {
+    "n": 30,
+    "dif_media": -0.03,
+    "dif_abs_media": 0.57
+   }
+  },
+  "radar": {
+   "candidatas": 84,
+   "resolvidas": 71,
+   "acertos": 40,
+   "chance_media": 0.664,
+   "manteve_na_decisao": {
+    "n": 6,
+    "de": 84
+   },
+   "projecao_manteve": {
+    "n": 83,
+    "de": 84
+   },
+   "acerto_se_manteve": {
+    "False": {
+     "n": 66,
+     "acertos": 39,
+     "taxa": 0.591
+    },
+    "True": {
+     "n": 5,
+     "acertos": 1,
+     "taxa": 0.2
+    }
+   },
+   "acerto_por_forca": {
+    "forte": {
+     "n": 12,
+     "acertos": 6,
+     "taxa": 0.5
+    },
+    "moderada": {
+     "n": 59,
+     "acertos": 34,
+     "taxa": 0.576
+    }
+   },
+   "linha_casa_d0": {
+    "n": 31,
+    "dif_media": 0.16,
+    "dif_abs_media": 0.68
+   }
+  },
+  "nota": "Planejamento antecipado: descritivo até várias rodadas; não valida nem refuta. Candidatas não são seleção oficial."
+ }
+}
