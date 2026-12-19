@@ -1,4 +1,4 @@
 # Comandos de teste que o hook Stop roda (um por linha, a partir da raiz do repositório).
 # Cada branch lista aqui os próprios testes. Ex. no bdh/game-reports: python -m pytest ops/tests ops/intel/tests -q
-python -m unittest -q test_nba_batch test_nba_janela
+python -m unittest -q test_nba_batch test_nba_janela test_nba_aviso_site
 python -m unittest discover -q -s nba_audit

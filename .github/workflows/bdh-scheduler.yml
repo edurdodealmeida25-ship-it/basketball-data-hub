@@ -31,13 +31,15 @@ jobs:
         with:
           ref: bdh/prospective-records
           path: records
-      - uses: actions/checkout@v4   # só o nba_janela.py do main: captura de odds antes de cada horário de jogo
+      - uses: actions/checkout@v4   # scripts do main: volta do agendador, captura de odds e aviso ao site
         with:
           ref: main
           path: main
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /nba_janela.py
+            /nba_aviso_site.py
+            /bdh_volta.sh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -45,32 +47,12 @@ jobs:
       - name: Planejar e disparar (laço a cada 5 min, até 5h50)
         env:
           GH_TOKEN: ${{ github.token }}
+          FDH_DISPATCH_TOKEN: ${{ secrets.FDH_DISPATCH_TOKEN }}
         run: |
           git -C records config user.name "bdh-actions"; git -C records config user.email "actions@users.noreply.github.com"
           END=$(( $(date +%s) + 350*60 ))
           while :; do
-            git -C records pull -q --rebase origin bdh/prospective-records || true
-            if python ops/scheduler.py --records records --jobs-out jobs.json; then
-              python -c 'import json; [print(j["mode"], j["window_min"]) for j in json.load(open("jobs.json"))]' > dispatch.txt
-              while read -r MODE WIN; do
-                [ -z "$MODE" ] && continue
-                gh workflow run bdh-game-reports.yml --ref bdh/game-reports -f mode="$MODE" -f window_min="$WIN" && echo "DISPARADO $MODE janela=$WIN $(date -u +%H:%MZ)"
-              done < dispatch.txt
-              # SLA do agendador (também é o registro de "em curso" que evita disparo duplicado no laço)
-              ( cd records
-                git add -A ops/ 2>/dev/null || true
-                if ! git diff --cached --quiet; then
-                  git commit -q -m "SLA agendador $(date -u +%Y-%m-%dT%H:%MZ)"
-                  for i in 1 2 3 4; do git push -q origin HEAD:bdh/prospective-records && break; git pull -q --rebase origin bdh/prospective-records; sleep 3; done
-                fi ) || true
-            else
-              echo "::warning::agendador falhou nesta volta; tento de novo em 5 min"
-            fi
-            # odds da NBA de 80 a 65 min antes de cada horário de início (Eduardo, 19/12): não depende do cron do GitHub
-            ALVO=$(python3 main/nba_janela.py --records records 2>&1) || { echo "::warning::nba_janela falhou: $ALVO"; ALVO=""; }
-            case "$ALVO" in
-              DISPARAR*) gh workflow run nba-full.yml --ref main && echo "CAPTURA ${ALVO#DISPARAR } $(date -u +%H:%MZ)" ;;
-            esac
+            bash main/bdh_volta.sh
             [ "$(date +%s)" -ge "$END" ] && break
             sleep 300
           done
