@@ -361,3 +361,13 @@ checked_at_utc,data_d1,event_id,jogo,start_utc,betano_mapeado,bet365_mapeado,pin
 2026-12-18T22:24:11.214523+00:00,2026-12-19,3457889255,Orlando Magic @ Atlanta Hawks,2026-12-20T00:00:00+00:00,False,False,False,0,0,2
 2026-12-18T22:24:11.214523+00:00,2026-12-19,3708954063,Chicago Bulls @ Dallas Mavericks,2026-12-20T01:00:00+00:00,False,False,False,0,0,2
 2026-12-18T22:24:11.214523+00:00,2026-12-19,1337432073,Los Angeles Lakers @ Denver Nuggets,2026-12-20T02:00:00+00:00,False,False,False,0,0,2
+2026-12-19T10:36:22.384832+00:00,2026-12-20,2938496549,Washington Wizards @ Brooklyn Nets,2026-12-20T20:00:00+00:00,False,False,False,0,0,6
+2026-12-19T10:36:22.384832+00:00,2026-12-20,3617065679,Houston Rockets @ Toronto Raptors,2026-12-20T20:30:00+00:00,False,False,False,0,0,5
+2026-12-19T10:36:22.384832+00:00,2026-12-20,2925546585,Phoenix Suns @ Memphis Grizzlies,2026-12-20T21:00:00+00:00,False,False,False,0,0,5
+2026-12-19T10:36:22.384832+00:00,2026-12-20,3126925588,Sacramento Kings @ Miami Heat,2026-12-20T23:00:00+00:00,False,False,False,0,0,5
+2026-12-19T10:36:22.384832+00:00,2026-12-20,3601007690,Utah Jazz @ Cleveland Cavaliers,2026-12-20T23:00:00+00:00,False,False,False,0,0,5
+2026-12-19T10:36:22.384832+00:00,2026-12-20,2453367233,Oklahoma City Thunder @ Atlanta Hawks,2026-12-21T00:00:00+00:00,False,False,False,0,0,2
+2026-12-19T10:36:22.384832+00:00,2026-12-20,345043190,San Antonio Spurs @ New Orleans Pelicans,2026-12-21T00:00:00+00:00,False,False,False,0,0,2
+2026-12-19T10:36:22.384832+00:00,2026-12-20,3027906858,Golden State Warriors @ Milwaukee Bucks,2026-12-21T01:00:00+00:00,False,False,False,0,0,2
+2026-12-19T10:36:22.384832+00:00,2026-12-20,3165916245,Detroit Pistons @ Boston Celtics,2026-12-21T01:00:00+00:00,False,False,False,0,0,2
+2026-12-19T10:36:22.384832+00:00,2026-12-20,77027530,Indiana Pacers @ LA Clippers,2026-12-21T03:00:00+00:00,False,False,False,0,0,2

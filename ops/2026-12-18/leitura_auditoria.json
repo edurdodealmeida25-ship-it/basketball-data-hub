@@ -1,0 +1,77 @@
+{
+ "apostas_resolvidas": 54,
+ "por_forca": {
+  "forte": {
+   "n": 10,
+   "acertos": 5,
+   "taxa": 0.5
+  },
+  "moderada": {
+   "n": 44,
+   "acertos": 19,
+   "taxa": 0.432
+  }
+ },
+ "por_origem": {
+  "leitura": {
+   "n": 32,
+   "acertos": 14,
+   "taxa": 0.438
+  },
+  "motor": {
+   "n": 22,
+   "acertos": 10,
+   "taxa": 0.455
+  }
+ },
+ "combinadas": {
+  "n": 103,
+  "acerto_real": 0.223,
+  "media_conjunta": 0.423,
+  "media_independente": 0.418,
+  "brier_conjunta": 0.1956,
+  "brier_independente": 0.1955
+ },
+ "nota": "Combinadas só em simulação. Poucas rodadas = descritivo; não valida nem refuta.",
+ "acumulado": {
+  "apostas_resolvidas": 174,
+  "por_forca": {
+   "forte": {
+    "n": 40,
+    "acertos": 26,
+    "taxa": 0.65
+   },
+   "fraca": {
+    "n": 1,
+    "acertos": 1,
+    "taxa": 1.0
+   },
+   "moderada": {
+    "n": 133,
+    "acertos": 70,
+    "taxa": 0.526
+   }
+  },
+  "por_origem": {
+   "leitura": {
+    "n": 104,
+    "acertos": 55,
+    "taxa": 0.529
+   },
+   "motor": {
+    "n": 70,
+    "acertos": 42,
+    "taxa": 0.6
+   }
+  },
+  "combinadas": {
+   "n": 350,
+   "acerto_real": 0.337,
+   "media_conjunta": 0.419,
+   "media_independente": 0.411,
+   "brier_conjunta": 0.2234,
+   "brier_independente": 0.2252
+  },
+  "nota": "Combinadas só em simulação. Poucas rodadas = descritivo; não valida nem refuta."
+ }
+}

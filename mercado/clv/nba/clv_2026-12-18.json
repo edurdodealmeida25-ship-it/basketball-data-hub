@@ -1,0 +1,1760 @@
+{
+ "versao": "mercado-portatil-0.1",
+ "gerado_em_utc": "2026-12-19T10:36:27Z",
+ "apostas": [
+  {
+   "chave": "2026-12-18|LAC@MIA|prop:assistencias|Kobe Sanders|under|2.5",
+   "aposta": {
+    "id": "2026-12-18|LAC@MIA|prop:assistencias|Kobe Sanders|under|2.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAC@MIA",
+    "tip": "22h00",
+    "mercado": "prop:assistencias",
+    "jogador": "Kobe Sanders",
+    "jogador_bdh": "Kobe Sanders",
+    "player_id": 1642920,
+    "metric": "ast",
+    "selecao": "under",
+    "linha": 2.5,
+    "chance_modelo": 0.8108,
+    "odd_min_bdh": 1.24,
+    "melhor": false,
+    "odd": 1.658,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z",
+    "multi_id": "D",
+    "multi_ids": [
+     "D",
+     "T"
+    ]
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:cestas_de_3|Dennis Schröder|under|1.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:cestas_de_3|Dennis Schröder|under|1.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:cestas_de_3",
+    "jogador": "Dennis Schröder",
+    "jogador_bdh": "Dennis Schröder",
+    "player_id": 203471,
+    "metric": "fg3m",
+    "selecao": "under",
+    "linha": 1.5,
+    "chance_modelo": 0.8056,
+    "odd_min_bdh": 1.25,
+    "melhor": false,
+    "odd": 1.617,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z",
+    "multi_id": "D",
+    "multi_ids": [
+     "D",
+     "T"
+    ]
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:assistencias|Dejounte Murray|under|4.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:assistencias|Dejounte Murray|under|4.5",
+    "origem": "multipla",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:assistencias",
+    "jogador": "Dejounte Murray",
+    "jogador_bdh": "Dejounte Murray",
+    "player_id": 1627749,
+    "metric": "ast",
+    "selecao": "under",
+    "linha": 4.5,
+    "chance_modelo": 0.7988,
+    "odd_min_bdh": 1.26,
+    "melhor": false,
+    "odd": 1.8,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z",
+    "multi_id": "T",
+    "multi_ids": [
+     "T"
+    ]
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Grayson Allen|under|15.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Grayson Allen|under|15.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Grayson Allen",
+    "jogador_bdh": "Grayson Allen",
+    "player_id": 1628960,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 15.5,
+    "chance_modelo": 0.6678,
+    "odd_min_bdh": 1.5,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Grayson Allen|under|14.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Grayson Allen|under|14.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Grayson Allen",
+    "jogador_bdh": "Grayson Allen",
+    "player_id": 1628960,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 14.5,
+    "chance_modelo": 0.611,
+    "odd_min_bdh": 1.64,
+    "melhor": false,
+    "odd": 1.855,
+    "casa": "caesars",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Isaiah Hartenstein|under|10.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Isaiah Hartenstein|under|10.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Isaiah Hartenstein",
+    "jogador_bdh": "Isaiah Hartenstein",
+    "player_id": 1628392,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 10.5,
+    "chance_modelo": 0.6403,
+    "odd_min_bdh": 1.57,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Isaiah Hartenstein|under|9.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Isaiah Hartenstein|under|9.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Isaiah Hartenstein",
+    "jogador_bdh": "Isaiah Hartenstein",
+    "player_id": 1628392,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 9.5,
+    "chance_modelo": 0.5821,
+    "odd_min_bdh": 1.72,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Dennis Schröder|under|8.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Dennis Schröder|under|8.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Dennis Schröder",
+    "jogador_bdh": "Dennis Schröder",
+    "player_id": 203471,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 8.5,
+    "chance_modelo": 0.6178,
+    "odd_min_bdh": 1.62,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "zfvg6tiaa61uhGdwJ9hC",
+    "mandante": "Charlotte Hornets",
+    "visitante": "Oklahoma City Thunder",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|OKC@CHA|prop:pontos|Sion James|under|3.5",
+   "aposta": {
+    "id": "2026-12-18|OKC@CHA|prop:pontos|Sion James|under|3.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "OKC@CHA",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Sion James",
+    "jogador_bdh": "Sion James",
+    "player_id": 1642883,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 3.5,
+    "chance_modelo": 0.6126,
+    "odd_min_bdh": 1.64,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|NYK@WAS|prop:cestas_de_3|Jalen Brunson|under|2.5",
+   "aposta": {
+    "id": "2026-12-18|NYK@WAS|prop:cestas_de_3|Jalen Brunson|under|2.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "NYK@WAS",
+    "tip": "21h00",
+    "mercado": "prop:cestas_de_3",
+    "jogador": "Jalen Brunson",
+    "jogador_bdh": "Jalen Brunson",
+    "player_id": 1628973,
+    "metric": "fg3m",
+    "selecao": "under",
+    "linha": 2.5,
+    "chance_modelo": 0.5917,
+    "odd_min_bdh": 1.7,
+    "melhor": true,
+    "odd": 1.526,
+    "casa": "draftkings",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|NYK@WAS|prop:pontos|Kyshawn George|under|17.5",
+   "aposta": {
+    "id": "2026-12-18|NYK@WAS|prop:pontos|Kyshawn George|under|17.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "NYK@WAS",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Kyshawn George",
+    "jogador_bdh": "Kyshawn George",
+    "player_id": 1642273,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 17.5,
+    "chance_modelo": 0.6438,
+    "odd_min_bdh": 1.56,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|NYK@WAS|prop:pontos|Kyshawn George|under|16.5",
+   "aposta": {
+    "id": "2026-12-18|NYK@WAS|prop:pontos|Kyshawn George|under|16.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "NYK@WAS",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Kyshawn George",
+    "jogador_bdh": "Kyshawn George",
+    "player_id": 1642273,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 16.5,
+    "chance_modelo": 0.5866,
+    "odd_min_bdh": 1.71,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|NYK@WAS|prop:rebotes|OG Anunoby|over|4.5",
+   "aposta": {
+    "id": "2026-12-18|NYK@WAS|prop:rebotes|OG Anunoby|over|4.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "NYK@WAS",
+    "tip": "21h00",
+    "mercado": "prop:rebotes",
+    "jogador": "OG Anunoby",
+    "jogador_bdh": "OG Anunoby",
+    "player_id": 1628384,
+    "metric": "reb",
+    "selecao": "over",
+    "linha": 4.5,
+    "chance_modelo": 0.6609,
+    "odd_min_bdh": 1.52,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|NYK@WAS|prop:cestas_de_3|OG Anunoby|over|1.5",
+   "aposta": {
+    "id": "2026-12-18|NYK@WAS|prop:cestas_de_3|OG Anunoby|over|1.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "NYK@WAS",
+    "tip": "21h00",
+    "mercado": "prop:cestas_de_3",
+    "jogador": "OG Anunoby",
+    "jogador_bdh": "OG Anunoby",
+    "player_id": 1628384,
+    "metric": "fg3m",
+    "selecao": "over",
+    "linha": 1.5,
+    "chance_modelo": 0.663,
+    "odd_min_bdh": 1.51,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "PZXszR5MqEf9mlOMKfZR",
+    "mandante": "Washington Wizards",
+    "visitante": "New York Knicks",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|GSW@TOR|prop:assistencias|Immanuel Quickley|over|6.5",
+   "aposta": {
+    "id": "2026-12-18|GSW@TOR|prop:assistencias|Immanuel Quickley|over|6.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "GSW@TOR",
+    "tip": "21h00",
+    "mercado": "prop:assistencias",
+    "jogador": "Immanuel Quickley",
+    "jogador_bdh": "Immanuel Quickley",
+    "player_id": 1630193,
+    "metric": "ast",
+    "selecao": "over",
+    "linha": 6.5,
+    "chance_modelo": 0.5853,
+    "odd_min_bdh": 1.71,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|GSW@TOR|prop:pontos|Ja'Kobe Walter|under|13.5",
+   "aposta": {
+    "id": "2026-12-18|GSW@TOR|prop:pontos|Ja'Kobe Walter|under|13.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "GSW@TOR",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Ja'Kobe Walter",
+    "jogador_bdh": "Ja'Kobe Walter",
+    "player_id": 1642266,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 13.5,
+    "chance_modelo": 0.6323,
+    "odd_min_bdh": 1.59,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|GSW@TOR|prop:pontos|Ja'Kobe Walter|under|12.5",
+   "aposta": {
+    "id": "2026-12-18|GSW@TOR|prop:pontos|Ja'Kobe Walter|under|12.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "jogo": "GSW@TOR",
+    "tip": "21h00",
+    "mercado": "prop:pontos",
+    "jogador": "Ja'Kobe Walter",
+    "jogador_bdh": "Ja'Kobe Walter",
+    "player_id": 1642266,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 12.5,
+    "chance_modelo": 0.576,
+    "odd_min_bdh": 1.74,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "FITnSJg547fW6eqiP9Jt",
+    "mandante": "Toronto Raptors",
+    "visitante": "Golden State Warriors",
+    "inicio_utc": "2026-12-19T00:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 818
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|UTA@BOS|prop:pontos|Derrick White|over|12.5",
+   "aposta": {
+    "id": "2026-12-18|UTA@BOS|prop:pontos|Derrick White|over|12.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "UTA@BOS",
+    "tip": "21h30",
+    "mercado": "prop:pontos",
+    "jogador": "Derrick White",
+    "jogador_bdh": "Derrick White",
+    "player_id": 1628401,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 12.5,
+    "chance_modelo": 0.6159,
+    "odd_min_bdh": 1.63,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|UTA@BOS|prop:pontos|Derrick White|over|13.5",
+   "aposta": {
+    "id": "2026-12-18|UTA@BOS|prop:pontos|Derrick White|over|13.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "UTA@BOS",
+    "tip": "21h30",
+    "mercado": "prop:pontos",
+    "jogador": "Derrick White",
+    "jogador_bdh": "Derrick White",
+    "player_id": 1628401,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 13.5,
+    "chance_modelo": 0.5554,
+    "odd_min_bdh": 1.81,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|UTA@BOS|prop:rebotes|Jaxson Hayes|under|6.5",
+   "aposta": {
+    "id": "2026-12-18|UTA@BOS|prop:rebotes|Jaxson Hayes|under|6.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "UTA@BOS",
+    "tip": "21h30",
+    "mercado": "prop:rebotes",
+    "jogador": "Jaxson Hayes",
+    "jogador_bdh": "Jaxson Hayes",
+    "player_id": 1629637,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 6.5,
+    "chance_modelo": 0.6354,
+    "odd_min_bdh": 1.58,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|CLE@DET|prop:pontos|John Collins|over|10.5",
+   "aposta": {
+    "id": "2026-12-18|CLE@DET|prop:pontos|John Collins|over|10.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "CLE@DET",
+    "tip": "21h30",
+    "mercado": "prop:pontos",
+    "jogador": "John Collins",
+    "jogador_bdh": "John Collins",
+    "player_id": 1628381,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 10.5,
+    "chance_modelo": 0.664,
+    "odd_min_bdh": 1.51,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|CLE@DET|prop:pontos|John Collins|over|11.5",
+   "aposta": {
+    "id": "2026-12-18|CLE@DET|prop:pontos|John Collins|over|11.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "CLE@DET",
+    "tip": "21h30",
+    "mercado": "prop:pontos",
+    "jogador": "John Collins",
+    "jogador_bdh": "John Collins",
+    "player_id": 1628381,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 11.5,
+    "chance_modelo": 0.6006,
+    "odd_min_bdh": 1.67,
+    "melhor": false,
+    "odd": 1.769,
+    "casa": "espnbet",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|CLE@DET|prop:rebotes|John Collins|under|5.5",
+   "aposta": {
+    "id": "2026-12-18|CLE@DET|prop:rebotes|John Collins|under|5.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "jogo": "CLE@DET",
+    "tip": "21h30",
+    "mercado": "prop:rebotes",
+    "jogador": "John Collins",
+    "jogador_bdh": "John Collins",
+    "player_id": 1628381,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 5.5,
+    "chance_modelo": 0.6327,
+    "odd_min_bdh": 1.59,
+    "melhor": true,
+    "odd": 1.667,
+    "casa": "espnbet",
+    "preco_coleta_utc": "2026-12-18T10:22:22Z",
+    "registrado_em_utc": "2026-12-18T10:22:22Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "H1D4eDt9m1i5VcJDd7fj",
+    "mandante": "Detroit Pistons",
+    "visitante": "Cleveland Cavaliers",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "sem captura de fechamento"
+  },
+  {
+   "chave": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|14.5",
+   "aposta": {
+    "id": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|14.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAC@MIA",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Brook Lopez",
+    "jogador_bdh": "Brook Lopez",
+    "player_id": 201572,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 14.5,
+    "chance_modelo": 0.6687,
+    "odd_min_bdh": 1.5,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|13.5",
+   "aposta": {
+    "id": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|13.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAC@MIA",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Brook Lopez",
+    "jogador_bdh": "Brook Lopez",
+    "player_id": 201572,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 13.5,
+    "chance_modelo": 0.6115,
+    "odd_min_bdh": 1.64,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|12.5",
+   "aposta": {
+    "id": "2026-12-18|LAC@MIA|prop:pontos|Brook Lopez|under|12.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAC@MIA",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Brook Lopez",
+    "jogador_bdh": "Brook Lopez",
+    "player_id": 201572,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 12.5,
+    "chance_modelo": 0.5504,
+    "odd_min_bdh": 1.82,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "mLbgEaRuJODe6zP0Wf14",
+    "mandante": "Miami Heat",
+    "visitante": "Los Angeles Clippers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|HOU@MEM|prop:rebotes|Kevin Durant|under|5.5",
+   "aposta": {
+    "id": "2026-12-18|HOU@MEM|prop:rebotes|Kevin Durant|under|5.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Memphis Grizzlies",
+    "visitante": "Houston Rockets",
+    "evento_id": "xxhG55pswZxtgl2MisjP",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "HOU@MEM",
+    "tip": "22h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Kevin Durant",
+    "jogador_bdh": "Kevin Durant",
+    "player_id": 201142,
+    "metric": "reb",
+    "selecao": "under",
+    "linha": 5.5,
+    "chance_modelo": 0.662,
+    "odd_min_bdh": 1.52,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "xxhG55pswZxtgl2MisjP",
+    "mandante": "Memphis Grizzlies",
+    "visitante": "Houston Rockets",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|22.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|22.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Devin Booker",
+    "jogador_bdh": "Devin Booker",
+    "player_id": 1626164,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 22.5,
+    "chance_modelo": 0.6556,
+    "odd_min_bdh": 1.53,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|23.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|23.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Devin Booker",
+    "jogador_bdh": "Devin Booker",
+    "player_id": 1626164,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 23.5,
+    "chance_modelo": 0.6102,
+    "odd_min_bdh": 1.64,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|24.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Devin Booker|over|24.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Devin Booker",
+    "jogador_bdh": "Devin Booker",
+    "player_id": 1626164,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 24.5,
+    "chance_modelo": 0.5568,
+    "odd_min_bdh": 1.8,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|15.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|15.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Dillon Brooks",
+    "jogador_bdh": "Dillon Brooks",
+    "player_id": 1628415,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 15.5,
+    "chance_modelo": 0.663,
+    "odd_min_bdh": 1.51,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|16.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|16.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Dillon Brooks",
+    "jogador_bdh": "Dillon Brooks",
+    "player_id": 1628415,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 16.5,
+    "chance_modelo": 0.6067,
+    "odd_min_bdh": 1.65,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|17.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Dillon Brooks|over|17.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Dillon Brooks",
+    "jogador_bdh": "Dillon Brooks",
+    "player_id": 1628415,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 17.5,
+    "chance_modelo": 0.5523,
+    "odd_min_bdh": 1.82,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "N8mxVlJBsVcbIjjwCXFK",
+    "mandante": "Milwaukee Bucks",
+    "visitante": "Phoenix Suns",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Brayden Burries|over|10.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Brayden Burries|over|10.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Brayden Burries",
+    "jogador_bdh": "Brayden Burries",
+    "player_id": 1643415,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 10.5,
+    "chance_modelo": 0.6594,
+    "odd_min_bdh": 1.52,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|PHX@MIL|prop:pontos|Brayden Burries|over|11.5",
+   "aposta": {
+    "id": "2026-12-18|PHX@MIL|prop:pontos|Brayden Burries|over|11.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "PHX@MIL",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Brayden Burries",
+    "jogador_bdh": "Brayden Burries",
+    "player_id": 1643415,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 11.5,
+    "chance_modelo": 0.5946,
+    "odd_min_bdh": 1.69,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "1NWZHWsbK7c1qrn74OOo",
+    "mandante": "Boston Celtics",
+    "visitante": "Utah Jazz",
+    "inicio_utc": "2026-12-19T00:30:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 848
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|LAL@MIN|prop:pontos|Sandro Mamukelashvili|under|10.5",
+   "aposta": {
+    "id": "2026-12-18|LAL@MIN|prop:pontos|Sandro Mamukelashvili|under|10.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Minnesota Timberwolves",
+    "visitante": "Los Angeles Lakers",
+    "evento_id": "BXmGXYzrT1MnEd5U4Dp7",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAL@MIN",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Sandro Mamukelashvili",
+    "jogador_bdh": "Sandro Mamukelashvili",
+    "player_id": 1630572,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 10.5,
+    "chance_modelo": 0.6422,
+    "odd_min_bdh": 1.56,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "BXmGXYzrT1MnEd5U4Dp7",
+    "mandante": "Minnesota Timberwolves",
+    "visitante": "Los Angeles Lakers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|LAL@MIN|prop:pontos|Sandro Mamukelashvili|under|9.5",
+   "aposta": {
+    "id": "2026-12-18|LAL@MIN|prop:pontos|Sandro Mamukelashvili|under|9.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "Minnesota Timberwolves",
+    "visitante": "Los Angeles Lakers",
+    "evento_id": "BXmGXYzrT1MnEd5U4Dp7",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "LAL@MIN",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Sandro Mamukelashvili",
+    "jogador_bdh": "Sandro Mamukelashvili",
+    "player_id": 1630572,
+    "metric": "pts",
+    "selecao": "under",
+    "linha": 9.5,
+    "chance_modelo": 0.5859,
+    "odd_min_bdh": 1.71,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "BXmGXYzrT1MnEd5U4Dp7",
+    "mandante": "Minnesota Timberwolves",
+    "visitante": "Los Angeles Lakers",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|20.5",
+   "aposta": {
+    "id": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|20.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "SAC@NOP",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Zion Williamson",
+    "jogador_bdh": "Zion Williamson",
+    "player_id": 1629627,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 20.5,
+    "chance_modelo": 0.6623,
+    "odd_min_bdh": 1.52,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|21.5",
+   "aposta": {
+    "id": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|21.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "SAC@NOP",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Zion Williamson",
+    "jogador_bdh": "Zion Williamson",
+    "player_id": 1629627,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 21.5,
+    "chance_modelo": 0.6159,
+    "odd_min_bdh": 1.63,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|22.5",
+   "aposta": {
+    "id": "2026-12-18|SAC@NOP|prop:pontos|Zion Williamson|over|22.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "SAC@NOP",
+    "tip": "22h00",
+    "mercado": "prop:pontos",
+    "jogador": "Zion Williamson",
+    "jogador_bdh": "Zion Williamson",
+    "player_id": 1629627,
+    "metric": "pts",
+    "selecao": "over",
+    "linha": 22.5,
+    "chance_modelo": 0.5657,
+    "odd_min_bdh": 1.77,
+    "melhor": false,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "cnz8wbg0jiNXUqR7b4gi",
+    "mandante": "New Orleans Pelicans",
+    "visitante": "Sacramento Kings",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  },
+  {
+   "chave": "2026-12-18|CHI@SAS|prop:rebotes|Josh Giddey|over|5.5",
+   "aposta": {
+    "id": "2026-12-18|CHI@SAS|prop:rebotes|Josh Giddey|over|5.5",
+    "origem": "selecao",
+    "modo": "PRELIMINAR",
+    "mandante": "San Antonio Spurs",
+    "visitante": "Chicago Bulls",
+    "evento_id": "q17SQrOnXHsxXqu3B7AG",
+    "fonte": "sportsgameodds",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "jogo": "CHI@SAS",
+    "tip": "22h00",
+    "mercado": "prop:rebotes",
+    "jogador": "Josh Giddey",
+    "jogador_bdh": "Josh Giddey",
+    "player_id": 1630581,
+    "metric": "reb",
+    "selecao": "over",
+    "linha": 5.5,
+    "chance_modelo": 0.6158,
+    "odd_min_bdh": 1.63,
+    "melhor": true,
+    "odd": null,
+    "casa": null,
+    "estimada": true,
+    "registrado_em_utc": "2026-12-18T10:21:23Z"
+   },
+   "evento": {
+    "fonte": "sportsgameodds",
+    "evento_id": "q17SQrOnXHsxXqu3B7AG",
+    "mandante": "San Antonio Spurs",
+    "visitante": "Chicago Bulls",
+    "inicio_utc": "2026-12-19T01:00:00Z",
+    "capturas": 1
+   },
+   "fechamento": {
+    "situacao": "sem captura de fechamento",
+    "min_antes": 878
+   },
+   "situacao": "aposta sem odd (linha estimada)"
+  }
+ ],
+ "resumo": {
+  "todas": {
+   "n": 0
+  },
+  "por_mercado": {
+   "prop": {
+    "n": 0
+   }
+  },
+  "clv_em_pontos": {
+   "n": 0
+  },
+  "situacoes": {
+   "sem captura de fechamento": 7,
+   "aposta sem odd (linha estimada)": 34
+  }
+ },
+ "data": "2026-12-18"
+}
